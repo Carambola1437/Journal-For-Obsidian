@@ -21,7 +21,9 @@ jobs:
           node-version: "20.x"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        # The upstream dev tooling has legacy ESLint peer ranges; pnpm tolerates
+        # them, npm needs this flag to avoid ERESOLVE.
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build plugin
         run: npm run build
@@ -31,6 +33,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           tag="${GITHUB_REF_NAME}"
-          gh release create "$tag" main.js manifest.json styles.css \
-            --title "Apple Journal $tag" \
-            --generate-notes
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" main.js manifest.json styles.css --clobber
+          else
+            gh release create "$tag" main.js manifest.json styles.css \
+              --title "Apple Journal $tag" \
+              --generate-notes
+          fi
