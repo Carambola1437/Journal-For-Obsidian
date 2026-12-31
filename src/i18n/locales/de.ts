@@ -65,6 +65,8 @@ export const STRINGS_DE = {
 		importFailed: 'Einige Fotos konnten nicht importiert werden',
 		usePhotoTime: (name: string) => `Zeit von ${name} verwenden`,
 		usePhotoLocation: (name: string) => `Ort von ${name} verwenden`,
+		photoTimesTitle: 'Zeit eines Fotos verwenden',
+		photoLocationsTitle: 'Ort eines Fotos verwenden',
 		write: 'Schreiben',
 		preview: 'Vorschau',
 		split: 'Geteilt',

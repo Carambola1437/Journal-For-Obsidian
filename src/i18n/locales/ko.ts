@@ -65,6 +65,8 @@ export const STRINGS_KO = {
 		importFailed: '일부 사진을 가져오지 못했습니다',
 		usePhotoTime: (name: string) => `${name}의 시간 사용`,
 		usePhotoLocation: (name: string) => `${name}의 위치 사용`,
+		photoTimesTitle: '사진의 시간 사용',
+		photoLocationsTitle: '사진의 위치 사용',
 		write: '편집',
 		preview: '미리보기',
 		split: '분할',

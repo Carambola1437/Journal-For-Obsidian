@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 — Photo time & place options as thumbnails
+
+- The photo shortcuts inside the date picker are now a **thumbnail grid** (photo preview + detected date) under the title “Use a photo’s time”, instead of filename-only text rows.
+- The location picker shows a **horizontally scrollable row of photo thumbnails** with a pin badge and a small filename caption under the title “Use a photo’s location”.
+- Thumbnails use Obsidian resource URLs (`app://…`) so they work on mobile; if a thumbnail cannot be produced the UI falls back to an image/pin icon.
+- Filenames remain available as hover titles and accessible labels (“Use <photo>’s time/location”).
+- Two new localized titles for all 11 locales (169 keys).
+
 ## 0.1.2 — Photo time & place as optional shortcuts
 
 - Photos imported into a journal entry are now scanned for **EXIF capture time and GPS coordinates** (pure TypeScript parser for JPEG, PNG `eXIf`, WebP `EXIF` and HEIC/HEIF/AVIF `Exif` items).

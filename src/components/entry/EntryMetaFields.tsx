@@ -18,9 +18,9 @@ interface EntryMetaFieldsProps {
 	locationName: string;
 	resolvingLocation: boolean;
 	/** Capture dates read from photos in this entry (EXIF). */
-	photoTimes?: Array<{ name: string; date: string; time?: string }>;
+	photoTimes?: Array<{ name: string; date: string; time?: string; url?: string }>;
 	/** GPS locations read from photos in this entry (EXIF). */
-	photoLocations?: Array<{ name: string; lat: number; lon: number }>;
+	photoLocations?: Array<{ name: string; lat: number; lon: number; url?: string }>;
 	onTitleChange: (value: string) => void;
 	onDateChange: (value: string) => void;
 	onWeatherChange: (value: string) => void;

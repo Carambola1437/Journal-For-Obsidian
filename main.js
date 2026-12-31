@@ -23639,6 +23639,8 @@ var STRINGS_EN = {
     importFailed: "Some photos could not be imported",
     usePhotoTime: (name) => `Use ${name}'s time`,
     usePhotoLocation: (name) => `Use ${name}'s location`,
+    photoTimesTitle: "Use a photo\u2019s time",
+    photoLocationsTitle: "Use a photo\u2019s location",
     write: "Write",
     preview: "Preview",
     split: "Split",
@@ -23853,6 +23855,8 @@ var STRINGS_FR = {
     importFailed: "Certaines photos n\u2019ont pas pu \xEAtre import\xE9es",
     usePhotoTime: (name) => `Utiliser la date de ${name}`,
     usePhotoLocation: (name) => `Utiliser le lieu de ${name}`,
+    photoTimesTitle: "Utiliser la date d\u2019une photo",
+    photoLocationsTitle: "Utiliser le lieu d\u2019une photo",
     write: "\xC9crire",
     preview: "Aper\xE7u",
     split: "Fractionn\xE9",
@@ -24067,6 +24071,8 @@ var STRINGS_ZH_CN = {
     importFailed: "\u90E8\u5206\u7167\u7247\u5BFC\u5165\u5931\u8D25",
     usePhotoTime: (name) => `\u4F7F\u7528 ${name} \u7684\u65F6\u95F4`,
     usePhotoLocation: (name) => `\u4F7F\u7528 ${name} \u7684\u5730\u70B9`,
+    photoTimesTitle: "\u4F7F\u7528\u7167\u7247\u7684\u65F6\u95F4",
+    photoLocationsTitle: "\u4F7F\u7528\u7167\u7247\u7684\u5730\u70B9",
     write: "\u7F16\u8F91",
     preview: "\u9884\u89C8",
     split: "\u5206\u680F",
@@ -24281,6 +24287,8 @@ var STRINGS_ZH_TW = {
     importFailed: "\u90E8\u5206\u7167\u7247\u532F\u5165\u5931\u6557",
     usePhotoTime: (name) => `\u4F7F\u7528 ${name} \u7684\u6642\u9593`,
     usePhotoLocation: (name) => `\u4F7F\u7528 ${name} \u7684\u5730\u9EDE`,
+    photoTimesTitle: "\u4F7F\u7528\u7167\u7247\u7684\u6642\u9593",
+    photoLocationsTitle: "\u4F7F\u7528\u7167\u7247\u7684\u5730\u9EDE",
     write: "\u7DE8\u8F2F",
     preview: "\u9810\u89BD",
     split: "\u5206\u6B04",
@@ -24495,6 +24503,8 @@ var STRINGS_JA = {
     importFailed: "\u4E00\u90E8\u306E\u5199\u771F\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F",
     usePhotoTime: (name) => `\u300C${name}\u300D\u306E\u65E5\u6642\u3092\u4F7F\u3046`,
     usePhotoLocation: (name) => `\u300C${name}\u300D\u306E\u5834\u6240\u3092\u4F7F\u3046`,
+    photoTimesTitle: "\u5199\u771F\u306E\u65E5\u6642\u3092\u4F7F\u3046",
+    photoLocationsTitle: "\u5199\u771F\u306E\u5834\u6240\u3092\u4F7F\u3046",
     write: "\u7DE8\u96C6",
     preview: "\u30D7\u30EC\u30D3\u30E5\u30FC",
     split: "\u5206\u5272",
@@ -24709,6 +24719,8 @@ var STRINGS_DE = {
     importFailed: "Einige Fotos konnten nicht importiert werden",
     usePhotoTime: (name) => `Zeit von ${name} verwenden`,
     usePhotoLocation: (name) => `Ort von ${name} verwenden`,
+    photoTimesTitle: "Zeit eines Fotos verwenden",
+    photoLocationsTitle: "Ort eines Fotos verwenden",
     write: "Schreiben",
     preview: "Vorschau",
     split: "Geteilt",
@@ -24923,6 +24935,8 @@ var STRINGS_ES = {
     importFailed: "No se pudieron importar algunas fotos",
     usePhotoTime: (name) => `Usar la fecha de ${name}`,
     usePhotoLocation: (name) => `Usar la ubicaci\xF3n de ${name}`,
+    photoTimesTitle: "Usar la fecha de una foto",
+    photoLocationsTitle: "Usar la ubicaci\xF3n de una foto",
     write: "Escribir",
     preview: "Vista previa",
     split: "Dividida",
@@ -25137,6 +25151,8 @@ var STRINGS_KO = {
     importFailed: "\uC77C\uBD80 \uC0AC\uC9C4\uC744 \uAC00\uC838\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
     usePhotoTime: (name) => `${name}\uC758 \uC2DC\uAC04 \uC0AC\uC6A9`,
     usePhotoLocation: (name) => `${name}\uC758 \uC704\uCE58 \uC0AC\uC6A9`,
+    photoTimesTitle: "\uC0AC\uC9C4\uC758 \uC2DC\uAC04 \uC0AC\uC6A9",
+    photoLocationsTitle: "\uC0AC\uC9C4\uC758 \uC704\uCE58 \uC0AC\uC6A9",
     write: "\uD3B8\uC9D1",
     preview: "\uBBF8\uB9AC\uBCF4\uAE30",
     split: "\uBD84\uD560",
@@ -25351,6 +25367,8 @@ var STRINGS_PT = {
     importFailed: "Algumas fotos n\xE3o puderam ser importadas",
     usePhotoTime: (name) => `Usar a data de ${name}`,
     usePhotoLocation: (name) => `Usar o local de ${name}`,
+    photoTimesTitle: "Usar a data de uma foto",
+    photoLocationsTitle: "Usar o local de uma foto",
     write: "Escrever",
     preview: "Pr\xE9-visualizar",
     split: "Dividir",
@@ -25565,6 +25583,8 @@ var STRINGS_RU = {
     importFailed: "\u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C",
     usePhotoTime: (name) => `\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0432\u0440\u0435\u043C\u044F ${name}`,
     usePhotoLocation: (name) => `\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u043C\u0435\u0441\u0442\u043E ${name}`,
+    photoTimesTitle: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0432\u0440\u0435\u043C\u044F \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    photoLocationsTitle: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u043C\u0435\u0441\u0442\u043E \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
     write: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
     preview: "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440",
     split: "\u0420\u0430\u0437\u0434\u0435\u043B\u0451\u043D\u043D\u044B\u0439",
@@ -25782,6 +25802,8 @@ var STRINGS_IT = {
     importFailed: "Alcune foto non sono state importate",
     usePhotoTime: (name) => `Usa l\u2019orario di ${name}`,
     usePhotoLocation: (name) => `Usa il luogo di ${name}`,
+    photoTimesTitle: "Usa l\u2019orario di una foto",
+    photoLocationsTitle: "Usa il luogo di una foto",
     write: "Scrivi",
     preview: "Anteprima",
     split: "Diviso",
@@ -28427,20 +28449,20 @@ var DateCalendarPicker = ({ value, onChange, photoTimes = [] }) => {
       }
     },
     strings.calendar.goToToday
-  ), photoTimes.length > 0 && /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-photo-times" }, photoTimes.map((item, index) => /* @__PURE__ */ import_react11.default.createElement(
+  ), photoTimes.length > 0 && /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-photo-times" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-photo-times-title" }, strings.entryEditor.photoTimesTitle), photoTimes.map((item, index) => /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
       type: "button",
       key: `${item.name}-${index}`,
       className: "aj-photo-time-option",
-      title: item.time ? `${item.date} ${item.time}` : item.date,
+      title: strings.entryEditor.usePhotoTime(item.name),
+      "aria-label": `${strings.entryEditor.usePhotoTime(item.name)} \xB7 ${item.date}`,
       onClick: () => {
         onChange(item.date);
         setOpen(false);
       }
     },
-    /* @__PURE__ */ import_react11.default.createElement(Icon, { name: "clock", size: 13 }),
-    /* @__PURE__ */ import_react11.default.createElement("span", { className: "aj-photo-time-label" }, strings.entryEditor.usePhotoTime(item.name)),
+    /* @__PURE__ */ import_react11.default.createElement("span", { className: "aj-photo-time-thumb-wrap" }, item.url ? /* @__PURE__ */ import_react11.default.createElement("img", { className: "aj-photo-time-thumb", src: item.url, alt: "", loading: "lazy", draggable: false }) : /* @__PURE__ */ import_react11.default.createElement("span", { className: "aj-photo-time-thumb-placeholder" }, /* @__PURE__ */ import_react11.default.createElement(Icon, { name: "image", size: 18 }))),
     /* @__PURE__ */ import_react11.default.createElement("span", { className: "aj-photo-time-date" }, item.date)
   )))));
 };
@@ -28841,13 +28863,28 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     this.searchResults = this.contentEl.createDiv({ cls: "aj-map-search-results" });
     if (this.photoLocations.length > 0) {
       const photoOptions = this.contentEl.createDiv({ cls: "aj-map-photo-options" });
+      photoOptions.createDiv({ cls: "aj-map-photo-options-title", text: strings.entryEditor.photoLocationsTitle });
+      const row = photoOptions.createDiv({ cls: "aj-map-photo-row" });
       for (const option of this.photoLocations) {
-        const button = photoOptions.createEl("button", {
+        const button = row.createEl("button", {
           type: "button",
           cls: "aj-map-photo-option"
         });
-        button.createSpan({ cls: "aj-map-photo-option-icon", text: "\u{1F4CD}" });
-        button.createSpan({ text: strings.entryEditor.usePhotoLocation(option.name) });
+        button.title = strings.entryEditor.usePhotoLocation(option.name);
+        button.setAttribute("aria-label", `${strings.entryEditor.usePhotoLocation(option.name)} \xB7 ${option.name}`);
+        const thumbWrap = button.createSpan({ cls: "aj-map-photo-thumb-wrap" });
+        if (option.url) {
+          const img = thumbWrap.createEl("img", {
+            cls: "aj-map-photo-thumb",
+            attr: { src: option.url, alt: "" }
+          });
+          img.loading = "lazy";
+          img.draggable = false;
+        } else {
+          thumbWrap.createSpan({ cls: "aj-map-photo-placeholder", text: "\u{1F4CD}" });
+        }
+        thumbWrap.createSpan({ cls: "aj-map-photo-pin", text: "\u{1F4CD}" });
+        button.createSpan({ cls: "aj-map-photo-caption", text: option.name });
         button.addEventListener("click", () => {
           this.onPick(`${option.lat.toFixed(4)}, ${option.lon.toFixed(4)}`);
           this.close();
@@ -30132,9 +30169,15 @@ async function loadPhotoMetadataCandidates(app, images, sourcePath) {
     if (!metadata)
       continue;
     if (metadata.date || metadata.lat !== void 0 && metadata.lon !== void 0) {
+      let url = "";
+      try {
+        url = app.vault.getResourcePath(file);
+      } catch (e) {
+      }
       candidates.push({
         link,
         name: file.basename || file.name,
+        url,
         date: metadata.date,
         time: metadata.time,
         lat: metadata.lat,
@@ -30186,11 +30229,11 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
     };
   }, [app, file, draft.images]);
   const photoTimes = (0, import_react16.useMemo)(
-    () => photoMeta.filter((item) => !!item.date).map((item) => ({ name: item.name, date: item.date, time: item.time })),
+    () => photoMeta.filter((item) => !!item.date).map((item) => ({ name: item.name, date: item.date, time: item.time, url: item.url })),
     [photoMeta]
   );
   const photoLocations = (0, import_react16.useMemo)(
-    () => photoMeta.filter((item) => item.lat !== void 0 && item.lon !== void 0).map((item) => ({ name: item.name, lat: item.lat, lon: item.lon })),
+    () => photoMeta.filter((item) => item.lat !== void 0 && item.lon !== void 0).map((item) => ({ name: item.name, lat: item.lat, lon: item.lon, url: item.url })),
     [photoMeta]
   );
   return /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-editor" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-topbar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: `aj-save-state is-${status}`, role: "status", "aria-live": "polite" }, status === "saving" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.saving), status === "saved" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "check", size: 14 }), strings.entryEditor.saved), status === "error" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "clock", size: 14 }), strings.entryEditor.saveFailed)), /* @__PURE__ */ import_react16.default.createElement(

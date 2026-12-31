@@ -65,6 +65,8 @@ export const STRINGS_ZH_TW = {
 		importFailed: '部分照片匯入失敗',
 		usePhotoTime: (name: string) => `使用 ${name} 的時間`,
 		usePhotoLocation: (name: string) => `使用 ${name} 的地點`,
+		photoTimesTitle: '使用照片的時間',
+		photoLocationsTitle: '使用照片的地點',
 		write: '編輯',
 		preview: '預覽',
 		split: '分欄',

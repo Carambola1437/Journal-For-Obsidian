@@ -65,6 +65,8 @@ export const STRINGS_RU = {
 		importFailed: 'Некоторые фотографии не удалось импортировать',
 		usePhotoTime: (name: string) => `Использовать время ${name}`,
 		usePhotoLocation: (name: string) => `Использовать место ${name}`,
+		photoTimesTitle: 'Использовать время фотографии',
+		photoLocationsTitle: 'Использовать место фотографии',
 		write: 'Редактор',
 		preview: 'Предпросмотр',
 		split: 'Разделённый',

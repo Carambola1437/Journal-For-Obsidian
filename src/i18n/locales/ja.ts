@@ -65,6 +65,8 @@ export const STRINGS_JA = {
 		importFailed: '一部の写真を読み込めませんでした',
 		usePhotoTime: (name: string) => `「${name}」の日時を使う`,
 		usePhotoLocation: (name: string) => `「${name}」の場所を使う`,
+		photoTimesTitle: '写真の日時を使う',
+		photoLocationsTitle: '写真の場所を使う',
 		write: '編集',
 		preview: 'プレビュー',
 		split: '分割',

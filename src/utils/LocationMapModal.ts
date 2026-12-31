@@ -22,7 +22,7 @@ export class LocationMapModal extends Modal {
 	private config: MapConfig;
 	private initialText: string;
 	private onPick: (value: string, name?: string) => void;
-	private photoLocations: Array<{ name: string; lat: number; lon: number }>;
+	private photoLocations: Array<{ name: string; lat: number; lon: number; url?: string }>;
 
 	private pin: { lat: number; lon: number } | null = null;
 	private surface: MapSurface | null = null;
@@ -40,7 +40,7 @@ export class LocationMapModal extends Modal {
 		config: MapConfig,
 		initialText: string,
 		onPick: (value: string, name?: string) => void,
-		photoLocations: Array<{ name: string; lat: number; lon: number }> = []
+		photoLocations: Array<{ name: string; lat: number; lon: number; url?: string }> = []
 	) {
 		super(app);
 		this.config = config;
@@ -79,13 +79,28 @@ export class LocationMapModal extends Modal {
 		// applied until the user explicitly picks one of these options.
 		if (this.photoLocations.length > 0) {
 			const photoOptions = this.contentEl.createDiv({ cls: 'aj-map-photo-options' });
+			photoOptions.createDiv({ cls: 'aj-map-photo-options-title', text: strings.entryEditor.photoLocationsTitle });
+			const row = photoOptions.createDiv({ cls: 'aj-map-photo-row' });
 			for (const option of this.photoLocations) {
-				const button = photoOptions.createEl('button', {
+				const button = row.createEl('button', {
 					type: 'button',
 					cls: 'aj-map-photo-option',
 				});
-				button.createSpan({ cls: 'aj-map-photo-option-icon', text: '📍' });
-				button.createSpan({ text: strings.entryEditor.usePhotoLocation(option.name) });
+				button.title = strings.entryEditor.usePhotoLocation(option.name);
+				button.setAttribute('aria-label', `${strings.entryEditor.usePhotoLocation(option.name)} · ${option.name}`);
+				const thumbWrap = button.createSpan({ cls: 'aj-map-photo-thumb-wrap' });
+				if (option.url) {
+					const img = thumbWrap.createEl('img', {
+						cls: 'aj-map-photo-thumb',
+						attr: { src: option.url, alt: '' },
+					});
+					img.loading = 'lazy';
+					img.draggable = false;
+				} else {
+					thumbWrap.createSpan({ cls: 'aj-map-photo-placeholder', text: '📍' });
+				}
+				thumbWrap.createSpan({ cls: 'aj-map-photo-pin', text: '📍' });
+				button.createSpan({ cls: 'aj-map-photo-caption', text: option.name });
 				button.addEventListener('click', () => {
 					this.onPick(`${option.lat.toFixed(4)}, ${option.lon.toFixed(4)}`);
 					this.close();

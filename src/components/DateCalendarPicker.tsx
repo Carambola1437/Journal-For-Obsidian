@@ -9,7 +9,7 @@ interface DateCalendarPickerProps {
 	value: string;
 	onChange: (value: string) => void;
 	/** Capture dates read from the entry's photos (EXIF). Optional shortcuts, never auto-applied. */
-	photoTimes?: Array<{ name: string; date: string; time?: string }>;
+	photoTimes?: Array<{ name: string; date: string; time?: string; url?: string }>;
 }
 
 /** A free-text date field with a compact, keyboard-dismissible month picker. */
@@ -91,19 +91,24 @@ export const DateCalendarPicker: React.FC<DateCalendarPickerProps> = ({ value, o
 					</button>
 					{photoTimes.length > 0 && (
 						<div className="aj-calendar-photo-times">
+							<div className="aj-calendar-photo-times-title">{strings.entryEditor.photoTimesTitle}</div>
 							{photoTimes.map((item, index) => (
 								<button
 									type="button"
 									key={`${item.name}-${index}`}
 									className="aj-photo-time-option"
-									title={item.time ? `${item.date} ${item.time}` : item.date}
+									title={strings.entryEditor.usePhotoTime(item.name)}
+									aria-label={`${strings.entryEditor.usePhotoTime(item.name)} · ${item.date}`}
 									onClick={() => {
 										onChange(item.date);
 										setOpen(false);
 									}}
 								>
-									<Icon name="clock" size={13} />
-									<span className="aj-photo-time-label">{strings.entryEditor.usePhotoTime(item.name)}</span>
+									<span className="aj-photo-time-thumb-wrap">
+										{item.url
+											? <img className="aj-photo-time-thumb" src={item.url} alt="" loading="lazy" draggable={false} />
+											: <span className="aj-photo-time-thumb-placeholder"><Icon name="image" size={18} /></span>}
+									</span>
 									<span className="aj-photo-time-date">{item.date}</span>
 								</button>
 							))}

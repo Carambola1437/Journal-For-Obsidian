@@ -80,13 +80,13 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 	const photoTimes = useMemo(
 		() => photoMeta
 			.filter((item) => !!item.date)
-			.map((item) => ({ name: item.name, date: item.date as string, time: item.time })),
+			.map((item) => ({ name: item.name, date: item.date as string, time: item.time, url: item.url })),
 		[photoMeta]
 	);
 	const photoLocations = useMemo(
 		() => photoMeta
 			.filter((item) => item.lat !== undefined && item.lon !== undefined)
-			.map((item) => ({ name: item.name, lat: item.lat as number, lon: item.lon as number })),
+			.map((item) => ({ name: item.name, lat: item.lat as number, lon: item.lon as number, url: item.url })),
 		[photoMeta]
 	);
 

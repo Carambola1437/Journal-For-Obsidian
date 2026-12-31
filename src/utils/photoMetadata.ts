@@ -6,6 +6,8 @@ import { getCachedPhotoMetadata, savePhotoMetadata } from './photoMetadataStore'
 export interface PhotoMetadataCandidate {
 	link: string;
 	name: string;
+	/** Displayable resource URL for thumbnails (app://… on desktop/mobile). */
+	url: string;
 	date?: string;
 	time?: string;
 	lat?: number;
@@ -59,9 +61,16 @@ export async function loadPhotoMetadataCandidates(
 		const metadata = await getPhotoMetadata(app, file);
 		if (!metadata) continue;
 		if (metadata.date || (metadata.lat !== undefined && metadata.lon !== undefined)) {
+			let url = '';
+			try {
+				url = app.vault.getResourcePath(file);
+			} catch {
+				// Thumbnail unavailable — UI falls back to an icon.
+			}
 			candidates.push({
 				link,
 				name: file.basename || file.name,
+				url,
 				date: metadata.date,
 				time: metadata.time,
 				lat: metadata.lat,
