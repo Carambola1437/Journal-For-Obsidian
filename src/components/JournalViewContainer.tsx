@@ -11,6 +11,7 @@ import { JournalStats } from './JournalStats';
 import { OnThisDaySection } from './OnThisDaySection';
 import { JournalList } from './JournalList';
 import { JournalCalendar } from './JournalCalendar';
+import { JournalMap } from './JournalMap';
 import { JournalEmptyState } from './JournalEmptyState';
 import { MenuProvider } from './JournalCardMenu';
 import { useJournalView } from '../context/JournalViewContext';
@@ -34,6 +35,9 @@ const JournalViewWithWatchers: React.FC = () => {
 
 const JournalViewContentArea: React.FC = () => {
 	const { viewMode } = useJournalViewMode();
+	if (viewMode === 'map') {
+		return <JournalMap />;
+	}
 	if (viewMode === 'calendar') {
 		return (
 			<div className="journal-calendar-with-list">
@@ -53,8 +57,8 @@ const JournalViewContentArea: React.FC = () => {
 
 const LOADING_DELAY_MS = 200; // Only show loading UI after this long (avoids flash on fast cache hits)
 
-const JournalViewContent: React.FC = () => {
-	const { entries, isLoading, error, refresh, updateSingleEntry, updateEntryAfterRename } = useJournalEntries();
+const JournalViewContent: React.FC<{ refreshKey: number }> = ({ refreshKey }) => {
+	const { entries, isLoading, error, refresh, updateSingleEntry, updateEntryAfterRename } = useJournalEntries(refreshKey);
 	const [showLoadingUI, setShowLoadingUI] = React.useState(false);
 
 	useThumbnailPrewarm(entries);
@@ -112,7 +116,7 @@ const JournalViewContent: React.FC = () => {
 	if (entries.length === 0) {
 		return (
 			<div className="journal-view-container">
-				<JournalEmptyState />
+				<JournalEmptyState refresh={refresh} />
 			</div>
 		);
 	}
@@ -133,7 +137,7 @@ const JournalViewContent: React.FC = () => {
 	);
 };
 
-export const JournalViewContainer: React.FC = () => {
+export const JournalViewContainer: React.FC<{ refreshKey?: number }> = ({ refreshKey = 0 }) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const scrollbarWidth = useScrollbarWidth();
 	const [hasOverflow, setHasOverflow] = React.useState(false);
@@ -171,7 +175,7 @@ export const JournalViewContainer: React.FC = () => {
 
 	return (
 		<div ref={containerRef} className="journal-view-container">
-			<JournalViewContent />
+			<JournalViewContent refreshKey={refreshKey} />
 		</div>
 	);
 };

@@ -20,6 +20,9 @@ export interface JournalEntry {
 	preview: string;
 	wordCount: number;
 	title: string;
+	/** Optional Apple Journal–style metadata read from frontmatter */
+	weather?: string;
+	location?: string;
 }
 
 /**
@@ -185,19 +188,43 @@ export function parseDate(dateValue: unknown): Date | null {
 /**
  * Parse frontmatter field from raw content (fallback when metadataCache not ready)
  */
-function getFrontmatterFromContent(content: string, key: string): unknown {
+export function getFrontmatterFromContent(content: string, key: string): unknown {
 	const fmMatch = content.match(/^---\s*\n([\s\S]*?)\n---/);
 	if (!fmMatch) return undefined;
 	const block = fmMatch[1];
-	// Match "key: value" or "key: value" (value can be quoted or unquoted)
-	const re = new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*:\\s*(.+)$`, 'm');
+	// Match "key: value" on a single line only — `\s*` would cross the newline
+	// and treat the next frontmatter field as the value of an empty key.
+	const re = new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[ \\t]*:[ \\t]*(.*)$`, 'm');
 	const m = block.match(re);
 	if (!m) return undefined;
 	const val = m[1].trim();
+	if (!val) return undefined;
 	if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
 		return val.slice(1, -1);
 	}
 	return val;
+}
+
+/**
+ * Extract a string metadata field from frontmatter (metadataCache first, raw content fallback).
+ * Used for Apple Journal–style weather / location lines.
+ */
+export function extractMetadataField(
+	file: TFile,
+	content: string,
+	app: App,
+	keys: string[]
+): string | undefined {
+	for (const key of keys) {
+		const metadata = app.metadataCache.getFileCache(file);
+		const value = metadata?.frontmatter?.[key];
+		if (typeof value === 'string' && value.trim()) return value.trim();
+		if (typeof value === 'number') return String(value);
+
+		const raw = getFrontmatterFromContent(content, key);
+		if (typeof raw === 'string' && raw.trim()) return raw.trim();
+	}
+	return undefined;
 }
 
 /**
@@ -232,33 +259,85 @@ export function extractDate(file: TFile, content: string, app: App, customDateFi
 
 /**
  * Extract title from content
- * Uses filename as title
+ * Apple Journal–style entries use a frontmatter `title`, then the first H1,
+ * and fall back to the filename.
  */
 export function extractTitle(content: string, fileName: string, app: App, file: TFile): string {
+	const metadata = app.metadataCache.getFileCache(file);
+	const metaTitle = metadata?.frontmatter?.['title'];
+	if (typeof metaTitle === 'string' && metaTitle.trim()) return metaTitle.trim();
+
+	const frontmatterTitle = getFrontmatterFromContent(content, 'title');
+	if (typeof frontmatterTitle === 'string' && frontmatterTitle.trim()) {
+		return frontmatterTitle.trim();
+	}
+
+	const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, '');
+	const headingMatch = withoutFrontmatter.match(/^#\s+(.+)$/m);
+	if (headingMatch && headingMatch[1].trim()) {
+		return headingMatch[1].trim();
+	}
+
 	return fileName;
 }
 
 /**
  * Generate content preview
+ *
+ * Keeps Markdown syntax so cards can render a real formatted excerpt.
+ * Frontmatter, images and the title heading are removed because they are
+ * shown elsewhere on the card.
  */
 export function generatePreview(content: string, maxLength: number): string {
-	// Remove frontmatter
-	const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, '');
-	// Remove image markers
-	const withoutImages = withoutFrontmatter.replace(
-		/!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\)/g,
-		''
-	);
-	// Remove header markers
-	const withoutHeaders = withoutImages.replace(/^#+\s+/gm, '');
-	// Extract plain text
-	const text = withoutHeaders.replace(/[#*_`~[\]]()]/g, '').trim();
+	let text = content;
 
-	if (text.length <= maxLength) {
-		return text;
-	}
+	// 1. Frontmatter block
+	text = text.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, '');
 
-	return text.substring(0, maxLength) + '...';
+	// 2. Image links (photos are rendered in the gallery above the text)
+	text = text
+		.replace(/!\[\[[^\]]+\]\]/g, '')
+		.replace(/!\[[^\]]*\]\([^)]+\)/g, '');
+
+	// 3. Remove the title heading so it is not duplicated on the card
+	text = text.replace(/^\s*#\s+.*$/gm, '');
+
+	// 4. Normalise whitespace while preserving markdown syntax
+	text = text
+		.replace(/[ \t]+/g, ' ')                  // collapse horizontal whitespace
+		.replace(/\r\n/g, '\n')
+		.replace(/\n{3,}/g, '\n\n')               // keep paragraph breaks
+		.trim();
+
+	if (text.length <= maxLength) return text;
+	const slice = text.substring(0, maxLength);
+	const lastBreak = Math.max(slice.lastIndexOf('\n\n'), slice.lastIndexOf('\n'));
+	return (lastBreak > maxLength * 0.5 ? slice.substring(0, lastBreak) : slice).trimEnd() + '…';
+}
+
+/**
+ * Plain-text preview for places that cannot render Markdown (e.g. On This Day tiles).
+ */
+export function generatePlainPreview(content: string, maxLength: number): string {
+	let text = content;
+	text = text.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, '');
+	text = text
+		.replace(/!\[\[[^\]]+\]\]/g, '')
+		.replace(/!\[[^\]]*\]\([^)]+\)/g, '');
+	text = text.replace(/^\s*#\s+.*$/gm, '');
+	text = text
+		.replace(/^\s*#{2,6}\s+/gm, '')
+		.replace(/^\s*>\s?/gm, '')
+		.replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+		.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+		.replace(/\*\*|__|~~|`/g, '')
+		.replace(/<[^>]+>/g, '')
+		.replace(/[ \t]+/g, ' ')
+		.replace(/\r\n/g, '\n')
+		.replace(/\n{2,}/g, ' ')
+		.trim();
+	if (text.length <= maxLength) return text;
+	return text.substring(0, maxLength).trimEnd() + '…';
 }
 
 /**

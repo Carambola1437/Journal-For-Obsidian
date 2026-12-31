@@ -1,10 +1,10 @@
 {
-	"id": "objournal",
-	"name": "Objournal",
-	"version": "1.0.1",
-	"minAppVersion": "0.15.0",
-	"description": "Organize Markdown files by calendar and create a journal-style view. List, calendar, On This Day, journal image layouts — all in one place.",
-	"author": "JaceLin",
+	"id": "apple-journal",
+	"name": "Apple Journal",
+	"version": "0.1.0",
+	"minAppVersion": "1.4.0",
+	"description": "An Apple Journal–style diary for Obsidian: a daily writing feed, calendar, On This Day memories, photo grids, weather and location — all in one place.",
+	"author": "Apple Journal for Obsidian",
 	"authorUrl": "",
 	"fundingUrl": "",
 	"isDesktopOnly": false

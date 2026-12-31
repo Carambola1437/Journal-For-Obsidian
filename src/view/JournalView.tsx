@@ -6,10 +6,10 @@ import { JournalViewProvider } from '../context/JournalViewContext';
 import { JournalViewContainer } from '../components/JournalViewContainer';
 import type { JournalViewPluginLike } from '../types';
 
-export const JOURNAL_VIEW_TYPE = 'journal-view-react';
+export const JOURNAL_VIEW_TYPE = 'apple-journal-view';
 
 /** Dispatched when this view's leaf becomes active; virtualizer listens to remeasure */
-export const JOURNAL_VIEW_ACTIVE_EVENT = 'journal-view-react:active';
+export const JOURNAL_VIEW_ACTIVE_EVENT = 'apple-journal-view:active';
 
 export interface JournalViewState extends Record<string, unknown> {
 	targetFolderPath?: string | null;
@@ -20,6 +20,7 @@ export class JournalView extends ItemView {
 	private plugin: JournalViewPluginLike | null = null;
 	public targetFolderPath: string | null = null;
 	private activeLeafEventRef: EventRef | null = null;
+	private refreshRevision = 0;
 
 	constructor(leaf: WorkspaceLeaf, app: App, plugin?: JournalViewPluginLike) {
 		super(leaf);
@@ -27,10 +28,9 @@ export class JournalView extends ItemView {
 	}
 
 	refresh(): Promise<void> {
-		// Re-render React component to trigger data refresh
-		if (this.root) {
-			this.renderReact();
-		}
+		// Bump the token so the data hook actually reloads entries, not just re-renders.
+		this.refreshRevision += 1;
+		this.renderReact();
 		return Promise.resolve();
 	}
 
@@ -148,7 +148,7 @@ export class JournalView extends ItemView {
 						this.renderReact();
 					}}
 				>
-					<JournalViewContainer />
+					<JournalViewContainer refreshKey={this.refreshRevision} />
 				</JournalViewProvider>
 			</React.StrictMode>
 		);

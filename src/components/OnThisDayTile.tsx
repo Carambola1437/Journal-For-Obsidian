@@ -1,8 +1,9 @@
 import React, { memo } from 'react';
 import { JournalEntry } from '../utils/utils';
-import { generatePreview } from '../utils/utils';
+import { generatePlainPreview } from '../utils/utils';
 import { formatYearsAgo } from '../utils/onThisDay';
 import { useJournalView } from '../context/JournalViewContext';
+import { openEntry } from '../utils/openEntry';
 
 /** Excerpt uses CSS line-clamp for container-based truncation; pass enough text for it to fill */
 const EXCERPT_PREVIEW_LIMIT = 1000; // Generous limit; CSS truncates by container size
@@ -24,24 +25,14 @@ export const OnThisDayTile: React.FC<OnThisDayTileProps> = memo(
 	({ entry, yearsAgo }) => {
 		const { app, plugin } = useJournalView();
 		// Cached entries have empty content, use preview as excerpt source
-		const excerpt = generatePreview(entry.content || entry.preview || '', EXCERPT_PREVIEW_LIMIT);
+		const excerpt = generatePlainPreview(entry.content || entry.preview || '', EXCERPT_PREVIEW_LIMIT);
 		const rawTitle = entry.title || entry.file.basename;
 		const title = truncateTitle(rawTitle, TITLE_MAX_CHARS);
 		const hasImage = entry.images.length > 0;
 		const firstImage = hasImage ? entry.images[0] : null;
 
 		const handleClick = () => {
-			const openInNewTab = plugin?.settings?.openInNewTab !== false;
-			if (openInNewTab) {
-				void app.workspace.openLinkText(entry.file.path, '', true);
-			} else {
-				const activeLeaf = app.workspace.getMostRecentLeaf();
-				const targetLeaf =
-					activeLeaf?.getViewState?.().type === 'journal-view-react'
-						? activeLeaf
-						: app.workspace.getLeaf(false);
-				void targetLeaf?.openFile(entry.file, { active: true });
-			}
+			void openEntry(app, entry.file, plugin?.settings);
 		};
 
 		const label = yearsAgo ?? formatYearsAgo(entry);

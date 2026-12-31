@@ -41,7 +41,7 @@ export const LOGGING = {
 // File filter
 export const FILE_FILTER = {
 	EXCLUDED_PREFIXES: ['.'],
-	EXCLUDED_NAMES: ['手记视图'],
+	EXCLUDED_NAMES: [],
 } as const;
 
 // Date fields

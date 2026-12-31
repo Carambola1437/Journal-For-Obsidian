@@ -1,172 +1,144 @@
-# Objournal
+# Apple Journal for Obsidian
+
+An **Apple Journal–style diary** for Obsidian. It turns a folder of Markdown notes into a warm, book-like journal with a daily writing feed, a month calendar, "On This Day" memories, photo grids, and small weather/location details — all stored locally in your vault.
+
+> Based on the excellent [Journal-For-Obsidian](https://github.com/Lam-L/ObJournal) project.
 
 **Read in your language:** [English](README.md) · [简体中文](README-zh_cn.md) · [日本語](README-ja.md) · [繁體中文](README-zh_tw.md)
 
----
+[![Install via BRAT](https://img.shields.io/badge/BRAT-Install%20Apple%20Journal-8A2BE2?style=for-the-badge)](obsidian://brat?plugin=Carambola1437/Journal-For-Obsidian)
+[![GitHub release](https://img.shields.io/github/v/release/Carambola1437/Journal-For-Obsidian)](https://github.com/Carambola1437/Journal-For-Obsidian/releases)
+[![Fork of ObJournal](https://img.shields.io/badge/fork%20of-Lam--L%2FObJournal-181717)](https://github.com/Lam-L/ObJournal)
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Obsidian](https://img.shields.io/badge/Obsidian-v0.15.0+-%23483699?logo=obsidian&style=flat-square)
+> **0.1.0 — first public beta.** This repository is a GitHub fork of [Lam-L/ObJournal](https://github.com/Lam-L/ObJournal) (MIT); upstream history is preserved.
 
-| List View | Calendar View | Editor Gallery |
-|:---------:|:-------------:|:--------------:|
-| ![List View](showcaseimages/7bd2abb4b582a8e8e5293561d35a39c8.png) | ![Calendar View](showcaseimages/e24c0350cb6e08962aded61c8e4722f7.png) | ![Editor Gallery](showcaseimages/f8ab7b261496c728d4ff90369ca53b75.png) |
-
-Organize Markdown files by calendar and create a journal-style view. List, calendar, On This Day, journal image layouts — all in one place.
-
-If Objournal helps you, consider [supporting me on Ko-fi](https://ko-fi.com/jacelin) ☕️
+![Journal timeline](docs/screenshots/home.png)
+![Calendar](docs/screenshots/calendar.png)
+![Entry editor](docs/screenshots/editor.png)
 
 ---
 
-## 1 Features
+## Features
 
-### 1.1 Home View
+### Journal feed
+- Entries grouped as **Today**, **Yesterday**, then by month, in descending order.
+- Each entry card shows its title, a text preview, a date, optional **weather** and **location**, and an Apple-style photo grid.
+- Click a card to open the note; use the card menu to move it to trash.
 
-- **Calendar View**: Browse entries by month with thumbnails in date cells
-- **List View**: Timeline-style list grouped by date (Today, Yesterday, Previous years)
-- **On This Day**: Show entries from the same date in past years
-- **Journal Cards**: Title, date, excerpt, images (1–5+ layout support)
-- **Stats Bar**: Consecutive days, word count, days with entries (hidden by default)
+### Calendar
+- Toggle between the feed and a **month calendar** with entry dots and cover thumbnails.
+- Click a day to open that day's entry.
 
-### 1.2 Editor
+### Map view
+- A third **Map** mode shows every entry that has coordinates as a pin; entries at the same place are grouped with a count badge.
+- Pins show the first entry's photo (or an accent dot); click a pin to preview the entries there and open one.
+- Drag to pan, scroll or use the buttons to zoom, and use the fit-all button to frame every place. Badges count located places and entries without a location.
+- Uses the configured map provider (OpenStreetMap / Mapbox / Amap) and the shared `MapSurface` renderer.
 
-- **Journal-style Image Layout** (optional, off by default): In Live Preview, images in notes from the default folder use the same layout as journal cards
-- **Auto-split**: Over 5 consecutive images are split into multiple galleries
-- **Live Update**: Add/remove images and layout updates instantly
-- **Image Delete**: Delete button on each image
+### On This Day
+- A horizontal strip of entries written on the same month/day in previous years, with a "N years ago" label.
 
-### 1.3 Other
+### Daily writing
+- A **New Entry** button creates a dated note (`YYYY-MM-DD.md`) with frontmatter:
+  ```yaml
+  ---
+  date: 2026-12-20
+  weather:
+  location:
+  ---
+  ```
+- You can supply your own template in Settings; `{{date}}`, `{{year}}`, `{{month}}`, `{{day}}`, `{{title}}` and `{{time}}` are replaced automatically.
 
-- **Multi-language**: English, 简体中文, 日本語, 繁體中文
-- **Virtualized List**: @tanstack/react-virtual for smooth scrolling
-- **File Watchers**: Auto-refresh on create, edit, delete, rename
-- **Configurable Date Field**: "No selection" (creation time) or frontmatter field (`date`, `Date`, `created`, etc.)
+### Journal entry editor
+- Clicking an entry opens a dedicated editor where **photos are grouped at the top and prose is written below** — images never sit in the middle of your text.
+- Add photos from anywhere in the vault, remove them, or reorder them with the small controls on each thumbnail.
+- Title, date, weather and location are editable fields; the note is saved automatically.
+- The writing area is a single-area **Markdown Live Preview editor** with a formatting toolbar: markers are hidden in place while you type, so there is no split pane. Home-page cards render their excerpts as Markdown using Obsidian's own renderer.
+- The underlying Markdown file keeps the same order (frontmatter → image links → text), so the layout also holds when opened in Obsidian's Markdown editor.
+- Disable **Use the journal entry editor** in Settings if you prefer Obsidian's native Markdown editor.
+- Optionally enable **journal-style image layout in Live Preview** so embedded images use the same 1–5+ grid as entry cards.
+
+### Details
+- **Multi-language (11 locales)**: English, 简体中文, 繁體中文, 日本語, Français, Deutsch, Español, 한국어, Português, Русский, Italiano — automatically follows Obsidian's language setting, including localized date formatting, weather options and map/place search results.
+- Virtualized list for smooth scrolling, with file watchers for create/edit/delete/rename.
+- Local-only IndexedDB cache for entries and thumbnails (200 MB thumbnail quota, LRU eviction). No network requests.
+
+### Not included
+- **Suggestions / prompts / "moments to write about" are intentionally not implemented.** This plugin is a quiet, private place to write — it never analyzes your photos, location, or calendar to recommend topics.
 
 ---
 
-## 2 Installation
+## Installation
 
-### Using BRAT (Recommended)
+### BRAT (one-click beta install)
 
-1. Install the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin
-2. In BRAT settings, click "Add Beta plugin"
-3. Enter this plugin’s GitHub repo URL
-4. Install and enable in Obsidian
+1. Install [BRAT](https://github.com/TfTHacker/obsidian42-brat) from Obsidian's Community plugins.
+2. Click **[Install via BRAT](obsidian://brat?plugin=Carambola1437/Journal-For-Obsidian)**, or open BRAT settings → **Add beta plugin** and enter `Carambola1437/Journal-For-Obsidian`.
+3. Pick version `0.1.0`, confirm, and enable **Apple Journal**.
 
-> **Tip**: BRAT checks for updates and notifies you of new versions.
+### Manual install
 
-### Manual Install
+Download `main.js`, `manifest.json` and `styles.css` from the [0.1.0 release](https://github.com/Carambola1437/Journal-For-Obsidian/releases/tag/0.1.0), copy them into `{vault}/.obsidian/plugins/apple-journal/`, reload Obsidian and enable **Apple Journal** in Community Plugins.
 
-1. Download `main.js`, `manifest.json`, `styles.css` from [Releases](https://github.com/Lam-L/ObJournal/releases)
-2. Put them in `{vault}/.obsidian/plugins/objournal/`
-3. Enable the plugin in Obsidian
+## Usage
 
-### Build from Source
+1. Open Settings → **Apple Journal** and choose a journal folder (or "Scan entire vault").
+2. `Ctrl/Cmd + P` → **"Open Apple Journal"**.
+3. Click **New Entry** to write today's journal entry.
+
+## Settings
+
+| Setting | Description |
+|---|---|
+| Default folder | Journal folder. Required before opening the view. |
+| Date field | Frontmatter field for dates, or "No selection" to use file creation time. |
+| Template folder / file | Optional `.md` template for new entries. |
+| Use the journal entry editor | Open entries with photos above and writing below (on by default). |
+| Editor image layout | Apply the journal photo grid in Live Preview notes in the journal folder. |
+| Map provider / API key | OpenStreetMap (free, no key), Mapbox (`pk....` token) or Amap / 高德地图 (Web服务 API key). All localized to Obsidian's language. |
+| How to open notes | New tab or current tab. |
+| Statistics bar | Show consecutive days, word count and days with entries. |
+| Maintenance | IndexedDB usage and cache clearing. |
+
+## Build from source
 
 ```bash
-cd .obsidian/plugins/objournal
 npm install
 npm run build
 ```
 
----
+`npm run build` type-checks, combines the two CSS layers into `styles.css`, and bundles the plugin. Use `npm run build:css` when you only change styles.
 
-## 3 Usage
+Stack: React 18, TypeScript, esbuild, @tanstack/react-virtual, CodeMirror 6.
 
-### Open View
+## Interface (v2)
 
-- **Command**: `Ctrl/Cmd + P` → type "Open Objournal" → Enter
-- **First time**: You must select a default folder (or "Scan entire Vault") in Settings before opening. If not set, the settings panel will open automatically.
+- **Home** — centred reading column, serif editorial title, pill segmented control for *Timeline / Calendar*, terracotta **New Entry** button, soft rounded cards with photo grids, metadata chips and a quiet footer.
+- **Calendar** — compact rounded day tiles with accent tint for days with entries and an accent circle for today.
+- **Editor** — centred writing measure, large serif title, pill date / weather / location fields, photo drop area, and a card-like Markdown Live Preview surface with an icon toolbar and unobtrusive save indicator.
+- **Design tokens** — light and dark palettes are driven by `--aj-*` variables in `src/styles/app.css`; pane-aware `@container` rules keep side-by-side narrow leaves usable.
 
-### New Note
+## Code structure
 
-- Click the **+** button in the top-right to create today’s note with the default template
+| Path | Responsibility |
+|---|---|
+| `src/main.ts` | Plugin lifecycle, views, commands, ribbon button, encrypted settings storage |
+| `src/view/` | Obsidian `ItemView` hosts for the journal and the entry editor |
+| `src/components/JournalViewContainer.tsx` | Home data loading, providers and view composition |
+| `src/components/JournalHeader.tsx` · `JournalCard.tsx` · `JournalCalendar.tsx` · `OnThisDaySection.tsx` | Home sections |
+| `src/components/JournalEntryEditor.tsx` | Editor composition; draft logic lives in `src/hooks/useJournalDraft.ts` |
+| `src/components/JournalMap.tsx` | Map view: place clusters, photo pins, preview popup |
+| `src/components/entry/` | `EntryMetaFields` (title/date/weather/place) and `EntryGallery` (photos) |
+| `src/components/ui/Icon.tsx` | Shared SVG icon set |
+| `src/hooks/` | Data loading, calendar month, scroll virtualizer, thumbnails, place-name display |
+| `src/utils/openEntry.ts` · `createEntry.ts` · `noteFormat.ts` · `imageLinks.ts` | Entry navigation/creation and the note format (frontmatter → images → text) |
+| `src/utils/geocoding.ts` · `placeNames.ts` · `coordinates.ts` · `LocationMapModal.ts` | Provider-aware maps, worldwide place search, WGS-84 ⇄ GCJ-02 conversion, place-name cache |
+| `src/utils/MapSurface.ts` | Reusable tile map surface: pan/zoom, markers, fit-bounds (shared with the location picker) |
+| `src/storage/` | IndexedDB entry + thumbnail cache |
+| `src/settings/` | Settings tab and vault helpers |
+| `src/i18n/locales/` | 11 locale dictionaries |
+| `src/styles/base.css` + `src/styles/app.css` | Component foundations and the v2 design layer, combined by `scripts/build-css.mjs` |
 
-### Switch View Mode
+## License
 
-- Click the calendar/list icon to switch between calendar and list views
-
----
-
-## 4 Settings
-
-| Setting | Description |
-|---------|-------------|
-| **Default Folder** | Required before opening. Choose a folder or "Scan entire Vault". Editor image layout applies only to notes in the selected folder. |
-| **Date Field** | "No selection" = use file creation time only; or choose a frontmatter field (`date`, `created`, etc.) |
-| **Template** | Template file for new notes. |
-| **Editor Image Layout** | Enable journal-style image layout in Live Preview (off by default). |
-| **Open Note Mode** | New tab / Current tab |
-| **IndexedDB Storage** | View usage and clear cache in Maintenance section. Thumbnail quota: 200 MB, LRU eviction when exceeded. |
-
----
-
-## 5 Date & Image Rules
-
-### 5.1 Date Extraction
-
-- **No selection**: Use file creation time only.
-- **Field selected**: Read from frontmatter; fallback to file creation time if missing.
-
-### 5.2 Image Layout
-
-| Images | Layout |
-|--------|--------|
-| 1 | Single column 2:1 |
-| 2 | Left & right 2:1 each |
-| 3 | Large left + 2 small right |
-| 4 | Large left + 3 small right |
-| 5+ | Large left + 4 small right; overflow into multiple galleries |
-
-**Editor**: Same as home; images beyond 5 split into multiple galleries; delete button on each image.
-
-### 5.3 Thumbnail Cache
-
-Home cards use WebP thumbnails for faster scrolling.
-
-**When are they generated?**
-
-| Your Action | System Behavior |
-|-------------|-----------------|
-| Open Objournal | Read existing cache only; no generation |
-| Scroll to an image | Show cache if present; otherwise show original, then generate in background |
-| Return after new note | New note images generate on demand when shown |
-| Edit an image | Treated as new; regenerated on next view |
-| Long-unused images | LRU eviction when over quota |
-| Clear cache | Remove all thumbnails; regenerate on next view |
-
-**Storage Quota & Eviction**
-
-- **IndexedDB**: ~200 MB cap; LRU eviction when over
-- **Memory**: Up to 200 thumbnails; LRU eviction
-- View usage and clear in **Settings → Maintenance**
-
----
-
-## 6 Privacy & Storage
-
-- **Local Only**: IndexedDB caches entries and thumbnails locally; nothing is uploaded
-- **Quota**: Thumbnail cache capped at ~200 MB; oldest entries evicted (see 5.3)
-- **Clear**: View usage and clear cache in **Settings → Maintenance**
-- **No Network**: No requests to external servers
-
----
-
-## 7 Development
-
-```bash
-npm install
-npm run dev    # watch mode
-npm run build  # production build
-```
-
-**Stack**: React 18, @tanstack/react-virtual, TypeScript, esbuild
-
----
-
-## 8 License
-
-MIT License
-
----
-
-Questions or feedback? Open an issue on GitHub.
+MIT

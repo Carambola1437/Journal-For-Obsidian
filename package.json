@@ -1,17 +1,21 @@
 {
-    "name": "obsidian-journal-react",
+    "name": "obsidian-apple-journal",
     "version": "0.1.0",
-    "description": "手记视图插件 (React 版本)",
+    "description": "Apple Journal–style diary view for Obsidian",
     "main": "main.js",
     "scripts": {
-        "dev": "node esbuild.config.mjs",
-        "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+        "build:css": "node scripts/build-css.mjs",
+        "dev": "node scripts/build-css.mjs && node esbuild.config.mjs",
+        "build": "tsc -noEmit -skipLibCheck && node scripts/build-css.mjs && node esbuild.config.mjs production",
         "lint": "eslint ."
     },
     "keywords": [],
     "author": "",
     "license": "MIT",
     "devDependencies": {
+        "@codemirror/commands": "^6.8.1",
+        "@codemirror/state": "^6.5.2",
+        "@codemirror/view": "^6.36.0",
         "@eslint/js": "^9.39.3",
         "@eslint/json": "^0.14.0",
         "@types/node": "^16.11.6",

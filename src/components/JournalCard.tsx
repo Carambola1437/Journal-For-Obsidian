@@ -5,7 +5,12 @@ import { JournalEntry, formatDate } from '../utils/utils';
 import { CONTENT } from '../constants';
 import { JournalImageContainer } from './JournalImageContainer';
 import { JournalCardMenu } from './JournalCardMenu';
+import { MarkdownContent } from './MarkdownContent';
 import { useJournalView, lastOpenedFilePathRef } from '../context/JournalViewContext';
+import { openEntry } from '../utils/openEntry';
+import { usePlaceNameDisplay } from '../hooks/usePlaceNameDisplay';
+import { mapConfigFromSettings } from '../utils/placeNames';
+import { Icon } from './ui/Icon';
 
 interface JournalCardProps {
 	entry: JournalEntry;
@@ -16,55 +21,17 @@ interface JournalCardProps {
 export const JournalCard: React.FC<JournalCardProps> = memo(({ entry, skipLazyLoad = false }) => {
 	const { app, plugin } = useJournalView();
 	const cardRef = useRef<HTMLDivElement>(null);
+	const mapConfig = mapConfigFromSettings(plugin?.settings);
+	const locationDisplay = usePlaceNameDisplay(entry.location || '', mapConfig);
 
 	const handleCardClick = async (e: React.MouseEvent) => {
-		// Check if click target is card or its child (exclude image click and menu button)
 		const target = e.target as HTMLElement;
+		// Images and the menu have their own handlers.
+		if (target.closest('.journal-image-container, .journal-card-menu-button, .journal-card-menu')) return;
 
-		// If image container clicked, skip (images have their own click handler)
-		if (target.closest('.journal-image-container')) {
-			return;
-		}
-
-		// If menu button or menu clicked, skip
-		if (target.closest('.journal-card-menu-button') || target.closest('.journal-card-menu')) {
-			return;
-		}
-
-		// Remember last opened file (nn-style: restore to this card)
 		lastOpenedFilePathRef.current = entry.file.path;
-
-		// Open file
 		try {
-			// Get open mode setting
-			let openInNewTab = true; // Default: open in new tab
-			if (plugin?.settings?.openInNewTab !== undefined) {
-				openInNewTab = plugin.settings.openInNewTab;
-			}
-
-			if (openInNewTab) {
-				// Open in new tab
-				void app.workspace.openLinkText(entry.file.path, '', true);
-			} else {
-				// Open in current tab
-				// Get active leaf; if it's journal view, use it; otherwise get a usable leaf
-				const activeLeaf = app.workspace.getMostRecentLeaf();
-				let targetLeaf = activeLeaf;
-
-				// If active leaf is journal view, use it directly
-				// Otherwise getLeaf(false) returns navigable leaf or creates new one
-				if (activeLeaf && activeLeaf.getViewState().type === 'journal-view-react') {
-					// Current leaf is journal view, use it to open file (will replace view)
-					targetLeaf = activeLeaf;
-				} else {
-					// Current leaf is not journal view, get usable leaf
-					targetLeaf = app.workspace.getLeaf(false);
-				}
-
-				if (targetLeaf) {
-					await targetLeaf.openFile(entry.file, { active: true });
-				}
-			}
+			await openEntry(app, entry.file, plugin?.settings);
 		} catch {
 			// Silent on open failure
 		}
@@ -87,9 +54,32 @@ export const JournalCard: React.FC<JournalCardProps> = memo(({ entry, skipLazyLo
 				<h3 className="journal-title">{entry.title}</h3>
 			)}
 
+			{/* Apple Journal–style weather / location details */}
+			{(entry.weather || entry.location) && (
+				<div className="journal-entry-meta">
+					{entry.weather && (
+						<span className="journal-meta-item" title={strings.entry.weather}>
+							<Icon name="sun" size={13} />
+							{entry.weather}
+						</span>
+					)}
+					{locationDisplay && (
+						<span className="journal-meta-item" title={strings.entry.location}>
+							<Icon name="pin" size={13} />
+							{locationDisplay}
+						</span>
+					)}
+				</div>
+			)}
+
 			{/* Content preview */}
 			<div className="journal-content">
-				<div className="journal-preview">{entry.preview}</div>
+				<MarkdownContent
+					app={app}
+					markdown={entry.preview}
+					sourcePath={entry.file.path}
+					className="journal-preview"
+				/>
 			</div>
 
 			{/* Date and menu button container */}
@@ -119,7 +109,13 @@ export const JournalCard: React.FC<JournalCardProps> = memo(({ entry, skipLazyLo
 		prevProps.entry.file.stat.mtime === nextProps.entry.file.stat.mtime &&
 		prevProps.entry.title === nextProps.entry.title &&
 		prevProps.entry.preview === nextProps.entry.preview &&
+		prevProps.entry.weather === nextProps.entry.weather &&
+		prevProps.entry.location === nextProps.entry.location &&
 		prevProps.entry.images.length === nextProps.entry.images.length &&
+		prevProps.entry.images.every((img, index) => {
+			const next = nextProps.entry.images[index];
+			return next && img.path === next.path && img.mtime === next.mtime;
+		}) &&
 		prevProps.entry.date.getTime() === nextProps.entry.date.getTime()
 	);
 });

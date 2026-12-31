@@ -3,6 +3,7 @@ import { useJournalView } from '../context/JournalViewContext';
 import type { CalendarDay } from '../utils/calendarUtils';
 import type { JournalEntry } from '../utils/utils';
 import { CalendarDayCell } from './CalendarDayCell';
+import { openEntry } from '../utils/openEntry';
 
 interface CalendarGridProps {
 	days: CalendarDay[];
@@ -23,12 +24,12 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
 	selectedIso,
 	onSelect,
 }) => {
-	const { app } = useJournalView();
+	const { app, plugin } = useJournalView();
 
 	const handleDayClick = (entry: JournalEntry | undefined, iso: string) => {
 		onSelect(iso);
 		if (entry) {
-			void app.workspace.openLinkText(entry.file.path, '', true);
+			void openEntry(app, entry.file, plugin?.settings);
 		}
 	};
 

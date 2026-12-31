@@ -1,15 +1,19 @@
 import { App, Plugin, TFolder, Notice } from 'obsidian';
 import { JournalView, JOURNAL_VIEW_TYPE } from './view/JournalView';
+import { JournalEntryView, JOURNAL_ENTRY_VIEW_TYPE } from './view/JournalEntryView';
 import { strings } from './i18n';
 import { JournalPluginSettings, DEFAULT_SETTINGS } from './settings';
 import { JournalSettingTab } from './settings/JournalSettingTab';
 import { EditorImageLayout } from './editor/EditorImageLayout';
 import { initializeStorage, shutdownStorage } from './storage/storageLifecycle';
+import { openJournalEntry } from './utils/openEntry';
+import { decryptSecret, encryptSecret, generateSalt } from './utils/secretStorage';
 
-export class JournalViewPlugin extends Plugin {
+export class AppleJournalPlugin extends Plugin {
 	settings: JournalPluginSettings;
 	view: JournalView | null = null;
 	private editorImageLayout: EditorImageLayout | null = null;
+	private cryptoSalt = '';
 
 	async onload() {
 		await this.loadSettings();
@@ -29,6 +33,22 @@ export class JournalViewPlugin extends Plugin {
 			const view = new JournalView(leaf, this.app, this);
 			this.view = view;
 			return view;
+		});
+
+		// Dedicated entry editor: photos above, prose below
+		this.registerView(JOURNAL_ENTRY_VIEW_TYPE, (leaf) => {
+			return new JournalEntryView(leaf, this.app, this);
+		});
+
+		// Sidebar ribbon button: one-click access to the journal view
+		this.addRibbonIcon('book-open', strings.commands.openJournal, () => {
+			void (async () => {
+				try {
+					await this.activateView();
+				} catch {
+					/* Silent on activation failure */
+				}
+			})();
 		});
 
 		// Add command to open view
@@ -54,6 +74,18 @@ export class JournalViewPlugin extends Plugin {
 				if (this.view) {
 					void this.view.refresh();
 				}
+			},
+		});
+
+		// Edit the active Markdown note in the journal editor
+		this.addCommand({
+			id: 'edit-in-journal-editor',
+			name: strings.entryEditor.viewName,
+			checkCallback: (checking) => {
+				const file = this.app.workspace.getActiveFile();
+				if (!file || file.extension !== 'md') return false;
+				if (!checking) void openJournalEntry(this.app, file, true);
+				return true;
 			},
 		});
 
@@ -109,7 +141,7 @@ export class JournalViewPlugin extends Plugin {
 		if (leaf && leaf.view instanceof JournalView) {
 			let targetPath: string | null = null;
 
-			if (folderSetting === JournalViewPlugin.ENTIRE_VAULT) {
+			if (folderSetting === AppleJournalPlugin.ENTIRE_VAULT) {
 				targetPath = null; // Scan entire vault
 			} else if (this.settings.defaultFolderPath) {
 				const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
@@ -144,18 +176,46 @@ export class JournalViewPlugin extends Plugin {
 	}
 
 	async loadSettings() {
-		const data = (await this.loadData()) || {};
-		const migrated = { ...data };
+		const raw = (await this.loadData()) || {};
+		const migrated = { ...raw } as Record<string, unknown>;
 		// Migration: remove old defaultTemplate, use templatePath
 		if ('defaultTemplate' in migrated) {
 			delete migrated.defaultTemplate;
 		}
+		// Secrets live in their own encrypted section, never as plaintext fields.
+		let salt = typeof raw.cryptoSalt === 'string' && raw.cryptoSalt ? raw.cryptoSalt : generateSalt();
+		const secrets = (raw.secrets && typeof raw.secrets === 'object' ? raw.secrets : {}) as Record<string, string>;
+		const needMigration = !raw.cryptoSalt || typeof raw.mapApiKey === 'string' || 'mapboxApiKey' in raw || 'amapApiKey' in raw;
+
+		const legacyKey = typeof raw.mapApiKey === 'string'
+			? await decryptSecret(raw.mapApiKey, salt)
+			: '';
+		const mapboxEnc = secrets.mapboxApiKey || (typeof raw.mapboxApiKey === 'string' && raw.mapProvider === 'mapbox' ? raw.mapApiKey : '');
+		const amapEnc = secrets.amapApiKey || (typeof raw.mapApiKey === 'string' && raw.mapProvider === 'amap' ? raw.mapApiKey : '');
+
+		migrated.mapboxApiKey = await decryptSecret(mapboxEnc, salt) || (raw.mapProvider === 'mapbox' ? legacyKey : '');
+		migrated.amapApiKey = await decryptSecret(amapEnc, salt) || (raw.mapProvider === 'amap' ? legacyKey : '');
+		delete migrated.mapApiKey;
+		delete migrated.secrets;
+		delete migrated.cryptoSalt;
+
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, migrated);
+		this.cryptoSalt = salt;
+		if (needMigration) await this.saveSettings();
 	}
 
 	async saveSettings() {
-		await this.saveData(this.settings);
+		const salt = this.cryptoSalt || generateSalt();
+		this.cryptoSalt = salt;
+		const plain = { ...this.settings } as Record<string, unknown>;
+		delete plain.mapboxApiKey;
+		delete plain.amapApiKey;
+		const secrets = {
+			mapboxApiKey: await encryptSecret(this.settings.mapboxApiKey || '', salt),
+			amapApiKey: await encryptSecret(this.settings.amapApiKey || '', salt),
+		};
+		await this.saveData({ ...plain, cryptoSalt: salt, secrets });
 	}
 }
 
-export default JournalViewPlugin;
+export default AppleJournalPlugin;

@@ -1,217 +1,80 @@
-# 手记视图 (Objournal)
+# Apple Journal for Obsidian
 
-**Read in your language:** [English](README.md) · [简体中文](README-zh_cn.md) · [日本語](README-ja.md) · [繁體中文](README-zh_tw.md)
+Obsidian 中的 **Apple Journal 风格日记**。把 Markdown 笔记变成温暖、书本般的日记：每日写作流、月历、那年今日、照片墙，以及天气和地点小细节。全部保存在本地 Vault 中。
 
----
+> 基于优秀的 [Journal-For-Obsidian](https://github.com/Lam-L/ObJournal) 项目。
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Obsidian](https://img.shields.io/badge/Obsidian-v0.15.0+-%23483699?logo=obsidian&style=flat-square)
+**语言：** [English](README.md) · [简体中文](README-zh_cn.md) · [日本語](README-ja.md) · [繁體中文](README-zh_tw.md)
 
-| 列表视图 | 月历视图 | 编辑页画廊 |
-|:--------:|:--------:|:----------:|
-| ![列表视图](showcaseimages/7bd2abb4b582a8e8e5293561d35a39c8.png) | ![月历视图](showcaseimages/e24c0350cb6e08962aded61c8e4722f7.png) | ![编辑页画廊](showcaseimages/f8ab7b261496c728d4ff90369ca53b75.png) |
+[![通过 BRAT 安装](https://img.shields.io/badge/BRAT-一键安装%20Apple%20Journal-8A2BE2?style=for-the-badge)](obsidian://brat?plugin=Carambola1437/Journal-For-Obsidian)
+[![GitHub release](https://img.shields.io/github/v/release/Carambola1437/Journal-For-Obsidian)](https://github.com/Carambola1437/Journal-For-Obsidian/releases)
+[![Fork of ObJournal](https://img.shields.io/badge/fork%20of-Lam--L%2FObJournal-181717)](https://github.com/Lam-L/ObJournal)
 
-将 Markdown 文件按日历组织，生成类似手记应用的视图。月历、列表、那年今日、手记式图片布局，一站式呈现你的日记与笔记。
-
-如果手记视图对你有帮助，欢迎通过以下方式支持我：
-
-- [Ko-fi 请我喝杯咖啡](https://ko-fi.com/jacelin) ☕️
-- 微信赞赏：
-
-  <img src="assets/wechat-tip.png" width="160" alt="微信赞赏码" />
+> **0.1.0 — 首个公开测试版。** 本仓库是 [Lam-L/ObJournal](https://github.com/Lam-L/ObJournal)（MIT）的 GitHub Fork，保留了上游提交历史。
 
 ---
 
-## 1 功能特性
+## 功能
 
-### 1.1 首页视图
+- **日记流**：按「今天 / 昨天 / 月份」分组，卡片显示标题、摘要、日期、天气、地点和照片墙。摘要使用 Obsidian 原生渲染器**支持 Markdown**。
+- **月历 / 那年今日**：月历带条目圆点和封面缩略图；「那年今日」展示往年同月同日的日记。
+- **地图视图**：时间线 / 日历之外的第三个视图，把所有带坐标的日记显示为地图图钉（同一地点的多篇日记聚合显示数量）。图钉优先显示首篇日记的照片，点击可预览该地点的日记列表并打开；支持拖动平移、滚轮 / 按钮缩放、一键显示全部地点，并提示还有多少篇日记没有地点。使用设置中选择的 OSM / Mapbox / 高德地图底图。
+- **新建日记**：`+` 或侧边栏书本图标打开手记视图，点击 **New Entry** 创建以日期命名的笔记，带 frontmatter（`date` / `weather` / `location` / `title`），支持自定义模板。
+- **日记编辑器**：**照片集中在上方，文字在下方书写**，图片不会夹在文字中间。写作区是单区域 Markdown Live Preview 编辑器，带格式工具栏。
+  - 日期：文本输入 + 日历弹窗
+  - 天气：文本输入 + 天气图标选择
+  - 地点：文本输入 + 交互式地图 + **全球地点搜索**
+- **多语言（11 种）**：English、简体中文、繁體中文、日本語、Français、Deutsch、Español、한국어、Português、Русский、Italiano，自动跟随 Obsidian 界面语言，包括地图搜索结果。
+- **本地存储**：IndexedDB 缓存条目与缩略图，笔记不上传；仅在使用地图/地点搜索时请求地图服务。
 
-- **月历视图**：按月份展示手记，日期格内显示缩略图，点击日期查看当天条目
-- **列表视图**：时间线式列表，按日期分组（今天、昨天、往年）
-- **那年今日**：展示往年同月同日的所有手记，横向卡片布局
-- **手记卡片**：标题、日期、正文摘要、图片（支持 1~5+ 张多种布局）
-- **统计栏**：连续纪录天数、总字数、写手记天数（默认隐藏）
+## 地图服务与 API Key
 
-### 1.2 编辑页
+设置 → **地图与地点搜索**：
 
-- **手记式图片布局**（可选，默认关闭）：默认文件夹内的笔记，在 Live Preview 模式下，图片按首页卡片样式排列（1/2/3/4/5+ 张多种布局）
-- **超 5 张自动拆分**：同一段连续图片超过 5 张时，自动拆成多个画廊，保证每张图都可见
-- **实时更新**：添加/删除图片时自动重新渲染
-- **图片删除**：每张图支持右上角删除按钮
+| 服务 | 说明 |
+|---|---|
+| OpenStreetMap（默认） | 免费、无需密钥；Nominatim 全球地点搜索，按界面语言传 `accept-language`。 |
+| Mapbox | 填写公开 Access Token（`pk....`），使用 Mapbox 底图与 Geocoding 全球搜索，自动传 `language` 与 `worldview=cn`。 |
+| 高德地图（Amap） | 在高德开放平台创建「**Web服务**」类型 Key 并启用 Web 服务 API；使用高德中文底图与 `v3/place/text` 地点搜索，中国境内地点最全。自动进行 GCJ-02 ↔ WGS-84 坐标转换，保证图钉准确、笔记坐标在不同地图服务间一致。 |
 
-### 1.3 其他
+## 不包含
 
-- **多语言**：简体中文、English、日本語、繁體中文
-- **虚拟化列表**：基于 @tanstack/react-virtual，长列表性能优化
-- **文件系统监听**：新建、修改、删除、重命名时自动刷新
-- **可配置日期字段**：「不选择」（创建时间）或 frontmatter 字段（`date`、`Date`、`created` 等）
+- **建议 / 写作提示 /「值得记录的时刻」功能被有意省略。**
 
----
+## 使用
 
-## 2 安装
+### 安装
 
-### 使用 BRAT（推荐）
+**BRAT（推荐，一键安装）**
 
-1. 安装 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 插件
-2. 在 BRAT 设置中点击「Add Beta plugin」
-3. 填入本插件的 GitHub 仓库 URL
-4. 安装并在 Obsidian 中启用
+1. 在 Obsidian 社区插件中安装 [BRAT](https://github.com/TfTHacker/obsidian42-brat)。
+2. 点击上方 **通过 BRAT 安装** 按钮，或在 BRAT 设置 → Add beta plugin 中输入 `Carambola1437/Journal-For-Obsidian`。
+3. 选择 `0.1.0` 版本并启用 **Apple Journal**。
 
-> **Tip**：BRAT 会自动检查更新并提醒新版本。
+**手动安装**：从 [0.1.0 Release](https://github.com/Carambola1437/Journal-For-Obsidian/releases/tag/0.1.0) 下载 `main.js`、`manifest.json`、`styles.css`，放入 `{vault}/.obsidian/plugins/apple-journal/`，重载 Obsidian 并启用 **Apple Journal**。
 
-### 手动安装
+### 开始写日记
 
-1. 从 [Releases](https://github.com/Lam-L/ObJournal/releases) 下载 `main.js`、`manifest.json`、`styles.css`
-2. 放入 `{vault}/.obsidian/plugins/objournal/`
-3. 在 Obsidian 中启用插件
+1. 设置 → **Apple Journal** → 选择日记文件夹（或扫描整个 Vault）。
+2. 点击侧边栏书本图标，或 `Ctrl/Cmd + P` → **Open Apple Journal**。
+3. 点击 **New Entry** 写下今天的日记。
 
-### 自行构建
+## 构建
 
 ```bash
-cd .obsidian/plugins/objournal
 npm install
 npm run build
 ```
 
-构建产物会输出到插件目录。
+`npm run build` 会依次做类型检查、合并两套样式（`src/styles/base.css` + `src/styles/app.css` → `styles.css`）并打包插件；只改样式时可用 `npm run build-css`。
 
----
+## v2 界面与重构
 
-## 3 使用
+- **首页**：居中阅读栏、衬线大标题、胶囊式「时间线 / 日历」分段切换、陶土橙「新建日记」按钮、柔和圆角卡片与元信息标签。
+- **日历**：紧凑圆角日期格，有日记的日期以强调色浅底标示，今天为强调色圆点。
+- **编辑页**：居中写作宽度、大号衬线标题、胶囊式日期 / 天气 / 地点字段、照片占位区，以及带图标工具栏与保存状态提示的卡片式 Markdown Live Preview 编辑区。
+- **代码**：编辑逻辑拆为 `useJournalDraft`（串行自动保存与切换/关闭时落盘）、`EntryMetaFields`、`EntryGallery`；统一 `openEntry` 入口；修复重复加载、保存竞态以及空 `weather:` 跨行误读 `location:` 的问题。详见 [CHANGELOG.md](CHANGELOG.md)。
 
-### 打开视图
-
-- **命令**：`Ctrl/Cmd + P` → 输入「打开手记视图」→ 回车
-- **首次使用**：须先在设置中选择默认文件夹（或「扫描整个 Vault」），否则会自动打开设置页
-
-### 新建笔记
-
-- 在视图右上角点击 **+** 按钮
-- 使用配置的默认模板创建当日笔记
-
-### 切换视图模式
-
-- 点击月历/列表图标，在月历视图与列表视图间切换
-
----
-
-## 4 设置
-
-| 设置项 | 说明 |
-|--------|------|
-| **默认文件夹** | 打开视图前必选。可选择具体文件夹或「扫描整个 Vault」。编辑页图片布局仅对所选文件夹内的笔记生效。 |
-| **日期字段** | 「不选择」= 仅使用文件创建时间；或选择 frontmatter 字段（`date`、`created` 等） |
-| **模板文件** | 新建笔记时使用的模板文件。 |
-| **编辑页手记式图片布局** | 在 Live Preview 中启用手记式图片布局（默认关闭）。 |
-| **打开笔记方式** | 新标签页 / 当前标签页 |
-| **IndexedDB 存储占用** | 在维护区域查看占用并清除。缩略图上限 200 MB，超出时按 LRU 淘汰。 |
-
----
-
-## 5 日期与图片规则
-
-### 5.1 日期提取
-
-- **不选择**：仅使用文件创建时间。
-- **选择字段**：从 frontmatter 读取；若不存在则回退到文件创建时间。
-
-### 5.2 图片布局
-
-**首页卡片**
-
-| 图片数量 | 布局 |
-|----------|------|
-| 1 张 | 单列 2:1 |
-| 2 张 | 左右各 2:1 |
-| 3 张 | 左大 + 右 2 小 |
-| 4 张 | 左大 + 右 3 小 |
-| 5+ 张 | 左大 + 右 4 小，超出拆成多个画廊 |
-
-**编辑页**：与首页布局一致，超过 5 张连续图片自动拆成多个画廊，每张图支持右上角删除。
-
-### 5.3 缩略图缓存
-
-首页卡片中的图片会生成 WebP 缩略图，以加快滚动与加载。
-
-**何时生成？**
-
-| 你的操作 | 系统行为 |
-|----------|----------|
-| 打开手记视图 | 只读已有缓存，不生成 |
-| 滚动看到某张图 | 有缓存则直接显示；没有则先显示原图，后台生成后自动切换为缩略图 |
-| 新建笔记后返回 | 新笔记的图片在列表中显示时，会按需生成并缓存 |
-| 修改了某张图片 | 视为新图，下次查看时重新生成 |
-| 长时间不用某些图 | 超出配额时，自动淘汰最近最少使用的缩略图 |
-| 清除缓存 | 清空所有缩略图，下次查看时重新生成 |
-
-**存储配额与淘汰**
-
-- **IndexedDB**：缩略图总容量上限约 200 MB，超出时按「最近最少使用」自动淘汰
-- **内存**：最多缓存 200 张，同样采用 LRU 淘汰
-- 在「设置 → 维护」中可查看当前占用并手动清除
-
----
-
-## 6 隐私与存储
-
-- **本地存储**：插件使用 IndexedDB 缓存条目元数据与缩略图，数据仅存储在本地，不会上传
-- **存储配额**：缩略图缓存上限约 200 MB，超出时自动淘汰最近最少使用的项（详见 5.3）
-- **可清除**：在「设置 → 维护」中可查看存储占用并一键清除缓存
-- **无网络请求**：插件不向外部服务器发送任何数据
-
----
-
-## 7 开发
-
-### 命令
-
-```bash
-# 安装依赖
-npm install
-
-# 开发模式（监听文件变化并构建）
-npm run dev
-
-# 生产构建
-npm run build
-```
-
-### 技术栈
-
-- **React 18**：UI 框架
-- **@tanstack/react-virtual**：虚拟化列表
-- **TypeScript**：类型安全
-- **esbuild**：构建
-
-### 项目结构
-
-```
-objournal/
-├── src/
-│   ├── main.ts                 # 插件入口
-│   ├── settings.ts             # 设置类型与默认值
-│   ├── settings/               # 设置 Tab
-│   ├── view/                   # 视图容器
-│   ├── components/             # React 组件
-│   ├── context/                # React Context
-│   ├── hooks/                  # 自定义 Hooks
-│   ├── editor/                 # Live Preview 图片布局
-│   ├── storage/                # IndexedDB 存储
-│   ├── utils/                  # 工具函数
-│   ├── i18n/                   # 多语言
-│   └── constants.ts
-├── styles.css
-├── manifest.json
-├── package.json
-└── esbuild.config.mjs
-```
-
----
-
-## 8 许可证
-
-MIT License
-
----
-
-如有问题或建议，欢迎在 GitHub Issues 反馈。
+![时间线](docs/screenshots/home.png)
+![日历](docs/screenshots/calendar.png)
+![编辑页](docs/screenshots/editor.png)

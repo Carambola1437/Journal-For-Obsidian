@@ -1,6 +1,6 @@
 /**
  * Shared types to avoid circular imports.
- * JournalViewPlugin from main.ts satisfies these interfaces.
+ * AppleJournalPlugin from main.ts satisfies these interfaces.
  */
 import type { EventRef, MarkdownPostProcessorContext } from 'obsidian';
 import type { JournalPluginSettings } from './settings';

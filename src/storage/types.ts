@@ -21,6 +21,9 @@ export interface CachedJournalEntry {
 	preview: string;
 	wordCount: number;
 	images: CachedImageInfo[];
+	/** Apple Journal–style metadata from frontmatter */
+	weather?: string;
+	location?: string;
 	/** Date field used when extracting date (folder-specific). Invalidate cache when it changes. */
 	dateFieldUsed?: string;
 	/** Bump when image extraction logic changes (e.g. external URL support). Missing = stale. */

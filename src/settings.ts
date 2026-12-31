@@ -11,9 +11,17 @@ export interface JournalPluginSettings {
 	imageGap: number; // Gap between image containers (px)
 	openInNewTab: boolean; // Open notes in new tab (true=new tab, false=current tab)
 	enableEditorImageLayout: boolean; // Enable journal-style image layout in Live Preview for default folder
+	/** Open journal entries in the dedicated photo-top / text-below editor */
+	useJournalEditor: boolean;
 	showJournalStats: boolean; // Show stats bar (consecutive days, word count, days with entries)
 	/** On this day section display mode (optional, defaults to 'single') */
 	onThisDayDisplayMode?: 'single' | 'all' | 'hidden';
+	/** Map & worldwide place search provider */
+	mapProvider?: 'osm' | 'mapbox' | 'amap';
+	/** Mapbox access token (kept in memory; encrypted in data.json under `secrets`) */
+	mapboxApiKey?: string;
+	/** Amap Web Service API key (kept in memory; encrypted in data.json under `secrets`) */
+	amapApiKey?: string;
 }
 
 export const DEFAULT_SETTINGS: JournalPluginSettings = {
@@ -27,5 +35,9 @@ export const DEFAULT_SETTINGS: JournalPluginSettings = {
 	imageGap: 4,
 	openInNewTab: true,
 	enableEditorImageLayout: false,
+	useJournalEditor: true,
 	showJournalStats: false,
+	mapProvider: 'osm',
+	mapboxApiKey: '',
+	amapApiKey: '',
 };

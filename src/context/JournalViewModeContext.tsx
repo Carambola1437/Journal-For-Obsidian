@@ -1,11 +1,10 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-export type JournalViewMode = 'list' | 'calendar';
+export type JournalViewMode = 'list' | 'calendar' | 'map';
 
 interface JournalViewModeContextValue {
 	viewMode: JournalViewMode;
 	setViewMode: (mode: JournalViewMode) => void;
-	cycleViewMode: () => void;
 }
 
 const JournalViewModeContext = createContext<JournalViewModeContextValue | null>(null);
@@ -18,25 +17,10 @@ export const useJournalViewMode = () => {
 	return context;
 };
 
-interface JournalViewModeProviderProps {
-	children: ReactNode;
-}
-
-export const JournalViewModeProvider: React.FC<JournalViewModeProviderProps> = ({ children }) => {
+export const JournalViewModeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const [viewMode, setViewMode] = useState<JournalViewMode>('list');
-
-	const cycleViewMode = () => {
-		setViewMode((prev) => (prev === 'list' ? 'calendar' : 'list'));
-	};
-
 	return (
-		<JournalViewModeContext.Provider
-			value={{
-				viewMode,
-				setViewMode,
-				cycleViewMode,
-			}}
-		>
+		<JournalViewModeContext.Provider value={{ viewMode, setViewMode }}>
 			{children}
 		</JournalViewModeContext.Provider>
 	);

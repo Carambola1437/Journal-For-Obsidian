@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { TFile, TFolder } from 'obsidian';
 import { useJournalView } from '../context/JournalViewContext';
-import { JournalEntry, extractDate, extractImagesFromContent, generatePreview, countWords, extractTitle } from '../utils/utils';
+import { JournalEntry, extractDate, extractImagesFromContent, generatePreview, countWords, extractTitle, extractMetadataField } from '../utils/utils';
 import { PAGINATION } from '../constants';
 import { IMAGE_EXTRACTION_VERSION } from '../storage/constants';
 import { getStorage } from '../storage/storageLifecycle';
@@ -18,12 +18,13 @@ function sortEntries(entries: JournalEntry[]): JournalEntry[] {
 	});
 }
 
-export const useJournalEntries = () => {
+export const useJournalEntries = (refreshToken = 0) => {
 	const { app, targetFolderPath, plugin } = useJournalView();
 	const [entries, setEntries] = useState<JournalEntry[]>([]);
 	const [isLoading, setIsLoading] = useState(true); // Start true: avoid flashing "Start scan" before load begins
 	const [error, setError] = useState<Error | null>(null);
 	const entriesMapRef = useRef<Map<string, JournalEntry>>(new Map());
+	const loadGenerationRef = useRef(0);
 
 	const loadEntryMetadata = async (file: TFile): Promise<JournalEntry | null> => {
 		try {
@@ -44,6 +45,8 @@ export const useJournalEntries = () => {
 			const images = extractImagesFromContent(content, file, app);
 			const preview = generatePreview(content, 200); // Use default max length
 			const wordCount = countWords(content);
+			const weather = extractMetadataField(file, content, app, ['weather', 'Weather']);
+			const location = extractMetadataField(file, content, app, ['location', 'Location', 'place']);
 
 			return {
 				file,
@@ -53,6 +56,8 @@ export const useJournalEntries = () => {
 				images,
 				preview,
 				wordCount,
+				weather,
+				location,
 			};
 		} catch {
 			return null;
@@ -75,6 +80,9 @@ export const useJournalEntries = () => {
 	};
 
 	const loadEntries = useCallback(async () => {
+		// Ignore results from superseded loads (folder switch, manual refresh).
+		const generation = ++loadGenerationRef.current;
+		const isCurrent = () => generation === loadGenerationRef.current;
 		setIsLoading(true);
 		setError(null);
 
@@ -133,6 +141,7 @@ export const useJournalEntries = () => {
 
 			// Show existing results first (including cache hits)
 			const buildAndSetResults = () => {
+				if (!isCurrent()) return;
 				const results = sortEntries(Array.from(entriesMapRef.current.values()));
 				setEntries((prev) => {
 					if (prev.length !== results.length) return results;
@@ -155,6 +164,7 @@ export const useJournalEntries = () => {
 							loadEntryMetadata(file).catch(() => null)
 						)
 					);
+					if (!isCurrent()) return;
 					const toPersist: import('../storage/types').CachedJournalEntry[] = [];
 					for (const entry of batchResults) {
 						if (entry) {
@@ -177,6 +187,7 @@ export const useJournalEntries = () => {
 							loadEntryMetadata(file).catch(() => null)
 						)
 					);
+					if (!isCurrent()) return;
 					for (const entry of batchResults) {
 						if (entry) entriesMapRef.current.set(entry.file.path, entry);
 					}
@@ -184,11 +195,11 @@ export const useJournalEntries = () => {
 				}
 			}
 		} catch (err) {
-			setError(err instanceof Error ? err : new Error('Unknown error'));
+			if (isCurrent()) setError(err instanceof Error ? err : new Error('Unknown error'));
 		} finally {
-			setIsLoading(false);
+			if (isCurrent()) setIsLoading(false);
 		}
-	}, [app, targetFolderPath, plugin]);
+	}, [app, targetFolderPath, plugin, refreshToken]);
 
 	// Incremental update for single file
 	const updateSingleEntry = useCallback(async (file: TFile) => {

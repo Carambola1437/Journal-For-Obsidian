@@ -1,16 +1,32 @@
-import { PluginSettingTab, Setting, App, TFolder, TFile, Notice } from 'obsidian';
-import { JournalViewPlugin } from '../main';
+import { PluginSettingTab, Setting, App, Notice } from 'obsidian';
+import { AppleJournalPlugin } from '../main';
 import { strings } from '../i18n';
 import { getStorage } from '../storage/storageLifecycle';
 import { CREATION_ONLY_DATE_FIELD } from '../constants';
+import { thumbnailBlobCache } from '../utils/thumbnailCache';
+import {
+	getAllFolders,
+	getFrontmatterFields,
+	getMarkdownFilesInFolder,
+} from './vaultHelpers';
 
 const ENTIRE_VAULT = '__entire_vault__';
-import { thumbnailBlobCache } from '../utils/thumbnailCache';
+const SEPARATOR = '---separator---';
+const DATE_FIELD_BASE_KEYS = [
+	CREATION_ONLY_DATE_FIELD, 'date', 'Date', 'created', 'created_time',
+	'created_at', 'publish_date', 'publishDate', 'custom',
+];
+
+function formatBytes(bytes: number): string {
+	if (bytes < 1024) return `${bytes} B`;
+	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(2)} KB`;
+	return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 export class JournalSettingTab extends PluginSettingTab {
-	plugin: JournalViewPlugin;
+	plugin: AppleJournalPlugin;
 
-	constructor(app: App, plugin: JournalViewPlugin) {
+	constructor(app: App, plugin: AppleJournalPlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}
@@ -18,418 +34,181 @@ export class JournalSettingTab extends PluginSettingTab {
 	display(): void {
 		const { containerEl } = this;
 		containerEl.empty();
+		containerEl.addClass('aj-settings');
 
-		new Setting(containerEl).setName(strings.settings.title).setHeading();
+		const container = containerEl.createDiv({ cls: 'journal-settings-section' });
+		new Setting(container).setName(strings.settings.title).setHeading();
 
-		// Create section container
-		const createSection = (parent: HTMLElement, title: string) => {
-			const section = parent.createDiv({ cls: 'journal-settings-section' });
-			new Setting(section).setName(title).setHeading();
-			return section;
-		};
+		this.renderBasics(container);
+		this.renderTemplate(container);
+		this.renderEditor(container);
+		this.renderMap(container);
+		this.renderInteraction(container);
+		this.renderMaintenance(container);
+	}
 
-		// Get all folders recursively
-		const getAllFolders = (): TFolder[] => {
-			const folders: TFolder[] = [];
-			const processFolder = (folder: TFolder) => {
-				folders.push(folder);
-				for (const child of folder.children) {
-					if (child instanceof TFolder) {
-						processFolder(child);
-					}
-				}
-			};
-			// Start from root, process all folders recursively
-			const rootFolders = this.app.vault.getAllFolders();
-			for (const folder of rootFolders) {
-				processFolder(folder);
-			}
-			// Sort by path
-			return folders.sort((a, b) => a.path.localeCompare(b.path));
-		};
+	private createSection(parent: HTMLElement, title: string): HTMLElement {
+		const section = parent.createDiv({ cls: 'journal-settings-section' });
+		new Setting(section).setName(title).setHeading();
+		return section;
+	}
 
-		// Extract all frontmatter fields from folder
-		const extractFrontmatterFields = (folderPath: string | null): Set<string> => {
-			const fields = new Set<string>();
-			if (!folderPath) return fields;
+	private get currentFolder(): string {
+		return this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
+	}
 
-			const folder = this.app.vault.getAbstractFileByPath(folderPath);
-			if (!(folder instanceof TFolder)) return fields;
+	private async refreshView(): Promise<void> {
+		if (this.plugin.view) await this.plugin.view.refresh();
+	}
 
-			// Recursively get all Markdown files in folder
-			const getMarkdownFiles = (f: TFolder): TFile[] => {
-				const files: TFile[] = [];
-				for (const child of f.children) {
-					if (child instanceof TFile && child.extension === 'md') {
-						files.push(child);
-					} else if (child instanceof TFolder) {
-						files.push(...getMarkdownFiles(child));
-					}
-				}
-				return files;
-			};
+	private renderBasics(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionBasics);
 
-			const files = getMarkdownFiles(folder);
-			for (const file of files) {
-				const metadata = this.app.metadataCache.getFileCache(file);
-				if (metadata?.frontmatter) {
-					// Extract all frontmatter field names
-					for (const key in metadata.frontmatter) {
-						if (Object.prototype.hasOwnProperty.call(metadata.frontmatter, key)) {
-							fields.add(key);
-						}
-					}
-				}
-			}
-			return fields;
-		};
-
-		// Get all .md files in folder (no subfolders)
-		const getMarkdownFilesInFolder = (folderPath: string | null): TFile[] => {
-			if (!folderPath) return [];
-			const folder = this.app.vault.getAbstractFileByPath(folderPath);
-			if (!(folder instanceof TFolder)) return [];
-			return (folder.children || [])
-				.filter((c): c is TFile => c instanceof TFile && c.extension === 'md')
-				.sort((a, b) => a.path.localeCompare(b.path));
-		};
-
-		// ========== Basics ==========
-		const sectionBasics = createSection(containerEl, strings.settings.sectionBasics);
-		let dateFieldSetting: Setting;
-
-		new Setting(sectionBasics)
+		new Setting(section)
 			.setName(strings.settings.defaultFolder)
 			.setDesc(strings.settings.defaultFolderDesc)
 			.addDropdown((dropdown) => {
 				dropdown.addOption('', strings.settings.selectFolderPlaceholder);
-				dropdown.addOption('__entire_vault__', strings.settings.scanEntireVault);
-				const folders = getAllFolders();
-				for (const folder of folders) {
-					dropdown.addOption(folder.path, folder.path);
-				}
-				const currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
-				dropdown.setValue(currentPath);
+				dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
+				for (const folder of getAllFolders(this.app)) dropdown.addOption(folder.path, folder.path);
+				dropdown.setValue(this.currentFolder);
 				dropdown.onChange((value) => {
 					void (async () => {
-						this.plugin.settings.defaultFolderPath = (value && value !== '') ? value : null;
-						this.plugin.settings.folderPath = value || '';
+						this.plugin.settings.defaultFolderPath = value || null;
+						this.plugin.settings.folderPath = value;
 						await this.plugin.saveSettings();
-						const dateFieldDropdown = dateFieldSetting.settingEl.querySelector('select') as HTMLSelectElement;
-						if (dateFieldDropdown) updateDropdownOptions(dateFieldDropdown, (value && value !== ENTIRE_VAULT) ? value : null);
-						updateDateFieldVisibility();
+						renderDateField();
 						if (this.plugin.view) {
-							if (value && value !== ENTIRE_VAULT) {
-								const folder = this.app.vault.getAbstractFileByPath(value);
-								this.plugin.view.targetFolderPath = folder instanceof TFolder ? folder.path : null;
-							} else {
-								this.plugin.view.targetFolderPath = null;
-							}
-							await this.plugin.view.refresh();
+							this.plugin.view.targetFolderPath =
+								value && value !== ENTIRE_VAULT ? value : null;
+							await this.refreshView();
 						}
 					})();
 				});
 			});
 
-		// Date field config (shown only when folder is selected)
-		dateFieldSetting = new Setting(sectionBasics)
+		const folderForDate = (): string => {
+			const path = this.currentFolder;
+			return path && path !== ENTIRE_VAULT ? path : '';
+		};
+		const currentDateField = (): string => {
+			const raw = this.plugin.settings.folderDateFields[folderForDate()];
+			return raw === undefined || raw === '' ? CREATION_ONLY_DATE_FIELD : raw;
+		};
+
+		let customInput: HTMLInputElement | null = null;
+		const removeCustomInput = () => {
+			customInput?.remove();
+			customInput = null;
+		};
+
+		const commitCustomField = async (folder: string) => {
+			const value = customInput?.value.trim() ?? '';
+			if (value) this.plugin.settings.folderDateFields[folder] = value;
+			else delete this.plugin.settings.folderDateFields[folder];
+			await this.plugin.saveSettings();
+			await this.refreshView();
+		};
+
+		const showCustomInput = (folder: string, existingValue: string) => {
+			removeCustomInput();
+			const input = createEl('input', {
+				type: 'text',
+				cls: 'journal-settings-custom-input custom-date-field-input',
+				placeholder: strings.settings.customFieldPlaceholder,
+			});
+			const standard = new Set(DATE_FIELD_BASE_KEYS);
+			input.value = existingValue && !standard.has(existingValue) ? existingValue : '';
+			dateFieldSetting.settingEl.appendChild(input);
+			customInput = input;
+			input.addEventListener('blur', () => void commitCustomField(folder));
+			input.addEventListener('keydown', (event) => {
+				if (event.key !== 'Enter') return;
+				event.preventDefault();
+				void commitCustomField(folder);
+				input.blur();
+			});
+			input.focus();
+		};
+
+		const dateFieldSetting = new Setting(section)
 			.setName(strings.settings.dateField)
 			.setDesc(strings.settings.dateFieldDesc)
 			.addDropdown((dropdown) => {
-				dropdown.addOption(CREATION_ONLY_DATE_FIELD, strings.settings.noSelection);
-				dropdown.addOption('date', 'Date');
-				dropdown.addOption('Date', 'Date');
-				dropdown.addOption('created', 'Created');
-				dropdown.addOption('created_time', 'Created time');
-				dropdown.addOption('created_at', 'Created at');
-				dropdown.addOption('publish_date', 'Publish date');
-				dropdown.addOption('publishDate', 'Publish date');
-
-				// Extract frontmatter fields from folder and add to dropdown
-				let currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
-				if (currentPath) {
-					const folderFields = extractFrontmatterFields(currentPath);
-					const commonFields = new Set([CREATION_ONLY_DATE_FIELD, 'date', 'Date', 'created', 'created_time', 'created_at', 'publish_date', 'publishDate']);
-
-					// Add fields actually used in folder (exclude common ones already added)
-					const sortedFields = Array.from(folderFields)
-						.filter(field => !commonFields.has(field))
-						.sort();
-
-					if (sortedFields.length > 0) {
-						// Add separator (special value)
-						dropdown.addOption('---separator---', '──────────');
-						// Add folder fields
-						for (const field of sortedFields) {
-							dropdown.addOption(field, field);
-						}
-					}
-				}
-
-				dropdown.addOption('custom', strings.settings.custom);
-
-				// Set current value (undefined -> no selection/creation time as default)
-				currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
-				const raw = currentPath ? this.plugin.settings.folderDateFields[currentPath] : undefined;
-				const currentDateField = (raw === '' || raw === undefined) ? CREATION_ONLY_DATE_FIELD : raw;
-
-				// If current value exists in options, set it; else set "custom"
-				if (currentDateField) {
-					const optionExists = Array.from(dropdown.selectEl.options).some(opt => opt.value === currentDateField);
-					if (optionExists && currentDateField !== '---separator---') {
-						dropdown.setValue(currentDateField);
-					} else {
-						dropdown.setValue('custom');
-					}
-				} else {
-					dropdown.setValue(CREATION_ONLY_DATE_FIELD);
-				}
-
 				dropdown.onChange((value) => {
-					void (async () => {
-						// Ignore separator option
-						if (value === '---separator---') {
-							dropdown.setValue(currentDateField || CREATION_ONLY_DATE_FIELD);
-							return;
-						}
-
-						const folderPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
-						if (folderPath) {
-							if (value === 'custom') {
-								// If "custom" selected, show input for user
-								const customInput = document.createElement('input');
-								customInput.type = 'text';
-								customInput.placeholder = strings.settings.customFieldPlaceholder;
-								const currentDateField = folderPath ? (this.plugin.settings.folderDateFields[folderPath] ?? CREATION_ONLY_DATE_FIELD) : '';
-								// Check if current value is in dropdown options
-								const optionExists = Array.from(dropdown.selectEl.options).some(opt => opt.value === currentDateField && opt.value !== '---separator---');
-								customInput.value = currentDateField && !optionExists ? currentDateField : '';
-								customInput.classList.add('journal-settings-custom-input');
-
-								// Remove previous custom input if exists
-								const existingInput = dateFieldSetting.settingEl.querySelector('.custom-date-field-input') as HTMLInputElement;
-								if (existingInput) {
-									existingInput.remove();
-								}
-
-								customInput.classList.add('custom-date-field-input');
-								dateFieldSetting.settingEl.appendChild(customInput);
-
-								// Focus input
-								customInput.focus();
-
-								// Listen for input change
-								const handleCustomInput = async () => {
-									const customValue = customInput.value.trim();
-									if (customValue) {
-										this.plugin.settings.folderDateFields[folderPath] = customValue;
-									} else {
-										delete this.plugin.settings.folderDateFields[folderPath];
-									}
-									await this.plugin.saveSettings();
-
-									// Refresh if view is open
-									if (this.plugin.view) {
-										await this.plugin.view.refresh();
-									}
-								};
-
-								customInput.addEventListener('blur', () => void handleCustomInput());
-								customInput.addEventListener('keydown', (e) => {
-									if (e.key === 'Enter') {
-										e.preventDefault();
-										void handleCustomInput();
-										customInput.blur();
-									}
-								});
-							} else {
-								// Remove custom input if exists
-								const existingInput = dateFieldSetting.settingEl.querySelector('.custom-date-field-input') as HTMLInputElement;
-								if (existingInput) {
-									existingInput.remove();
-								}
-
-								if (value) {
-									this.plugin.settings.folderDateFields[folderPath] = value;
-								} else {
-									delete this.plugin.settings.folderDateFields[folderPath];
-								}
-								await this.plugin.saveSettings();
-
-								// Refresh if view is open
-								if (this.plugin.view) {
-									await this.plugin.view.refresh();
-								}
-							}
-						}
-					})();
-				});
-			});
-
-		// Update dropdown options when folder changes
-		const updateDropdownOptions = (dropdown: HTMLSelectElement, folderPath: string | null) => {
-			// Save current selection
-			const currentValue = dropdown.value;
-
-			// Clear all options except defaults (including separator)
-			const defaultOptions = [CREATION_ONLY_DATE_FIELD, 'date', 'Date', 'created', 'created_time', 'created_at', 'publish_date', 'publishDate', 'custom'];
-			const optionsToKeep = new Set(defaultOptions);
-
-			// Remove options not in default list (including separator)
-			for (let i = dropdown.options.length - 1; i >= 0; i--) {
-				const option = dropdown.options[i];
-				if (!optionsToKeep.has(option.value)) {
-					dropdown.remove(i);
-				}
-			}
-
-			// Extract fields from new folder
-			if (folderPath) {
-				const folderFields = extractFrontmatterFields(folderPath);
-				const commonFields = new Set([CREATION_ONLY_DATE_FIELD, '', 'date', 'Date', 'created', 'created_time', 'created_at', 'publish_date', 'publishDate']);
-
-				// Add fields actually used in folder (excluding already-added common fields)
-				const sortedFields = Array.from(folderFields)
-					.filter(field => !commonFields.has(field))
-					.sort();
-
-				if (sortedFields.length > 0) {
-					// Find "custom" option position
-					const customOptionIndex = Array.from(dropdown.options).findIndex(opt => opt.value === 'custom');
-
-					// Insert separator and fields before "custom"
-					if (customOptionIndex >= 0) {
-						// Check if separator already exists
-						const hasSeparator = Array.from(dropdown.options).some(opt => opt.value === '---separator---');
-						if (!hasSeparator) {
-							const separatorOption = new Option('──────────', '---separator---');
-							separatorOption.disabled = true;
-							dropdown.insertBefore(separatorOption, dropdown.options[customOptionIndex]);
-						}
-
-						// Insert field options
-						for (let i = sortedFields.length - 1; i >= 0; i--) {
-							const field = sortedFields[i];
-							const option = new Option(field, field);
-							dropdown.insertBefore(option, dropdown.options[customOptionIndex + (hasSeparator ? 1 : 2)]);
-						}
+					if (value === SEPARATOR) {
+						renderDateField();
+						return;
 					}
-				}
-			}
-
-			// Restore previous selection if still valid
-			if (currentValue && Array.from(dropdown.options).some(opt => opt.value === currentValue)) {
-				dropdown.value = currentValue;
-			} else {
-				// Restore from settings when current value invalid
-				const currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
-				const currentDateField = currentPath ? (this.plugin.settings.folderDateFields[currentPath] ?? CREATION_ONLY_DATE_FIELD) : '';
-				const optionExists = Array.from(dropdown.options).some(opt => opt.value === currentDateField && opt.value !== '---separator---');
-				dropdown.value = optionExists ? currentDateField : (currentDateField ? 'custom' : CREATION_ONLY_DATE_FIELD);
-			}
-		};
-
-		// Show/hide date field based on selected folder (hidden when no folder or scan entire vault)
-		const updateDateFieldVisibility = () => {
-			const currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || '';
-			if (currentPath && currentPath !== ENTIRE_VAULT) {
-				dateFieldSetting.settingEl.classList.remove('journal-settings-hidden');
-				// Update dropdown value and options
-				const dropdown = dateFieldSetting.settingEl.querySelector('select') as HTMLSelectElement;
-				if (dropdown) {
-					// Update options list
-					updateDropdownOptions(dropdown, currentPath);
-
-					const raw = this.plugin.settings.folderDateFields[currentPath];
-					const currentDateField = (raw === '' || raw === undefined) ? CREATION_ONLY_DATE_FIELD : raw;
-					// If current value exists in options, set it; else set "custom"
-					if (currentDateField) {
-						const optionExists = Array.from(dropdown.options).some(opt => opt.value === currentDateField && opt.value !== '---separator---');
-						if (optionExists) {
-							dropdown.value = currentDateField;
-						} else {
-							dropdown.value = 'custom';
-							// If custom selected, ensure input exists and update value
-							let customInput = dateFieldSetting.settingEl.querySelector('.custom-date-field-input') as HTMLInputElement;
-							if (!customInput) {
-								customInput = document.createElement('input');
-								customInput.type = 'text';
-								customInput.placeholder = strings.settings.customFieldPlaceholder;
-								customInput.classList.add('custom-date-field-input', 'journal-settings-custom-input');
-								dateFieldSetting.settingEl.appendChild(customInput);
-
-								// Listen for input change
-								const handleCustomInput = async () => {
-									const customValue = customInput.value.trim();
-									if (customValue) {
-										this.plugin.settings.folderDateFields[currentPath] = customValue;
-									} else {
-										delete this.plugin.settings.folderDateFields[currentPath];
-									}
-									await this.plugin.saveSettings();
-
-									// Refresh if view is open
-									if (this.plugin.view) {
-										await this.plugin.view.refresh();
-									}
-								};
-
-								customInput.addEventListener('blur', () => void handleCustomInput());
-								customInput.addEventListener('keydown', (e) => {
-									if (e.key === 'Enter') {
-										e.preventDefault();
-										void handleCustomInput();
-										customInput.blur();
-									}
-								});
-							}
-							customInput.value = currentDateField;
-						}
-					} else {
-						dropdown.value = CREATION_ONLY_DATE_FIELD;
-						// Remove custom input (if exists)
-						const existingInput = dateFieldSetting.settingEl.querySelector('.custom-date-field-input') as HTMLInputElement;
-						if (existingInput) {
-							existingInput.remove();
-						}
+					const folder = folderForDate();
+					if (!folder) return;
+					if (value === 'custom') {
+						showCustomInput(folder, currentDateField());
+						return;
 					}
-				}
-			} else {
-				dateFieldSetting.settingEl.classList.add('journal-settings-hidden');
-			}
-		};
-
-		// ========== Template ==========
-		const sectionTemplate = createSection(containerEl, strings.settings.sectionTemplate);
-		new Setting(sectionTemplate)
-			.setName(strings.settings.templateFolder)
-			.setDesc(strings.settings.templateFolderDesc)
-			.addDropdown((dropdown) => {
-				dropdown.addOption('', strings.settings.templateNone);
-				for (const folder of getAllFolders()) {
-					dropdown.addOption(folder.path, folder.path);
-				}
-				dropdown.setValue(this.plugin.settings.templateFolderPath || '');
-				dropdown.onChange((value) => {
+					removeCustomInput();
+					this.plugin.settings.folderDateFields[folder] = value;
 					void (async () => {
-						this.plugin.settings.templateFolderPath = value || null;
-						this.plugin.settings.templatePath = null; // Clear template when folder changes
 						await this.plugin.saveSettings();
-						await updateTemplateFileDropdown();
+						await this.refreshView();
 					})();
 				});
 			});
 
-		const templateFileSetting = new Setting(sectionTemplate)
+		/** Rebuild the date-field options for the selected folder and sync the value. */
+		const renderDateField = () => {
+			const folder = folderForDate();
+			dateFieldSetting.settingEl.classList.toggle('journal-settings-hidden', !folder);
+			if (!folder) {
+				removeCustomInput();
+				return;
+			}
+			const select = dateFieldSetting.settingEl.querySelector('select');
+			if (!select) return;
+			const current = currentDateField();
+			const base = new Set(DATE_FIELD_BASE_KEYS);
+			const extra = Array.from(getFrontmatterFields(this.app, folder))
+				.filter((field) => !base.has(field))
+				.sort();
+
+			select.empty();
+			const add = (value: string, label: string) => select.add(new Option(label, value));
+			add(CREATION_ONLY_DATE_FIELD, strings.settings.noSelection);
+			add('date', 'Date');
+			add('Date', 'Date');
+			add('created', 'Created');
+			add('created_time', strings.settings.dateFieldCreatedTime);
+			add('created_at', strings.settings.dateFieldCreatedAt);
+			add('publish_date', strings.settings.dateFieldPublishDate);
+			add('publishDate', strings.settings.dateFieldPublishDate);
+			if (extra.length > 0) {
+				const separator = new Option('──────────', SEPARATOR);
+				separator.disabled = true;
+				select.add(separator);
+				for (const field of extra) add(field, field);
+			}
+			add('custom', strings.settings.custom);
+
+			const known = new Set([...DATE_FIELD_BASE_KEYS, ...extra]);
+			if (known.has(current) && current !== 'custom') {
+				select.value = current;
+				removeCustomInput();
+			} else {
+				select.value = 'custom';
+				showCustomInput(folder, current);
+			}
+		};
+
+		renderDateField();
+	}
+
+	private renderTemplate(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionTemplate);
+
+		const templateFileSetting = new Setting(section)
 			.setName(strings.settings.templateFile)
 			.setDesc(strings.settings.templateFileDesc)
 			.addDropdown((dropdown) => {
-				dropdown.addOption('', strings.settings.templateFileNone);
-				const files = getMarkdownFilesInFolder(this.plugin.settings.templateFolderPath);
-				for (const file of files) {
-					dropdown.addOption(file.path, file.path);
-				}
-				dropdown.setValue(this.plugin.settings.templatePath || '');
 				dropdown.onChange((value) => {
 					void (async () => {
 						this.plugin.settings.templatePath = value || null;
@@ -438,52 +217,158 @@ export class JournalSettingTab extends PluginSettingTab {
 				});
 			});
 
-		const updateTemplateFileDropdown = async () => {
-			const selectEl = templateFileSetting.settingEl.querySelector('select');
-			if (!selectEl) return;
-			while (selectEl.options.length > 0) {
-				selectEl.remove(0);
-			}
-			selectEl.add(new Option(strings.settings.templateFileNone, ''));
-			const files = getMarkdownFilesInFolder(this.plugin.settings.templateFolderPath);
-			for (const file of files) {
-				selectEl.add(new Option(file.path, file.path));
-			}
-			const validPath = this.plugin.settings.templatePath && files.some(f => f.path === this.plugin.settings.templatePath);
-			selectEl.value = validPath ? this.plugin.settings.templatePath! : '';
-			if (!validPath && this.plugin.settings.templatePath) {
-				this.plugin.settings.templatePath = null;
-				await this.plugin.saveSettings();
-			}
+		const refreshTemplateFiles = () => {
+			const select = templateFileSetting.settingEl.querySelector('select');
+			if (!select) return;
+			const files = getMarkdownFilesInFolder(this.app, this.plugin.settings.templateFolderPath);
+			select.empty();
+			select.add(new Option(strings.settings.templateFileNone, ''));
+			for (const file of files) select.add(new Option(file.path, file.path));
+			const valid = !!this.plugin.settings.templatePath
+				&& files.some((file) => file.path === this.plugin.settings.templatePath);
+			select.value = valid ? this.plugin.settings.templatePath! : '';
 		};
 
-		void updateTemplateFileDropdown();
+		new Setting(section)
+			.setName(strings.settings.templateFolder)
+			.setDesc(strings.settings.templateFolderDesc)
+			.addDropdown((dropdown) => {
+				dropdown.addOption('', strings.settings.templateNone);
+				for (const folder of getAllFolders(this.app)) dropdown.addOption(folder.path, folder.path);
+				dropdown.setValue(this.plugin.settings.templateFolderPath || '');
+				dropdown.onChange((value) => {
+					void (async () => {
+						this.plugin.settings.templateFolderPath = value || null;
+						this.plugin.settings.templatePath = null;
+						await this.plugin.saveSettings();
+						refreshTemplateFiles();
+					})();
+				});
+			});
 
-		// ========== Editor ==========
-		const sectionEditor = createSection(containerEl, strings.settings.sectionEditor);
-		new Setting(sectionEditor)
-			.setName(strings.settings.editorImageLayout)
-			.setDesc(strings.settings.editorImageLayoutDesc)
+		// Setting order: folder then file. Obsidian appends in call order, so move file setting below folder.
+		section.appendChild(templateFileSetting.settingEl);
+		refreshTemplateFiles();
+	}
+
+	private addToggleSetting(
+		section: HTMLElement,
+		name: string,
+		desc: string,
+		getValue: () => boolean,
+		setValue: (value: boolean) => Promise<void>,
+		onChanged?: (value: boolean) => void
+	): void {
+		new Setting(section)
+			.setName(name)
+			.setDesc(desc)
 			.addToggle((toggle) => {
-				toggle
-					.setValue(this.plugin.settings.enableEditorImageLayout === true)
+				toggle.setValue(getValue()).onChange((value) => {
+					void (async () => {
+						await setValue(value);
+						onChanged?.(value);
+					})();
+				});
+			});
+	}
+
+	private renderEditor(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionEditor);
+
+		this.addToggleSetting(
+			section,
+			strings.settings.useJournalEditor,
+			strings.settings.useJournalEditorDesc,
+			() => this.plugin.settings.useJournalEditor !== false,
+			async (value) => {
+				this.plugin.settings.useJournalEditor = value;
+				await this.plugin.saveSettings();
+			}
+		);
+
+		this.addToggleSetting(
+			section,
+			strings.settings.editorImageLayout,
+			strings.settings.editorImageLayoutDesc,
+			() => this.plugin.settings.enableEditorImageLayout === true,
+			async (value) => {
+				this.plugin.settings.enableEditorImageLayout = value;
+				await this.plugin.saveSettings();
+			}
+		);
+	}
+
+	private renderMap(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionMap);
+		let mapboxSetting: Setting | null = null;
+		let amapSetting: Setting | null = null;
+
+		const syncKeyVisibility = (provider: string) => {
+			mapboxSetting?.settingEl.classList.toggle('journal-settings-hidden', provider !== 'mapbox');
+			amapSetting?.settingEl.classList.toggle('journal-settings-hidden', provider !== 'amap');
+		};
+
+		new Setting(section)
+			.setName(strings.settings.mapProvider)
+			.setDesc(strings.settings.mapProviderDesc)
+			.addDropdown((dropdown) => {
+				dropdown.addOption('osm', strings.settings.mapProviderOsm);
+				dropdown.addOption('mapbox', strings.settings.mapProviderMapbox);
+				dropdown.addOption('amap', strings.settings.mapProviderAmap);
+				dropdown.setValue(this.plugin.settings.mapProvider || 'osm');
+				dropdown.onChange((value) => {
+					void (async () => {
+						this.plugin.settings.mapProvider = value as 'osm' | 'mapbox' | 'amap';
+						await this.plugin.saveSettings();
+						syncKeyVisibility(value);
+						await this.refreshView();
+					})();
+				});
+			});
+
+		mapboxSetting = new Setting(section)
+			.setName(strings.settings.mapApiKey)
+			.setDesc(strings.settings.mapApiKeyDesc)
+			.addText((text) => {
+				text
+					.setPlaceholder('pk....')
+					.setValue(this.plugin.settings.mapboxApiKey || '')
 					.onChange((value) => {
 						void (async () => {
-							this.plugin.settings.enableEditorImageLayout = value;
+							this.plugin.settings.mapboxApiKey = value.trim();
 							await this.plugin.saveSettings();
 						})();
 					});
 			});
 
-		// Initial visibility state
-		updateDateFieldVisibility();
+		amapSetting = new Setting(section)
+			.setName(strings.settings.mapApiKeyAmap)
+			.setDesc(strings.settings.mapApiKeyAmapDesc)
+			.addText((text) => {
+				text
+					.setPlaceholder('高德 Web服务 Key')
+					.setValue(this.plugin.settings.amapApiKey || '')
+					.onChange((value) => {
+						void (async () => {
+							this.plugin.settings.amapApiKey = value.trim();
+							await this.plugin.saveSettings();
+						})();
+					});
+			});
 
-		// ========== Interaction ==========
-		const sectionInteraction = createSection(containerEl, strings.settings.sectionInteraction);
-		new Setting(sectionInteraction)
+		syncKeyVisibility(this.plugin.settings.mapProvider || 'osm');
+		new Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+	}
+
+	private renderInteraction(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionInteraction);
+		let toggleRef: { setTooltip: (tooltip: string) => unknown } | null = null;
+
+		new Setting(section)
 			.setName(strings.settings.openNoteMode)
 			.setDesc(strings.settings.openNoteModeDesc)
 			.addToggle((toggle) => {
+				toggleRef = toggle;
 				toggle
 					.setValue(this.plugin.settings.openInNewTab)
 					.setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab)
@@ -491,7 +376,7 @@ export class JournalSettingTab extends PluginSettingTab {
 						void (async () => {
 							this.plugin.settings.openInNewTab = value;
 							await this.plugin.saveSettings();
-							toggle.setTooltip(value ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab);
+							toggleRef?.setTooltip(value ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab);
 						})();
 					});
 			})
@@ -499,72 +384,52 @@ export class JournalSettingTab extends PluginSettingTab {
 				button
 					.setIcon('info')
 					.setTooltip(strings.settings.tooltipOpenMode)
-					.onClick(() => { });
+					.onClick(() => {});
 			});
+	}
 
-		// ========== Maintenance ==========
-		const sectionMaintenance = createSection(containerEl, strings.settings.sectionMaintenance);
-
-		const formatBytes = (bytes: number): string => {
-			if (bytes < 1024) return `${bytes} B`;
-			if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(2)} KB`;
-			return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-		};
-
+	private renderMaintenance(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionMaintenance);
 		const quotaNote = strings.settings.storageQuotaNote;
-		const storageSetting = new Setting(sectionMaintenance)
+		const storageSetting = new Setting(section)
 			.setName(strings.settings.storageUsage)
 			.setDesc(`${strings.settings.storageUsageCalculating}\n\n${quotaNote}`);
 
-		const sizePromise = getStorage()?.getStorageSizeEstimate?.();
-		if (sizePromise) {
-			void sizePromise
+		const renderStorageSize = () => {
+			const promise = getStorage()?.getStorageSizeEstimate?.();
+			if (!promise) return;
+			void promise
 				.then((size) => {
-					if (size) {
-						const entries = formatBytes(size.entriesBytes);
-						const thumbnails = formatBytes(size.thumbnailsBytes);
-						const total = formatBytes(size.totalBytes);
-						storageSetting.setDesc(
-							`${strings.settings.storageUsageEntries}: ${entries}, ${strings.settings.storageUsageThumbnails}: ${thumbnails}, ${strings.settings.storageUsageTotal}: ${total}\n\n${quotaNote}`
-						);
-					}
+					if (!size) return;
+					const entries = formatBytes(size.entriesBytes);
+					const thumbnails = formatBytes(size.thumbnailsBytes);
+					const total = formatBytes(size.totalBytes);
+					storageSetting.setDesc(
+						`${strings.settings.storageUsageEntries}: ${entries}, ${strings.settings.storageUsageThumbnails}: ${thumbnails}, ${strings.settings.storageUsageTotal}: ${total}\n\n${quotaNote}`
+					);
 				})
-				.catch(() => {
-					storageSetting.setDesc(`${strings.settings.storageUsageError}\n\n${quotaNote}`);
-				});
-		}
+				.catch(() => storageSetting.setDesc(`${strings.settings.storageUsageError}\n\n${quotaNote}`));
+		};
+		renderStorageSize();
 
-		new Setting(sectionMaintenance)
+		new Setting(section)
 			.setName(strings.settings.clearCache)
 			.setDesc(strings.settings.clearCacheDesc)
 			.addButton((button) => {
-				button
-					.setButtonText(strings.settings.clearCacheButton)
-					.onClick(() => {
-						void (async () => {
-							const storage = getStorage();
-							if (storage) {
-								await storage.clear();
-								thumbnailBlobCache.clear();
-								if (this.plugin.view) await this.plugin.view.refresh();
-								new Notice('Journal cache cleared');
-								// Refresh storage display
-								storage
-									.getStorageSizeEstimate()
-									.then((size) => {
-										const entries = formatBytes(size.entriesBytes);
-										const thumbnails = formatBytes(size.thumbnailsBytes);
-										const total = formatBytes(size.totalBytes);
-										storageSetting.setDesc(
-											`${strings.settings.storageUsageEntries}: ${entries}, ${strings.settings.storageUsageThumbnails}: ${thumbnails}, ${strings.settings.storageUsageTotal}: ${total}\n\n${quotaNote}`
-										);
-									})
-									.catch(() => { });
-							} else {
-								new Notice('Cache not initialized');
-							}
-						})().catch(() => { });
-					});
+				button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
+					void (async () => {
+						const storage = getStorage();
+						if (!storage) {
+							new Notice(strings.settings.cacheNotInitialized);
+							return;
+						}
+						await storage.clear();
+						thumbnailBlobCache.clear();
+						await this.refreshView();
+						new Notice(strings.settings.cacheCleared);
+						renderStorageSize();
+					})().catch(() => {});
+				});
 			});
 	}
 }

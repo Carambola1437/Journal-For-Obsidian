@@ -1,7 +1,7 @@
-export const DB_NAME_PREFIX = 'journal-view-react';
+export const DB_NAME_PREFIX = 'apple-journal';
 
-/** Bump when extractImagesFromContent changes (e.g. external URL support). Cache without this = re-extract. */
-export const IMAGE_EXTRACTION_VERSION = 2;
+/** Bump when entry extraction changes (images, Markdown preview, etc.). Cache without this = re-extract. */
+export const IMAGE_EXTRACTION_VERSION = 4;
 
 export const STORE_NAME = 'journal-entries';
 export const THUMBNAIL_STORE_NAME = 'journal-thumbnails';

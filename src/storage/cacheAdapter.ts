@@ -25,6 +25,8 @@ export function journalEntryToCached(entry: JournalEntry, dateFieldUsed?: string
 		title: entry.title,
 		preview: entry.preview,
 		wordCount: entry.wordCount,
+		weather: entry.weather,
+		location: entry.location,
 		images: entry.images.map((img) => ({
 			name: img.name,
 			path: img.path,
@@ -88,5 +90,7 @@ export function cachedToJournalEntry(
 		images,
 		preview: cached.preview,
 		wordCount: cached.wordCount,
+		weather: cached.weather,
+		location: cached.location,
 	};
 }

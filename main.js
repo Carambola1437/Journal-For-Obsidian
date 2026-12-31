@@ -34,9 +34,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// node_modules/react/cjs/react.development.js
+// node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js
 var require_react_development = __commonJS({
-  "node_modules/react/cjs/react.development.js"(exports, module2) {
+  "node_modules/.pnpm/react@18.3.1/node_modules/react/cjs/react.development.js"(exports, module2) {
     "use strict";
     if (true) {
       (function() {
@@ -247,20 +247,20 @@ var require_react_development = __commonJS({
         {
           Object.freeze(emptyObject);
         }
-        function Component(props, context, updater) {
+        function Component2(props, context, updater) {
           this.props = props;
           this.context = context;
           this.refs = emptyObject;
           this.updater = updater || ReactNoopUpdateQueue;
         }
-        Component.prototype.isReactComponent = {};
-        Component.prototype.setState = function(partialState, callback) {
+        Component2.prototype.isReactComponent = {};
+        Component2.prototype.setState = function(partialState, callback) {
           if (typeof partialState !== "object" && typeof partialState !== "function" && partialState != null) {
             throw new Error("setState(...): takes an object of state variables to update or a function which returns an object of state variables.");
           }
           this.updater.enqueueSetState(this, partialState, callback, "setState");
         };
-        Component.prototype.forceUpdate = function(callback) {
+        Component2.prototype.forceUpdate = function(callback) {
           this.updater.enqueueForceUpdate(this, callback, "forceUpdate");
         };
         {
@@ -269,7 +269,7 @@ var require_react_development = __commonJS({
             replaceState: ["replaceState", "Refactor your code to use setState instead (see https://github.com/facebook/react/issues/3236)."]
           };
           var defineDeprecationWarning = function(methodName, info) {
-            Object.defineProperty(Component.prototype, methodName, {
+            Object.defineProperty(Component2.prototype, methodName, {
               get: function() {
                 warn("%s(...) is deprecated in plain JavaScript React classes. %s", info[0], info[1]);
                 return void 0;
@@ -284,7 +284,7 @@ var require_react_development = __commonJS({
         }
         function ComponentDummy() {
         }
-        ComponentDummy.prototype = Component.prototype;
+        ComponentDummy.prototype = Component2.prototype;
         function PureComponent(props, context, updater) {
           this.props = props;
           this.context = context;
@@ -293,7 +293,7 @@ var require_react_development = __commonJS({
         }
         var pureComponentPrototype = PureComponent.prototype = new ComponentDummy();
         pureComponentPrototype.constructor = PureComponent;
-        assign(pureComponentPrototype, Component.prototype);
+        assign(pureComponentPrototype, Component2.prototype);
         pureComponentPrototype.isPureReactComponent = true;
         function createRef() {
           var refObject = {
@@ -638,7 +638,7 @@ var require_react_development = __commonJS({
         function isValidElement(object) {
           return typeof object === "object" && object !== null && object.$$typeof === REACT_ELEMENT_TYPE;
         }
-        var SEPARATOR = ".";
+        var SEPARATOR2 = ".";
         var SUBSEPARATOR = ":";
         function escape(key) {
           var escapeRegex = /[=:]/g;
@@ -690,7 +690,7 @@ var require_react_development = __commonJS({
           if (invokeCallback) {
             var _child = children;
             var mappedChild = callback(_child);
-            var childKey = nameSoFar === "" ? SEPARATOR + getElementKey(_child, 0) : nameSoFar;
+            var childKey = nameSoFar === "" ? SEPARATOR2 + getElementKey(_child, 0) : nameSoFar;
             if (isArray(mappedChild)) {
               var escapedChildKey = "";
               if (childKey != null) {
@@ -725,7 +725,7 @@ var require_react_development = __commonJS({
           var child;
           var nextName;
           var subtreeCount = 0;
-          var nextNamePrefix = nameSoFar === "" ? SEPARATOR : nameSoFar + SUBSEPARATOR;
+          var nextNamePrefix = nameSoFar === "" ? SEPARATOR2 : nameSoFar + SUBSEPARATOR;
           if (isArray(children)) {
             for (var i = 0; i < children.length; i++) {
               child = children[i];
@@ -980,7 +980,7 @@ var require_react_development = __commonJS({
           }
           return lazyType;
         }
-        function forwardRef(render) {
+        function forwardRef2(render) {
           {
             if (render != null && render.$$typeof === REACT_MEMO_TYPE) {
               error("forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...)).");
@@ -1041,7 +1041,7 @@ var require_react_development = __commonJS({
           }
           return false;
         }
-        function memo6(type, compare) {
+        function memo7(type, compare) {
           {
             if (!isValidElementType(type)) {
               error("memo: The first argument must be a component. Instead received: %s", type === null ? "null" : typeof type);
@@ -1093,7 +1093,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState10(initialState) {
+        function useState15(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1101,11 +1101,11 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef10(initialValue) {
+        function useRef18(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect12(create, deps) {
+        function useEffect17(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1117,15 +1117,15 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useLayoutEffect(create, deps);
         }
-        function useCallback5(callback, deps) {
+        function useCallback9(callback, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useCallback(callback, deps);
         }
-        function useMemo3(create, deps) {
+        function useMemo6(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useMemo(create, deps);
         }
-        function useImperativeHandle(ref, create, deps) {
+        function useImperativeHandle2(ref, create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useImperativeHandle(ref, create, deps);
         }
@@ -1358,8 +1358,8 @@ var require_react_development = __commonJS({
             return describeNativeComponentFrame(fn, false);
           }
         }
-        function shouldConstruct(Component2) {
-          var prototype = Component2.prototype;
+        function shouldConstruct(Component3) {
+          var prototype = Component3.prototype;
           return !!(prototype && prototype.isReactComponent);
         }
         function describeUnknownElementTypeFrameInDEV(type, source, ownerFn) {
@@ -1727,10 +1727,10 @@ var require_react_development = __commonJS({
               ReactCurrentActQueue.isBatchingLegacy = true;
               result = callback();
               if (!prevIsBatchingLegacy && ReactCurrentActQueue.didScheduleLegacyUpdate) {
-                var queue = ReactCurrentActQueue.current;
-                if (queue !== null) {
+                var queue2 = ReactCurrentActQueue.current;
+                if (queue2 !== null) {
                   ReactCurrentActQueue.didScheduleLegacyUpdate = false;
-                  flushActQueue(queue);
+                  flushActQueue(queue2);
                 }
               }
             } catch (error2) {
@@ -1811,12 +1811,12 @@ var require_react_development = __commonJS({
         }
         function recursivelyFlushAsyncActWork(returnValue, resolve, reject) {
           {
-            var queue = ReactCurrentActQueue.current;
-            if (queue !== null) {
+            var queue2 = ReactCurrentActQueue.current;
+            if (queue2 !== null) {
               try {
-                flushActQueue(queue);
+                flushActQueue(queue2);
                 enqueueTask(function() {
-                  if (queue.length === 0) {
+                  if (queue2.length === 0) {
                     ReactCurrentActQueue.current = null;
                     resolve(returnValue);
                   } else {
@@ -1832,21 +1832,21 @@ var require_react_development = __commonJS({
           }
         }
         var isFlushing = false;
-        function flushActQueue(queue) {
+        function flushActQueue(queue2) {
           {
             if (!isFlushing) {
               isFlushing = true;
               var i = 0;
               try {
-                for (; i < queue.length; i++) {
-                  var callback = queue[i];
+                for (; i < queue2.length; i++) {
+                  var callback = queue2[i];
                   do {
                     callback = callback(true);
                   } while (callback !== null);
                 }
-                queue.length = 0;
+                queue2.length = 0;
               } catch (error2) {
-                queue = queue.slice(i + 1);
+                queue2 = queue2.slice(i + 1);
                 throw error2;
               } finally {
                 isFlushing = false;
@@ -1865,7 +1865,7 @@ var require_react_development = __commonJS({
           only: onlyChild
         };
         exports.Children = Children;
-        exports.Component = Component;
+        exports.Component = Component2;
         exports.Fragment = REACT_FRAGMENT_TYPE;
         exports.Profiler = REACT_PROFILER_TYPE;
         exports.PureComponent = PureComponent;
@@ -1878,25 +1878,25 @@ var require_react_development = __commonJS({
         exports.createElement = createElement$1;
         exports.createFactory = createFactory;
         exports.createRef = createRef;
-        exports.forwardRef = forwardRef;
+        exports.forwardRef = forwardRef2;
         exports.isValidElement = isValidElement;
         exports.lazy = lazy;
-        exports.memo = memo6;
+        exports.memo = memo7;
         exports.startTransition = startTransition;
         exports.unstable_act = act;
-        exports.useCallback = useCallback5;
+        exports.useCallback = useCallback9;
         exports.useContext = useContext5;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect12;
+        exports.useEffect = useEffect17;
         exports.useId = useId;
-        exports.useImperativeHandle = useImperativeHandle;
+        exports.useImperativeHandle = useImperativeHandle2;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect2;
-        exports.useMemo = useMemo3;
+        exports.useMemo = useMemo6;
         exports.useReducer = useReducer2;
-        exports.useRef = useRef10;
-        exports.useState = useState10;
+        exports.useRef = useRef18;
+        exports.useState = useState15;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -1908,9 +1908,9 @@ var require_react_development = __commonJS({
   }
 });
 
-// node_modules/react/index.js
+// node_modules/.pnpm/react@18.3.1/node_modules/react/index.js
 var require_react = __commonJS({
-  "node_modules/react/index.js"(exports, module2) {
+  "node_modules/.pnpm/react@18.3.1/node_modules/react/index.js"(exports, module2) {
     "use strict";
     if (false) {
       module2.exports = null;
@@ -1920,9 +1920,9 @@ var require_react = __commonJS({
   }
 });
 
-// node_modules/scheduler/cjs/scheduler.development.js
+// node_modules/.pnpm/scheduler@0.23.2/node_modules/scheduler/cjs/scheduler.development.js
 var require_scheduler_development = __commonJS({
-  "node_modules/scheduler/cjs/scheduler.development.js"(exports) {
+  "node_modules/.pnpm/scheduler@0.23.2/node_modules/scheduler/cjs/scheduler.development.js"(exports) {
     "use strict";
     if (true) {
       (function() {
@@ -2370,9 +2370,9 @@ var require_scheduler_development = __commonJS({
   }
 });
 
-// node_modules/scheduler/index.js
+// node_modules/.pnpm/scheduler@0.23.2/node_modules/scheduler/index.js
 var require_scheduler = __commonJS({
-  "node_modules/scheduler/index.js"(exports, module2) {
+  "node_modules/.pnpm/scheduler@0.23.2/node_modules/scheduler/index.js"(exports, module2) {
     "use strict";
     if (false) {
       module2.exports = null;
@@ -2382,9 +2382,9 @@ var require_scheduler = __commonJS({
   }
 });
 
-// node_modules/react-dom/cjs/react-dom.development.js
+// node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js
 var require_react_dom_development = __commonJS({
-  "node_modules/react-dom/cjs/react-dom.development.js"(exports) {
+  "node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
     "use strict";
     if (true) {
       (function() {
@@ -2392,9 +2392,9 @@ var require_react_dom_development = __commonJS({
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
           __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
         }
-        var React20 = require_react();
+        var React30 = require_react();
         var Scheduler = require_scheduler();
-        var ReactSharedInternals = React20.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React30.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         var suppressWarning = false;
         function setSuppressWarning(newSuppressWarning) {
           {
@@ -3429,8 +3429,8 @@ var require_react_dom_development = __commonJS({
             return describeNativeComponentFrame(fn, false);
           }
         }
-        function shouldConstruct(Component) {
-          var prototype = Component.prototype;
+        function shouldConstruct(Component2) {
+          var prototype = Component2.prototype;
           return !!(prototype && prototype.isReactComponent);
         }
         function describeUnknownElementTypeFrameInDEV(type, source, ownerFn) {
@@ -3999,7 +3999,7 @@ var require_react_dom_development = __commonJS({
           {
             if (props.value == null) {
               if (typeof props.children === "object" && props.children !== null) {
-                React20.Children.forEach(props.children, function(child) {
+                React30.Children.forEach(props.children, function(child) {
                   if (child == null) {
                     return;
                   }
@@ -10863,9 +10863,9 @@ var require_react_dom_development = __commonJS({
         var contextStackCursor = createCursor(emptyContextObject);
         var didPerformWorkStackCursor = createCursor(false);
         var previousContext = emptyContextObject;
-        function getUnmaskedContext(workInProgress2, Component, didPushOwnContextIfProvider) {
+        function getUnmaskedContext(workInProgress2, Component2, didPushOwnContextIfProvider) {
           {
-            if (didPushOwnContextIfProvider && isContextProvider(Component)) {
+            if (didPushOwnContextIfProvider && isContextProvider(Component2)) {
               return previousContext;
             }
             return contextStackCursor.current;
@@ -11002,8 +11002,8 @@ var require_react_dom_development = __commonJS({
                 case HostRoot:
                   return node.stateNode.context;
                 case ClassComponent: {
-                  var Component = node.type;
-                  if (isContextProvider(Component)) {
+                  var Component2 = node.type;
+                  if (isContextProvider(Component2)) {
                     return node.stateNode.__reactInternalMemoizedMergedChildContext;
                   }
                   break;
@@ -11042,10 +11042,10 @@ var require_react_dom_development = __commonJS({
             var previousUpdatePriority = getCurrentUpdatePriority();
             try {
               var isSync = true;
-              var queue = syncQueue;
+              var queue2 = syncQueue;
               setCurrentUpdatePriority(DiscreteEventPriority);
-              for (; i < queue.length; i++) {
-                var callback = queue[i];
+              for (; i < queue2.length; i++) {
+                var callback = queue2[i];
                 do {
                   callback = callback(isSync);
                 } while (callback !== null);
@@ -12740,66 +12740,66 @@ var require_react_dom_development = __commonJS({
           return value;
         }
         var concurrentQueues = null;
-        function pushConcurrentUpdateQueue(queue) {
+        function pushConcurrentUpdateQueue(queue2) {
           if (concurrentQueues === null) {
-            concurrentQueues = [queue];
+            concurrentQueues = [queue2];
           } else {
-            concurrentQueues.push(queue);
+            concurrentQueues.push(queue2);
           }
         }
         function finishQueueingConcurrentUpdates() {
           if (concurrentQueues !== null) {
             for (var i = 0; i < concurrentQueues.length; i++) {
-              var queue = concurrentQueues[i];
-              var lastInterleavedUpdate = queue.interleaved;
+              var queue2 = concurrentQueues[i];
+              var lastInterleavedUpdate = queue2.interleaved;
               if (lastInterleavedUpdate !== null) {
-                queue.interleaved = null;
+                queue2.interleaved = null;
                 var firstInterleavedUpdate = lastInterleavedUpdate.next;
-                var lastPendingUpdate = queue.pending;
+                var lastPendingUpdate = queue2.pending;
                 if (lastPendingUpdate !== null) {
                   var firstPendingUpdate = lastPendingUpdate.next;
                   lastPendingUpdate.next = firstInterleavedUpdate;
                   lastInterleavedUpdate.next = firstPendingUpdate;
                 }
-                queue.pending = lastInterleavedUpdate;
+                queue2.pending = lastInterleavedUpdate;
               }
             }
             concurrentQueues = null;
           }
         }
-        function enqueueConcurrentHookUpdate(fiber, queue, update, lane) {
-          var interleaved = queue.interleaved;
+        function enqueueConcurrentHookUpdate(fiber, queue2, update, lane) {
+          var interleaved = queue2.interleaved;
           if (interleaved === null) {
             update.next = update;
-            pushConcurrentUpdateQueue(queue);
+            pushConcurrentUpdateQueue(queue2);
           } else {
             update.next = interleaved.next;
             interleaved.next = update;
           }
-          queue.interleaved = update;
+          queue2.interleaved = update;
           return markUpdateLaneFromFiberToRoot(fiber, lane);
         }
-        function enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue, update, lane) {
-          var interleaved = queue.interleaved;
+        function enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue2, update, lane) {
+          var interleaved = queue2.interleaved;
           if (interleaved === null) {
             update.next = update;
-            pushConcurrentUpdateQueue(queue);
+            pushConcurrentUpdateQueue(queue2);
           } else {
             update.next = interleaved.next;
             interleaved.next = update;
           }
-          queue.interleaved = update;
+          queue2.interleaved = update;
         }
-        function enqueueConcurrentClassUpdate(fiber, queue, update, lane) {
-          var interleaved = queue.interleaved;
+        function enqueueConcurrentClassUpdate(fiber, queue2, update, lane) {
+          var interleaved = queue2.interleaved;
           if (interleaved === null) {
             update.next = update;
-            pushConcurrentUpdateQueue(queue);
+            pushConcurrentUpdateQueue(queue2);
           } else {
             update.next = interleaved.next;
             interleaved.next = update;
           }
-          queue.interleaved = update;
+          queue2.interleaved = update;
           return markUpdateLaneFromFiberToRoot(fiber, lane);
         }
         function enqueueConcurrentRenderForLane(fiber, lane) {
@@ -12853,7 +12853,7 @@ var require_react_dom_development = __commonJS({
           currentlyProcessingQueue = null;
         }
         function initializeUpdateQueue(fiber) {
-          var queue = {
+          var queue2 = {
             baseState: fiber.memoizedState,
             firstBaseUpdate: null,
             lastBaseUpdate: null,
@@ -12864,12 +12864,12 @@ var require_react_dom_development = __commonJS({
             },
             effects: null
           };
-          fiber.updateQueue = queue;
+          fiber.updateQueue = queue2;
         }
         function cloneUpdateQueue(current2, workInProgress2) {
-          var queue = workInProgress2.updateQueue;
+          var queue2 = workInProgress2.updateQueue;
           var currentQueue = current2.updateQueue;
-          if (queue === currentQueue) {
+          if (queue2 === currentQueue) {
             var clone = {
               baseState: currentQueue.baseState,
               firstBaseUpdate: currentQueue.firstBaseUpdate,
@@ -12932,14 +12932,14 @@ var require_react_dom_development = __commonJS({
           }
         }
         function enqueueCapturedUpdate(workInProgress2, capturedUpdate) {
-          var queue = workInProgress2.updateQueue;
+          var queue2 = workInProgress2.updateQueue;
           var current2 = workInProgress2.alternate;
           if (current2 !== null) {
             var currentQueue = current2.updateQueue;
-            if (queue === currentQueue) {
+            if (queue2 === currentQueue) {
               var newFirst = null;
               var newLast = null;
-              var firstBaseUpdate = queue.firstBaseUpdate;
+              var firstBaseUpdate = queue2.firstBaseUpdate;
               if (firstBaseUpdate !== null) {
                 var update = firstBaseUpdate;
                 do {
@@ -12968,26 +12968,26 @@ var require_react_dom_development = __commonJS({
               } else {
                 newFirst = newLast = capturedUpdate;
               }
-              queue = {
+              queue2 = {
                 baseState: currentQueue.baseState,
                 firstBaseUpdate: newFirst,
                 lastBaseUpdate: newLast,
                 shared: currentQueue.shared,
                 effects: currentQueue.effects
               };
-              workInProgress2.updateQueue = queue;
+              workInProgress2.updateQueue = queue2;
               return;
             }
           }
-          var lastBaseUpdate = queue.lastBaseUpdate;
+          var lastBaseUpdate = queue2.lastBaseUpdate;
           if (lastBaseUpdate === null) {
-            queue.firstBaseUpdate = capturedUpdate;
+            queue2.firstBaseUpdate = capturedUpdate;
           } else {
             lastBaseUpdate.next = capturedUpdate;
           }
-          queue.lastBaseUpdate = capturedUpdate;
+          queue2.lastBaseUpdate = capturedUpdate;
         }
-        function getStateFromUpdate(workInProgress2, queue, update, prevState, nextProps, instance) {
+        function getStateFromUpdate(workInProgress2, queue2, update, prevState, nextProps, instance) {
           switch (update.tag) {
             case ReplaceState: {
               var payload = update.payload;
@@ -13049,16 +13049,16 @@ var require_react_dom_development = __commonJS({
           return prevState;
         }
         function processUpdateQueue(workInProgress2, props, instance, renderLanes2) {
-          var queue = workInProgress2.updateQueue;
+          var queue2 = workInProgress2.updateQueue;
           hasForceUpdate = false;
           {
-            currentlyProcessingQueue = queue.shared;
+            currentlyProcessingQueue = queue2.shared;
           }
-          var firstBaseUpdate = queue.firstBaseUpdate;
-          var lastBaseUpdate = queue.lastBaseUpdate;
-          var pendingQueue = queue.shared.pending;
+          var firstBaseUpdate = queue2.firstBaseUpdate;
+          var lastBaseUpdate = queue2.lastBaseUpdate;
+          var pendingQueue = queue2.shared.pending;
           if (pendingQueue !== null) {
-            queue.shared.pending = null;
+            queue2.shared.pending = null;
             var lastPendingUpdate = pendingQueue;
             var firstPendingUpdate = lastPendingUpdate.next;
             lastPendingUpdate.next = null;
@@ -13083,7 +13083,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           if (firstBaseUpdate !== null) {
-            var newState = queue.baseState;
+            var newState = queue2.baseState;
             var newLanes = NoLanes;
             var newBaseState = null;
             var newFirstBaseUpdate = null;
@@ -13123,15 +13123,15 @@ var require_react_dom_development = __commonJS({
                   };
                   newLastBaseUpdate = newLastBaseUpdate.next = _clone;
                 }
-                newState = getStateFromUpdate(workInProgress2, queue, update, newState, props, instance);
+                newState = getStateFromUpdate(workInProgress2, queue2, update, newState, props, instance);
                 var callback = update.callback;
                 if (callback !== null && // If the update was already committed, we should not queue its
                 // callback again.
                 update.lane !== NoLane) {
                   workInProgress2.flags |= Callback;
-                  var effects = queue.effects;
+                  var effects = queue2.effects;
                   if (effects === null) {
-                    queue.effects = [update];
+                    queue2.effects = [update];
                   } else {
                     effects.push(update);
                   }
@@ -13139,7 +13139,7 @@ var require_react_dom_development = __commonJS({
               }
               update = update.next;
               if (update === null) {
-                pendingQueue = queue.shared.pending;
+                pendingQueue = queue2.shared.pending;
                 if (pendingQueue === null) {
                   break;
                 } else {
@@ -13147,18 +13147,18 @@ var require_react_dom_development = __commonJS({
                   var _firstPendingUpdate = _lastPendingUpdate.next;
                   _lastPendingUpdate.next = null;
                   update = _firstPendingUpdate;
-                  queue.lastBaseUpdate = _lastPendingUpdate;
-                  queue.shared.pending = null;
+                  queue2.lastBaseUpdate = _lastPendingUpdate;
+                  queue2.shared.pending = null;
                 }
               }
             } while (true);
             if (newLastBaseUpdate === null) {
               newBaseState = newState;
             }
-            queue.baseState = newBaseState;
-            queue.firstBaseUpdate = newFirstBaseUpdate;
-            queue.lastBaseUpdate = newLastBaseUpdate;
-            var lastInterleaved = queue.shared.interleaved;
+            queue2.baseState = newBaseState;
+            queue2.firstBaseUpdate = newFirstBaseUpdate;
+            queue2.lastBaseUpdate = newLastBaseUpdate;
+            var lastInterleaved = queue2.shared.interleaved;
             if (lastInterleaved !== null) {
               var interleaved = lastInterleaved;
               do {
@@ -13166,7 +13166,7 @@ var require_react_dom_development = __commonJS({
                 interleaved = interleaved.next;
               } while (interleaved !== lastInterleaved);
             } else if (firstBaseUpdate === null) {
-              queue.shared.lanes = NoLanes;
+              queue2.shared.lanes = NoLanes;
             }
             markSkippedUpdateLanes(newLanes);
             workInProgress2.lanes = newLanes;
@@ -13460,7 +13460,7 @@ var require_react_dom_development = __commonJS({
           }
           return true;
         }
-        function renderWithHooks(current2, workInProgress2, Component, props, secondArg, nextRenderLanes) {
+        function renderWithHooks(current2, workInProgress2, Component2, props, secondArg, nextRenderLanes) {
           renderLanes = nextRenderLanes;
           currentlyRenderingFiber$1 = workInProgress2;
           {
@@ -13480,7 +13480,7 @@ var require_react_dom_development = __commonJS({
               ReactCurrentDispatcher$1.current = HooksDispatcherOnMountInDEV;
             }
           }
-          var children = Component(props, secondArg);
+          var children = Component2(props, secondArg);
           if (didScheduleRenderPhaseUpdateDuringThisPass) {
             var numberOfReRenders = 0;
             do {
@@ -13500,7 +13500,7 @@ var require_react_dom_development = __commonJS({
                 hookTypesUpdateIndexDev = -1;
               }
               ReactCurrentDispatcher$1.current = HooksDispatcherOnRerenderInDEV;
-              children = Component(props, secondArg);
+              children = Component2(props, secondArg);
             } while (didScheduleRenderPhaseUpdateDuringThisPass);
           }
           ReactCurrentDispatcher$1.current = ContextOnlyDispatcher;
@@ -13550,9 +13550,9 @@ var require_react_dom_development = __commonJS({
           if (didScheduleRenderPhaseUpdate) {
             var hook = currentlyRenderingFiber$1.memoizedState;
             while (hook !== null) {
-              var queue = hook.queue;
-              if (queue !== null) {
-                queue.pending = null;
+              var queue2 = hook.queue;
+              if (queue2 !== null) {
+                queue2.pending = null;
               }
               hook = hook.next;
             }
@@ -13646,7 +13646,7 @@ var require_react_dom_development = __commonJS({
             initialState = initialArg;
           }
           hook.memoizedState = hook.baseState = initialState;
-          var queue = {
+          var queue2 = {
             pending: null,
             interleaved: null,
             lanes: NoLanes,
@@ -13654,20 +13654,20 @@ var require_react_dom_development = __commonJS({
             lastRenderedReducer: reducer,
             lastRenderedState: initialState
           };
-          hook.queue = queue;
-          var dispatch = queue.dispatch = dispatchReducerAction.bind(null, currentlyRenderingFiber$1, queue);
+          hook.queue = queue2;
+          var dispatch = queue2.dispatch = dispatchReducerAction.bind(null, currentlyRenderingFiber$1, queue2);
           return [hook.memoizedState, dispatch];
         }
         function updateReducer(reducer, initialArg, init) {
           var hook = updateWorkInProgressHook();
-          var queue = hook.queue;
-          if (queue === null) {
+          var queue2 = hook.queue;
+          if (queue2 === null) {
             throw new Error("Should have a queue. This is likely a bug in React. Please file an issue.");
           }
-          queue.lastRenderedReducer = reducer;
+          queue2.lastRenderedReducer = reducer;
           var current2 = currentHook;
           var baseQueue = current2.baseQueue;
-          var pendingQueue = queue.pending;
+          var pendingQueue = queue2.pending;
           if (pendingQueue !== null) {
             if (baseQueue !== null) {
               var baseFirst = baseQueue.next;
@@ -13681,7 +13681,7 @@ var require_react_dom_development = __commonJS({
               }
             }
             current2.baseQueue = baseQueue = pendingQueue;
-            queue.pending = null;
+            queue2.pending = null;
           }
           if (baseQueue !== null) {
             var first = baseQueue.next;
@@ -13742,9 +13742,9 @@ var require_react_dom_development = __commonJS({
             hook.memoizedState = newState;
             hook.baseState = newBaseState;
             hook.baseQueue = newBaseQueueLast;
-            queue.lastRenderedState = newState;
+            queue2.lastRenderedState = newState;
           }
-          var lastInterleaved = queue.interleaved;
+          var lastInterleaved = queue2.interleaved;
           if (lastInterleaved !== null) {
             var interleaved = lastInterleaved;
             do {
@@ -13754,23 +13754,23 @@ var require_react_dom_development = __commonJS({
               interleaved = interleaved.next;
             } while (interleaved !== lastInterleaved);
           } else if (baseQueue === null) {
-            queue.lanes = NoLanes;
+            queue2.lanes = NoLanes;
           }
-          var dispatch = queue.dispatch;
+          var dispatch = queue2.dispatch;
           return [hook.memoizedState, dispatch];
         }
         function rerenderReducer(reducer, initialArg, init) {
           var hook = updateWorkInProgressHook();
-          var queue = hook.queue;
-          if (queue === null) {
+          var queue2 = hook.queue;
+          if (queue2 === null) {
             throw new Error("Should have a queue. This is likely a bug in React. Please file an issue.");
           }
-          queue.lastRenderedReducer = reducer;
-          var dispatch = queue.dispatch;
-          var lastRenderPhaseUpdate = queue.pending;
+          queue2.lastRenderedReducer = reducer;
+          var dispatch = queue2.dispatch;
+          var lastRenderPhaseUpdate = queue2.pending;
           var newState = hook.memoizedState;
           if (lastRenderPhaseUpdate !== null) {
-            queue.pending = null;
+            queue2.pending = null;
             var firstRenderPhaseUpdate = lastRenderPhaseUpdate.next;
             var update = firstRenderPhaseUpdate;
             do {
@@ -13785,7 +13785,7 @@ var require_react_dom_development = __commonJS({
             if (hook.baseQueue === null) {
               hook.baseState = newState;
             }
-            queue.lastRenderedState = newState;
+            queue2.lastRenderedState = newState;
           }
           return [newState, dispatch];
         }
@@ -13940,7 +13940,7 @@ var require_react_dom_development = __commonJS({
             initialState = initialState();
           }
           hook.memoizedState = hook.baseState = initialState;
-          var queue = {
+          var queue2 = {
             pending: null,
             interleaved: null,
             lanes: NoLanes,
@@ -13948,8 +13948,8 @@ var require_react_dom_development = __commonJS({
             lastRenderedReducer: basicStateReducer,
             lastRenderedState: initialState
           };
-          hook.queue = queue;
-          var dispatch = queue.dispatch = dispatchSetState.bind(null, currentlyRenderingFiber$1, queue);
+          hook.queue = queue2;
+          var dispatch = queue2.dispatch = dispatchSetState.bind(null, currentlyRenderingFiber$1, queue2);
           return [hook.memoizedState, dispatch];
         }
         function updateState(initialState) {
@@ -14263,7 +14263,7 @@ var require_react_dom_development = __commonJS({
           var id = hook.memoizedState;
           return id;
         }
-        function dispatchReducerAction(fiber, queue, action) {
+        function dispatchReducerAction(fiber, queue2, action) {
           {
             if (typeof arguments[3] === "function") {
               error("State updates from the useState() and useReducer() Hooks don't support the second callback argument. To execute a side effect after rendering, declare it in the component body with useEffect().");
@@ -14278,18 +14278,18 @@ var require_react_dom_development = __commonJS({
             next: null
           };
           if (isRenderPhaseUpdate(fiber)) {
-            enqueueRenderPhaseUpdate(queue, update);
+            enqueueRenderPhaseUpdate(queue2, update);
           } else {
-            var root2 = enqueueConcurrentHookUpdate(fiber, queue, update, lane);
+            var root2 = enqueueConcurrentHookUpdate(fiber, queue2, update, lane);
             if (root2 !== null) {
               var eventTime = requestEventTime();
               scheduleUpdateOnFiber(root2, fiber, lane, eventTime);
-              entangleTransitionUpdate(root2, queue, lane);
+              entangleTransitionUpdate(root2, queue2, lane);
             }
           }
           markUpdateInDevTools(fiber, lane);
         }
-        function dispatchSetState(fiber, queue, action) {
+        function dispatchSetState(fiber, queue2, action) {
           {
             if (typeof arguments[3] === "function") {
               error("State updates from the useState() and useReducer() Hooks don't support the second callback argument. To execute a side effect after rendering, declare it in the component body with useEffect().");
@@ -14304,11 +14304,11 @@ var require_react_dom_development = __commonJS({
             next: null
           };
           if (isRenderPhaseUpdate(fiber)) {
-            enqueueRenderPhaseUpdate(queue, update);
+            enqueueRenderPhaseUpdate(queue2, update);
           } else {
             var alternate = fiber.alternate;
             if (fiber.lanes === NoLanes && (alternate === null || alternate.lanes === NoLanes)) {
-              var lastRenderedReducer = queue.lastRenderedReducer;
+              var lastRenderedReducer = queue2.lastRenderedReducer;
               if (lastRenderedReducer !== null) {
                 var prevDispatcher;
                 {
@@ -14316,12 +14316,12 @@ var require_react_dom_development = __commonJS({
                   ReactCurrentDispatcher$1.current = InvalidNestedHooksDispatcherOnUpdateInDEV;
                 }
                 try {
-                  var currentState = queue.lastRenderedState;
+                  var currentState = queue2.lastRenderedState;
                   var eagerState = lastRenderedReducer(currentState, action);
                   update.hasEagerState = true;
                   update.eagerState = eagerState;
                   if (objectIs(eagerState, currentState)) {
-                    enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue, update, lane);
+                    enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue2, update, lane);
                     return;
                   }
                 } catch (error2) {
@@ -14332,11 +14332,11 @@ var require_react_dom_development = __commonJS({
                 }
               }
             }
-            var root2 = enqueueConcurrentHookUpdate(fiber, queue, update, lane);
+            var root2 = enqueueConcurrentHookUpdate(fiber, queue2, update, lane);
             if (root2 !== null) {
               var eventTime = requestEventTime();
               scheduleUpdateOnFiber(root2, fiber, lane, eventTime);
-              entangleTransitionUpdate(root2, queue, lane);
+              entangleTransitionUpdate(root2, queue2, lane);
             }
           }
           markUpdateInDevTools(fiber, lane);
@@ -14345,23 +14345,23 @@ var require_react_dom_development = __commonJS({
           var alternate = fiber.alternate;
           return fiber === currentlyRenderingFiber$1 || alternate !== null && alternate === currentlyRenderingFiber$1;
         }
-        function enqueueRenderPhaseUpdate(queue, update) {
+        function enqueueRenderPhaseUpdate(queue2, update) {
           didScheduleRenderPhaseUpdateDuringThisPass = didScheduleRenderPhaseUpdate = true;
-          var pending = queue.pending;
+          var pending = queue2.pending;
           if (pending === null) {
             update.next = update;
           } else {
             update.next = pending.next;
             pending.next = update;
           }
-          queue.pending = update;
+          queue2.pending = update;
         }
-        function entangleTransitionUpdate(root2, queue, lane) {
+        function entangleTransitionUpdate(root2, queue2, lane) {
           if (isTransitionLane(lane)) {
-            var queueLanes = queue.lanes;
+            var queueLanes = queue2.lanes;
             queueLanes = intersectLanes(queueLanes, root2.pendingLanes);
             var newQueueLanes = mergeLanes(queueLanes, lane);
-            queue.lanes = newQueueLanes;
+            queue2.lanes = newQueueLanes;
             markRootEntangled(root2, newQueueLanes);
           }
         }
@@ -15299,10 +15299,10 @@ var require_react_dom_development = __commonJS({
             child = child.sibling;
           }
         }
-        function resolveDefaultProps(Component, baseProps) {
-          if (Component && Component.defaultProps) {
+        function resolveDefaultProps(Component2, baseProps) {
+          if (Component2 && Component2.defaultProps) {
             var props = assign({}, baseProps);
-            var defaultProps = Component.defaultProps;
+            var defaultProps = Component2.defaultProps;
             for (var propName in defaultProps) {
               if (props[propName] === void 0) {
                 props[propName] = defaultProps[propName];
@@ -16231,22 +16231,22 @@ var require_react_dom_development = __commonJS({
           workInProgress2.child = reconcileChildFibers(workInProgress2, current2.child, null, renderLanes2);
           workInProgress2.child = reconcileChildFibers(workInProgress2, null, nextChildren, renderLanes2);
         }
-        function updateForwardRef(current2, workInProgress2, Component, nextProps, renderLanes2) {
+        function updateForwardRef(current2, workInProgress2, Component2, nextProps, renderLanes2) {
           {
             if (workInProgress2.type !== workInProgress2.elementType) {
-              var innerPropTypes = Component.propTypes;
+              var innerPropTypes = Component2.propTypes;
               if (innerPropTypes) {
                 checkPropTypes(
                   innerPropTypes,
                   nextProps,
                   // Resolved props
                   "prop",
-                  getComponentNameFromType(Component)
+                  getComponentNameFromType(Component2)
                 );
               }
             }
           }
-          var render2 = Component.render;
+          var render2 = Component2.render;
           var ref = workInProgress2.ref;
           var nextChildren;
           var hasId;
@@ -16284,11 +16284,11 @@ var require_react_dom_development = __commonJS({
           reconcileChildren(current2, workInProgress2, nextChildren, renderLanes2);
           return workInProgress2.child;
         }
-        function updateMemoComponent(current2, workInProgress2, Component, nextProps, renderLanes2) {
+        function updateMemoComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
           if (current2 === null) {
-            var type = Component.type;
-            if (isSimpleFunctionComponent(type) && Component.compare === null && // SimpleMemoComponent codepath doesn't resolve outer props either.
-            Component.defaultProps === void 0) {
+            var type = Component2.type;
+            if (isSimpleFunctionComponent(type) && Component2.compare === null && // SimpleMemoComponent codepath doesn't resolve outer props either.
+            Component2.defaultProps === void 0) {
               var resolvedType = type;
               {
                 resolvedType = resolveFunctionForHotReloading(type);
@@ -16311,7 +16311,7 @@ var require_react_dom_development = __commonJS({
                   getComponentNameFromType(type)
                 );
               }
-              if (Component.defaultProps !== void 0) {
+              if (Component2.defaultProps !== void 0) {
                 var componentName = getComponentNameFromType(type) || "Unknown";
                 if (!didWarnAboutDefaultPropsOnFunctionComponent[componentName]) {
                   error("%s: Support for defaultProps will be removed from memo components in a future major release. Use JavaScript default parameters instead.", componentName);
@@ -16319,14 +16319,14 @@ var require_react_dom_development = __commonJS({
                 }
               }
             }
-            var child = createFiberFromTypeAndProps(Component.type, null, nextProps, workInProgress2, workInProgress2.mode, renderLanes2);
+            var child = createFiberFromTypeAndProps(Component2.type, null, nextProps, workInProgress2, workInProgress2.mode, renderLanes2);
             child.ref = workInProgress2.ref;
             child.return = workInProgress2;
             workInProgress2.child = child;
             return child;
           }
           {
-            var _type = Component.type;
+            var _type = Component2.type;
             var _innerPropTypes = _type.propTypes;
             if (_innerPropTypes) {
               checkPropTypes(
@@ -16342,7 +16342,7 @@ var require_react_dom_development = __commonJS({
           var hasScheduledUpdateOrContext = checkScheduledUpdateOrContext(current2, renderLanes2);
           if (!hasScheduledUpdateOrContext) {
             var prevProps = currentChild.memoizedProps;
-            var compare = Component.compare;
+            var compare = Component2.compare;
             compare = compare !== null ? compare : shallowEqual;
             if (compare(prevProps, nextProps) && current2.ref === workInProgress2.ref) {
               return bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
@@ -16355,7 +16355,7 @@ var require_react_dom_development = __commonJS({
           workInProgress2.child = newChild;
           return newChild;
         }
-        function updateSimpleMemoComponent(current2, workInProgress2, Component, nextProps, renderLanes2) {
+        function updateSimpleMemoComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
           {
             if (workInProgress2.type !== workInProgress2.elementType) {
               var outerMemoType = workInProgress2.elementType;
@@ -16395,7 +16395,7 @@ var require_react_dom_development = __commonJS({
               }
             }
           }
-          return updateFunctionComponent(current2, workInProgress2, Component, nextProps, renderLanes2);
+          return updateFunctionComponent(current2, workInProgress2, Component2, nextProps, renderLanes2);
         }
         function updateOffscreenComponent(current2, workInProgress2, renderLanes2) {
           var nextProps = workInProgress2.pendingProps;
@@ -16485,24 +16485,24 @@ var require_react_dom_development = __commonJS({
             }
           }
         }
-        function updateFunctionComponent(current2, workInProgress2, Component, nextProps, renderLanes2) {
+        function updateFunctionComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
           {
             if (workInProgress2.type !== workInProgress2.elementType) {
-              var innerPropTypes = Component.propTypes;
+              var innerPropTypes = Component2.propTypes;
               if (innerPropTypes) {
                 checkPropTypes(
                   innerPropTypes,
                   nextProps,
                   // Resolved props
                   "prop",
-                  getComponentNameFromType(Component)
+                  getComponentNameFromType(Component2)
                 );
               }
             }
           }
           var context;
           {
-            var unmaskedContext = getUnmaskedContext(workInProgress2, Component, true);
+            var unmaskedContext = getUnmaskedContext(workInProgress2, Component2, true);
             context = getMaskedContext(workInProgress2, unmaskedContext);
           }
           var nextChildren;
@@ -16514,12 +16514,12 @@ var require_react_dom_development = __commonJS({
           {
             ReactCurrentOwner$1.current = workInProgress2;
             setIsRendering(true);
-            nextChildren = renderWithHooks(current2, workInProgress2, Component, nextProps, context, renderLanes2);
+            nextChildren = renderWithHooks(current2, workInProgress2, Component2, nextProps, context, renderLanes2);
             hasId = checkDidRenderIdHook();
             if (workInProgress2.mode & StrictLegacyMode) {
               setIsStrictModeForDevtools(true);
               try {
-                nextChildren = renderWithHooks(current2, workInProgress2, Component, nextProps, context, renderLanes2);
+                nextChildren = renderWithHooks(current2, workInProgress2, Component2, nextProps, context, renderLanes2);
                 hasId = checkDidRenderIdHook();
               } finally {
                 setIsStrictModeForDevtools(false);
@@ -16541,7 +16541,7 @@ var require_react_dom_development = __commonJS({
           reconcileChildren(current2, workInProgress2, nextChildren, renderLanes2);
           return workInProgress2.child;
         }
-        function updateClassComponent(current2, workInProgress2, Component, nextProps, renderLanes2) {
+        function updateClassComponent(current2, workInProgress2, Component2, nextProps, renderLanes2) {
           {
             switch (shouldError(workInProgress2)) {
               case false: {
@@ -16564,20 +16564,20 @@ var require_react_dom_development = __commonJS({
               }
             }
             if (workInProgress2.type !== workInProgress2.elementType) {
-              var innerPropTypes = Component.propTypes;
+              var innerPropTypes = Component2.propTypes;
               if (innerPropTypes) {
                 checkPropTypes(
                   innerPropTypes,
                   nextProps,
                   // Resolved props
                   "prop",
-                  getComponentNameFromType(Component)
+                  getComponentNameFromType(Component2)
                 );
               }
             }
           }
           var hasContext;
-          if (isContextProvider(Component)) {
+          if (isContextProvider(Component2)) {
             hasContext = true;
             pushContextProvider(workInProgress2);
           } else {
@@ -16588,15 +16588,15 @@ var require_react_dom_development = __commonJS({
           var shouldUpdate;
           if (instance === null) {
             resetSuspendedCurrentOnMountInLegacyMode(current2, workInProgress2);
-            constructClassInstance(workInProgress2, Component, nextProps);
-            mountClassInstance(workInProgress2, Component, nextProps, renderLanes2);
+            constructClassInstance(workInProgress2, Component2, nextProps);
+            mountClassInstance(workInProgress2, Component2, nextProps, renderLanes2);
             shouldUpdate = true;
           } else if (current2 === null) {
-            shouldUpdate = resumeMountClassInstance(workInProgress2, Component, nextProps, renderLanes2);
+            shouldUpdate = resumeMountClassInstance(workInProgress2, Component2, nextProps, renderLanes2);
           } else {
-            shouldUpdate = updateClassInstance(current2, workInProgress2, Component, nextProps, renderLanes2);
+            shouldUpdate = updateClassInstance(current2, workInProgress2, Component2, nextProps, renderLanes2);
           }
-          var nextUnitOfWork = finishClassComponent(current2, workInProgress2, Component, shouldUpdate, hasContext, renderLanes2);
+          var nextUnitOfWork = finishClassComponent(current2, workInProgress2, Component2, shouldUpdate, hasContext, renderLanes2);
           {
             var inst = workInProgress2.stateNode;
             if (shouldUpdate && inst.props !== nextProps) {
@@ -16608,19 +16608,19 @@ var require_react_dom_development = __commonJS({
           }
           return nextUnitOfWork;
         }
-        function finishClassComponent(current2, workInProgress2, Component, shouldUpdate, hasContext, renderLanes2) {
+        function finishClassComponent(current2, workInProgress2, Component2, shouldUpdate, hasContext, renderLanes2) {
           markRef(current2, workInProgress2);
           var didCaptureError = (workInProgress2.flags & DidCapture) !== NoFlags;
           if (!shouldUpdate && !didCaptureError) {
             if (hasContext) {
-              invalidateContextProvider(workInProgress2, Component, false);
+              invalidateContextProvider(workInProgress2, Component2, false);
             }
             return bailoutOnAlreadyFinishedWork(current2, workInProgress2, renderLanes2);
           }
           var instance = workInProgress2.stateNode;
           ReactCurrentOwner$1.current = workInProgress2;
           var nextChildren;
-          if (didCaptureError && typeof Component.getDerivedStateFromError !== "function") {
+          if (didCaptureError && typeof Component2.getDerivedStateFromError !== "function") {
             nextChildren = null;
             {
               stopProfilerTimerIfRunning();
@@ -16654,7 +16654,7 @@ var require_react_dom_development = __commonJS({
           }
           workInProgress2.memoizedState = instance.state;
           if (hasContext) {
-            invalidateContextProvider(workInProgress2, Component, true);
+            invalidateContextProvider(workInProgress2, Component2, true);
           }
           return workInProgress2.child;
         }
@@ -16754,45 +16754,45 @@ var require_react_dom_development = __commonJS({
           var lazyComponent = elementType;
           var payload = lazyComponent._payload;
           var init = lazyComponent._init;
-          var Component = init(payload);
-          workInProgress2.type = Component;
-          var resolvedTag = workInProgress2.tag = resolveLazyComponentTag(Component);
-          var resolvedProps = resolveDefaultProps(Component, props);
+          var Component2 = init(payload);
+          workInProgress2.type = Component2;
+          var resolvedTag = workInProgress2.tag = resolveLazyComponentTag(Component2);
+          var resolvedProps = resolveDefaultProps(Component2, props);
           var child;
           switch (resolvedTag) {
             case FunctionComponent: {
               {
-                validateFunctionComponentInDev(workInProgress2, Component);
-                workInProgress2.type = Component = resolveFunctionForHotReloading(Component);
+                validateFunctionComponentInDev(workInProgress2, Component2);
+                workInProgress2.type = Component2 = resolveFunctionForHotReloading(Component2);
               }
-              child = updateFunctionComponent(null, workInProgress2, Component, resolvedProps, renderLanes2);
+              child = updateFunctionComponent(null, workInProgress2, Component2, resolvedProps, renderLanes2);
               return child;
             }
             case ClassComponent: {
               {
-                workInProgress2.type = Component = resolveClassForHotReloading(Component);
+                workInProgress2.type = Component2 = resolveClassForHotReloading(Component2);
               }
-              child = updateClassComponent(null, workInProgress2, Component, resolvedProps, renderLanes2);
+              child = updateClassComponent(null, workInProgress2, Component2, resolvedProps, renderLanes2);
               return child;
             }
             case ForwardRef: {
               {
-                workInProgress2.type = Component = resolveForwardRefForHotReloading(Component);
+                workInProgress2.type = Component2 = resolveForwardRefForHotReloading(Component2);
               }
-              child = updateForwardRef(null, workInProgress2, Component, resolvedProps, renderLanes2);
+              child = updateForwardRef(null, workInProgress2, Component2, resolvedProps, renderLanes2);
               return child;
             }
             case MemoComponent: {
               {
                 if (workInProgress2.type !== workInProgress2.elementType) {
-                  var outerPropTypes = Component.propTypes;
+                  var outerPropTypes = Component2.propTypes;
                   if (outerPropTypes) {
                     checkPropTypes(
                       outerPropTypes,
                       resolvedProps,
                       // Resolved for outer only
                       "prop",
-                      getComponentNameFromType(Component)
+                      getComponentNameFromType(Component2)
                     );
                   }
                 }
@@ -16800,8 +16800,8 @@ var require_react_dom_development = __commonJS({
               child = updateMemoComponent(
                 null,
                 workInProgress2,
-                Component,
-                resolveDefaultProps(Component.type, resolvedProps),
+                Component2,
+                resolveDefaultProps(Component2.type, resolvedProps),
                 // The inner type can have defaults too
                 renderLanes2
               );
@@ -16810,33 +16810,33 @@ var require_react_dom_development = __commonJS({
           }
           var hint = "";
           {
-            if (Component !== null && typeof Component === "object" && Component.$$typeof === REACT_LAZY_TYPE) {
+            if (Component2 !== null && typeof Component2 === "object" && Component2.$$typeof === REACT_LAZY_TYPE) {
               hint = " Did you wrap a component in React.lazy() more than once?";
             }
           }
-          throw new Error("Element type is invalid. Received a promise that resolves to: " + Component + ". " + ("Lazy element type must resolve to a class or function." + hint));
+          throw new Error("Element type is invalid. Received a promise that resolves to: " + Component2 + ". " + ("Lazy element type must resolve to a class or function." + hint));
         }
-        function mountIncompleteClassComponent(_current, workInProgress2, Component, nextProps, renderLanes2) {
+        function mountIncompleteClassComponent(_current, workInProgress2, Component2, nextProps, renderLanes2) {
           resetSuspendedCurrentOnMountInLegacyMode(_current, workInProgress2);
           workInProgress2.tag = ClassComponent;
           var hasContext;
-          if (isContextProvider(Component)) {
+          if (isContextProvider(Component2)) {
             hasContext = true;
             pushContextProvider(workInProgress2);
           } else {
             hasContext = false;
           }
           prepareToReadContext(workInProgress2, renderLanes2);
-          constructClassInstance(workInProgress2, Component, nextProps);
-          mountClassInstance(workInProgress2, Component, nextProps, renderLanes2);
-          return finishClassComponent(null, workInProgress2, Component, true, hasContext, renderLanes2);
+          constructClassInstance(workInProgress2, Component2, nextProps);
+          mountClassInstance(workInProgress2, Component2, nextProps, renderLanes2);
+          return finishClassComponent(null, workInProgress2, Component2, true, hasContext, renderLanes2);
         }
-        function mountIndeterminateComponent(_current, workInProgress2, Component, renderLanes2) {
+        function mountIndeterminateComponent(_current, workInProgress2, Component2, renderLanes2) {
           resetSuspendedCurrentOnMountInLegacyMode(_current, workInProgress2);
           var props = workInProgress2.pendingProps;
           var context;
           {
-            var unmaskedContext = getUnmaskedContext(workInProgress2, Component, false);
+            var unmaskedContext = getUnmaskedContext(workInProgress2, Component2, false);
             context = getMaskedContext(workInProgress2, unmaskedContext);
           }
           prepareToReadContext(workInProgress2, renderLanes2);
@@ -16846,8 +16846,8 @@ var require_react_dom_development = __commonJS({
             markComponentRenderStarted(workInProgress2);
           }
           {
-            if (Component.prototype && typeof Component.prototype.render === "function") {
-              var componentName = getComponentNameFromType(Component) || "Unknown";
+            if (Component2.prototype && typeof Component2.prototype.render === "function") {
+              var componentName = getComponentNameFromType(Component2) || "Unknown";
               if (!didWarnAboutBadClass[componentName]) {
                 error("The <%s /> component appears to have a render method, but doesn't extend React.Component. This is likely to cause errors. Change %s to extend React.Component instead.", componentName, componentName);
                 didWarnAboutBadClass[componentName] = true;
@@ -16858,7 +16858,7 @@ var require_react_dom_development = __commonJS({
             }
             setIsRendering(true);
             ReactCurrentOwner$1.current = workInProgress2;
-            value = renderWithHooks(null, workInProgress2, Component, props, context, renderLanes2);
+            value = renderWithHooks(null, workInProgress2, Component2, props, context, renderLanes2);
             hasId = checkDidRenderIdHook();
             setIsRendering(false);
           }
@@ -16868,7 +16868,7 @@ var require_react_dom_development = __commonJS({
           workInProgress2.flags |= PerformedWork;
           {
             if (typeof value === "object" && value !== null && typeof value.render === "function" && value.$$typeof === void 0) {
-              var _componentName = getComponentNameFromType(Component) || "Unknown";
+              var _componentName = getComponentNameFromType(Component2) || "Unknown";
               if (!didWarnAboutModulePatternComponent[_componentName]) {
                 error("The <%s /> component appears to be a function component that returns a class instance. Change %s to a class that extends React.Component instead. If you can't use a class try assigning the prototype on the function as a workaround. `%s.prototype = React.Component.prototype`. Don't use an arrow function since it cannot be called with `new` by React.", _componentName, _componentName, _componentName);
                 didWarnAboutModulePatternComponent[_componentName] = true;
@@ -16881,7 +16881,7 @@ var require_react_dom_development = __commonJS({
             typeof value === "object" && value !== null && typeof value.render === "function" && value.$$typeof === void 0
           ) {
             {
-              var _componentName2 = getComponentNameFromType(Component) || "Unknown";
+              var _componentName2 = getComponentNameFromType(Component2) || "Unknown";
               if (!didWarnAboutModulePatternComponent[_componentName2]) {
                 error("The <%s /> component appears to be a function component that returns a class instance. Change %s to a class that extends React.Component instead. If you can't use a class try assigning the prototype on the function as a workaround. `%s.prototype = React.Component.prototype`. Don't use an arrow function since it cannot be called with `new` by React.", _componentName2, _componentName2, _componentName2);
                 didWarnAboutModulePatternComponent[_componentName2] = true;
@@ -16891,7 +16891,7 @@ var require_react_dom_development = __commonJS({
             workInProgress2.memoizedState = null;
             workInProgress2.updateQueue = null;
             var hasContext = false;
-            if (isContextProvider(Component)) {
+            if (isContextProvider(Component2)) {
               hasContext = true;
               pushContextProvider(workInProgress2);
             } else {
@@ -16900,15 +16900,15 @@ var require_react_dom_development = __commonJS({
             workInProgress2.memoizedState = value.state !== null && value.state !== void 0 ? value.state : null;
             initializeUpdateQueue(workInProgress2);
             adoptClassInstance(workInProgress2, value);
-            mountClassInstance(workInProgress2, Component, props, renderLanes2);
-            return finishClassComponent(null, workInProgress2, Component, true, hasContext, renderLanes2);
+            mountClassInstance(workInProgress2, Component2, props, renderLanes2);
+            return finishClassComponent(null, workInProgress2, Component2, true, hasContext, renderLanes2);
           } else {
             workInProgress2.tag = FunctionComponent;
             {
               if (workInProgress2.mode & StrictLegacyMode) {
                 setIsStrictModeForDevtools(true);
                 try {
-                  value = renderWithHooks(null, workInProgress2, Component, props, context, renderLanes2);
+                  value = renderWithHooks(null, workInProgress2, Component2, props, context, renderLanes2);
                   hasId = checkDidRenderIdHook();
                 } finally {
                   setIsStrictModeForDevtools(false);
@@ -16920,16 +16920,16 @@ var require_react_dom_development = __commonJS({
             }
             reconcileChildren(null, workInProgress2, value, renderLanes2);
             {
-              validateFunctionComponentInDev(workInProgress2, Component);
+              validateFunctionComponentInDev(workInProgress2, Component2);
             }
             return workInProgress2.child;
           }
         }
-        function validateFunctionComponentInDev(workInProgress2, Component) {
+        function validateFunctionComponentInDev(workInProgress2, Component2) {
           {
-            if (Component) {
-              if (Component.childContextTypes) {
-                error("%s(...): childContextTypes cannot be defined on a function component.", Component.displayName || Component.name || "Component");
+            if (Component2) {
+              if (Component2.childContextTypes) {
+                error("%s(...): childContextTypes cannot be defined on a function component.", Component2.displayName || Component2.name || "Component");
               }
             }
             if (workInProgress2.ref !== null) {
@@ -16948,22 +16948,22 @@ var require_react_dom_development = __commonJS({
                 error("Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s", info);
               }
             }
-            if (Component.defaultProps !== void 0) {
-              var componentName = getComponentNameFromType(Component) || "Unknown";
+            if (Component2.defaultProps !== void 0) {
+              var componentName = getComponentNameFromType(Component2) || "Unknown";
               if (!didWarnAboutDefaultPropsOnFunctionComponent[componentName]) {
                 error("%s: Support for defaultProps will be removed from function components in a future major release. Use JavaScript default parameters instead.", componentName);
                 didWarnAboutDefaultPropsOnFunctionComponent[componentName] = true;
               }
             }
-            if (typeof Component.getDerivedStateFromProps === "function") {
-              var _componentName3 = getComponentNameFromType(Component) || "Unknown";
+            if (typeof Component2.getDerivedStateFromProps === "function") {
+              var _componentName3 = getComponentNameFromType(Component2) || "Unknown";
               if (!didWarnAboutGetDerivedStateOnFunctionComponent[_componentName3]) {
                 error("%s: Function components do not support getDerivedStateFromProps.", _componentName3);
                 didWarnAboutGetDerivedStateOnFunctionComponent[_componentName3] = true;
               }
             }
-            if (typeof Component.contextType === "object" && Component.contextType !== null) {
-              var _componentName4 = getComponentNameFromType(Component) || "Unknown";
+            if (typeof Component2.contextType === "object" && Component2.contextType !== null) {
+              var _componentName4 = getComponentNameFromType(Component2) || "Unknown";
               if (!didWarnAboutContextTypeOnFunctionComponent[_componentName4]) {
                 error("%s: Function components do not support contextType.", _componentName4);
                 didWarnAboutContextTypeOnFunctionComponent[_componentName4] = true;
@@ -17725,8 +17725,8 @@ var require_react_dom_development = __commonJS({
               pushHostContext(workInProgress2);
               break;
             case ClassComponent: {
-              var Component = workInProgress2.type;
-              if (isContextProvider(Component)) {
+              var Component2 = workInProgress2.type;
+              if (isContextProvider(Component2)) {
                 pushContextProvider(workInProgress2);
               }
               break;
@@ -17853,10 +17853,10 @@ var require_react_dom_development = __commonJS({
               return mountLazyComponent(current2, workInProgress2, elementType, renderLanes2);
             }
             case FunctionComponent: {
-              var Component = workInProgress2.type;
+              var Component2 = workInProgress2.type;
               var unresolvedProps = workInProgress2.pendingProps;
-              var resolvedProps = workInProgress2.elementType === Component ? unresolvedProps : resolveDefaultProps(Component, unresolvedProps);
-              return updateFunctionComponent(current2, workInProgress2, Component, resolvedProps, renderLanes2);
+              var resolvedProps = workInProgress2.elementType === Component2 ? unresolvedProps : resolveDefaultProps(Component2, unresolvedProps);
+              return updateFunctionComponent(current2, workInProgress2, Component2, resolvedProps, renderLanes2);
             }
             case ClassComponent: {
               var _Component = workInProgress2.type;
@@ -18161,8 +18161,8 @@ var require_react_dom_development = __commonJS({
               bubbleProperties(workInProgress2);
               return null;
             case ClassComponent: {
-              var Component = workInProgress2.type;
-              if (isContextProvider(Component)) {
+              var Component2 = workInProgress2.type;
+              if (isContextProvider(Component2)) {
                 popContext(workInProgress2);
               }
               bubbleProperties(workInProgress2);
@@ -18480,8 +18480,8 @@ var require_react_dom_development = __commonJS({
           popTreeContext(workInProgress2);
           switch (workInProgress2.tag) {
             case ClassComponent: {
-              var Component = workInProgress2.type;
-              if (isContextProvider(Component)) {
+              var Component2 = workInProgress2.type;
+              if (isContextProvider(Component2)) {
                 popContext(workInProgress2);
               }
               var flags = workInProgress2.flags;
@@ -22168,18 +22168,18 @@ var require_react_dom_development = __commonJS({
         var createFiber = function(tag, pendingProps, key, mode) {
           return new FiberNode(tag, pendingProps, key, mode);
         };
-        function shouldConstruct$1(Component) {
-          var prototype = Component.prototype;
+        function shouldConstruct$1(Component2) {
+          var prototype = Component2.prototype;
           return !!(prototype && prototype.isReactComponent);
         }
         function isSimpleFunctionComponent(type) {
           return typeof type === "function" && !shouldConstruct$1(type) && type.defaultProps === void 0;
         }
-        function resolveLazyComponentTag(Component) {
-          if (typeof Component === "function") {
-            return shouldConstruct$1(Component) ? ClassComponent : FunctionComponent;
-          } else if (Component !== void 0 && Component !== null) {
-            var $$typeof = Component.$$typeof;
+        function resolveLazyComponentTag(Component2) {
+          if (typeof Component2 === "function") {
+            return shouldConstruct$1(Component2) ? ClassComponent : FunctionComponent;
+          } else if (Component2 !== void 0 && Component2 !== null) {
+            var $$typeof = Component2.$$typeof;
             if ($$typeof === REACT_FORWARD_REF_TYPE) {
               return ForwardRef;
             }
@@ -22616,9 +22616,9 @@ var require_react_dom_development = __commonJS({
           var fiber = get(parentComponent);
           var parentContext = findCurrentUnmaskedContext(fiber);
           if (fiber.tag === ClassComponent) {
-            var Component = fiber.type;
-            if (isContextProvider(Component)) {
-              return processChildContext(fiber, Component, parentContext);
+            var Component2 = fiber.type;
+            if (isContextProvider(Component2)) {
+              return processChildContext(fiber, Component2, parentContext);
             }
           }
           return parentContext;
@@ -23080,7 +23080,7 @@ var require_react_dom_development = __commonJS({
             unmarkContainerAsRoot(container);
           }
         };
-        function createRoot2(container, options2) {
+        function createRoot3(container, options2) {
           if (!isValidContainer(container)) {
             throw new Error("createRoot(...): Target container is not a DOM element.");
           }
@@ -23463,7 +23463,7 @@ var require_react_dom_development = __commonJS({
               error('You are importing createRoot from "react-dom" which is not supported. You should instead import it from "react-dom/client".');
             }
           }
-          return createRoot2(container, options2);
+          return createRoot3(container, options2);
         }
         function hydrateRoot$1(container, initialChildren, options2) {
           {
@@ -23517,9 +23517,9 @@ var require_react_dom_development = __commonJS({
   }
 });
 
-// node_modules/react-dom/index.js
+// node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/index.js
 var require_react_dom = __commonJS({
-  "node_modules/react-dom/index.js"(exports, module2) {
+  "node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/index.js"(exports, module2) {
     "use strict";
     if (false) {
       checkDCE();
@@ -23530,9 +23530,9 @@ var require_react_dom = __commonJS({
   }
 });
 
-// node_modules/react-dom/client.js
+// node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/client.js
 var require_client = __commonJS({
-  "node_modules/react-dom/client.js"(exports) {
+  "node_modules/.pnpm/react-dom@18.3.1_react@18.3.1/node_modules/react-dom/client.js"(exports) {
     "use strict";
     var m = require_react_dom();
     if (false) {
@@ -23564,14 +23564,14 @@ var require_client = __commonJS({
 // src/main.ts
 var main_exports = {};
 __export(main_exports, {
-  JournalViewPlugin: () => JournalViewPlugin,
+  AppleJournalPlugin: () => AppleJournalPlugin,
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian16 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian13 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23585,7 +23585,8 @@ var STRINGS_EN = {
     cancel: "Cancel",
     delete: "Delete",
     close: "Close",
-    confirm: "Confirm"
+    confirm: "Confirm",
+    more: "More options"
   },
   stats: {
     consecutiveDays: "Consecutive days",
@@ -23593,20 +23594,93 @@ var STRINGS_EN = {
     totalDays: "Days with entries"
   },
   emptyState: {
-    welcomeTitle: "Welcome to journal view",
-    noEntries: "No journal entries found yet",
-    startScan: "Start scan"
+    welcomeTitle: "Your Journal",
+    noEntries: "Every day is worth remembering. Write your first entry to start your journal.",
+    startScan: "Write your first entry"
   },
   view: {
     title: "Journal",
-    viewName: "Journal view",
+    viewName: "Apple Journal",
     switchToCalendar: "Switch to calendar view",
     switchToList: "Switch to list view",
-    newNote: "New note",
+    newNote: "New Entry",
+    listMode: "Timeline",
+    calendarMode: "Calendar",
+    mapMode: "Map",
     onThisDay: "On this day",
     onThisDaySingle: "On this day: showing latest (click to show all)",
     onThisDayAll: "On this day: showing all (click to hide)",
     onThisDayHidden: "On this day: hidden (click to show)"
+  },
+  entry: {
+    weather: "Weather",
+    location: "Location"
+  },
+  entryEditor: {
+    viewName: "Journal Entry",
+    title: "Title",
+    date: "Date",
+    photos: "Photos",
+    addPhotos: "Add photos",
+    removePhoto: "Remove photo",
+    moveLeft: "Move left",
+    moveRight: "Move right",
+    writePlaceholder: "Write about your day\u2026",
+    openMarkdown: "Open in Markdown",
+    saved: "Saved",
+    saving: "Saving\u2026",
+    saveFailed: "Save failed",
+    pickImages: "Choose photos",
+    addSelected: "Add selected",
+    noImages: "No photos yet",
+    write: "Write",
+    preview: "Preview",
+    split: "Split",
+    bold: "Bold",
+    italic: "Italic",
+    heading: "Heading",
+    link: "Link",
+    list: "List",
+    quote: "Quote",
+    code: "Code",
+    pickDate: "Choose date from calendar",
+    pickWeather: "Choose weather",
+    pickLocation: "Choose location on map",
+    locationName: "Place name",
+    useCoordinates: "Use coordinates",
+    useText: "Use text",
+    applyLocation: "Use this place",
+    resolveLocation: "Looking up place name\u2026",
+    mapOfflineHint: "Map tiles unavailable offline \u2014 click the grid to pick coordinates",
+    searchPlaceholder: "Search any place in the world\u2026",
+    searching: "Searching\u2026",
+    noResults: "No matching places found",
+    searchFailed: "Place search failed",
+    weatherOptions: [
+      "\u2600\uFE0F Sunny",
+      "\u{1F324}\uFE0F Partly cloudy",
+      "\u26C5 Cloudy",
+      "\u2601\uFE0F Overcast",
+      "\u{1F327}\uFE0F Rain",
+      "\u26C8\uFE0F Thunderstorm",
+      "\u{1F326}\uFE0F Showers",
+      "\u2744\uFE0F Snow",
+      "\u{1F32B}\uFE0F Fog",
+      "\u{1F4A8} Windy",
+      "\u{1F319} Clear night",
+      "\u{1F308} Rainbow"
+    ]
+  },
+  mapView: {
+    emptyTitle: "No places on the map yet",
+    emptyHint: "Add a location to an entry and its pin will appear here.",
+    locatedCount: (n) => `${n} ${n === 1 ? "place" : "places"}`,
+    missingCount: (n) => `${n} ${n === 1 ? "entry has" : "entries have"} no location`,
+    hint: "Drag to explore \xB7 scroll to zoom \xB7 click a pin to preview",
+    recenter: "Fit all places",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    entriesHere: (n) => `${n} ${n === 1 ? "entry" : "entries"} here`
   },
   dateGroups: {
     today: "Today",
@@ -23634,18 +23708,29 @@ This action cannot be undone.`,
     deleteFailed: "Failed to delete file. Please try again."
   },
   commands: {
-    openJournal: "Open journal view",
-    selectFolderFirst: "Please select a default folder in settings first",
-    refreshJournal: "Refresh journal view"
+    openJournal: "Open Apple Journal",
+    selectFolderFirst: "Please choose a journal folder in settings first",
+    refreshJournal: "Refresh Apple Journal"
   },
   settings: {
-    title: "Journal view settings",
+    title: "Apple Journal settings",
     sectionBasics: "Basics",
     sectionTemplate: "Template",
     sectionDisplay: "View & display",
     sectionEditor: "Editor",
     sectionInteraction: "Interaction",
     sectionMaintenance: "Maintenance",
+    sectionMap: "Map & place search",
+    mapProvider: "Map provider",
+    mapProviderDesc: "Mapbox supports worldwide tiles and place search with an access token. OpenStreetMap is free and needs no key.",
+    mapProviderOsm: "OpenStreetMap (free, no key)",
+    mapProviderMapbox: "Mapbox (API key required)",
+    mapApiKey: "Mapbox access token",
+    mapApiKeyDesc: "Paste your Mapbox public access token (pk....). Only used when Mapbox is selected; stored locally in plugin settings.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (API key required)",
+    mapApiKeyAmap: "Amap Web Service API key",
+    mapApiKeyAmapDesc: "Create a Web\u670D\u52A1 (Web Service) key in the Amap console and enable Web Service API. Best coverage for places in China; stored locally in plugin settings.",
+    apiKeysEncryptedNote: "API keys are stored encrypted (AES-GCM) in local plugin settings and never written as plaintext.",
     dateField: "Date field",
     dateFieldDesc: 'Frontmatter field for dates. Choose "no selection" to use file creation time only.',
     noSelection: "No selection",
@@ -23655,10 +23740,12 @@ This action cannot be undone.`,
     templateFolderDesc: "Folder containing template files (e.g. Templates).",
     templateNone: "None",
     templateFile: "Template file",
-    templateFileDesc: "select a .md file as the template for new journal entries.",
+    templateFileDesc: "Select a .md file as the template for new journal entries.",
     templateFileNone: "None (use default format)",
     editorImageLayout: "Editor journal-style image layout",
-    editorImageLayoutDesc: "In Live Preview, images in notes from the default folder are displayed in the same layout as journal cards.",
+    editorImageLayoutDesc: "In live preview, images in notes from the default folder are displayed in the same layout as journal cards.",
+    useJournalEditor: "Use the journal entry editor",
+    useJournalEditorDesc: "Open entries in a dedicated editor with photos grouped above and writing below. Turn off to use Obsidian\u2019s Markdown editor instead.",
     defaultFolder: "Default folder",
     defaultFolderDesc: "The default journal folder. A folder must be selected before opening journal view via Ctrl+P. Editor image layout only applies to notes in this folder.",
     selectFolderPlaceholder: "Please select a folder",
@@ -23673,7 +23760,7 @@ This action cannot be undone.`,
     openInCurrentTab: "Open in current tab",
     tooltipNewTab: "Currently: open in new tab",
     tooltipCurrentTab: "Currently: open in current tab",
-    tooltipOpenMode: "new tab: open in new tab (default). current tab: open in current tab, use back to return.",
+    tooltipOpenMode: "New tab: open in new tab (default). Current tab: open in current tab, use back to return.",
     showJournalStats: "Show statistics bar",
     showJournalStatsDesc: "Display consecutive days, word count, and days with entries at the top of the journal view",
     storageUsage: "IndexedDB storage usage",
@@ -23682,10 +23769,15 @@ This action cannot be undone.`,
     storageUsageEntries: "Entries",
     storageUsageThumbnails: "Thumbnails",
     storageUsageTotal: "Total",
-    storageQuotaNote: "Thumbnail cache limit: 200 MB. LRU eviction when exceeded.",
+    storageQuotaNote: "Thumbnail cache limit: 200 MB. Oldest entries are removed when exceeded.",
     clearCache: "Clear cache",
     clearCacheDesc: "Clear the IndexedDB cache. Use this if entries are stale or to free space. The next open will rebuild the cache.",
-    clearCacheButton: "Clear"
+    clearCacheButton: "Clear",
+    cacheCleared: "Journal cache cleared",
+    cacheNotInitialized: "Cache not initialized",
+    dateFieldCreatedTime: "Created time",
+    dateFieldCreatedAt: "Created at",
+    dateFieldPublishDate: "Publish date"
   },
   editor: {
     deleteImage: "Delete image"
@@ -23701,7 +23793,8 @@ var STRINGS_FR = {
     cancel: "Annuler",
     delete: "Supprimer",
     close: "Fermer",
-    confirm: "Confirmer"
+    confirm: "Confirmer",
+    more: "Plus d\u2019options"
   },
   stats: {
     consecutiveDays: "Jours cons\xE9cutifs",
@@ -23709,20 +23802,93 @@ var STRINGS_FR = {
     totalDays: "Jours avec entr\xE9es"
   },
   emptyState: {
-    welcomeTitle: "Bienvenue dans la vue journal",
-    noEntries: "Aucune entr\xE9e de journal trouv\xE9e",
-    startScan: "D\xE9marrer la recherche"
+    welcomeTitle: "Votre journal",
+    noEntries: "Chaque jour m\xE9rite d\u2019\xEAtre racont\xE9. \xC9crivez votre premi\xE8re entr\xE9e pour commencer.",
+    startScan: "\xC9crire la premi\xE8re entr\xE9e"
   },
   view: {
     title: "Journal",
-    viewName: "Vue journal",
+    viewName: "Apple Journal",
     switchToCalendar: "Passer \xE0 la vue calendrier",
     switchToList: "Passer \xE0 la vue liste",
-    newNote: "Nouvelle note",
+    newNote: "Nouvelle entr\xE9e",
+    listMode: "Chronologie",
+    calendarMode: "Calendrier",
+    mapMode: "Carte",
     onThisDay: "Ce jour-l\xE0",
     onThisDaySingle: "Ce jour-l\xE0 : affichage du plus r\xE9cent (cliquer pour tout afficher)",
     onThisDayAll: "Ce jour-l\xE0 : tout affich\xE9 (cliquer pour masquer)",
     onThisDayHidden: "Ce jour-l\xE0 : masqu\xE9 (cliquer pour afficher)"
+  },
+  entry: {
+    weather: "M\xE9t\xE9o",
+    location: "Lieu"
+  },
+  entryEditor: {
+    viewName: "Entr\xE9e du journal",
+    title: "Titre",
+    date: "Date",
+    photos: "Photos",
+    addPhotos: "Ajouter des photos",
+    removePhoto: "Supprimer la photo",
+    moveLeft: "D\xE9placer \xE0 gauche",
+    moveRight: "D\xE9placer \xE0 droite",
+    writePlaceholder: "\xC9crivez sur votre journ\xE9e\u2026",
+    openMarkdown: "Ouvrir en Markdown",
+    saved: "Enregistr\xE9",
+    saving: "Enregistrement\u2026",
+    saveFailed: "\xC9chec de l\u2019enregistrement",
+    pickImages: "Choisir des photos",
+    addSelected: "Ajouter la s\xE9lection",
+    noImages: "Aucune photo",
+    write: "\xC9crire",
+    preview: "Aper\xE7u",
+    split: "Fractionn\xE9",
+    bold: "Gras",
+    italic: "Italique",
+    heading: "Titre",
+    link: "Lien",
+    list: "Liste",
+    quote: "Citation",
+    code: "Code",
+    pickDate: "Choisir une date dans le calendrier",
+    pickWeather: "Choisir la m\xE9t\xE9o",
+    pickLocation: "Choisir un lieu sur la carte",
+    locationName: "Nom du lieu",
+    useCoordinates: "Utiliser les coordonn\xE9es",
+    useText: "Utiliser le texte",
+    applyLocation: "Utiliser ce lieu",
+    resolveLocation: "Recherche du nom du lieu\u2026",
+    mapOfflineHint: "Tuiles indisponibles hors ligne \u2014 cliquez sur la grille pour choisir des coordonn\xE9es",
+    searchPlaceholder: "Rechercher un lieu dans le monde\u2026",
+    searching: "Recherche\u2026",
+    noResults: "Aucun lieu trouv\xE9",
+    searchFailed: "\xC9chec de la recherche de lieu",
+    weatherOptions: [
+      "\u2600\uFE0F Ensoleill\xE9",
+      "\u{1F324}\uFE0F Peu nuageux",
+      "\u26C5 Nuageux",
+      "\u2601\uFE0F Couvert",
+      "\u{1F327}\uFE0F Pluie",
+      "\u26C8\uFE0F Orage",
+      "\u{1F326}\uFE0F Averses",
+      "\u2744\uFE0F Neige",
+      "\u{1F32B}\uFE0F Brouillard",
+      "\u{1F4A8} Venteux",
+      "\u{1F319} Nuit claire",
+      "\u{1F308} Arc-en-ciel"
+    ]
+  },
+  mapView: {
+    emptyTitle: "Aucun lieu sur la carte",
+    emptyHint: "Ajoutez un lieu \xE0 une entr\xE9e pour voir son \xE9pingle appara\xEEtre ici.",
+    locatedCount: (n) => `${n} ${n === 1 ? "lieu" : "lieux"}`,
+    missingCount: (n) => `${n} ${n === 1 ? "entr\xE9e sans lieu" : "entr\xE9es sans lieu"}`,
+    hint: "Faites glisser pour explorer \xB7 molette pour zoomer \xB7 cliquez une \xE9pingle pour pr\xE9visualiser",
+    recenter: "Voir tous les lieux",
+    zoomIn: "Zoom avant",
+    zoomOut: "Zoom arri\xE8re",
+    entriesHere: (n) => `${n} ${n === 1 ? "entr\xE9e ici" : "entr\xE9es ici"}`
   },
   dateGroups: {
     today: "Aujourd'hui",
@@ -23750,18 +23916,29 @@ Cette action est irr\xE9versible.`,
     deleteFailed: "\xC9chec de la suppression du fichier. Veuillez r\xE9essayer."
   },
   commands: {
-    openJournal: "Ouvrir la vue journal",
+    openJournal: "Ouvrir Apple Journal",
     selectFolderFirst: "Veuillez d'abord s\xE9lectionner un dossier par d\xE9faut dans les param\xE8tres",
-    refreshJournal: "Actualiser la vue journal"
+    refreshJournal: "Actualiser Apple Journal"
   },
   settings: {
-    title: "Param\xE8tres de la vue journal",
+    title: "Param\xE8tres Apple Journal",
     sectionBasics: "Basique",
     sectionTemplate: "Mod\xE8le",
     sectionDisplay: "Affichage",
     sectionEditor: "\xC9diteur",
     sectionInteraction: "Interaction",
     sectionMaintenance: "Maintenance",
+    sectionMap: "Carte et recherche de lieux",
+    mapProvider: "Fournisseur de carte",
+    mapProviderDesc: "Mapbox offre des tuiles et une recherche mondiale avec un jeton d\u2019acc\xE8s. OpenStreetMap est gratuit et sans cl\xE9.",
+    mapProviderOsm: "OpenStreetMap (gratuit, sans cl\xE9)",
+    mapProviderMapbox: "Mapbox (cl\xE9 API requise)",
+    mapApiKey: "Jeton d\u2019acc\xE8s Mapbox",
+    mapApiKeyDesc: "Collez votre jeton public Mapbox (pk....). Utilis\xE9 uniquement si Mapbox est s\xE9lectionn\xE9 ; enregistr\xE9 localement.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (cl\xE9 API requise)",
+    mapApiKeyAmap: "Cl\xE9 API Web Service Amap",
+    mapApiKeyAmapDesc: "Cr\xE9ez une cl\xE9 de type \xAB Web\u670D\u52A1 \xBB dans la console Amap et activez l\u2019API Web Service. Meilleure couverture en Chine ; enregistr\xE9e localement.",
+    apiKeysEncryptedNote: "Les cl\xE9s API sont chiffr\xE9es (AES-GCM) dans les param\xE8tres locaux et jamais \xE9crites en clair.",
     dateField: "Champ de date",
     dateFieldDesc: "Champ frontmatter pour les dates. Choisissez \xAB Aucune s\xE9lection \xBB pour utiliser uniquement la date de cr\xE9ation du fichier.",
     noSelection: "Aucune s\xE9lection",
@@ -23775,6 +23952,8 @@ Cette action est irr\xE9versible.`,
     templateFileNone: "Aucun (format par d\xE9faut)",
     editorImageLayout: "Disposition d'images style journal dans l'\xE9diteur",
     editorImageLayoutDesc: "En aper\xE7u en direct, les images des notes du dossier par d\xE9faut sont affich\xE9es comme les cartes de journal.",
+    useJournalEditor: "Utiliser l'\xE9diteur de journal",
+    useJournalEditorDesc: "Ouvre les entr\xE9es dans un \xE9diteur d\xE9di\xE9 : photos regroup\xE9es en haut, texte en bas. D\xE9sactivez pour utiliser l'\xE9diteur Markdown d'Obsidian.",
     defaultFolder: "Dossier par d\xE9faut",
     defaultFolderDesc: "Le dossier journal par d\xE9faut. Un dossier doit \xEAtre s\xE9lectionn\xE9 avant d'ouvrir la vue journal via Ctrl+P. La disposition des images ne s'applique qu'aux notes de ce dossier.",
     selectFolderPlaceholder: "Veuillez s\xE9lectionner un dossier",
@@ -23801,7 +23980,12 @@ Cette action est irr\xE9versible.`,
     storageQuotaNote: "Limite du cache des miniatures : 200 Mo. \xC9viction LRU si d\xE9pass\xE9.",
     clearCache: "Vider le cache",
     clearCacheDesc: "Vider le cache IndexedDB. Utilisez ceci si les entr\xE9es sont obsol\xE8tes ou pour lib\xE9rer de l'espace. La prochaine ouverture reconstruira le cache.",
-    clearCacheButton: "Vider"
+    clearCacheButton: "Vider",
+    cacheCleared: "Cache du journal vid\xE9",
+    cacheNotInitialized: "Cache non initialis\xE9",
+    dateFieldCreatedTime: "Heure de cr\xE9ation",
+    dateFieldCreatedAt: "Cr\xE9\xE9 le",
+    dateFieldPublishDate: "Date de publication"
   },
   editor: {
     deleteImage: "Supprimer l'image"
@@ -23817,28 +24001,102 @@ var STRINGS_ZH_CN = {
     cancel: "\u53D6\u6D88",
     delete: "\u5220\u9664",
     close: "\u5173\u95ED",
-    confirm: "\u786E\u5B9A"
+    confirm: "\u786E\u5B9A",
+    more: "\u66F4\u591A\u64CD\u4F5C"
   },
   stats: {
     consecutiveDays: "\u8FDE\u7EED\u7EAA\u5F55\u5929\u6570",
     totalWords: "\u5B57\u6570",
-    totalDays: "\u5199\u624B\u8BB0\u5929\u6570"
+    totalDays: "\u5199\u65E5\u8BB0\u5929\u6570"
   },
   emptyState: {
-    welcomeTitle: "\u6B22\u8FCE\u4F7F\u7528\u624B\u8BB0\u89C6\u56FE",
-    noEntries: "\u8FD8\u6CA1\u6709\u627E\u5230\u4EFB\u4F55\u624B\u8BB0\u6587\u4EF6",
-    startScan: "\u5F00\u59CB\u626B\u63CF"
+    welcomeTitle: "\u4F60\u7684\u65E5\u8BB0",
+    noEntries: "\u6BCF\u4E00\u5929\u90FD\u503C\u5F97\u8BB0\u5F55\u3002\u5199\u4E0B\u7B2C\u4E00\u7BC7\u65E5\u8BB0\uFF0C\u8BA9\u65E5\u5B50\u5728\u8FD9\u91CC\u7559\u5B58\u3002",
+    startScan: "\u5199\u4E0B\u7B2C\u4E00\u7BC7\u65E5\u8BB0"
   },
   view: {
-    title: "\u624B\u8BB0",
-    viewName: "\u624B\u8BB0\u89C6\u56FE",
+    title: "\u65E5\u8BB0",
+    viewName: "Apple Journal",
     switchToCalendar: "\u5207\u6362\u4E3A\u6708\u5386\u89C6\u56FE",
     switchToList: "\u5207\u6362\u4E3A\u5217\u8868\u89C6\u56FE",
-    newNote: "\u65B0\u5EFA\u7B14\u8BB0",
+    newNote: "\u65B0\u5EFA\u65E5\u8BB0",
+    listMode: "\u65F6\u95F4\u7EBF",
+    calendarMode: "\u65E5\u5386",
+    mapMode: "\u5730\u56FE",
     onThisDay: "\u90A3\u5E74\u4ECA\u65E5",
     onThisDaySingle: "\u90A3\u5E74\u4ECA\u65E5\uFF1A\u6700\u8FD1\u4E00\u6761\uFF08\u70B9\u51FB\u5207\u6362\u4E3A\u5C55\u793A\u5168\u90E8\uFF09",
     onThisDayAll: "\u90A3\u5E74\u4ECA\u65E5\uFF1A\u5C55\u793A\u5168\u90E8\uFF08\u70B9\u51FB\u5207\u6362\u4E3A\u9690\u85CF\uFF09",
     onThisDayHidden: "\u90A3\u5E74\u4ECA\u65E5\uFF1A\u5DF2\u9690\u85CF\uFF08\u70B9\u51FB\u5207\u6362\u4E3A\u5C55\u793A\uFF09"
+  },
+  entry: {
+    weather: "\u5929\u6C14",
+    location: "\u5730\u70B9"
+  },
+  entryEditor: {
+    viewName: "\u65E5\u8BB0\u7F16\u8F91",
+    title: "\u6807\u9898",
+    date: "\u65E5\u671F",
+    photos: "\u7167\u7247",
+    addPhotos: "\u6DFB\u52A0\u7167\u7247",
+    removePhoto: "\u79FB\u9664\u7167\u7247",
+    moveLeft: "\u5411\u524D\u79FB\u52A8",
+    moveRight: "\u5411\u540E\u79FB\u52A8",
+    writePlaceholder: "\u5199\u4E0B\u4ECA\u5929\u7684\u6545\u4E8B\u2026",
+    openMarkdown: "\u7528 Markdown \u6253\u5F00",
+    saved: "\u5DF2\u4FDD\u5B58",
+    saving: "\u4FDD\u5B58\u4E2D\u2026",
+    saveFailed: "\u4FDD\u5B58\u5931\u8D25",
+    pickImages: "\u9009\u62E9\u7167\u7247",
+    addSelected: "\u6DFB\u52A0\u6240\u9009",
+    noImages: "\u8FD8\u6CA1\u6709\u7167\u7247",
+    write: "\u7F16\u8F91",
+    preview: "\u9884\u89C8",
+    split: "\u5206\u680F",
+    bold: "\u52A0\u7C97",
+    italic: "\u659C\u4F53",
+    heading: "\u6807\u9898",
+    link: "\u94FE\u63A5",
+    list: "\u5217\u8868",
+    quote: "\u5F15\u7528",
+    code: "\u4EE3\u7801",
+    pickDate: "\u4ECE\u65E5\u5386\u9009\u62E9\u65E5\u671F",
+    pickWeather: "\u9009\u62E9\u5929\u6C14",
+    pickLocation: "\u5728\u5730\u56FE\u4E0A\u9009\u62E9\u5730\u70B9",
+    locationName: "\u5730\u70B9\u540D\u79F0",
+    useCoordinates: "\u4F7F\u7528\u5750\u6807",
+    useText: "\u4F7F\u7528\u6587\u5B57",
+    applyLocation: "\u4F7F\u7528\u6B64\u5730\u70B9",
+    resolveLocation: "\u6B63\u5728\u83B7\u53D6\u5730\u70B9\u540D\u79F0\u2026",
+    mapOfflineHint: "\u79BB\u7EBF\u65F6\u65E0\u6CD5\u52A0\u8F7D\u5730\u56FE\u74E6\u7247\uFF0C\u53EF\u70B9\u51FB\u7F51\u683C\u9009\u62E9\u5750\u6807",
+    searchPlaceholder: "\u641C\u7D22\u4E16\u754C\u4E0A\u7684\u5730\u70B9\u2026",
+    searching: "\u641C\u7D22\u4E2D\u2026",
+    noResults: "\u6CA1\u6709\u627E\u5230\u5339\u914D\u7684\u5730\u70B9",
+    searchFailed: "\u5730\u70B9\u641C\u7D22\u5931\u8D25",
+    weatherOptions: [
+      "\u2600\uFE0F \u6674",
+      "\u{1F324}\uFE0F \u591A\u4E91\u8F6C\u6674",
+      "\u26C5 \u591A\u4E91",
+      "\u2601\uFE0F \u9634",
+      "\u{1F327}\uFE0F \u96E8",
+      "\u26C8\uFE0F \u96F7\u9635\u96E8",
+      "\u{1F326}\uFE0F \u9635\u96E8",
+      "\u2744\uFE0F \u96EA",
+      "\u{1F32B}\uFE0F \u96FE",
+      "\u{1F4A8} \u5927\u98CE",
+      "\u{1F319} \u6674\u591C",
+      "\u{1F308} \u5F69\u8679"
+    ]
+  },
+  mapView: {
+    emptyTitle: "\u5730\u56FE\u4E0A\u8FD8\u6CA1\u6709\u5730\u70B9",
+    emptyHint: "\u7ED9\u67D0\u7BC7\u65E5\u8BB0\u6DFB\u52A0\u5730\u70B9\u540E\uFF0C\u56FE\u9489\u5C31\u4F1A\u51FA\u73B0\u5728\u8FD9\u91CC\u3002",
+    locatedCount: (n) => `${n} \u4E2A\u5730\u70B9`,
+    missingCount: (n) => `${n} \u7BC7\u65E5\u8BB0\u6CA1\u6709\u5730\u70B9`,
+    hint: "\u62D6\u52A8\u6D4F\u89C8 \xB7 \u6EDA\u8F6E\u7F29\u653E \xB7 \u70B9\u51FB\u56FE\u9489\u9884\u89C8\u65E5\u8BB0",
+    recenter: "\u663E\u793A\u5168\u90E8\u5730\u70B9",
+    zoomIn: "\u653E\u5927",
+    zoomOut: "\u7F29\u5C0F",
+    entriesHere: (n) => `\u6B64\u5730\u70B9\u6709 ${n} \u7BC7\u65E5\u8BB0`
   },
   dateGroups: {
     today: "\u4ECA\u5929",
@@ -23850,7 +24108,7 @@ var STRINGS_ZH_CN = {
   formatMonthGroupKey: (year, month) => `${year}\u5E74${month + 1}\u6708`,
   onThisDay: {
     empty: "\u6682\u65E0\u90A3\u5E74\u4ECA\u65E5\u7684\u8BB0\u5F55",
-    emptyHint: "\u5728\u5F80\u5E74\u7684\u4ECA\u5929\u5199\u4E0B\u624B\u8BB0\uFF0C\u660E\u5E74\u4ECA\u65E5\u5373\u53EF\u5728\u6B64\u770B\u5230",
+    emptyHint: "\u5728\u5F80\u5E74\u7684\u4ECA\u5929\u5199\u4E0B\u65E5\u8BB0\uFF0C\u660E\u5E74\u4ECA\u65E5\u5373\u53EF\u5728\u6B64\u770B\u5230",
     yearsAgo: (years) => years === 1 ? "1 \u5E74\u524D" : `${years} \u5E74\u524D`
   },
   calendar: {
@@ -23866,18 +24124,29 @@ var STRINGS_ZH_CN = {
     deleteFailed: "\u5220\u9664\u6587\u4EF6\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002"
   },
   commands: {
-    openJournal: "\u6253\u5F00\u624B\u8BB0\u89C6\u56FE",
-    selectFolderFirst: "\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u9009\u62E9\u9ED8\u8BA4\u6587\u4EF6\u5939",
-    refreshJournal: "\u5237\u65B0\u624B\u8BB0\u89C6\u56FE"
+    openJournal: "\u6253\u5F00 Apple Journal",
+    selectFolderFirst: "\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u9009\u62E9\u65E5\u8BB0\u6587\u4EF6\u5939",
+    refreshJournal: "\u5237\u65B0 Apple Journal"
   },
   settings: {
-    title: "\u624B\u8BB0\u89C6\u56FE\u8BBE\u7F6E",
+    title: "Apple Journal \u8BBE\u7F6E",
     sectionBasics: "\u57FA\u7840\u8BBE\u7F6E",
     sectionTemplate: "\u6A21\u677F",
     sectionDisplay: "\u89C6\u56FE\u4E0E\u663E\u793A",
     sectionEditor: "\u7F16\u8F91\u5668",
     sectionInteraction: "\u4EA4\u4E92",
     sectionMaintenance: "\u7EF4\u62A4",
+    sectionMap: "\u5730\u56FE\u4E0E\u5730\u70B9\u641C\u7D22",
+    mapProvider: "\u5730\u56FE\u670D\u52A1",
+    mapProviderDesc: "Mapbox \u9700\u8981\u8BBF\u95EE\u4EE4\u724C\uFF0C\u63D0\u4F9B\u5168\u7403\u5730\u56FE\u4E0E\u5730\u70B9\u641C\u7D22\uFF1BOpenStreetMap \u514D\u8D39\u4E14\u65E0\u9700\u5BC6\u94A5\u3002",
+    mapProviderOsm: "OpenStreetMap\uFF08\u514D\u8D39\uFF0C\u65E0\u9700\u5BC6\u94A5\uFF09",
+    mapProviderMapbox: "Mapbox\uFF08\u9700\u8981 API Key\uFF09",
+    mapApiKey: "Mapbox Access Token",
+    mapApiKeyDesc: "\u586B\u5199 Mapbox \u516C\u5F00\u4EE4\u724C\uFF08pk....\uFF09\u3002\u4EC5\u5728\u9009\u7528 Mapbox \u65F6\u4F7F\u7528\uFF0C\u4FDD\u5B58\u5728\u672C\u5730\u63D2\u4EF6\u8BBE\u7F6E\u4E2D\u3002",
+    mapProviderAmap: "\u9AD8\u5FB7\u5730\u56FE\uFF08\u9700\u8981 API Key\uFF09",
+    mapApiKeyAmap: "\u9AD8\u5FB7 Web\u670D\u52A1 API Key",
+    mapApiKeyAmapDesc: "\u5728\u9AD8\u5FB7\u5F00\u653E\u5E73\u53F0\u521B\u5EFA\u300CWeb\u670D\u52A1\u300D\u7C7B\u578B\u7684 Key \u5E76\u542F\u7528 Web \u670D\u52A1 API\u3002\u4E2D\u56FD\u5883\u5185\u5730\u70B9\u6700\u5168\uFF0C\u4FDD\u5B58\u5728\u672C\u5730\u63D2\u4EF6\u8BBE\u7F6E\u4E2D\u3002",
+    apiKeysEncryptedNote: "API Key \u4EE5\u52A0\u5BC6\u5F62\u5F0F\uFF08AES-GCM\uFF09\u4FDD\u5B58\u5728\u672C\u5730\u63D2\u4EF6\u8BBE\u7F6E\u4E2D\uFF0C\u4E0D\u4F1A\u4EE5\u660E\u6587\u5199\u5165 data.json\u3002",
     dateField: "\u65E5\u671F\u5B57\u6BB5",
     dateFieldDesc: "\u6307\u5B9A\u8BE5\u6587\u4EF6\u5939\u4E0B\u6587\u4EF6\u4F7F\u7528\u7684\u65E5\u671F\u5B57\u6BB5\uFF08frontmatter \u4E2D\u7684\u5B57\u6BB5\u540D\uFF09\u3002\u9009\u62E9\u300C\u4E0D\u9009\u62E9\u300D\u5219\u4EC5\u4F7F\u7528\u6587\u4EF6\u521B\u5EFA\u65F6\u95F4\u3002",
     noSelection: "\u4E0D\u9009\u62E9",
@@ -23887,27 +24156,29 @@ var STRINGS_ZH_CN = {
     templateFolderDesc: "\u9009\u62E9\u5B58\u653E\u6A21\u677F\u7684\u6587\u4EF6\u5939\uFF0C\u901A\u5E38\u4E3A Templates \u6216 \u6A21\u677F\u3002",
     templateNone: "\u65E0",
     templateFile: "\u6A21\u677F\u6587\u4EF6",
-    templateFileDesc: "\u4ECE\u4E0A\u8FF0\u6587\u4EF6\u5939\u4E2D\u9009\u62E9\u4E00\u4E2A .md \u6587\u4EF6\u4F5C\u4E3A\u65B0\u5EFA\u624B\u8BB0\u7684\u6A21\u677F\u3002",
+    templateFileDesc: "\u4ECE\u4E0A\u8FF0\u6587\u4EF6\u5939\u4E2D\u9009\u62E9\u4E00\u4E2A .md \u6587\u4EF6\u4F5C\u4E3A\u65B0\u5EFA\u65E5\u8BB0\u7684\u6A21\u677F\u3002",
     templateFileNone: "\u65E0\uFF08\u4F7F\u7528\u9ED8\u8BA4\u683C\u5F0F\uFF09",
-    editorImageLayout: "\u7F16\u8F91\u9875\u624B\u8BB0\u5F0F\u56FE\u7247\u5E03\u5C40",
-    editorImageLayoutDesc: "\u5728 Live Preview \u6A21\u5F0F\u4E0B\uFF0C\u9ED8\u8BA4\u6587\u4EF6\u5939\u5185\u7684\u7B14\u8BB0\u4E2D\u7684\u56FE\u7247\u5C06\u6309\u9996\u9875\u624B\u8BB0\u5361\u7247\u7684\u5E03\u5C40\u5C55\u793A\uFF08\u6DFB\u52A0/\u5220\u9664\u56FE\u7247\u5B9E\u65F6\u66F4\u65B0\uFF09",
+    editorImageLayout: "\u7F16\u8F91\u9875\u65E5\u8BB0\u5F0F\u56FE\u7247\u5E03\u5C40",
+    editorImageLayoutDesc: "\u5728 Live Preview \u6A21\u5F0F\u4E0B\uFF0C\u9ED8\u8BA4\u6587\u4EF6\u5939\u5185\u7684\u7B14\u8BB0\u4E2D\u7684\u56FE\u7247\u5C06\u6309\u9996\u9875\u65E5\u8BB0\u5361\u7247\u7684\u5E03\u5C40\u5C55\u793A\uFF08\u6DFB\u52A0/\u5220\u9664\u56FE\u7247\u5B9E\u65F6\u66F4\u65B0\uFF09",
+    useJournalEditor: "\u4F7F\u7528\u65E5\u8BB0\u7F16\u8F91\u5668",
+    useJournalEditorDesc: "\u5728\u4E13\u7528\u7F16\u8F91\u5668\u4E2D\u6253\u5F00\u65E5\u8BB0\uFF1A\u7167\u7247\u96C6\u4E2D\u663E\u793A\u5728\u4E0A\u65B9\uFF0C\u6587\u5B57\u5728\u4E0B\u65B9\u4E66\u5199\u3002\u5173\u95ED\u5219\u4F7F\u7528 Obsidian \u539F\u751F Markdown \u7F16\u8F91\u5668\u3002",
     defaultFolder: "\u9ED8\u8BA4\u6587\u4EF6\u5939",
-    defaultFolderDesc: "\u9009\u62E9\u9ED8\u8BA4\u7684\u65E5\u8BB0\u6587\u4EF6\u5939\u3002\u4F7F\u7528 Ctrl+P \u6253\u5F00\u624B\u8BB0\u89C6\u56FE\u65F6\u5FC5\u987B\u5DF2\u9009\u62E9\u6587\u4EF6\u5939\u3002\u7F16\u8F91\u9875\u56FE\u7247\u5E03\u5C40\u4E5F\u4EC5\u5728\u6B64\u6587\u4EF6\u5939\u5185\u7684\u7B14\u8BB0\u4E2D\u751F\u6548\u3002",
+    defaultFolderDesc: "\u9009\u62E9\u9ED8\u8BA4\u7684\u65E5\u8BB0\u6587\u4EF6\u5939\u3002\u4F7F\u7528 Ctrl+P \u6253\u5F00 Apple Journal \u65F6\u5FC5\u987B\u5DF2\u9009\u62E9\u6587\u4EF6\u5939\u3002\u7F16\u8F91\u9875\u56FE\u7247\u5E03\u5C40\u4E5F\u4EC5\u5728\u6B64\u6587\u4EF6\u5939\u5185\u7684\u7B14\u8BB0\u4E2D\u751F\u6548\u3002",
     selectFolderPlaceholder: "\u8BF7\u9009\u62E9\u9ED8\u8BA4\u6587\u4EF6\u5939",
     scanEntireVault: "\u626B\u63CF\u6574\u4E2A Vault",
     imageDisplayLimit: "\u56FE\u7247\u663E\u793A\u9650\u5236",
-    imageDisplayLimitDesc: "\u6BCF\u4E2A\u624B\u8BB0\u5361\u7247\u6700\u591A\u663E\u793A\u7684\u56FE\u7247\u6570\u91CF",
+    imageDisplayLimitDesc: "\u6BCF\u4E2A\u65E5\u8BB0\u5361\u7247\u6700\u591A\u663E\u793A\u7684\u56FE\u7247\u6570\u91CF",
     imageGap: "\u56FE\u7247\u95F4\u8DDD",
     imageGapDesc: "\u56FE\u7247\u5BB9\u5668\u4E4B\u95F4\u7684\u95F4\u8DDD\uFF08\u50CF\u7D20\uFF09",
     openNoteMode: "\u6253\u5F00\u7B14\u8BB0\u65B9\u5F0F",
-    openNoteModeDesc: "\u9009\u62E9\u5728\u624B\u8BB0\u89C6\u56FE\u4E2D\u70B9\u51FB\u7B14\u8BB0\u5361\u7247\u7684\u6253\u5F00\u65B9\u5F0F\u3002",
+    openNoteModeDesc: "\u9009\u62E9\u5728\u65E5\u8BB0\u89C6\u56FE\u4E2D\u70B9\u51FB\u7B14\u8BB0\u5361\u7247\u7684\u6253\u5F00\u65B9\u5F0F\u3002",
     openInNewTab: "\u65B0\u6807\u7B7E\u9875\u6253\u5F00",
     openInCurrentTab: "\u5F53\u524D\u6807\u7B7E\u9875\u6253\u5F00",
     tooltipNewTab: "\u5F53\u524D\uFF1A\u65B0\u6807\u7B7E\u9875\u6253\u5F00",
     tooltipCurrentTab: "\u5F53\u524D\uFF1A\u5F53\u524D\u6807\u7B7E\u9875\u6253\u5F00",
     tooltipOpenMode: "\u65B0\u6807\u7B7E\u9875\uFF1A\u5728\u65B0\u6807\u7B7E\u9875\u6253\u5F00\u7B14\u8BB0\uFF08\u9ED8\u8BA4\uFF09\n\u5F53\u524D\u6807\u7B7E\u9875\uFF1A\u5728\u5F53\u524D\u6807\u7B7E\u9875\u6253\u5F00\u7B14\u8BB0\uFF0C\u53EF\u4EE5\u4F7F\u7528\u56DE\u9000\u952E\u8FD4\u56DE\u539F\u89C6\u56FE",
     showJournalStats: "\u663E\u793A\u7EDF\u8BA1\u680F",
-    showJournalStatsDesc: "\u5728\u624B\u8BB0\u89C6\u56FE\u9876\u90E8\u5C55\u793A\u8FDE\u7EED\u5929\u6570\u3001\u5B57\u6570\u548C\u6709\u8BB0\u5F55\u7684\u5929\u6570",
+    showJournalStatsDesc: "\u5728\u65E5\u8BB0\u89C6\u56FE\u9876\u90E8\u5C55\u793A\u8FDE\u7EED\u5929\u6570\u3001\u5B57\u6570\u548C\u6709\u8BB0\u5F55\u7684\u5929\u6570",
     storageUsage: "IndexedDB \u5B58\u50A8\u5360\u7528",
     storageUsageCalculating: "\u8BA1\u7B97\u4E2D\u2026",
     storageUsageError: "\u65E0\u6CD5\u83B7\u53D6",
@@ -23917,7 +24188,12 @@ var STRINGS_ZH_CN = {
     storageQuotaNote: "\u7F29\u7565\u56FE\u7F13\u5B58\u4E0A\u9650 200 MB\uFF0C\u8D85\u51FA\u65F6\u6309\u6700\u8FD1\u4F7F\u7528\u81EA\u52A8\u6DD8\u6C70\u3002",
     clearCache: "\u6E05\u9664\u7F13\u5B58",
     clearCacheDesc: "\u6E05\u9664 IndexedDB \u7F13\u5B58\u3002\u82E5\u6761\u76EE\u663E\u793A\u5F02\u5E38\u6216\u9700\u91CA\u653E\u7A7A\u95F4\u53EF\u4F7F\u7528\u3002\u4E0B\u6B21\u6253\u5F00\u5C06\u91CD\u65B0\u6784\u5EFA\u7F13\u5B58\u3002",
-    clearCacheButton: "\u6E05\u9664"
+    clearCacheButton: "\u6E05\u9664",
+    cacheCleared: "\u65E5\u8BB0\u7F13\u5B58\u5DF2\u6E05\u9664",
+    cacheNotInitialized: "\u7F13\u5B58\u5C1A\u672A\u521D\u59CB\u5316",
+    dateFieldCreatedTime: "\u521B\u5EFA\u65F6\u95F4",
+    dateFieldCreatedAt: "\u521B\u5EFA\u4E8E",
+    dateFieldPublishDate: "\u53D1\u5E03\u65E5\u671F"
   },
   editor: {
     deleteImage: "\u5220\u9664\u56FE\u7247"
@@ -23933,7 +24209,8 @@ var STRINGS_ZH_TW = {
     cancel: "\u53D6\u6D88",
     delete: "\u522A\u9664",
     close: "\u95DC\u9589",
-    confirm: "\u78BA\u5B9A"
+    confirm: "\u78BA\u5B9A",
+    more: "\u66F4\u591A\u64CD\u4F5C"
   },
   stats: {
     consecutiveDays: "\u9023\u7E8C\u7D00\u9304\u5929\u6578",
@@ -23941,20 +24218,93 @@ var STRINGS_ZH_TW = {
     totalDays: "\u5BEB\u65E5\u8A18\u5929\u6578"
   },
   emptyState: {
-    welcomeTitle: "\u6B61\u8FCE\u4F7F\u7528\u65E5\u8A18\u8996\u5716",
-    noEntries: "\u5C1A\u672A\u627E\u5230\u4EFB\u4F55\u65E5\u8A18\u6A94\u6848",
-    startScan: "\u958B\u59CB\u6383\u63CF"
+    welcomeTitle: "\u4F60\u7684\u65E5\u8A18",
+    noEntries: "\u6BCF\u4E00\u5929\u90FD\u503C\u5F97\u8A18\u9304\u3002\u5BEB\u4E0B\u7B2C\u4E00\u7BC7\u65E5\u8A18\uFF0C\u8B93\u65E5\u5B50\u5728\u9019\u88E1\u7559\u5B58\u3002",
+    startScan: "\u5BEB\u4E0B\u7B2C\u4E00\u7BC7\u65E5\u8A18"
   },
   view: {
     title: "\u65E5\u8A18",
-    viewName: "\u65E5\u8A18\u8996\u5716",
+    viewName: "Apple Journal",
     switchToCalendar: "\u5207\u63DB\u70BA\u6708\u66C6\u8996\u5716",
     switchToList: "\u5207\u63DB\u70BA\u5217\u8868\u8996\u5716",
-    newNote: "\u65B0\u5EFA\u7B46\u8A18",
+    newNote: "\u65B0\u589E\u65E5\u8A18",
+    listMode: "\u6642\u9593\u8EF8",
+    calendarMode: "\u65E5\u66C6",
+    mapMode: "\u5730\u5716",
     onThisDay: "\u90A3\u5E74\u4ECA\u65E5",
     onThisDaySingle: "\u90A3\u5E74\u4ECA\u65E5\uFF1A\u6700\u8FD1\u4E00\u689D\uFF08\u9EDE\u64CA\u5207\u63DB\u70BA\u5C55\u793A\u5168\u90E8\uFF09",
     onThisDayAll: "\u90A3\u5E74\u4ECA\u65E5\uFF1A\u5C55\u793A\u5168\u90E8\uFF08\u9EDE\u64CA\u5207\u63DB\u70BA\u96B1\u85CF\uFF09",
     onThisDayHidden: "\u90A3\u5E74\u4ECA\u65E5\uFF1A\u5DF2\u96B1\u85CF\uFF08\u9EDE\u64CA\u5207\u63DB\u70BA\u5C55\u793A\uFF09"
+  },
+  entry: {
+    weather: "\u5929\u6C23",
+    location: "\u5730\u9EDE"
+  },
+  entryEditor: {
+    viewName: "\u65E5\u8A18\u7DE8\u8F2F",
+    title: "\u6A19\u984C",
+    date: "\u65E5\u671F",
+    photos: "\u7167\u7247",
+    addPhotos: "\u65B0\u589E\u7167\u7247",
+    removePhoto: "\u79FB\u9664\u7167\u7247",
+    moveLeft: "\u5411\u524D\u79FB\u52D5",
+    moveRight: "\u5411\u5F8C\u79FB\u52D5",
+    writePlaceholder: "\u5BEB\u4E0B\u4ECA\u5929\u7684\u6545\u4E8B\u2026",
+    openMarkdown: "\u7528 Markdown \u958B\u555F",
+    saved: "\u5DF2\u5132\u5B58",
+    saving: "\u5132\u5B58\u4E2D\u2026",
+    saveFailed: "\u5132\u5B58\u5931\u6557",
+    pickImages: "\u9078\u64C7\u7167\u7247",
+    addSelected: "\u65B0\u589E\u6240\u9078",
+    noImages: "\u9084\u6C92\u6709\u7167\u7247",
+    write: "\u7DE8\u8F2F",
+    preview: "\u9810\u89BD",
+    split: "\u5206\u6B04",
+    bold: "\u7C97\u9AD4",
+    italic: "\u659C\u9AD4",
+    heading: "\u6A19\u984C",
+    link: "\u9023\u7D50",
+    list: "\u6E05\u55AE",
+    quote: "\u5F15\u7528",
+    code: "\u7A0B\u5F0F\u78BC",
+    pickDate: "\u5F9E\u65E5\u66C6\u9078\u64C7\u65E5\u671F",
+    pickWeather: "\u9078\u64C7\u5929\u6C23",
+    pickLocation: "\u5728\u5730\u5716\u4E0A\u9078\u64C7\u5730\u9EDE",
+    locationName: "\u5730\u9EDE\u540D\u7A31",
+    useCoordinates: "\u4F7F\u7528\u5EA7\u6A19",
+    useText: "\u4F7F\u7528\u6587\u5B57",
+    applyLocation: "\u4F7F\u7528\u6B64\u5730\u9EDE",
+    resolveLocation: "\u6B63\u5728\u53D6\u5F97\u5730\u9EDE\u540D\u7A31\u2026",
+    mapOfflineHint: "\u96E2\u7DDA\u6642\u7121\u6CD5\u8F09\u5165\u5730\u5716\u5716\u78DA\uFF0C\u53EF\u9EDE\u64CA\u7DB2\u683C\u9078\u64C7\u5EA7\u6A19",
+    searchPlaceholder: "\u641C\u5C0B\u4E16\u754C\u4E0A\u7684\u5730\u9EDE\u2026",
+    searching: "\u641C\u5C0B\u4E2D\u2026",
+    noResults: "\u627E\u4E0D\u5230\u7B26\u5408\u7684\u5730\u9EDE",
+    searchFailed: "\u5730\u9EDE\u641C\u5C0B\u5931\u6557",
+    weatherOptions: [
+      "\u2600\uFE0F \u6674",
+      "\u{1F324}\uFE0F \u591A\u96F2\u6642\u6674",
+      "\u26C5 \u591A\u96F2",
+      "\u2601\uFE0F \u9670",
+      "\u{1F327}\uFE0F \u96E8",
+      "\u26C8\uFE0F \u96F7\u96E8",
+      "\u{1F326}\uFE0F \u9663\u96E8",
+      "\u2744\uFE0F \u96EA",
+      "\u{1F32B}\uFE0F \u9727",
+      "\u{1F4A8} \u5927\u98A8",
+      "\u{1F319} \u6674\u591C",
+      "\u{1F308} \u5F69\u8679"
+    ]
+  },
+  mapView: {
+    emptyTitle: "\u5730\u5716\u4E0A\u9084\u6C92\u6709\u5730\u9EDE",
+    emptyHint: "\u66FF\u67D0\u7BC7\u65E5\u8A18\u52A0\u4E0A\u5730\u9EDE\u5F8C\uFF0C\u5716\u91D8\u5C31\u6703\u51FA\u73FE\u5728\u9019\u88E1\u3002",
+    locatedCount: (n) => `${n} \u500B\u5730\u9EDE`,
+    missingCount: (n) => `${n} \u7BC7\u65E5\u8A18\u6C92\u6709\u5730\u9EDE`,
+    hint: "\u62D6\u66F3\u700F\u89BD \xB7 \u6EFE\u8F2A\u7E2E\u653E \xB7 \u9EDE\u64CA\u5716\u91D8\u9810\u89BD\u65E5\u8A18",
+    recenter: "\u986F\u793A\u5168\u90E8\u5730\u9EDE",
+    zoomIn: "\u653E\u5927",
+    zoomOut: "\u7E2E\u5C0F",
+    entriesHere: (n) => `\u6B64\u5730\u9EDE\u6709 ${n} \u7BC7\u65E5\u8A18`
   },
   dateGroups: {
     today: "\u4ECA\u5929",
@@ -23982,18 +24332,29 @@ var STRINGS_ZH_TW = {
     deleteFailed: "\u522A\u9664\u6A94\u6848\u5931\u6557\uFF0C\u8ACB\u91CD\u8A66\u3002"
   },
   commands: {
-    openJournal: "\u958B\u555F\u65E5\u8A18\u8996\u5716",
-    selectFolderFirst: "\u8ACB\u5148\u5728\u8A2D\u5B9A\u4E2D\u9078\u64C7\u9810\u8A2D\u8CC7\u6599\u593E",
-    refreshJournal: "\u91CD\u65B0\u6574\u7406\u65E5\u8A18\u8996\u5716"
+    openJournal: "\u958B\u555F Apple Journal",
+    selectFolderFirst: "\u8ACB\u5148\u5728\u8A2D\u5B9A\u4E2D\u9078\u64C7\u65E5\u8A18\u8CC7\u6599\u593E",
+    refreshJournal: "\u91CD\u65B0\u6574\u7406 Apple Journal"
   },
   settings: {
-    title: "\u65E5\u8A18\u8996\u5716\u8A2D\u5B9A",
+    title: "Apple Journal \u8A2D\u5B9A",
     sectionBasics: "\u57FA\u790E\u8A2D\u5B9A",
     sectionTemplate: "\u7BC4\u672C",
     sectionDisplay: "\u8996\u5716\u8207\u986F\u793A",
     sectionEditor: "\u7DE8\u8F2F\u5668",
     sectionInteraction: "\u4E92\u52D5",
     sectionMaintenance: "\u7DAD\u8B77",
+    sectionMap: "\u5730\u5716\u8207\u5730\u9EDE\u641C\u5C0B",
+    mapProvider: "\u5730\u5716\u670D\u52D9",
+    mapProviderDesc: "Mapbox \u9700\u8981\u5B58\u53D6\u6B0A\u6756\uFF0C\u63D0\u4F9B\u5168\u7403\u5730\u5716\u8207\u5730\u9EDE\u641C\u5C0B\uFF1BOpenStreetMap \u514D\u8CBB\u4E14\u7121\u9700\u91D1\u9470\u3002",
+    mapProviderOsm: "OpenStreetMap\uFF08\u514D\u8CBB\uFF0C\u7121\u9700\u91D1\u9470\uFF09",
+    mapProviderMapbox: "Mapbox\uFF08\u9700\u8981 API Key\uFF09",
+    mapApiKey: "Mapbox Access Token",
+    mapApiKeyDesc: "\u586B\u5BEB Mapbox \u516C\u958B\u6B0A\u6756\uFF08pk....\uFF09\u3002\u50C5\u5728\u9078\u7528 Mapbox \u6642\u4F7F\u7528\uFF0C\u5132\u5B58\u65BC\u672C\u6A5F\u5916\u639B\u8A2D\u5B9A\u4E2D\u3002",
+    mapProviderAmap: "\u9AD8\u5FB7\u5730\u5716\uFF08\u9700\u8981 API Key\uFF09",
+    mapApiKeyAmap: "\u9AD8\u5FB7 Web\u670D\u52D9 API Key",
+    mapApiKeyAmapDesc: "\u5728\u9AD8\u5FB7\u958B\u653E\u5E73\u53F0\u5EFA\u7ACB\u300CWeb\u670D\u52D9\u300D\u985E\u578B\u7684 Key \u4E26\u555F\u7528 Web \u670D\u52D9 API\u3002\u4E2D\u570B\u5883\u5167\u5730\u9EDE\u6700\u9F4A\u5168\uFF0C\u5132\u5B58\u65BC\u672C\u6A5F\u5916\u639B\u8A2D\u5B9A\u4E2D\u3002",
+    apiKeysEncryptedNote: "API Key \u4EE5\u52A0\u5BC6\u5F62\u5F0F\uFF08AES-GCM\uFF09\u5132\u5B58\u65BC\u672C\u6A5F\u5916\u639B\u8A2D\u5B9A\u4E2D\uFF0C\u4E0D\u6703\u4EE5\u660E\u6587\u5BEB\u5165 data.json\u3002",
     dateField: "\u65E5\u671F\u6B04\u4F4D",
     dateFieldDesc: "\u6307\u5B9A\u8A72\u8CC7\u6599\u593E\u4E0B\u6A94\u6848\u4F7F\u7528\u7684\u65E5\u671F\u6B04\u4F4D\uFF08frontmatter \u4E2D\u7684\u6B04\u4F4D\u540D\uFF09\u3002\u9078\u64C7\u300C\u4E0D\u9078\u64C7\u300D\u5247\u50C5\u4F7F\u7528\u6A94\u6848\u5EFA\u7ACB\u6642\u9593\u3002",
     noSelection: "\u4E0D\u9078\u64C7",
@@ -24007,6 +24368,8 @@ var STRINGS_ZH_TW = {
     templateFileNone: "\u7121\uFF08\u4F7F\u7528\u9810\u8A2D\u683C\u5F0F\uFF09",
     editorImageLayout: "\u7DE8\u8F2F\u9801\u65E5\u8A18\u5F0F\u5716\u7247\u7248\u9762",
     editorImageLayoutDesc: "\u5728 Live Preview \u6A21\u5F0F\u4E0B\uFF0C\u9810\u8A2D\u8CC7\u6599\u593E\u5167\u7684\u7B46\u8A18\u4E2D\u7684\u5716\u7247\u5C07\u6309\u9996\u9801\u65E5\u8A18\u5361\u7247\u7684\u7248\u9762\u5C55\u793A\uFF08\u65B0\u589E/\u522A\u9664\u5716\u7247\u5373\u6642\u66F4\u65B0\uFF09",
+    useJournalEditor: "\u4F7F\u7528\u65E5\u8A18\u7DE8\u8F2F\u5668",
+    useJournalEditorDesc: "\u5728\u5C08\u7528\u7DE8\u8F2F\u5668\u4E2D\u958B\u555F\u65E5\u8A18\uFF1A\u7167\u7247\u96C6\u4E2D\u5728\u4E0A\u65B9\uFF0C\u6587\u5B57\u5728\u4E0B\u65B9\u66F8\u5BEB\u3002\u95DC\u9589\u5247\u4F7F\u7528 Obsidian \u539F\u751F Markdown \u7DE8\u8F2F\u5668\u3002",
     defaultFolder: "\u9810\u8A2D\u8CC7\u6599\u593E",
     defaultFolderDesc: "\u9078\u64C7\u9810\u8A2D\u7684\u65E5\u8A18\u8CC7\u6599\u593E\u3002\u4F7F\u7528 Ctrl+P \u958B\u555F\u65E5\u8A18\u8996\u5716\u6642\u5FC5\u9808\u5DF2\u9078\u64C7\u8CC7\u6599\u593E\u3002\u7DE8\u8F2F\u9801\u5716\u7247\u7248\u9762\u4E5F\u50C5\u5728\u6B64\u8CC7\u6599\u593E\u5167\u7684\u7B46\u8A18\u4E2D\u751F\u6548\u3002",
     selectFolderPlaceholder: "\u8ACB\u9078\u64C7\u9810\u8A2D\u8CC7\u6599\u593E",
@@ -24033,7 +24396,12 @@ var STRINGS_ZH_TW = {
     storageQuotaNote: "\u7E2E\u5716\u5FEB\u53D6\u4E0A\u9650 200 MB\uFF0C\u8D85\u51FA\u6642\u4F9D\u6700\u8FD1\u4F7F\u7528\u81EA\u52D5\u6DD8\u6C70\u3002",
     clearCache: "\u6E05\u9664\u5FEB\u53D6",
     clearCacheDesc: "\u6E05\u9664 IndexedDB \u5FEB\u53D6\u3002\u82E5\u689D\u76EE\u986F\u793A\u7570\u5E38\u6216\u9700\u91CB\u653E\u7A7A\u9593\u53EF\u4F7F\u7528\u3002\u4E0B\u6B21\u958B\u555F\u5C07\u91CD\u65B0\u5EFA\u7F6E\u5FEB\u53D6\u3002",
-    clearCacheButton: "\u6E05\u9664"
+    clearCacheButton: "\u6E05\u9664",
+    cacheCleared: "\u65E5\u8A18\u5FEB\u53D6\u5DF2\u6E05\u9664",
+    cacheNotInitialized: "\u5FEB\u53D6\u5C1A\u672A\u521D\u59CB\u5316",
+    dateFieldCreatedTime: "\u5EFA\u7ACB\u6642\u9593",
+    dateFieldCreatedAt: "\u5EFA\u7ACB\u65BC",
+    dateFieldPublishDate: "\u767C\u5E03\u65E5\u671F"
   },
   editor: {
     deleteImage: "\u522A\u9664\u5716\u7247"
@@ -24049,7 +24417,8 @@ var STRINGS_JA = {
     cancel: "\u30AD\u30E3\u30F3\u30BB\u30EB",
     delete: "\u524A\u9664",
     close: "\u9589\u3058\u308B",
-    confirm: "\u78BA\u8A8D"
+    confirm: "\u78BA\u8A8D",
+    more: "\u305D\u306E\u4ED6\u306E\u64CD\u4F5C"
   },
   stats: {
     consecutiveDays: "\u9023\u7D9A\u8A18\u9332\u65E5\u6570",
@@ -24057,20 +24426,93 @@ var STRINGS_JA = {
     totalDays: "\u8A18\u9332\u3057\u305F\u65E5\u6570"
   },
   emptyState: {
-    welcomeTitle: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30D3\u30E5\u30FC\u3078\u3088\u3046\u3053\u305D",
-    noEntries: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30A8\u30F3\u30C8\u30EA\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093",
-    startScan: "\u30B9\u30AD\u30E3\u30F3\u958B\u59CB"
+    welcomeTitle: "\u3042\u306A\u305F\u306E\u30B8\u30E3\u30FC\u30CA\u30EB",
+    noEntries: "\u6BCE\u65E5\u304C\u8A18\u9332\u3059\u308B\u4FA1\u5024\u304C\u3042\u308A\u307E\u3059\u3002\u6700\u521D\u306E\u30A8\u30F3\u30C8\u30EA\u30FC\u3092\u66F8\u3044\u3066\u59CB\u3081\u307E\u3057\u3087\u3046\u3002",
+    startScan: "\u6700\u521D\u306E\u30A8\u30F3\u30C8\u30EA\u30FC\u3092\u66F8\u304F"
   },
   view: {
     title: "\u30B8\u30E3\u30FC\u30CA\u30EB",
-    viewName: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30D3\u30E5\u30FC",
+    viewName: "Apple Journal",
     switchToCalendar: "\u30AB\u30EC\u30F3\u30C0\u30FC\u8868\u793A\u306B\u5207\u308A\u66FF\u3048",
     switchToList: "\u30EA\u30B9\u30C8\u8868\u793A\u306B\u5207\u308A\u66FF\u3048",
-    newNote: "\u65B0\u898F\u30CE\u30FC\u30C8",
+    newNote: "\u65B0\u3057\u3044\u30A8\u30F3\u30C8\u30EA\u30FC",
+    listMode: "\u30BF\u30A4\u30E0\u30E9\u30A4\u30F3",
+    calendarMode: "\u30AB\u30EC\u30F3\u30C0\u30FC",
+    mapMode: "\u5730\u56F3",
     onThisDay: "\u3053\u306E\u65E5\u306E\u51FA\u6765\u4E8B",
     onThisDaySingle: "\u3053\u306E\u65E5\u306E\u51FA\u6765\u4E8B\uFF1A\u6700\u65B0\u3092\u8868\u793A\uFF08\u30AF\u30EA\u30C3\u30AF\u3067\u5168\u3066\u8868\u793A\uFF09",
     onThisDayAll: "\u3053\u306E\u65E5\u306E\u51FA\u6765\u4E8B\uFF1A\u5168\u3066\u8868\u793A\uFF08\u30AF\u30EA\u30C3\u30AF\u3067\u975E\u8868\u793A\uFF09",
     onThisDayHidden: "\u3053\u306E\u65E5\u306E\u51FA\u6765\u4E8B\uFF1A\u975E\u8868\u793A\uFF08\u30AF\u30EA\u30C3\u30AF\u3067\u8868\u793A\uFF09"
+  },
+  entry: {
+    weather: "\u5929\u6C17",
+    location: "\u5834\u6240"
+  },
+  entryEditor: {
+    viewName: "\u30B8\u30E3\u30FC\u30CA\u30EB\u7DE8\u96C6",
+    title: "\u30BF\u30A4\u30C8\u30EB",
+    date: "\u65E5\u4ED8",
+    photos: "\u5199\u771F",
+    addPhotos: "\u5199\u771F\u3092\u8FFD\u52A0",
+    removePhoto: "\u5199\u771F\u3092\u524A\u9664",
+    moveLeft: "\u524D\u306B\u79FB\u52D5",
+    moveRight: "\u5F8C\u308D\u306B\u79FB\u52D5",
+    writePlaceholder: "\u4ECA\u65E5\u306E\u3053\u3068\u3092\u66F8\u3053\u3046\u2026",
+    openMarkdown: "Markdown \u3067\u958B\u304F",
+    saved: "\u4FDD\u5B58\u6E08\u307F",
+    saving: "\u4FDD\u5B58\u4E2D\u2026",
+    saveFailed: "\u4FDD\u5B58\u306B\u5931\u6557\u3057\u307E\u3057\u305F",
+    pickImages: "\u5199\u771F\u3092\u9078\u629E",
+    addSelected: "\u9078\u629E\u3057\u305F\u3082\u306E\u3092\u8FFD\u52A0",
+    noImages: "\u5199\u771F\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093",
+    write: "\u7DE8\u96C6",
+    preview: "\u30D7\u30EC\u30D3\u30E5\u30FC",
+    split: "\u5206\u5272",
+    bold: "\u592A\u5B57",
+    italic: "\u659C\u4F53",
+    heading: "\u898B\u51FA\u3057",
+    link: "\u30EA\u30F3\u30AF",
+    list: "\u30EA\u30B9\u30C8",
+    quote: "\u5F15\u7528",
+    code: "\u30B3\u30FC\u30C9",
+    pickDate: "\u30AB\u30EC\u30F3\u30C0\u30FC\u304B\u3089\u65E5\u4ED8\u3092\u9078\u3076",
+    pickWeather: "\u5929\u6C17\u3092\u9078\u3076",
+    pickLocation: "\u5730\u56F3\u304B\u3089\u5834\u6240\u3092\u9078\u3076",
+    locationName: "\u5834\u6240\u306E\u540D\u524D",
+    useCoordinates: "\u5EA7\u6A19\u3092\u4F7F\u3046",
+    useText: "\u30C6\u30AD\u30B9\u30C8\u3092\u4F7F\u3046",
+    applyLocation: "\u3053\u306E\u5834\u6240\u3092\u4F7F\u3046",
+    resolveLocation: "\u5834\u6240\u306E\u540D\u524D\u3092\u53D6\u5F97\u4E2D\u2026",
+    mapOfflineHint: "\u30AA\u30D5\u30E9\u30A4\u30F3\u3067\u306F\u5730\u56F3\u30BF\u30A4\u30EB\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3002\u30B0\u30EA\u30C3\u30C9\u3092\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u5EA7\u6A19\u3092\u9078\u629E\u3067\u304D\u307E\u3059",
+    searchPlaceholder: "\u4E16\u754C\u4E2D\u306E\u5834\u6240\u3092\u691C\u7D22\u2026",
+    searching: "\u691C\u7D22\u4E2D\u2026",
+    noResults: "\u4E00\u81F4\u3059\u308B\u5834\u6240\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093",
+    searchFailed: "\u5834\u6240\u306E\u691C\u7D22\u306B\u5931\u6557\u3057\u307E\u3057\u305F",
+    weatherOptions: [
+      "\u2600\uFE0F \u6674\u308C",
+      "\u{1F324}\uFE0F \u6674\u308C\u6642\u3005\u304F\u3082\u308A",
+      "\u26C5 \u304F\u3082\u308A",
+      "\u2601\uFE0F \u66C7\u5929",
+      "\u{1F327}\uFE0F \u96E8",
+      "\u26C8\uFE0F \u96F7\u96E8",
+      "\u{1F326}\uFE0F \u306B\u308F\u304B\u96E8",
+      "\u2744\uFE0F \u96EA",
+      "\u{1F32B}\uFE0F \u9727",
+      "\u{1F4A8} \u5F37\u98A8",
+      "\u{1F319} \u6674\u308C\u305F\u591C",
+      "\u{1F308} \u8679"
+    ]
+  },
+  mapView: {
+    emptyTitle: "\u307E\u3060\u5730\u56F3\u306B\u5834\u6240\u304C\u3042\u308A\u307E\u305B\u3093",
+    emptyHint: "\u30A8\u30F3\u30C8\u30EA\u30FC\u306B\u5834\u6240\u3092\u8FFD\u52A0\u3059\u308B\u3068\u3001\u3053\u3053\u306B\u30D4\u30F3\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002",
+    locatedCount: (n) => `${n} \u304B\u6240`,
+    missingCount: (n) => `${n} \u4EF6\u306E\u30A8\u30F3\u30C8\u30EA\u30FC\u306B\u5834\u6240\u304C\u3042\u308A\u307E\u305B\u3093`,
+    hint: "\u30C9\u30E9\u30C3\u30B0\u3067\u79FB\u52D5 \xB7 \u30B9\u30AF\u30ED\u30FC\u30EB\u3067\u30BA\u30FC\u30E0 \xB7 \u30D4\u30F3\u3092\u30AF\u30EA\u30C3\u30AF\u3067\u30D7\u30EC\u30D3\u30E5\u30FC",
+    recenter: "\u3059\u3079\u3066\u306E\u5834\u6240\u3092\u8868\u793A",
+    zoomIn: "\u62E1\u5927",
+    zoomOut: "\u7E2E\u5C0F",
+    entriesHere: (n) => `\u3053\u306E\u5834\u6240\u306B ${n} \u4EF6`
   },
   dateGroups: {
     today: "\u4ECA\u65E5",
@@ -24098,18 +24540,29 @@ var STRINGS_JA = {
     deleteFailed: "\u30D5\u30A1\u30A4\u30EB\u306E\u524A\u9664\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002"
   },
   commands: {
-    openJournal: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30D3\u30E5\u30FC\u3092\u958B\u304F",
-    selectFolderFirst: "\u8A2D\u5B9A\u3067\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044",
-    refreshJournal: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30D3\u30E5\u30FC\u3092\u66F4\u65B0"
+    openJournal: "Apple Journal \u3092\u958B\u304F",
+    selectFolderFirst: "\u8A2D\u5B9A\u3067\u30B8\u30E3\u30FC\u30CA\u30EB\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044",
+    refreshJournal: "Apple Journal \u3092\u66F4\u65B0"
   },
   settings: {
-    title: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30D3\u30E5\u30FC\u8A2D\u5B9A",
+    title: "Apple Journal \u8A2D\u5B9A",
     sectionBasics: "\u57FA\u672C\u8A2D\u5B9A",
     sectionTemplate: "\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8",
     sectionDisplay: "\u8868\u793A",
     sectionEditor: "\u30A8\u30C7\u30A3\u30BF",
     sectionInteraction: "\u64CD\u4F5C",
     sectionMaintenance: "\u30E1\u30F3\u30C6\u30CA\u30F3\u30B9",
+    sectionMap: "\u5730\u56F3\u3068\u5834\u6240\u691C\u7D22",
+    mapProvider: "\u5730\u56F3\u30D7\u30ED\u30D0\u30A4\u30C0\u30FC",
+    mapProviderDesc: "Mapbox \u306F\u30A2\u30AF\u30BB\u30B9\u30C8\u30FC\u30AF\u30F3\u3067\u4E16\u754C\u306E\u5730\u56F3\u3068\u5834\u6240\u691C\u7D22\u3092\u63D0\u4F9B\u3057\u307E\u3059\u3002OpenStreetMap \u306F\u7121\u6599\u3067\u30AD\u30FC\u4E0D\u8981\u3067\u3059\u3002",
+    mapProviderOsm: "OpenStreetMap\uFF08\u7121\u6599\u30FB\u30AD\u30FC\u4E0D\u8981\uFF09",
+    mapProviderMapbox: "Mapbox\uFF08API \u30AD\u30FC\u304C\u5FC5\u8981\uFF09",
+    mapApiKey: "Mapbox \u30A2\u30AF\u30BB\u30B9\u30C8\u30FC\u30AF\u30F3",
+    mapApiKeyDesc: "Mapbox \u306E\u516C\u958B\u30C8\u30FC\u30AF\u30F3\uFF08pk....\uFF09\u3092\u5165\u529B\u3002Mapbox \u9078\u629E\u6642\u306E\u307F\u4F7F\u7528\u3055\u308C\u3001\u30ED\u30FC\u30AB\u30EB\u8A2D\u5B9A\u306B\u4FDD\u5B58\u3055\u308C\u307E\u3059\u3002",
+    mapProviderAmap: "\u9AD8\u5FB3\u5730\u56F3 / Amap\uFF08API \u30AD\u30FC\u304C\u5FC5\u8981\uFF09",
+    mapApiKeyAmap: "Amap Web \u30B5\u30FC\u30D3\u30B9 API \u30AD\u30FC",
+    mapApiKeyAmapDesc: "\u9AD8\u5FB3\u958B\u653E\u5E73\u53F0\u3067\u300CWeb\u30B5\u30FC\u30D3\u30B9\u300D\u30BF\u30A4\u30D7\u306E\u30AD\u30FC\u3092\u4F5C\u6210\u3057\u3001Web \u30B5\u30FC\u30D3\u30B9 API \u3092\u6709\u52B9\u306B\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u4E2D\u56FD\u56FD\u5185\u306E\u5730\u70B9\u306B\u6700\u9069\u3067\u3059\u3002",
+    apiKeysEncryptedNote: "API \u30AD\u30FC\u306F\u30ED\u30FC\u30AB\u30EB\u8A2D\u5B9A\u306B\u6697\u53F7\u5316\uFF08AES-GCM\uFF09\u3057\u3066\u4FDD\u5B58\u3055\u308C\u3001\u5E73\u6587\u3067\u306F\u66F8\u304D\u8FBC\u307E\u308C\u307E\u305B\u3093\u3002",
     dateField: "\u65E5\u4ED8\u30D5\u30A3\u30FC\u30EB\u30C9",
     dateFieldDesc: "frontmatter \u306E\u65E5\u4ED8\u30D5\u30A3\u30FC\u30EB\u30C9\u540D\u3002\u300C\u9078\u629E\u3057\u306A\u3044\u300D\u306E\u5834\u5408\u306F\u30D5\u30A1\u30A4\u30EB\u4F5C\u6210\u65E5\u6642\u306E\u307F\u4F7F\u7528\u3002",
     noSelection: "\u9078\u629E\u3057\u306A\u3044",
@@ -24123,6 +24576,8 @@ var STRINGS_JA = {
     templateFileNone: "\u306A\u3057\uFF08\u30C7\u30D5\u30A9\u30EB\u30C8\u5F62\u5F0F\u3092\u4F7F\u7528\uFF09",
     editorImageLayout: "\u30A8\u30C7\u30A3\u30BF\u306E\u30B8\u30E3\u30FC\u30CA\u30EB\u98A8\u753B\u50CF\u30EC\u30A4\u30A2\u30A6\u30C8",
     editorImageLayoutDesc: "Live Preview \u3067\u3001\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u5185\u306E\u30CE\u30FC\u30C8\u306E\u753B\u50CF\u3092\u30B8\u30E3\u30FC\u30CA\u30EB\u30AB\u30FC\u30C9\u3068\u540C\u3058\u30EC\u30A4\u30A2\u30A6\u30C8\u3067\u8868\u793A\u3002",
+    useJournalEditor: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30A8\u30C7\u30A3\u30BF\u3092\u4F7F\u7528\u3059\u308B",
+    useJournalEditorDesc: "\u5199\u771F\u3092\u4E0A\u306B\u3001\u672C\u6587\u3092\u4E0B\u306B\u914D\u7F6E\u3059\u308B\u5C02\u7528\u30A8\u30C7\u30A3\u30BF\u3067\u30A8\u30F3\u30C8\u30EA\u30FC\u3092\u958B\u304D\u307E\u3059\u3002\u30AA\u30D5\u306B\u3059\u308B\u3068 Obsidian \u306E Markdown \u30A8\u30C7\u30A3\u30BF\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002",
     defaultFolder: "\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0",
     defaultFolderDesc: "\u30B8\u30E3\u30FC\u30CA\u30EB\u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u3002Ctrl+P \u3067\u958B\u304F\u524D\u306B\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3059\u308B\u5FC5\u8981\u304C\u3042\u308A\u307E\u3059\u3002\u30A8\u30C7\u30A3\u30BF\u753B\u50CF\u30EC\u30A4\u30A2\u30A6\u30C8\u306F\u3053\u306E\u30D5\u30A9\u30EB\u30C0\u5185\u306E\u30CE\u30FC\u30C8\u306B\u306E\u307F\u9069\u7528\u3002",
     selectFolderPlaceholder: "\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044",
@@ -24149,25 +24604,1300 @@ var STRINGS_JA = {
     storageQuotaNote: "\u30B5\u30E0\u30CD\u30A4\u30EB\u30AD\u30E3\u30C3\u30B7\u30E5\u4E0A\u9650 200 MB\u3002\u8D85\u904E\u6642\u306F\u6700\u8FD1\u4F7F\u7528\u306E\u53E4\u3044\u3082\u306E\u304B\u3089\u81EA\u52D5\u524A\u9664\u3002",
     clearCache: "\u30AD\u30E3\u30C3\u30B7\u30E5\u3092\u30AF\u30EA\u30A2",
     clearCacheDesc: "IndexedDB \u30AD\u30E3\u30C3\u30B7\u30E5\u3092\u30AF\u30EA\u30A2\u3002\u30C7\u30FC\u30BF\u304C\u53E4\u3044\u5834\u5408\u3084\u5BB9\u91CF\u3092\u7A7A\u3051\u305F\u3044\u5834\u5408\u306B\u4F7F\u7528\u3002\u6B21\u56DE\u8D77\u52D5\u6642\u306B\u518D\u69CB\u7BC9\u3055\u308C\u307E\u3059\u3002",
-    clearCacheButton: "\u30AF\u30EA\u30A2"
+    clearCacheButton: "\u30AF\u30EA\u30A2",
+    cacheCleared: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30AD\u30E3\u30C3\u30B7\u30E5\u3092\u30AF\u30EA\u30A2\u3057\u307E\u3057\u305F",
+    cacheNotInitialized: "\u30AD\u30E3\u30C3\u30B7\u30E5\u304C\u521D\u671F\u5316\u3055\u308C\u3066\u3044\u307E\u305B\u3093",
+    dateFieldCreatedTime: "\u4F5C\u6210\u6642\u523B",
+    dateFieldCreatedAt: "\u4F5C\u6210\u65E5\u6642",
+    dateFieldPublishDate: "\u516C\u958B\u65E5"
   },
   editor: {
     deleteImage: "\u753B\u50CF\u3092\u524A\u9664"
   }
 };
 
+// src/i18n/locales/de.ts
+var STRINGS_DE = {
+  common: {
+    loading: "Wird geladen...",
+    error: "Fehler",
+    empty: "Keine Eintr\xE4ge",
+    cancel: "Abbrechen",
+    delete: "L\xF6schen",
+    close: "Schlie\xDFen",
+    confirm: "Best\xE4tigen",
+    more: "Weitere Optionen"
+  },
+  stats: {
+    consecutiveDays: "Zusammenh\xE4ngende Tage",
+    totalWords: "W\xF6rter",
+    totalDays: "Tage mit Eintr\xE4gen"
+  },
+  emptyState: {
+    welcomeTitle: "Dein Journal",
+    noEntries: "Jeder Tag ist es wert, festgehalten zu werden. Schreibe deinen ersten Eintrag, um dein Journal zu beginnen.",
+    startScan: "Ersten Eintrag schreiben"
+  },
+  view: {
+    title: "Journal",
+    viewName: "Apple Journal",
+    switchToCalendar: "Zur Kalenderansicht wechseln",
+    switchToList: "Zur Listenansicht wechseln",
+    newNote: "Neuer Eintrag",
+    listMode: "Chronik",
+    calendarMode: "Kalender",
+    mapMode: "Karte",
+    onThisDay: "An diesem Tag",
+    onThisDaySingle: "An diesem Tag: neuester Eintrag (klicken, um alle anzuzeigen)",
+    onThisDayAll: "An diesem Tag: alle angezeigt (klicken, um auszublenden)",
+    onThisDayHidden: "An diesem Tag: ausgeblendet (klicken, um anzuzeigen)"
+  },
+  entry: {
+    weather: "Wetter",
+    location: "Ort"
+  },
+  entryEditor: {
+    viewName: "Journal-Eintrag",
+    title: "Titel",
+    date: "Datum",
+    photos: "Fotos",
+    addPhotos: "Fotos hinzuf\xFCgen",
+    removePhoto: "Foto entfernen",
+    moveLeft: "Nach links verschieben",
+    moveRight: "Nach rechts verschieben",
+    writePlaceholder: "Schreibe \xFCber deinen Tag\u2026",
+    openMarkdown: "In Markdown \xF6ffnen",
+    saved: "Gespeichert",
+    saving: "Speichern\u2026",
+    saveFailed: "Speichern fehlgeschlagen",
+    pickImages: "Fotos ausw\xE4hlen",
+    addSelected: "Auswahl hinzuf\xFCgen",
+    noImages: "Noch keine Fotos",
+    write: "Schreiben",
+    preview: "Vorschau",
+    split: "Geteilt",
+    bold: "Fett",
+    italic: "Kursiv",
+    heading: "\xDCberschrift",
+    link: "Link",
+    list: "Liste",
+    quote: "Zitat",
+    code: "Code",
+    pickDate: "Datum aus dem Kalender w\xE4hlen",
+    pickWeather: "Wetter ausw\xE4hlen",
+    pickLocation: "Ort auf der Karte w\xE4hlen",
+    locationName: "Ortsname",
+    useCoordinates: "Koordinaten verwenden",
+    useText: "Text verwenden",
+    applyLocation: "Diesen Ort verwenden",
+    resolveLocation: "Ortsname wird ermittelt\u2026",
+    mapOfflineHint: "Kartenkacheln offline nicht verf\xFCgbar \u2014 klicke auf das Raster, um Koordinaten zu w\xE4hlen",
+    searchPlaceholder: "Beliebigen Ort auf der Welt suchen\u2026",
+    searching: "Wird gesucht\u2026",
+    noResults: "Keine passenden Orte gefunden",
+    searchFailed: "Ortsuche fehlgeschlagen",
+    weatherOptions: [
+      "\u2600\uFE0F Sonnig",
+      "\u{1F324}\uFE0F Teilweise bew\xF6lkt",
+      "\u26C5 Bew\xF6lkt",
+      "\u2601\uFE0F Bedeckt",
+      "\u{1F327}\uFE0F Regen",
+      "\u26C8\uFE0F Gewitter",
+      "\u{1F326}\uFE0F Schauer",
+      "\u2744\uFE0F Schnee",
+      "\u{1F32B}\uFE0F Nebel",
+      "\u{1F4A8} Windig",
+      "\u{1F319} Klare Nacht",
+      "\u{1F308} Regenbogen"
+    ]
+  },
+  mapView: {
+    emptyTitle: "Noch keine Orte auf der Karte",
+    emptyHint: "F\xFCge einem Eintrag einen Ort hinzu und seine Markierung erscheint hier.",
+    locatedCount: (n) => `${n} ${n === 1 ? "Ort" : "Orte"}`,
+    missingCount: (n) => `${n} ${n === 1 ? "Eintrag ohne Ort" : "Eintr\xE4ge ohne Ort"}`,
+    hint: "Ziehen zum Erkunden \xB7 Scrollen zum Zoomen \xB7 Markierung anklicken zur Vorschau",
+    recenter: "Alle Orte anzeigen",
+    zoomIn: "Vergr\xF6\xDFern",
+    zoomOut: "Verkleinern",
+    entriesHere: (n) => `${n} ${n === 1 ? "Eintrag hier" : "Eintr\xE4ge hier"}`
+  },
+  dateGroups: {
+    today: "Heute",
+    yesterday: "Gestern"
+  },
+  weekdays: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+  monthNames: ["Januar", "Februar", "M\xE4rz", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+  formatDate: (date) => `${date.getDate()}. ${STRINGS_DE.monthNames[date.getMonth()]} ${date.getFullYear()}, ${STRINGS_DE.weekdays[date.getDay()]}`,
+  formatMonthGroupKey: (year, month) => `${STRINGS_DE.monthNames[month]} ${year}`,
+  onThisDay: {
+    empty: "Keine Eintr\xE4ge f\xFCr diesen Tag",
+    emptyHint: "Schreibe in den kommenden Jahren einen Journal-Eintrag an diesem Tag, um ihn hier zu sehen",
+    yearsAgo: (years) => years === 1 ? "vor 1 Jahr" : `vor ${years} Jahren`
+  },
+  calendar: {
+    prevMonth: "Vorheriger Monat",
+    nextMonth: "N\xE4chster Monat",
+    goToToday: "Zu heute springen",
+    weekdayShort: ["S", "M", "D", "M", "D", "F", "S"]
+  },
+  card: {
+    deleteConfirm: (name) => `M\xF6chtest du \u201E${name}\u201C wirklich l\xF6schen?
+
+Diese Aktion kann nicht r\xFCckg\xE4ngig gemacht werden.`,
+    deleteFailed: "Datei konnte nicht gel\xF6scht werden. Bitte versuche es erneut."
+  },
+  commands: {
+    openJournal: "Apple Journal \xF6ffnen",
+    selectFolderFirst: "Bitte w\xE4hle zuerst einen Journal-Ordner in den Einstellungen aus",
+    refreshJournal: "Apple Journal aktualisieren"
+  },
+  settings: {
+    title: "Apple Journal-Einstellungen",
+    sectionBasics: "Grundlagen",
+    sectionTemplate: "Vorlage",
+    sectionDisplay: "Ansicht & Anzeige",
+    sectionEditor: "Editor",
+    sectionInteraction: "Interaktion",
+    sectionMaintenance: "Wartung",
+    sectionMap: "Karte & Ortsuche",
+    mapProvider: "Kartenanbieter",
+    mapProviderDesc: "Mapbox bietet weltweite Kartenkacheln und Ortsuche mit einem Access Token. OpenStreetMap ist kostenlos und ben\xF6tigt keinen Schl\xFCssel.",
+    mapProviderOsm: "OpenStreetMap (kostenlos, kein Schl\xFCssel)",
+    mapProviderMapbox: "Mapbox (API-Schl\xFCssel erforderlich)",
+    mapApiKey: "Mapbox Access Token",
+    mapApiKeyDesc: "F\xFCge deinen \xF6ffentlichen Mapbox Access Token ein (pk....). Wird nur verwendet, wenn Mapbox ausgew\xE4hlt ist; lokal in den Plug-in-Einstellungen gespeichert.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (API-Schl\xFCssel erforderlich)",
+    mapApiKeyAmap: "Amap Web-Service-API-Schl\xFCssel",
+    mapApiKeyAmapDesc: "Erstelle in der Amap-Konsole einen Schl\xFCssel vom Typ \u201EWeb\u670D\u52A1\u201C und aktiviere die Web Service API. Beste Abdeckung in China; lokal gespeichert.",
+    apiKeysEncryptedNote: "API-Schl\xFCssel werden verschl\xFCsselt (AES-GCM) lokal gespeichert und nie im Klartext geschrieben.",
+    dateField: "Datumsfeld",
+    dateFieldDesc: "Frontmatter-Feld f\xFCr Daten. W\xE4hle \u201EKeine Auswahl\u201C, um nur die Dateierstellungszeit zu verwenden.",
+    noSelection: "Keine Auswahl",
+    custom: "Benutzerdefiniert...",
+    customFieldPlaceholder: "Namen des benutzerdefinierten Felds eingeben",
+    templateFolder: "Vorlagenordner",
+    templateFolderDesc: "Ordner mit Vorlagendateien (z. B. Vorlagen).",
+    templateNone: "Keine",
+    templateFile: "Vorlagendatei",
+    templateFileDesc: "W\xE4hle eine .md-Datei als Vorlage f\xFCr neue Journal-Eintr\xE4ge.",
+    templateFileNone: "Keine (Standardformat verwenden)",
+    editorImageLayout: "Journal-artiges Bildlayout im Editor",
+    editorImageLayoutDesc: "In der Live Preview werden Bilder aus Notizen im Standardordner im selben Layout wie Journal-Karten angezeigt.",
+    useJournalEditor: "Journal-Eintrags-Editor verwenden",
+    useJournalEditorDesc: "\xD6ffnet Eintr\xE4ge in einem dedizierten Editor mit Fotos oben und Text darunter. Deaktivieren, um stattdessen Obsidians Markdown-Editor zu verwenden.",
+    defaultFolder: "Standardordner",
+    defaultFolderDesc: "Der Standard-Journal-Ordner. Vor dem \xD6ffnen der Journal-Ansicht \xFCber Ctrl+P muss ein Ordner ausgew\xE4hlt werden. Das Bildlayout gilt nur f\xFCr Notizen in diesem Ordner.",
+    selectFolderPlaceholder: "Bitte einen Ordner ausw\xE4hlen",
+    scanEntireVault: "Gesamten Vault durchsuchen",
+    imageDisplayLimit: "Max. Bilder pro Karte",
+    imageDisplayLimitDesc: "Maximale Anzahl an Bildern pro Journal-Karte",
+    imageGap: "Bildabstand",
+    imageGapDesc: "Abstand zwischen Bildcontainern (Pixel)",
+    openNoteMode: "Notizen \xF6ffnen",
+    openNoteModeDesc: "Verhalten beim Klicken auf eine Journal-Karte.",
+    openInNewTab: "In neuem Tab \xF6ffnen",
+    openInCurrentTab: "Im aktuellen Tab \xF6ffnen",
+    tooltipNewTab: "Aktuell: in neuem Tab \xF6ffnen",
+    tooltipCurrentTab: "Aktuell: im aktuellen Tab \xF6ffnen",
+    tooltipOpenMode: "Neuer Tab: in neuem Tab \xF6ffnen (Standard). Aktueller Tab: im aktuellen Tab \xF6ffnen, mit \u201EZur\xFCck\u201C zur\xFCckkehren.",
+    showJournalStats: "Statistikleiste anzeigen",
+    showJournalStatsDesc: "Zusammenh\xE4ngende Tage, Wortzahl und Tage mit Eintr\xE4gen oben in der Journal-Ansicht anzeigen",
+    storageUsage: "IndexedDB-Speicherbelegung",
+    storageUsageCalculating: "Wird berechnet...",
+    storageUsageError: "Nicht abrufbar",
+    storageUsageEntries: "Eintr\xE4ge",
+    storageUsageThumbnails: "Miniaturbilder",
+    storageUsageTotal: "Gesamt",
+    storageQuotaNote: "Cache-Limit f\xFCr Miniaturbilder: 200 MB. Bei \xDCberschreitung werden die \xE4ltesten Eintr\xE4ge entfernt.",
+    clearCache: "Cache leeren",
+    clearCacheDesc: "IndexedDB-Cache leeren. Verwende dies, wenn Eintr\xE4ge veraltet sind oder um Speicherplatz freizugeben. Beim n\xE4chsten \xD6ffnen wird der Cache neu aufgebaut.",
+    clearCacheButton: "Leeren",
+    cacheCleared: "Journal-Cache geleert",
+    cacheNotInitialized: "Cache nicht initialisiert",
+    dateFieldCreatedTime: "Erstellungszeit",
+    dateFieldCreatedAt: "Erstellt am",
+    dateFieldPublishDate: "Ver\xF6ffentlichungsdatum"
+  },
+  editor: {
+    deleteImage: "Bild l\xF6schen"
+  }
+};
+
+// src/i18n/locales/es.ts
+var STRINGS_ES = {
+  common: {
+    loading: "Cargando...",
+    error: "Error",
+    empty: "Sin entradas",
+    cancel: "Cancelar",
+    delete: "Eliminar",
+    close: "Cerrar",
+    confirm: "Confirmar",
+    more: "M\xE1s opciones"
+  },
+  stats: {
+    consecutiveDays: "D\xEDas consecutivos",
+    totalWords: "Palabras",
+    totalDays: "D\xEDas con entradas"
+  },
+  emptyState: {
+    welcomeTitle: "Tu diario",
+    noEntries: "Cada d\xEDa merece ser recordado. Escribe tu primera entrada para empezar tu diario.",
+    startScan: "Escribir la primera entrada"
+  },
+  view: {
+    title: "Diario",
+    viewName: "Apple Journal",
+    switchToCalendar: "Cambiar a vista de calendario",
+    switchToList: "Cambiar a vista de lista",
+    newNote: "Nueva entrada",
+    listMode: "Cronolog\xEDa",
+    calendarMode: "Calendario",
+    mapMode: "Mapa",
+    onThisDay: "En este d\xEDa",
+    onThisDaySingle: "En este d\xEDa: mostrando la m\xE1s reciente (haz clic para ver todas)",
+    onThisDayAll: "En este d\xEDa: mostrando todas (haz clic para ocultar)",
+    onThisDayHidden: "En este d\xEDa: ocultas (haz clic para mostrar)"
+  },
+  entry: {
+    weather: "Tiempo",
+    location: "Ubicaci\xF3n"
+  },
+  entryEditor: {
+    viewName: "Entrada del diario",
+    title: "T\xEDtulo",
+    date: "Fecha",
+    photos: "Fotos",
+    addPhotos: "A\xF1adir fotos",
+    removePhoto: "Quitar foto",
+    moveLeft: "Mover a la izquierda",
+    moveRight: "Mover a la derecha",
+    writePlaceholder: "Escribe sobre tu d\xEDa\u2026",
+    openMarkdown: "Abrir en Markdown",
+    saved: "Guardado",
+    saving: "Guardando\u2026",
+    saveFailed: "Error al guardar",
+    pickImages: "Elegir fotos",
+    addSelected: "A\xF1adir seleccionadas",
+    noImages: "A\xFAn no hay fotos",
+    write: "Escribir",
+    preview: "Vista previa",
+    split: "Dividida",
+    bold: "Negrita",
+    italic: "Cursiva",
+    heading: "Encabezado",
+    link: "Enlace",
+    list: "Lista",
+    quote: "Cita",
+    code: "C\xF3digo",
+    pickDate: "Elegir fecha del calendario",
+    pickWeather: "Elegir el tiempo",
+    pickLocation: "Elegir ubicaci\xF3n en el mapa",
+    locationName: "Nombre del lugar",
+    useCoordinates: "Usar coordenadas",
+    useText: "Usar texto",
+    applyLocation: "Usar este lugar",
+    resolveLocation: "Buscando nombre del lugar\u2026",
+    mapOfflineHint: "Mosaicos del mapa no disponibles sin conexi\xF3n \u2014 haz clic en la cuadr\xEDcula para elegir coordenadas",
+    searchPlaceholder: "Buscar cualquier lugar del mundo\u2026",
+    searching: "Buscando\u2026",
+    noResults: "No se encontraron lugares coincidentes",
+    searchFailed: "Error en la b\xFAsqueda de lugares",
+    weatherOptions: [
+      "\u2600\uFE0F Soleado",
+      "\u{1F324}\uFE0F Parcialmente nublado",
+      "\u26C5 Nublado",
+      "\u2601\uFE0F Cubierto",
+      "\u{1F327}\uFE0F Lluvia",
+      "\u26C8\uFE0F Tormenta",
+      "\u{1F326}\uFE0F Chubascos",
+      "\u2744\uFE0F Nieve",
+      "\u{1F32B}\uFE0F Niebla",
+      "\u{1F4A8} Ventoso",
+      "\u{1F319} Noche despejada",
+      "\u{1F308} Arco\xEDris"
+    ]
+  },
+  mapView: {
+    emptyTitle: "A\xFAn no hay lugares en el mapa",
+    emptyHint: "A\xF1ade una ubicaci\xF3n a una entrada y su marcador aparecer\xE1 aqu\xED.",
+    locatedCount: (n) => `${n} ${n === 1 ? "lugar" : "lugares"}`,
+    missingCount: (n) => `${n} ${n === 1 ? "entrada sin ubicaci\xF3n" : "entradas sin ubicaci\xF3n"}`,
+    hint: "Arrastra para explorar \xB7 rueda para ampliar \xB7 haz clic en un marcador para previsualizar",
+    recenter: "Ver todos los lugares",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    entriesHere: (n) => `${n} ${n === 1 ? "entrada aqu\xED" : "entradas aqu\xED"}`
+  },
+  dateGroups: {
+    today: "Hoy",
+    yesterday: "Ayer"
+  },
+  weekdays: ["domingo", "lunes", "martes", "mi\xE9rcoles", "jueves", "viernes", "s\xE1bado"],
+  monthNames: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+  formatDate: (date) => `${date.getDate()} de ${STRINGS_ES.monthNames[date.getMonth()]} de ${date.getFullYear()}, ${STRINGS_ES.weekdays[date.getDay()]}`,
+  formatMonthGroupKey: (year, month) => `${STRINGS_ES.monthNames[month]} ${year}`,
+  onThisDay: {
+    empty: "Sin registros para este d\xEDa",
+    emptyHint: "Escribe una entrada en este d\xEDa en a\xF1os futuros para verla aqu\xED",
+    yearsAgo: (years) => years === 1 ? "hace 1 a\xF1o" : `hace ${years} a\xF1os`
+  },
+  calendar: {
+    prevMonth: "Mes anterior",
+    nextMonth: "Mes siguiente",
+    goToToday: "Ir a hoy",
+    weekdayShort: ["D", "L", "M", "X", "J", "V", "S"]
+  },
+  card: {
+    deleteConfirm: (name) => `\xBFSeguro que quieres eliminar \xAB${name}\xBB?
+
+Esta acci\xF3n no se puede deshacer.`,
+    deleteFailed: "No se pudo eliminar el archivo. Int\xE9ntalo de nuevo."
+  },
+  commands: {
+    openJournal: "Abrir Apple Journal",
+    selectFolderFirst: "Elige primero una carpeta de diario en los ajustes",
+    refreshJournal: "Actualizar Apple Journal"
+  },
+  settings: {
+    title: "Ajustes de Apple Journal",
+    sectionBasics: "B\xE1sicos",
+    sectionTemplate: "Plantilla",
+    sectionDisplay: "Vista y pantalla",
+    sectionEditor: "Editor",
+    sectionInteraction: "Interacci\xF3n",
+    sectionMaintenance: "Mantenimiento",
+    sectionMap: "Mapa y b\xFAsqueda de lugares",
+    mapProvider: "Proveedor de mapas",
+    mapProviderDesc: "Mapbox ofrece mosaicos y b\xFAsqueda de lugares en todo el mundo con un Access Token. OpenStreetMap es gratuito y no requiere clave.",
+    mapProviderOsm: "OpenStreetMap (gratuito, sin clave)",
+    mapProviderMapbox: "Mapbox (requiere clave API)",
+    mapApiKey: "Access Token de Mapbox",
+    mapApiKeyDesc: "Pega tu Access Token p\xFAblico de Mapbox (pk....). Solo se usa cuando Mapbox est\xE1 seleccionado; se guarda localmente en los ajustes del plugin.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (requiere clave API)",
+    mapApiKeyAmap: "Clave API Web Service de Amap",
+    mapApiKeyAmapDesc: "Crea una clave de tipo \xABWeb\u670D\u52A1\xBB en la consola de Amap y habilita la API Web Service. Mejor cobertura en China; guardada localmente.",
+    apiKeysEncryptedNote: "Las claves API se guardan cifradas (AES-GCM) localmente y nunca en texto plano.",
+    dateField: "Campo de fecha",
+    dateFieldDesc: "Campo frontmatter para las fechas. Elige \xABSin selecci\xF3n\xBB para usar solo la hora de creaci\xF3n del archivo.",
+    noSelection: "Sin selecci\xF3n",
+    custom: "Personalizado...",
+    customFieldPlaceholder: "Introduce el nombre del campo personalizado",
+    templateFolder: "Carpeta de plantillas",
+    templateFolderDesc: "Carpeta que contiene los archivos de plantilla (p. ej. Plantillas).",
+    templateNone: "Ninguna",
+    templateFile: "Archivo de plantilla",
+    templateFileDesc: "Selecciona un archivo .md como plantilla para las nuevas entradas del diario.",
+    templateFileNone: "Ninguna (usar el formato predeterminado)",
+    editorImageLayout: "Disposici\xF3n de im\xE1genes estilo diario en el editor",
+    editorImageLayoutDesc: "En Live Preview, las im\xE1genes de las notas de la carpeta predeterminada se muestran con la misma disposici\xF3n que las tarjetas del diario.",
+    useJournalEditor: "Usar el editor de entradas del diario",
+    useJournalEditorDesc: "Abre las entradas en un editor dedicado con las fotos agrupadas arriba y la escritura abajo. Desact\xEDvalo para usar el editor Markdown de Obsidian.",
+    defaultFolder: "Carpeta predeterminada",
+    defaultFolderDesc: "La carpeta predeterminada del diario. Debes seleccionar una carpeta antes de abrir la vista del diario con Ctrl+P. La disposici\xF3n de im\xE1genes solo se aplica a las notas de esta carpeta.",
+    selectFolderPlaceholder: "Selecciona una carpeta",
+    scanEntireVault: "Escanear todo el Vault",
+    imageDisplayLimit: "M\xE1ximo de im\xE1genes por tarjeta",
+    imageDisplayLimitDesc: "N\xFAmero m\xE1ximo de im\xE1genes que se muestran por tarjeta del diario",
+    imageGap: "Espacio entre im\xE1genes",
+    imageGapDesc: "Espacio entre los contenedores de im\xE1genes (p\xEDxeles)",
+    openNoteMode: "C\xF3mo abrir las notas",
+    openNoteModeDesc: "Comportamiento al hacer clic en una tarjeta del diario.",
+    openInNewTab: "Abrir en una nueva pesta\xF1a",
+    openInCurrentTab: "Abrir en la pesta\xF1a actual",
+    tooltipNewTab: "Actualmente: abrir en una nueva pesta\xF1a",
+    tooltipCurrentTab: "Actualmente: abrir en la pesta\xF1a actual",
+    tooltipOpenMode: "Nueva pesta\xF1a: abrir en una nueva pesta\xF1a (predeterminado). Pesta\xF1a actual: abrir en la pesta\xF1a actual, usar atr\xE1s para volver.",
+    showJournalStats: "Mostrar barra de estad\xEDsticas",
+    showJournalStatsDesc: "Mostrar d\xEDas consecutivos, recuento de palabras y d\xEDas con entradas en la parte superior de la vista del diario",
+    storageUsage: "Uso del almacenamiento IndexedDB",
+    storageUsageCalculating: "Calculando...",
+    storageUsageError: "No se puede obtener",
+    storageUsageEntries: "Entradas",
+    storageUsageThumbnails: "Miniaturas",
+    storageUsageTotal: "Total",
+    storageQuotaNote: "L\xEDmite de cach\xE9 de miniaturas: 200 MB. Se eliminan las entradas m\xE1s antiguas al superarlo.",
+    clearCache: "Vaciar cach\xE9",
+    clearCacheDesc: "Vac\xEDa la cach\xE9 de IndexedDB. \xDAsalo si las entradas est\xE1n desactualizadas o para liberar espacio. La pr\xF3xima apertura reconstruir\xE1 la cach\xE9.",
+    clearCacheButton: "Vaciar",
+    cacheCleared: "Cach\xE9 del diario vaciado",
+    cacheNotInitialized: "Cach\xE9 no inicializado",
+    dateFieldCreatedTime: "Hora de creaci\xF3n",
+    dateFieldCreatedAt: "Creado el",
+    dateFieldPublishDate: "Fecha de publicaci\xF3n"
+  },
+  editor: {
+    deleteImage: "Eliminar imagen"
+  }
+};
+
+// src/i18n/locales/ko.ts
+var STRINGS_KO = {
+  common: {
+    loading: "\uBD88\uB7EC\uC624\uB294 \uC911...",
+    error: "\uC624\uB958",
+    empty: "\uD56D\uBAA9 \uC5C6\uC74C",
+    cancel: "\uCDE8\uC18C",
+    delete: "\uC0AD\uC81C",
+    close: "\uB2EB\uAE30",
+    confirm: "\uD655\uC778",
+    more: "\uB354 \uBCF4\uAE30"
+  },
+  stats: {
+    consecutiveDays: "\uC5F0\uC18D \uC791\uC131\uC77C",
+    totalWords: "\uB2E8\uC5B4 \uC218",
+    totalDays: "\uAE30\uB85D\uD55C \uC77C\uC218"
+  },
+  emptyState: {
+    welcomeTitle: "\uB098\uC758 \uC800\uB110",
+    noEntries: "\uB9E4\uC77C \uAE30\uB85D\uD560 \uAC00\uCE58\uAC00 \uC788\uC2B5\uB2C8\uB2E4. \uCCAB \uBC88\uC9F8 \uD56D\uBAA9\uC744 \uC791\uC131\uD574 \uC800\uB110\uC744 \uC2DC\uC791\uD574 \uBCF4\uC138\uC694.",
+    startScan: "\uCCAB \uBC88\uC9F8 \uD56D\uBAA9 \uC791\uC131"
+  },
+  view: {
+    title: "\uC800\uB110",
+    viewName: "Apple Journal",
+    switchToCalendar: "\uCE98\uB9B0\uB354 \uBCF4\uAE30\uB85C \uC804\uD658",
+    switchToList: "\uBAA9\uB85D \uBCF4\uAE30\uB85C \uC804\uD658",
+    newNote: "\uC0C8 \uD56D\uBAA9",
+    listMode: "\uD0C0\uC784\uB77C\uC778",
+    calendarMode: "\uCE98\uB9B0\uB354",
+    mapMode: "\uC9C0\uB3C4",
+    onThisDay: "\uC774\uB0A0\uC758 \uAE30\uB85D",
+    onThisDaySingle: "\uC774\uB0A0\uC758 \uAE30\uB85D: \uCD5C\uC2E0 \uD56D\uBAA9 \uD45C\uC2DC (\uD074\uB9AD\uD558\uC5EC \uC804\uCCB4 \uBCF4\uAE30)",
+    onThisDayAll: "\uC774\uB0A0\uC758 \uAE30\uB85D: \uC804\uCCB4 \uD45C\uC2DC (\uD074\uB9AD\uD558\uC5EC \uC228\uAE30\uAE30)",
+    onThisDayHidden: "\uC774\uB0A0\uC758 \uAE30\uB85D: \uC228\uAE40 (\uD074\uB9AD\uD558\uC5EC \uD45C\uC2DC)"
+  },
+  entry: {
+    weather: "\uB0A0\uC528",
+    location: "\uC704\uCE58"
+  },
+  entryEditor: {
+    viewName: "\uC800\uB110 \uD56D\uBAA9",
+    title: "\uC81C\uBAA9",
+    date: "\uB0A0\uC9DC",
+    photos: "\uC0AC\uC9C4",
+    addPhotos: "\uC0AC\uC9C4 \uCD94\uAC00",
+    removePhoto: "\uC0AC\uC9C4 \uC0AD\uC81C",
+    moveLeft: "\uC67C\uCABD\uC73C\uB85C \uC774\uB3D9",
+    moveRight: "\uC624\uB978\uCABD\uC73C\uB85C \uC774\uB3D9",
+    writePlaceholder: "\uC624\uB298 \uD558\uB8E8\uC5D0 \uB300\uD574 \uC801\uC5B4 \uBCF4\uC138\uC694\u2026",
+    openMarkdown: "Markdown\uC73C\uB85C \uC5F4\uAE30",
+    saved: "\uC800\uC7A5\uB428",
+    saving: "\uC800\uC7A5 \uC911\u2026",
+    saveFailed: "\uC800\uC7A5 \uC2E4\uD328",
+    pickImages: "\uC0AC\uC9C4 \uC120\uD0DD",
+    addSelected: "\uC120\uD0DD\uD55C \uC0AC\uC9C4 \uCD94\uAC00",
+    noImages: "\uC544\uC9C1 \uC0AC\uC9C4\uC774 \uC5C6\uC2B5\uB2C8\uB2E4",
+    write: "\uD3B8\uC9D1",
+    preview: "\uBBF8\uB9AC\uBCF4\uAE30",
+    split: "\uBD84\uD560",
+    bold: "\uAD75\uAC8C",
+    italic: "\uAE30\uC6B8\uC784",
+    heading: "\uC81C\uBAA9",
+    link: "\uB9C1\uD06C",
+    list: "\uBAA9\uB85D",
+    quote: "\uC778\uC6A9",
+    code: "\uCF54\uB4DC",
+    pickDate: "\uCE98\uB9B0\uB354\uC5D0\uC11C \uB0A0\uC9DC \uC120\uD0DD",
+    pickWeather: "\uB0A0\uC528 \uC120\uD0DD",
+    pickLocation: "\uC9C0\uB3C4\uC5D0\uC11C \uC704\uCE58 \uC120\uD0DD",
+    locationName: "\uC7A5\uC18C \uC774\uB984",
+    useCoordinates: "\uC88C\uD45C \uC0AC\uC6A9",
+    useText: "\uD14D\uC2A4\uD2B8 \uC0AC\uC6A9",
+    applyLocation: "\uC774 \uC7A5\uC18C \uC0AC\uC6A9",
+    resolveLocation: "\uC7A5\uC18C \uC774\uB984 \uD655\uC778 \uC911\u2026",
+    mapOfflineHint: "\uC624\uD504\uB77C\uC778\uC5D0\uC11C\uB294 \uC9C0\uB3C4 \uD0C0\uC77C\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uACA9\uC790\uB97C \uD074\uB9AD\uD558\uC5EC \uC88C\uD45C\uB97C \uC120\uD0DD\uD558\uC138\uC694",
+    searchPlaceholder: "\uC804 \uC138\uACC4\uC758 \uC7A5\uC18C\uB97C \uAC80\uC0C9\u2026",
+    searching: "\uAC80\uC0C9 \uC911\u2026",
+    noResults: "\uC77C\uCE58\uD558\uB294 \uC7A5\uC18C\uB97C \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4",
+    searchFailed: "\uC7A5\uC18C \uAC80\uC0C9\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4",
+    weatherOptions: [
+      "\u2600\uFE0F \uB9D1\uC74C",
+      "\u{1F324}\uFE0F \uAD6C\uB984 \uC870\uAE08",
+      "\u26C5 \uAD6C\uB984 \uB9CE\uC74C",
+      "\u2601\uFE0F \uD750\uB9BC",
+      "\u{1F327}\uFE0F \uBE44",
+      "\u26C8\uFE0F \uB1CC\uC6B0",
+      "\u{1F326}\uFE0F \uC18C\uB098\uAE30",
+      "\u2744\uFE0F \uB208",
+      "\u{1F32B}\uFE0F \uC548\uAC1C",
+      "\u{1F4A8} \uBC14\uB78C",
+      "\u{1F319} \uB9D1\uC740 \uBC24",
+      "\u{1F308} \uBB34\uC9C0\uAC1C"
+    ]
+  },
+  mapView: {
+    emptyTitle: "\uC9C0\uB3C4\uC5D0 \uC544\uC9C1 \uC7A5\uC18C\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4",
+    emptyHint: "\uC77C\uAE30\uC5D0 \uC7A5\uC18C\uB97C \uCD94\uAC00\uD558\uBA74 \uC5EC\uAE30\uC5D0 \uD540\uC774 \uD45C\uC2DC\uB429\uB2C8\uB2E4.",
+    locatedCount: (n) => `${n}\uACF3`,
+    missingCount: (n) => `${n}\uAC1C\uC758 \uC77C\uAE30\uC5D0 \uC7A5\uC18C\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4`,
+    hint: "\uB4DC\uB798\uADF8\uD558\uC5EC \uD0D0\uC0C9 \xB7 \uC2A4\uD06C\uB864\uB85C \uD655\uB300/\uCD95\uC18C \xB7 \uD540\uC744 \uD074\uB9AD\uD574 \uBBF8\uB9AC\uBCF4\uAE30",
+    recenter: "\uBAA8\uB4E0 \uC7A5\uC18C \uBCF4\uAE30",
+    zoomIn: "\uD655\uB300",
+    zoomOut: "\uCD95\uC18C",
+    entriesHere: (n) => `\uC774 \uC7A5\uC18C\uC5D0 ${n}\uAC1C\uC758 \uC77C\uAE30`
+  },
+  dateGroups: {
+    today: "\uC624\uB298",
+    yesterday: "\uC5B4\uC81C"
+  },
+  weekdays: ["\uC77C\uC694\uC77C", "\uC6D4\uC694\uC77C", "\uD654\uC694\uC77C", "\uC218\uC694\uC77C", "\uBAA9\uC694\uC77C", "\uAE08\uC694\uC77C", "\uD1A0\uC694\uC77C"],
+  monthNames: ["1\uC6D4", "2\uC6D4", "3\uC6D4", "4\uC6D4", "5\uC6D4", "6\uC6D4", "7\uC6D4", "8\uC6D4", "9\uC6D4", "10\uC6D4", "11\uC6D4", "12\uC6D4"],
+  formatDate: (date) => `${date.getFullYear()}\uB144 ${STRINGS_KO.monthNames[date.getMonth()]} ${date.getDate()}\uC77C ${STRINGS_KO.weekdays[date.getDay()]}`,
+  formatMonthGroupKey: (year, month) => `${year}\uB144 ${STRINGS_KO.monthNames[month]}`,
+  onThisDay: {
+    empty: "\uC774\uB0A0\uC758 \uAE30\uB85D\uC774 \uC5C6\uC2B5\uB2C8\uB2E4",
+    emptyHint: "\uC55E\uC73C\uB85C \uC774 \uB0A0\uC5D0 \uC800\uB110\uC744 \uC791\uC131\uD558\uBA74 \uC5EC\uAE30\uC5D0 \uD45C\uC2DC\uB429\uB2C8\uB2E4",
+    yearsAgo: (years) => years === 1 ? "1\uB144 \uC804" : `${years}\uB144 \uC804`
+  },
+  calendar: {
+    prevMonth: "\uC774\uC804 \uB2EC",
+    nextMonth: "\uB2E4\uC74C \uB2EC",
+    goToToday: "\uC624\uB298\uB85C \uC774\uB3D9",
+    weekdayShort: ["\uC77C", "\uC6D4", "\uD654", "\uC218", "\uBAA9", "\uAE08", "\uD1A0"]
+  },
+  card: {
+    deleteConfirm: (name) => `"${name}"\uC744(\uB97C) \uC0AD\uC81C\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?
+
+\uC774 \uC791\uC5C5\uC740 \uB418\uB3CC\uB9B4 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.`,
+    deleteFailed: "\uD30C\uC77C\uC744 \uC0AD\uC81C\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694."
+  },
+  commands: {
+    openJournal: "Apple Journal \uC5F4\uAE30",
+    selectFolderFirst: "\uC124\uC815\uC5D0\uC11C \uC800\uB110 \uD3F4\uB354\uB97C \uBA3C\uC800 \uC120\uD0DD\uD574 \uC8FC\uC138\uC694",
+    refreshJournal: "Apple Journal \uC0C8\uB85C\uACE0\uCE68"
+  },
+  settings: {
+    title: "Apple Journal \uC124\uC815",
+    sectionBasics: "\uAE30\uBCF8",
+    sectionTemplate: "\uD15C\uD50C\uB9BF",
+    sectionDisplay: "\uBCF4\uAE30 \uBC0F \uD45C\uC2DC",
+    sectionEditor: "\uD3B8\uC9D1\uAE30",
+    sectionInteraction: "\uC0C1\uD638\uC791\uC6A9",
+    sectionMaintenance: "\uC720\uC9C0 \uAD00\uB9AC",
+    sectionMap: "\uC9C0\uB3C4 \uBC0F \uC7A5\uC18C \uAC80\uC0C9",
+    mapProvider: "\uC9C0\uB3C4 \uC81C\uACF5\uC790",
+    mapProviderDesc: "Mapbox\uB294 \uC561\uC138\uC2A4 \uD1A0\uD070\uC73C\uB85C \uC804 \uC138\uACC4 \uC9C0\uB3C4 \uD0C0\uC77C\uACFC \uC7A5\uC18C \uAC80\uC0C9\uC744 \uC9C0\uC6D0\uD569\uB2C8\uB2E4. OpenStreetMap\uC740 \uBB34\uB8CC\uC774\uBA70 \uD0A4\uAC00 \uD544\uC694\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    mapProviderOsm: "OpenStreetMap (\uBB34\uB8CC, \uD0A4 \uBD88\uD544\uC694)",
+    mapProviderMapbox: "Mapbox (API \uD0A4 \uD544\uC694)",
+    mapApiKey: "Mapbox \uC561\uC138\uC2A4 \uD1A0\uD070",
+    mapApiKeyDesc: "Mapbox \uACF5\uAC1C \uC561\uC138\uC2A4 \uD1A0\uD070(pk....)\uC744 \uBD99\uC5EC\uB123\uC73C\uC138\uC694. Mapbox\uAC00 \uC120\uD0DD\uB41C \uACBD\uC6B0\uC5D0\uB9CC \uC0AC\uC6A9\uB418\uBA70 \uD50C\uB7EC\uADF8\uC778 \uC124\uC815\uC5D0 \uB85C\uCEEC\uB85C \uC800\uC7A5\uB429\uB2C8\uB2E4.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (API \uD0A4 \uD544\uC694)",
+    mapApiKeyAmap: "Amap Web \uC11C\uBE44\uC2A4 API \uD0A4",
+    mapApiKeyAmapDesc: "Amap \uCF58\uC194\uC5D0\uC11C \xABWeb\u670D\u52A1\xBB \uC720\uD615\uC758 \uD0A4\uB97C \uB9CC\uB4E4\uACE0 Web Service API\uB97C \uD65C\uC131\uD654\uD558\uC138\uC694. \uC911\uAD6D \uB0B4 \uC7A5\uC18C \uAC80\uC0C9\uC5D0 \uAC00\uC7A5 \uC801\uD569\uD558\uBA70 \uB85C\uCEEC\uC5D0 \uC800\uC7A5\uB429\uB2C8\uB2E4.",
+    apiKeysEncryptedNote: "API \uD0A4\uB294 \uB85C\uCEEC \uC124\uC815\uC5D0 \uC554\uD638\uD654(AES-GCM)\uB418\uC5B4 \uC800\uC7A5\uB418\uBA70 \uD3C9\uBB38\uC73C\uB85C \uAE30\uB85D\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    dateField: "\uB0A0\uC9DC \uD544\uB4DC",
+    dateFieldDesc: '\uB0A0\uC9DC\uC758 frontmatter \uD544\uB4DC\uC785\uB2C8\uB2E4. "\uC120\uD0DD \uC548 \uD568"\uC744 \uACE0\uB974\uBA74 \uD30C\uC77C \uC0DD\uC131 \uC2DC\uAC04\uB9CC \uC0AC\uC6A9\uD569\uB2C8\uB2E4.',
+    noSelection: "\uC120\uD0DD \uC548 \uD568",
+    custom: "\uC0AC\uC6A9\uC790 \uC9C0\uC815...",
+    customFieldPlaceholder: "\uC0AC\uC6A9\uC790 \uC9C0\uC815 \uD544\uB4DC \uC774\uB984 \uC785\uB825",
+    templateFolder: "\uD15C\uD50C\uB9BF \uD3F4\uB354",
+    templateFolderDesc: "\uD15C\uD50C\uB9BF \uD30C\uC77C\uC774 \uB4E4\uC5B4 \uC788\uB294 \uD3F4\uB354(\uC608: Templates).",
+    templateNone: "\uC5C6\uC74C",
+    templateFile: "\uD15C\uD50C\uB9BF \uD30C\uC77C",
+    templateFileDesc: "\uC0C8 \uC800\uB110 \uD56D\uBAA9\uC758 \uD15C\uD50C\uB9BF\uC73C\uB85C \uC0AC\uC6A9\uD560 .md \uD30C\uC77C\uC744 \uC120\uD0DD\uD558\uC138\uC694.",
+    templateFileNone: "\uC5C6\uC74C (\uAE30\uBCF8 \uD615\uC2DD \uC0AC\uC6A9)",
+    editorImageLayout: "\uD3B8\uC9D1\uAE30 \uC800\uB110 \uC2A4\uD0C0\uC77C \uC774\uBBF8\uC9C0 \uB808\uC774\uC544\uC6C3",
+    editorImageLayoutDesc: "Live Preview\uC5D0\uC11C \uAE30\uBCF8 \uD3F4\uB354\uC758 \uB178\uD2B8 \uC774\uBBF8\uC9C0\uB97C \uC800\uB110 \uCE74\uB4DC\uC640 \uB3D9\uC77C\uD55C \uB808\uC774\uC544\uC6C3\uC73C\uB85C \uD45C\uC2DC\uD569\uB2C8\uB2E4.",
+    useJournalEditor: "\uC800\uB110 \uD56D\uBAA9 \uD3B8\uC9D1\uAE30 \uC0AC\uC6A9",
+    useJournalEditorDesc: "\uC0AC\uC9C4\uC744 \uC704\uC5D0, \uBCF8\uBB38\uC744 \uC544\uB798\uC5D0 \uBC30\uCE58\uD558\uB294 \uC804\uC6A9 \uD3B8\uC9D1\uAE30\uB85C \uD56D\uBAA9\uC744 \uC5FD\uB2C8\uB2E4. \uB044\uBA74 Obsidian\uC758 Markdown \uD3B8\uC9D1\uAE30\uB97C \uC0AC\uC6A9\uD569\uB2C8\uB2E4.",
+    defaultFolder: "\uAE30\uBCF8 \uD3F4\uB354",
+    defaultFolderDesc: "\uAE30\uBCF8 \uC800\uB110 \uD3F4\uB354\uC785\uB2C8\uB2E4. Ctrl+P\uB85C \uC800\uB110 \uBCF4\uAE30\uB97C \uC5F4\uAE30 \uC804\uC5D0 \uD3F4\uB354\uB97C \uC120\uD0DD\uD574\uC57C \uD569\uB2C8\uB2E4. \uD3B8\uC9D1\uAE30 \uC774\uBBF8\uC9C0 \uB808\uC774\uC544\uC6C3\uC740 \uC774 \uD3F4\uB354\uC758 \uB178\uD2B8\uC5D0\uB9CC \uC801\uC6A9\uB429\uB2C8\uB2E4.",
+    selectFolderPlaceholder: "\uD3F4\uB354\uB97C \uC120\uD0DD\uD574 \uC8FC\uC138\uC694",
+    scanEntireVault: "\uC804\uCCB4 Vault \uAC80\uC0C9",
+    imageDisplayLimit: "\uCE74\uB4DC\uB2F9 \uCD5C\uB300 \uC774\uBBF8\uC9C0 \uC218",
+    imageDisplayLimitDesc: "\uC800\uB110 \uCE74\uB4DC\uC5D0 \uD45C\uC2DC\uD560 \uC774\uBBF8\uC9C0\uC758 \uCD5C\uB300 \uAC1C\uC218",
+    imageGap: "\uC774\uBBF8\uC9C0 \uAC04\uACA9",
+    imageGapDesc: "\uC774\uBBF8\uC9C0 \uCEE8\uD14C\uC774\uB108 \uC0AC\uC774\uC758 \uAC04\uACA9(\uD53D\uC140)",
+    openNoteMode: "\uB178\uD2B8 \uC5F4\uAE30 \uBC29\uC2DD",
+    openNoteModeDesc: "\uC800\uB110 \uCE74\uB4DC\uB97C \uD074\uB9AD\uD588\uC744 \uB54C\uC758 \uB3D9\uC791\uC785\uB2C8\uB2E4.",
+    openInNewTab: "\uC0C8 \uD0ED\uC5D0\uC11C \uC5F4\uAE30",
+    openInCurrentTab: "\uD604\uC7AC \uD0ED\uC5D0\uC11C \uC5F4\uAE30",
+    tooltipNewTab: "\uD604\uC7AC: \uC0C8 \uD0ED\uC5D0\uC11C \uC5F4\uAE30",
+    tooltipCurrentTab: "\uD604\uC7AC: \uD604\uC7AC \uD0ED\uC5D0\uC11C \uC5F4\uAE30",
+    tooltipOpenMode: "\uC0C8 \uD0ED: \uC0C8 \uD0ED\uC5D0\uC11C \uC5F4\uAE30(\uAE30\uBCF8\uAC12). \uD604\uC7AC \uD0ED: \uD604\uC7AC \uD0ED\uC5D0\uC11C \uC5F4\uACE0, \uB4A4\uB85C \uAC00\uAE30\uB85C \uB3CC\uC544\uAC11\uB2C8\uB2E4.",
+    showJournalStats: "\uD1B5\uACC4 \uD45C\uC2DC\uC904 \uD45C\uC2DC",
+    showJournalStatsDesc: "\uC800\uB110 \uBCF4\uAE30 \uC0C1\uB2E8\uC5D0 \uC5F0\uC18D \uC77C\uC218, \uB2E8\uC5B4 \uC218, \uAE30\uB85D \uC77C\uC218\uB97C \uD45C\uC2DC\uD569\uB2C8\uB2E4",
+    storageUsage: "IndexedDB \uC800\uC7A5 \uACF5\uAC04 \uC0AC\uC6A9\uB7C9",
+    storageUsageCalculating: "\uACC4\uC0B0 \uC911...",
+    storageUsageError: "\uAC00\uC838\uC62C \uC218 \uC5C6\uC74C",
+    storageUsageEntries: "\uD56D\uBAA9",
+    storageUsageThumbnails: "\uC378\uB124\uC77C",
+    storageUsageTotal: "\uD569\uACC4",
+    storageQuotaNote: "\uC378\uB124\uC77C \uCE90\uC2DC \uD55C\uB3C4: 200 MB. \uCD08\uACFC \uC2DC \uAC00\uC7A5 \uC624\uB798\uB41C \uD56D\uBAA9\uBD80\uD130 \uC81C\uAC70\uB429\uB2C8\uB2E4.",
+    clearCache: "\uCE90\uC2DC \uC9C0\uC6B0\uAE30",
+    clearCacheDesc: "IndexedDB \uCE90\uC2DC\uB97C \uC9C0\uC6C1\uB2C8\uB2E4. \uD56D\uBAA9\uC774 \uCD5C\uC2E0\uC774 \uC544\uB2C8\uAC70\uB098 \uACF5\uAC04\uC744 \uD655\uBCF4\uD558\uB824 \uD560 \uB54C \uC0AC\uC6A9\uD558\uC138\uC694. \uB2E4\uC74C\uC5D0 \uC5F4 \uB54C \uCE90\uC2DC\uAC00 \uB2E4\uC2DC \uC0DD\uC131\uB429\uB2C8\uB2E4.",
+    clearCacheButton: "\uC9C0\uC6B0\uAE30",
+    cacheCleared: "\uC800\uB110 \uCE90\uC2DC\uB97C \uC9C0\uC6E0\uC2B5\uB2C8\uB2E4",
+    cacheNotInitialized: "\uCE90\uC2DC\uAC00 \uCD08\uAE30\uD654\uB418\uC9C0 \uC54A\uC558\uC2B5\uB2C8\uB2E4",
+    dateFieldCreatedTime: "\uC0DD\uC131 \uC2DC\uAC04",
+    dateFieldCreatedAt: "\uC0DD\uC131 \uC77C\uC2DC",
+    dateFieldPublishDate: "\uAC8C\uC2DC \uB0A0\uC9DC"
+  },
+  editor: {
+    deleteImage: "\uC774\uBBF8\uC9C0 \uC0AD\uC81C"
+  }
+};
+
+// src/i18n/locales/pt.ts
+var STRINGS_PT = {
+  common: {
+    loading: "Carregando...",
+    error: "Erro",
+    empty: "Sem entradas",
+    cancel: "Cancelar",
+    delete: "Excluir",
+    close: "Fechar",
+    confirm: "Confirmar",
+    more: "Mais op\xE7\xF5es"
+  },
+  stats: {
+    consecutiveDays: "Dias consecutivos",
+    totalWords: "Palavras",
+    totalDays: "Dias com entradas"
+  },
+  emptyState: {
+    welcomeTitle: "Seu Di\xE1rio",
+    noEntries: "Todos os dias merecem ser lembrados. Escreva sua primeira entrada para come\xE7ar seu di\xE1rio.",
+    startScan: "Escrever sua primeira entrada"
+  },
+  view: {
+    title: "Di\xE1rio",
+    viewName: "Apple Journal",
+    switchToCalendar: "Alternar para visualiza\xE7\xE3o de calend\xE1rio",
+    switchToList: "Alternar para visualiza\xE7\xE3o de lista",
+    newNote: "Nova Entrada",
+    listMode: "Linha do tempo",
+    calendarMode: "Calend\xE1rio",
+    mapMode: "Mapa",
+    onThisDay: "Neste dia",
+    onThisDaySingle: "Neste dia: mostrando a mais recente (clique para mostrar todas)",
+    onThisDayAll: "Neste dia: mostrando todas (clique para ocultar)",
+    onThisDayHidden: "Neste dia: oculto (clique para mostrar)"
+  },
+  entry: {
+    weather: "Clima",
+    location: "Localiza\xE7\xE3o"
+  },
+  entryEditor: {
+    viewName: "Entrada do Di\xE1rio",
+    title: "T\xEDtulo",
+    date: "Data",
+    photos: "Fotos",
+    addPhotos: "Adicionar fotos",
+    removePhoto: "Remover foto",
+    moveLeft: "Mover para a esquerda",
+    moveRight: "Mover para a direita",
+    writePlaceholder: "Escreva sobre o seu dia\u2026",
+    openMarkdown: "Abrir em Markdown",
+    saved: "Salvo",
+    saving: "Salvando\u2026",
+    saveFailed: "Falha ao salvar",
+    pickImages: "Escolher fotos",
+    addSelected: "Adicionar selecionadas",
+    noImages: "Ainda n\xE3o h\xE1 fotos",
+    write: "Escrever",
+    preview: "Pr\xE9-visualizar",
+    split: "Dividir",
+    bold: "Negrito",
+    italic: "It\xE1lico",
+    heading: "T\xEDtulo",
+    link: "Link",
+    list: "Lista",
+    quote: "Cita\xE7\xE3o",
+    code: "C\xF3digo",
+    pickDate: "Escolher data no calend\xE1rio",
+    pickWeather: "Escolher clima",
+    pickLocation: "Escolher localiza\xE7\xE3o no mapa",
+    locationName: "Nome do local",
+    useCoordinates: "Usar coordenadas",
+    useText: "Usar texto",
+    applyLocation: "Usar este local",
+    resolveLocation: "Procurando nome do local\u2026",
+    mapOfflineHint: "Blocos do mapa indispon\xEDveis offline \u2014 clique na grade para escolher coordenadas",
+    searchPlaceholder: "Pesquisar qualquer lugar do mundo\u2026",
+    searching: "Pesquisando\u2026",
+    noResults: "Nenhum lugar encontrado",
+    searchFailed: "Falha ao pesquisar lugares",
+    weatherOptions: [
+      "\u2600\uFE0F Ensolarado",
+      "\u{1F324}\uFE0F Parcialmente nublado",
+      "\u26C5 Nublado",
+      "\u2601\uFE0F C\xE9u encoberto",
+      "\u{1F327}\uFE0F Chuva",
+      "\u26C8\uFE0F Tempestade",
+      "\u{1F326}\uFE0F Pancadas de chuva",
+      "\u2744\uFE0F Neve",
+      "\u{1F32B}\uFE0F Neblina",
+      "\u{1F4A8} Ventoso",
+      "\u{1F319} Noite limpa",
+      "\u{1F308} Arco-\xEDris"
+    ]
+  },
+  mapView: {
+    emptyTitle: "Ainda n\xE3o h\xE1 lugares no mapa",
+    emptyHint: "Adicione uma localiza\xE7\xE3o a uma entrada e o marcador aparecer\xE1 aqui.",
+    locatedCount: (n) => `${n} ${n === 1 ? "local" : "locais"}`,
+    missingCount: (n) => `${n} ${n === 1 ? "entrada sem localiza\xE7\xE3o" : "entradas sem localiza\xE7\xE3o"}`,
+    hint: "Arraste para explorar \xB7 role para ampliar \xB7 clique em um marcador para pr\xE9-visualizar",
+    recenter: "Ver todos os locais",
+    zoomIn: "Ampliar",
+    zoomOut: "Diminuir",
+    entriesHere: (n) => `${n} ${n === 1 ? "entrada aqui" : "entradas aqui"}`
+  },
+  dateGroups: {
+    today: "Hoje",
+    yesterday: "Ontem"
+  },
+  weekdays: ["Domingo", "Segunda-feira", "Ter\xE7a-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "S\xE1bado"],
+  monthNames: ["Janeiro", "Fevereiro", "Mar\xE7o", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+  formatDate: (date) => `${date.getDate()} de ${STRINGS_PT.monthNames[date.getMonth()]} de ${date.getFullYear()} (${STRINGS_PT.weekdays[date.getDay()]})`,
+  formatMonthGroupKey: (year, month) => `${STRINGS_PT.monthNames[month]} ${year}`,
+  onThisDay: {
+    empty: "Sem registros para este dia",
+    emptyHint: "Escreva uma entrada de di\xE1rio neste dia em anos futuros para v\xEA-la aqui",
+    yearsAgo: (years) => years === 1 ? "H\xE1 1 ano" : `H\xE1 ${years} anos`
+  },
+  calendar: {
+    prevMonth: "M\xEAs anterior",
+    nextMonth: "Pr\xF3ximo m\xEAs",
+    goToToday: "Ir para hoje",
+    weekdayShort: ["D", "S", "T", "Q", "Q", "S", "S"]
+  },
+  card: {
+    deleteConfirm: (name) => `Tem certeza de que deseja excluir "${name}"?
+
+Esta a\xE7\xE3o n\xE3o pode ser desfeita.`,
+    deleteFailed: "Falha ao excluir o arquivo. Tente novamente."
+  },
+  commands: {
+    openJournal: "Abrir Apple Journal",
+    selectFolderFirst: "Escolha primeiro uma pasta de di\xE1rio nas configura\xE7\xF5es",
+    refreshJournal: "Atualizar Apple Journal"
+  },
+  settings: {
+    title: "Configura\xE7\xF5es do Apple Journal",
+    sectionBasics: "B\xE1sico",
+    sectionTemplate: "Modelo",
+    sectionDisplay: "Visualiza\xE7\xE3o e exibi\xE7\xE3o",
+    sectionEditor: "Editor",
+    sectionInteraction: "Intera\xE7\xE3o",
+    sectionMaintenance: "Manuten\xE7\xE3o",
+    sectionMap: "Mapa e pesquisa de locais",
+    mapProvider: "Provedor de mapa",
+    mapProviderDesc: "O Mapbox oferece blocos de mapa e pesquisa de locais em todo o mundo com um access token. O OpenStreetMap \xE9 gratuito e n\xE3o precisa de chave.",
+    mapProviderOsm: "OpenStreetMap (gratuito, sem chave)",
+    mapProviderMapbox: "Mapbox (requer chave de API)",
+    mapApiKey: "Access token do Mapbox",
+    mapApiKeyDesc: "Cole seu access token p\xFAblico do Mapbox (pk....). Usado apenas quando o Mapbox est\xE1 selecionado; armazenado localmente nas configura\xE7\xF5es do plugin.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (chave API necess\xE1ria)",
+    mapApiKeyAmap: "Chave API Web Service do Amap",
+    mapApiKeyAmapDesc: "Crie uma chave do tipo \xABWeb\u670D\u52A1\xBB no console da Amap e ative a Web Service API. Melhor cobertura na China; armazenada localmente.",
+    apiKeysEncryptedNote: "As chaves de API s\xE3o armazenadas criptografadas (AES-GCM) localmente e nunca em texto simples.",
+    dateField: "Campo de data",
+    dateFieldDesc: 'Campo do frontmatter para datas. Escolha "Sem sele\xE7\xE3o" para usar apenas a hora de cria\xE7\xE3o do arquivo.',
+    noSelection: "Sem sele\xE7\xE3o",
+    custom: "Personalizado...",
+    customFieldPlaceholder: "Digite o nome do campo personalizado",
+    templateFolder: "Pasta de modelos",
+    templateFolderDesc: "Pasta que cont\xE9m os arquivos de modelo (ex.: Templates).",
+    templateNone: "Nenhum",
+    templateFile: "Arquivo de modelo",
+    templateFileDesc: "Selecione um arquivo .md como modelo para novas entradas do di\xE1rio.",
+    templateFileNone: "Nenhum (usar formato padr\xE3o)",
+    editorImageLayout: "Layout de imagens estilo di\xE1rio no editor",
+    editorImageLayoutDesc: "No Live Preview, as imagens de notas na pasta padr\xE3o s\xE3o exibidas no mesmo layout dos cart\xF5es do di\xE1rio.",
+    useJournalEditor: "Usar o editor de entradas do di\xE1rio",
+    useJournalEditorDesc: "Abre as entradas em um editor dedicado com fotos agrupadas acima e o texto abaixo. Desative para usar o editor Markdown do Obsidian.",
+    defaultFolder: "Pasta padr\xE3o",
+    defaultFolderDesc: "A pasta padr\xE3o do di\xE1rio. \xC9 necess\xE1rio selecionar uma pasta antes de abrir a visualiza\xE7\xE3o do di\xE1rio via Ctrl+P. O layout de imagens do editor se aplica apenas a notas nesta pasta.",
+    selectFolderPlaceholder: "Selecione uma pasta",
+    scanEntireVault: "Verificar todo o Vault",
+    imageDisplayLimit: "M\xE1ximo de imagens por cart\xE3o",
+    imageDisplayLimitDesc: "N\xFAmero m\xE1ximo de imagens exibidas por cart\xE3o do di\xE1rio",
+    imageGap: "Espa\xE7amento entre imagens",
+    imageGapDesc: "Espa\xE7o entre os cont\xEAineres de imagem (pixels)",
+    openNoteMode: "Como abrir notas",
+    openNoteModeDesc: "Comportamento ao clicar em um cart\xE3o do di\xE1rio.",
+    openInNewTab: "Abrir em nova aba",
+    openInCurrentTab: "Abrir na aba atual",
+    tooltipNewTab: "Atualmente: abrir em nova aba",
+    tooltipCurrentTab: "Atualmente: abrir na aba atual",
+    tooltipOpenMode: "Nova aba: abre em uma nova aba (padr\xE3o). Aba atual: abre na aba atual, use voltar para retornar.",
+    showJournalStats: "Mostrar barra de estat\xEDsticas",
+    showJournalStatsDesc: "Exibe dias consecutivos, contagem de palavras e dias com entradas no topo da visualiza\xE7\xE3o do di\xE1rio",
+    storageUsage: "Uso de armazenamento IndexedDB",
+    storageUsageCalculating: "Calculando...",
+    storageUsageError: "N\xE3o foi poss\xEDvel obter",
+    storageUsageEntries: "Entradas",
+    storageUsageThumbnails: "Miniaturas",
+    storageUsageTotal: "Total",
+    storageQuotaNote: "Limite do cache de miniaturas: 200 MB. As entradas mais antigas s\xE3o removidas quando excedido.",
+    clearCache: "Limpar cache",
+    clearCacheDesc: "Limpa o cache IndexedDB. Use se as entradas estiverem desatualizadas ou para liberar espa\xE7o. O cache ser\xE1 reconstru\xEDdo na pr\xF3xima abertura.",
+    clearCacheButton: "Limpar",
+    cacheCleared: "Cache do di\xE1rio limpo",
+    cacheNotInitialized: "Cache n\xE3o inicializado",
+    dateFieldCreatedTime: "Hora de cria\xE7\xE3o",
+    dateFieldCreatedAt: "Criado em",
+    dateFieldPublishDate: "Data de publica\xE7\xE3o"
+  },
+  editor: {
+    deleteImage: "Excluir imagem"
+  }
+};
+
+// src/i18n/locales/ru.ts
+var STRINGS_RU = {
+  common: {
+    loading: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430...",
+    error: "\u041E\u0448\u0438\u0431\u043A\u0430",
+    empty: "\u041D\u0435\u0442 \u0437\u0430\u043F\u0438\u0441\u0435\u0439",
+    cancel: "\u041E\u0442\u043C\u0435\u043D\u0430",
+    delete: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C",
+    close: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+    confirm: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C",
+    more: "\u0414\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u043E"
+  },
+  stats: {
+    consecutiveDays: "\u0414\u043D\u0435\u0439 \u043F\u043E\u0434\u0440\u044F\u0434",
+    totalWords: "\u0421\u043B\u043E\u0432",
+    totalDays: "\u0414\u043D\u0435\u0439 \u0441 \u0437\u0430\u043F\u0438\u0441\u044F\u043C\u0438"
+  },
+  emptyState: {
+    welcomeTitle: "\u0412\u0430\u0448 \u0434\u043D\u0435\u0432\u043D\u0438\u043A",
+    noEntries: "\u041A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C \u0434\u043E\u0441\u0442\u043E\u0438\u043D \u043F\u0430\u043C\u044F\u0442\u0438. \u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043F\u0435\u0440\u0432\u0443\u044E \u0437\u0430\u043F\u0438\u0441\u044C, \u0447\u0442\u043E\u0431\u044B \u043D\u0430\u0447\u0430\u0442\u044C \u0432\u0435\u0441\u0442\u0438 \u0434\u043D\u0435\u0432\u043D\u0438\u043A.",
+    startScan: "\u041D\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u043F\u0435\u0440\u0432\u0443\u044E \u0437\u0430\u043F\u0438\u0441\u044C"
+  },
+  view: {
+    title: "\u0414\u043D\u0435\u0432\u043D\u0438\u043A",
+    viewName: "Apple Journal",
+    switchToCalendar: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043D\u0430 \u0432\u0438\u0434 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044F",
+    switchToList: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043D\u0430 \u0432\u0438\u0434 \u0441\u043F\u0438\u0441\u043A\u0430",
+    newNote: "\u041D\u043E\u0432\u0430\u044F \u0437\u0430\u043F\u0438\u0441\u044C",
+    listMode: "\u041B\u0435\u043D\u0442\u0430",
+    calendarMode: "\u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C",
+    mapMode: "\u041A\u0430\u0440\u0442\u0430",
+    onThisDay: "\u0412 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C",
+    onThisDaySingle: "\u0412 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u0430 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u044F\u044F \u0437\u0430\u043F\u0438\u0441\u044C (\u043D\u0430\u0436\u043C\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0432\u0441\u0435)",
+    onThisDayAll: "\u0412 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C: \u043F\u043E\u043A\u0430\u0437\u0430\u043D\u044B \u0432\u0441\u0435 \u0437\u0430\u043F\u0438\u0441\u0438 (\u043D\u0430\u0436\u043C\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u0441\u043A\u0440\u044B\u0442\u044C)",
+    onThisDayHidden: "\u0412 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C: \u0441\u043A\u0440\u044B\u0442\u043E (\u043D\u0430\u0436\u043C\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u044C)"
+  },
+  entry: {
+    weather: "\u041F\u043E\u0433\u043E\u0434\u0430",
+    location: "\u041C\u0435\u0441\u0442\u043E\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435"
+  },
+  entryEditor: {
+    viewName: "\u0417\u0430\u043F\u0438\u0441\u044C \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
+    title: "\u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A",
+    date: "\u0414\u0430\u0442\u0430",
+    photos: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    addPhotos: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    removePhoto: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044E",
+    moveLeft: "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432\u043B\u0435\u0432\u043E",
+    moveRight: "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432\u043F\u0440\u0430\u0432\u043E",
+    writePlaceholder: "\u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043E \u0441\u0432\u043E\u0451\u043C \u0434\u043D\u0435\u2026",
+    openMarkdown: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 Markdown",
+    saved: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u043E",
+    saving: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435\u2026",
+    saveFailed: "\u041E\u0448\u0438\u0431\u043A\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F",
+    pickImages: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    addSelected: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435",
+    noImages: "\u041F\u043E\u043A\u0430 \u043D\u0435\u0442 \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0439",
+    write: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
+    preview: "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440",
+    split: "\u0420\u0430\u0437\u0434\u0435\u043B\u0451\u043D\u043D\u044B\u0439",
+    bold: "\u0416\u0438\u0440\u043D\u044B\u0439",
+    italic: "\u041A\u0443\u0440\u0441\u0438\u0432",
+    heading: "\u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A",
+    link: "\u0421\u0441\u044B\u043B\u043A\u0430",
+    list: "\u0421\u043F\u0438\u0441\u043E\u043A",
+    quote: "\u0426\u0438\u0442\u0430\u0442\u0430",
+    code: "\u041A\u043E\u0434",
+    pickDate: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0434\u0430\u0442\u0443 \u0432 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u0435",
+    pickWeather: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u043E\u0433\u043E\u0434\u0443",
+    pickLocation: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u043C\u0435\u0441\u0442\u043E \u043D\u0430 \u043A\u0430\u0440\u0442\u0435",
+    locationName: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043C\u0435\u0441\u0442\u0430",
+    useCoordinates: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u043A\u043E\u043E\u0440\u0434\u0438\u043D\u0430\u0442\u044B",
+    useText: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043A\u0441\u0442",
+    applyLocation: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u044D\u0442\u043E \u043C\u0435\u0441\u0442\u043E",
+    resolveLocation: "\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u043C\u0435\u0441\u0442\u0430\u2026",
+    mapOfflineHint: "\u0424\u0440\u0430\u0433\u043C\u0435\u043D\u0442\u044B \u043A\u0430\u0440\u0442\u044B \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u0431\u0435\u0437 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0430 \u2014 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u0441\u0435\u0442\u043A\u0443, \u0447\u0442\u043E\u0431\u044B \u0443\u043A\u0430\u0437\u0430\u0442\u044C \u043A\u043E\u043E\u0440\u0434\u0438\u043D\u0430\u0442\u044B",
+    searchPlaceholder: "\u041F\u043E\u0438\u0441\u043A \u043B\u044E\u0431\u043E\u0433\u043E \u043C\u0435\u0441\u0442\u0430 \u0432 \u043C\u0438\u0440\u0435\u2026",
+    searching: "\u041F\u043E\u0438\u0441\u043A\u2026",
+    noResults: "\u041F\u043E\u0434\u0445\u043E\u0434\u044F\u0449\u0438\u0435 \u043C\u0435\u0441\u0442\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u044B",
+    searchFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0432\u044B\u043F\u043E\u043B\u043D\u0438\u0442\u044C \u043F\u043E\u0438\u0441\u043A \u043C\u0435\u0441\u0442\u0430",
+    weatherOptions: [
+      "\u2600\uFE0F \u0421\u043E\u043B\u043D\u0435\u0447\u043D\u043E",
+      "\u{1F324}\uFE0F \u041C\u0430\u043B\u043E\u043E\u0431\u043B\u0430\u0447\u043D\u043E",
+      "\u26C5 \u041E\u0431\u043B\u0430\u0447\u043D\u043E",
+      "\u2601\uFE0F \u041F\u0430\u0441\u043C\u0443\u0440\u043D\u043E",
+      "\u{1F327}\uFE0F \u0414\u043E\u0436\u0434\u044C",
+      "\u26C8\uFE0F \u0413\u0440\u043E\u0437\u0430",
+      "\u{1F326}\uFE0F \u041B\u0438\u0432\u0435\u043D\u044C",
+      "\u2744\uFE0F \u0421\u043D\u0435\u0433",
+      "\u{1F32B}\uFE0F \u0422\u0443\u043C\u0430\u043D",
+      "\u{1F4A8} \u0412\u0435\u0442\u0440\u0435\u043D\u043E",
+      "\u{1F319} \u042F\u0441\u043D\u0430\u044F \u043D\u043E\u0447\u044C",
+      "\u{1F308} \u0420\u0430\u0434\u0443\u0433\u0430"
+    ]
+  },
+  mapView: {
+    emptyTitle: "\u041D\u0430 \u043A\u0430\u0440\u0442\u0435 \u043F\u043E\u043A\u0430 \u043D\u0435\u0442 \u043C\u0435\u0441\u0442",
+    emptyHint: "\u0414\u043E\u0431\u0430\u0432\u044C\u0442\u0435 \u043C\u0435\u0441\u0442\u043E \u043A \u0437\u0430\u043F\u0438\u0441\u0438 \u2014 \u0438 \u0435\u0433\u043E \u043C\u0435\u0442\u043A\u0430 \u043F\u043E\u044F\u0432\u0438\u0442\u0441\u044F \u0437\u0434\u0435\u0441\u044C.",
+    locatedCount: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "\u043C\u0435\u0441\u0442\u043E" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "\u043C\u0435\u0441\u0442\u0430" : "\u043C\u0435\u0441\u0442"}`,
+    missingCount: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "\u0437\u0430\u043F\u0438\u0441\u044C \u0431\u0435\u0437 \u043C\u0435\u0441\u0442\u0430" : "\u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0431\u0435\u0437 \u043C\u0435\u0441\u0442\u0430"}`,
+    hint: "\u041F\u0435\u0440\u0435\u0442\u0430\u0441\u043A\u0438\u0432\u0430\u0439\u0442\u0435 \u0434\u043B\u044F \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 \xB7 \u043A\u043E\u043B\u0435\u0441\u043E \u0434\u043B\u044F \u043C\u0430\u0441\u0448\u0442\u0430\u0431\u0430 \xB7 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \u043C\u0435\u0442\u043A\u0443 \u0434\u043B\u044F \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430",
+    recenter: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0432\u0441\u0435 \u043C\u0435\u0441\u0442\u0430",
+    zoomIn: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442\u044C",
+    zoomOut: "\u0423\u043C\u0435\u043D\u044C\u0448\u0438\u0442\u044C",
+    entriesHere: (n) => `\u0417\u0430\u043F\u0438\u0441\u0435\u0439 \u0437\u0434\u0435\u0441\u044C: ${n}`
+  },
+  dateGroups: {
+    today: "\u0421\u0435\u0433\u043E\u0434\u043D\u044F",
+    yesterday: "\u0412\u0447\u0435\u0440\u0430"
+  },
+  weekdays: ["\u0432\u043E\u0441\u043A\u0440\u0435\u0441\u0435\u043D\u044C\u0435", "\u043F\u043E\u043D\u0435\u0434\u0435\u043B\u044C\u043D\u0438\u043A", "\u0432\u0442\u043E\u0440\u043D\u0438\u043A", "\u0441\u0440\u0435\u0434\u0430", "\u0447\u0435\u0442\u0432\u0435\u0440\u0433", "\u043F\u044F\u0442\u043D\u0438\u0446\u0430", "\u0441\u0443\u0431\u0431\u043E\u0442\u0430"],
+  monthNames: ["\u044F\u043D\u0432\u0430\u0440\u044F", "\u0444\u0435\u0432\u0440\u0430\u043B\u044F", "\u043C\u0430\u0440\u0442\u0430", "\u0430\u043F\u0440\u0435\u043B\u044F", "\u043C\u0430\u044F", "\u0438\u044E\u043D\u044F", "\u0438\u044E\u043B\u044F", "\u0430\u0432\u0433\u0443\u0441\u0442\u0430", "\u0441\u0435\u043D\u0442\u044F\u0431\u0440\u044F", "\u043E\u043A\u0442\u044F\u0431\u0440\u044F", "\u043D\u043E\u044F\u0431\u0440\u044F", "\u0434\u0435\u043A\u0430\u0431\u0440\u044F"],
+  formatDate: (date) => `${date.getDate()} ${STRINGS_RU.monthNames[date.getMonth()]} ${date.getFullYear()}, ${STRINGS_RU.weekdays[date.getDay()]}`,
+  formatMonthGroupKey: (year, month) => {
+    const name = STRINGS_RU.monthNames[month];
+    return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${year}`;
+  },
+  onThisDay: {
+    empty: "\u041D\u0435\u0442 \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0437\u0430 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C",
+    emptyHint: "\u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u0437\u0430\u043F\u0438\u0441\u044C \u0432 \u044D\u0442\u043E\u0442 \u0434\u0435\u043D\u044C \u0432 \u0431\u0443\u0434\u0443\u0449\u0435\u043C \u0433\u043E\u0434\u0443, \u0447\u0442\u043E\u0431\u044B \u0443\u0432\u0438\u0434\u0435\u0442\u044C \u0435\u0451 \u0437\u0434\u0435\u0441\u044C",
+    yearsAgo: (years) => years === 1 ? "1 \u0433\u043E\u0434 \u043D\u0430\u0437\u0430\u0434" : `${years} \u043B\u0435\u0442 \u043D\u0430\u0437\u0430\u0434`
+  },
+  calendar: {
+    prevMonth: "\u041F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0439 \u043C\u0435\u0441\u044F\u0446",
+    nextMonth: "\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u043C\u0435\u0441\u044F\u0446",
+    goToToday: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u0441\u0435\u0433\u043E\u0434\u043D\u044F\u0448\u043D\u0435\u043C\u0443 \u0434\u043D\u044E",
+    weekdayShort: ["\u0412", "\u041F", "\u0412", "\u0421", "\u0427", "\u041F", "\u0421"]
+  },
+  card: {
+    deleteConfirm: (name) => `\u0412\u044B \u0443\u0432\u0435\u0440\u0435\u043D\u044B, \u0447\u0442\u043E \u0445\u043E\u0442\u0438\u0442\u0435 \u0443\u0434\u0430\u043B\u0438\u0442\u044C \xAB${name}\xBB?
+
+\u042D\u0442\u043E \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043D\u0435\u043B\u044C\u0437\u044F \u043E\u0442\u043C\u0435\u043D\u0438\u0442\u044C.`,
+    deleteFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0443\u0434\u0430\u043B\u0438\u0442\u044C \u0444\u0430\u0439\u043B. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437."
+  },
+  commands: {
+    openJournal: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C Apple Journal",
+    selectFolderFirst: "\u0421\u043D\u0430\u0447\u0430\u043B\u0430 \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0430\u043F\u043A\u0443 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445",
+    refreshJournal: "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C Apple Journal"
+  },
+  settings: {
+    title: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 Apple Journal",
+    sectionBasics: "\u041E\u0441\u043D\u043E\u0432\u043D\u044B\u0435",
+    sectionTemplate: "\u0428\u0430\u0431\u043B\u043E\u043D",
+    sectionDisplay: "\u0412\u0438\u0434 \u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+    sectionEditor: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
+    sectionInteraction: "\u0412\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435",
+    sectionMaintenance: "\u041E\u0431\u0441\u043B\u0443\u0436\u0438\u0432\u0430\u043D\u0438\u0435",
+    sectionMap: "\u041A\u0430\u0440\u0442\u0430 \u0438 \u043F\u043E\u0438\u0441\u043A \u043C\u0435\u0441\u0442",
+    mapProvider: "\u041F\u043E\u0441\u0442\u0430\u0432\u0449\u0438\u043A \u043A\u0430\u0440\u0442\u044B",
+    mapProviderDesc: "Mapbox \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u0444\u0440\u0430\u0433\u043C\u0435\u043D\u0442\u044B \u043A\u0430\u0440\u0442 \u0438 \u043F\u043E\u0438\u0441\u043A \u043C\u0435\u0441\u0442 \u043F\u043E \u0432\u0441\u0435\u043C\u0443 \u043C\u0438\u0440\u0443 \u0441 \u043F\u043E\u043C\u043E\u0449\u044C\u044E access token. OpenStreetMap \u0431\u0435\u0441\u043F\u043B\u0430\u0442\u0435\u043D \u0438 \u043D\u0435 \u0442\u0440\u0435\u0431\u0443\u0435\u0442 \u043A\u043B\u044E\u0447\u0430.",
+    mapProviderOsm: "OpenStreetMap (\u0431\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E, \u0431\u0435\u0437 \u043A\u043B\u044E\u0447\u0430)",
+    mapProviderMapbox: "Mapbox (\u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F \u043A\u043B\u044E\u0447 API)",
+    mapApiKey: "Access token Mapbox",
+    mapApiKeyDesc: "\u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u043F\u0443\u0431\u043B\u0438\u0447\u043D\u044B\u0439 access token Mapbox (pk....). \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043F\u0440\u0438 \u0432\u044B\u0431\u043E\u0440\u0435 Mapbox; \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445 \u043F\u043B\u0430\u0433\u0438\u043D\u0430.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (\u0442\u0440\u0435\u0431\u0443\u0435\u0442\u0441\u044F \u043A\u043B\u044E\u0447 API)",
+    mapApiKeyAmap: "\u041A\u043B\u044E\u0447 Web Service API Amap",
+    mapApiKeyAmapDesc: "\u0421\u043E\u0437\u0434\u0430\u0439\u0442\u0435 \u043A\u043B\u044E\u0447 \u0442\u0438\u043F\u0430 \xABWeb\u670D\u52A1\xBB \u0432 \u043A\u043E\u043D\u0441\u043E\u043B\u0438 Amap \u0438 \u0432\u043A\u043B\u044E\u0447\u0438\u0442\u0435 Web Service API. \u041B\u0443\u0447\u0448\u0435\u0435 \u043F\u043E\u043A\u0440\u044B\u0442\u0438\u0435 \u0432 \u041A\u0438\u0442\u0430\u0435; \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E.",
+    apiKeysEncryptedNote: "\u041A\u043B\u044E\u0447\u0438 API \u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0432 \u0437\u0430\u0448\u0438\u0444\u0440\u043E\u0432\u0430\u043D\u043D\u043E\u043C \u0432\u0438\u0434\u0435 (AES-GCM) \u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E \u0438 \u043D\u0435 \u0437\u0430\u043F\u0438\u0441\u044B\u0432\u0430\u044E\u0442\u0441\u044F \u0432 \u043E\u0442\u043A\u0440\u044B\u0442\u043E\u043C \u0442\u0435\u043A\u0441\u0442\u0435.",
+    dateField: "\u041F\u043E\u043B\u0435 \u0434\u0430\u0442\u044B",
+    dateFieldDesc: "\u041F\u043E\u043B\u0435 frontmatter \u0434\u043B\u044F \u0434\u0430\u0442. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \xAB\u041D\u0435\u0442 \u0432\u044B\u0431\u043E\u0440\u0430\xBB, \u0447\u0442\u043E\u0431\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u0440\u0435\u043C\u044F \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F \u0444\u0430\u0439\u043B\u0430.",
+    noSelection: "\u041D\u0435\u0442 \u0432\u044B\u0431\u043E\u0440\u0430",
+    custom: "\u0421\u0432\u043E\u0451...",
+    customFieldPlaceholder: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0441\u0432\u043E\u0435\u0433\u043E \u043F\u043E\u043B\u044F",
+    templateFolder: "\u041F\u0430\u043F\u043A\u0430 \u0448\u0430\u0431\u043B\u043E\u043D\u043E\u0432",
+    templateFolderDesc: "\u041F\u0430\u043F\u043A\u0430 \u0441 \u0444\u0430\u0439\u043B\u0430\u043C\u0438 \u0448\u0430\u0431\u043B\u043E\u043D\u043E\u0432 (\u043D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, Templates).",
+    templateNone: "\u041D\u0435\u0442",
+    templateFile: "\u0424\u0430\u0439\u043B \u0448\u0430\u0431\u043B\u043E\u043D\u0430",
+    templateFileDesc: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0444\u0430\u0439\u043B .md \u0432 \u043A\u0430\u0447\u0435\u0441\u0442\u0432\u0435 \u0448\u0430\u0431\u043B\u043E\u043D\u0430 \u0434\u043B\u044F \u043D\u043E\u0432\u044B\u0445 \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430.",
+    templateFileNone: "\u041D\u0435\u0442 (\u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0444\u043E\u0440\u043C\u0430\u0442 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E)",
+    editorImageLayout: "\u0420\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u0432 \u0441\u0442\u0438\u043B\u0435 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u0432 \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440\u0435",
+    editorImageLayoutDesc: "\u0412 Live Preview \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u0432 \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u0445 \u0438\u0437 \u043F\u0430\u043F\u043A\u0438 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0430\u044E\u0442\u0441\u044F \u0442\u0430\u043A \u0436\u0435, \u043A\u0430\u043A \u043D\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0430\u0445 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430.",
+    useJournalEditor: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
+    useJournalEditorDesc: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u0438 \u0432 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E\u043C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440\u0435: \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0441\u0432\u0435\u0440\u0445\u0443, \u0442\u0435\u043A\u0441\u0442 \u043D\u0438\u0436\u0435. \u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C Markdown-\u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 Obsidian.",
+    defaultFolder: "\u041F\u0430\u043F\u043A\u0430 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+    defaultFolderDesc: "\u041F\u0430\u043F\u043A\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E. \u041D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u043E \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u0430\u043F\u043A\u0443 \u043F\u0435\u0440\u0435\u0434 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0435\u043C \u0432\u0438\u0434\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u0447\u0435\u0440\u0435\u0437 Ctrl+P. \u0420\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043A \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u043C \u0432 \u044D\u0442\u043E\u0439 \u043F\u0430\u043F\u043A\u0435.",
+    selectFolderPlaceholder: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0430\u043F\u043A\u0443",
+    scanEntireVault: "\u0421\u043A\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u0435\u0441\u044C Vault",
+    imageDisplayLimit: "\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043D\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435",
+    imageDisplayLimitDesc: "\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043D\u0430 \u043E\u0434\u043D\u043E\u0439 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
+    imageGap: "\u041E\u0442\u0441\u0442\u0443\u043F \u043C\u0435\u0436\u0434\u0443 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043C\u0438",
+    imageGapDesc: "\u0420\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043C\u0435\u0436\u0434\u0443 \u043A\u043E\u043D\u0442\u0435\u0439\u043D\u0435\u0440\u0430\u043C\u0438 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 (\u0432 \u043F\u0438\u043A\u0441\u0435\u043B\u044F\u0445)",
+    openNoteMode: "\u0421\u043F\u043E\u0441\u043E\u0431 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F \u0437\u0430\u043C\u0435\u0442\u043E\u043A",
+    openNoteModeDesc: "\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043F\u0440\u0438 \u043D\u0430\u0436\u0430\u0442\u0438\u0438 \u043D\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0443 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430.",
+    openInNewTab: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0432 \u043D\u043E\u0432\u043E\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435",
+    openInCurrentTab: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435",
+    tooltipNewTab: "\u0421\u0435\u0439\u0447\u0430\u0441: \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0432 \u043D\u043E\u0432\u043E\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435",
+    tooltipCurrentTab: "\u0421\u0435\u0439\u0447\u0430\u0441: \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435",
+    tooltipOpenMode: "\u041D\u043E\u0432\u0430\u044F \u0432\u043A\u043B\u0430\u0434\u043A\u0430: \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0432 \u043D\u043E\u0432\u043E\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435 (\u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E). \u0422\u0435\u043A\u0443\u0449\u0430\u044F \u0432\u043A\u043B\u0430\u0434\u043A\u0430: \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0432 \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0432\u043A\u043B\u0430\u0434\u043A\u0435, \u0434\u043B\u044F \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \xAB\u041D\u0430\u0437\u0430\u0434\xBB.",
+    showJournalStats: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u043F\u0430\u043D\u0435\u043B\u044C \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0438",
+    showJournalStatsDesc: "\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0442\u044C \u0434\u043D\u0438 \u043F\u043E\u0434\u0440\u044F\u0434, \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0441\u043B\u043E\u0432 \u0438 \u0434\u043D\u0438 \u0441 \u0437\u0430\u043F\u0438\u0441\u044F\u043C\u0438 \u0432 \u0432\u0435\u0440\u0445\u043D\u0435\u0439 \u0447\u0430\u0441\u0442\u0438 \u0432\u0438\u0434\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
+    storageUsage: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 IndexedDB",
+    storageUsageCalculating: "\u0412\u044B\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435...",
+    storageUsageError: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435",
+    storageUsageEntries: "\u0417\u0430\u043F\u0438\u0441\u0438",
+    storageUsageThumbnails: "\u041C\u0438\u043D\u0438\u0430\u0442\u044E\u0440\u044B",
+    storageUsageTotal: "\u0412\u0441\u0435\u0433\u043E",
+    storageQuotaNote: "\u041E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435 \u043A\u044D\u0448\u0430 \u043C\u0438\u043D\u0438\u0430\u0442\u044E\u0440: 200 \u041C\u0411. \u041F\u0440\u0438 \u043F\u0440\u0435\u0432\u044B\u0448\u0435\u043D\u0438\u0438 \u0441\u0430\u043C\u044B\u0435 \u0441\u0442\u0430\u0440\u044B\u0435 \u0437\u0430\u043F\u0438\u0441\u0438 \u0443\u0434\u0430\u043B\u044F\u044E\u0442\u0441\u044F.",
+    clearCache: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u043A\u044D\u0448",
+    clearCacheDesc: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u043A\u044D\u0448 IndexedDB. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435, \u0435\u0441\u043B\u0438 \u0437\u0430\u043F\u0438\u0441\u0438 \u0443\u0441\u0442\u0430\u0440\u0435\u043B\u0438 \u0438\u043B\u0438 \u043D\u0443\u0436\u043D\u043E \u043E\u0441\u0432\u043E\u0431\u043E\u0434\u0438\u0442\u044C \u043C\u0435\u0441\u0442\u043E. \u041F\u0440\u0438 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u043C \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0438 \u043A\u044D\u0448 \u0431\u0443\u0434\u0435\u0442 \u043F\u0435\u0440\u0435\u0441\u043E\u0437\u0434\u0430\u043D.",
+    clearCacheButton: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C",
+    cacheCleared: "\u041A\u044D\u0448 \u0436\u0443\u0440\u043D\u0430\u043B\u0430 \u043E\u0447\u0438\u0449\u0435\u043D",
+    cacheNotInitialized: "\u041A\u044D\u0448 \u043D\u0435 \u0438\u043D\u0438\u0446\u0438\u0430\u043B\u0438\u0437\u0438\u0440\u043E\u0432\u0430\u043D",
+    dateFieldCreatedTime: "\u0412\u0440\u0435\u043C\u044F \u0441\u043E\u0437\u0434\u0430\u043D\u0438\u044F",
+    dateFieldCreatedAt: "\u0421\u043E\u0437\u0434\u0430\u043D\u043E",
+    dateFieldPublishDate: "\u0414\u0430\u0442\u0430 \u043F\u0443\u0431\u043B\u0438\u043A\u0430\u0446\u0438\u0438"
+  },
+  editor: {
+    deleteImage: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435"
+  }
+};
+
+// src/i18n/locales/it.ts
+var STRINGS_IT = {
+  common: {
+    loading: "Caricamento...",
+    error: "Errore",
+    empty: "Nessuna voce",
+    cancel: "Annulla",
+    delete: "Elimina",
+    close: "Chiudi",
+    confirm: "Conferma",
+    more: "Altre opzioni"
+  },
+  stats: {
+    consecutiveDays: "Giorni consecutivi",
+    totalWords: "Parole",
+    totalDays: "Giorni con voci"
+  },
+  emptyState: {
+    welcomeTitle: "Il tuo diario",
+    noEntries: "Ogni giorno merita di essere ricordato. Scrivi la tua prima voce per iniziare il diario.",
+    startScan: "Scrivi la prima voce"
+  },
+  view: {
+    title: "Diario",
+    viewName: "Apple Journal",
+    switchToCalendar: "Passa alla vista calendario",
+    switchToList: "Passa alla vista elenco",
+    newNote: "Nuova voce",
+    listMode: "Diario",
+    calendarMode: "Calendario",
+    mapMode: "Mappa",
+    onThisDay: "In questo giorno",
+    onThisDaySingle: "In questo giorno: mostra l\u2019ultima voce (clicca per mostrarle tutte)",
+    onThisDayAll: "In questo giorno: mostra tutte le voci (clicca per nasconderle)",
+    onThisDayHidden: "In questo giorno: nascoste (clicca per mostrare)"
+  },
+  entry: {
+    weather: "Meteo",
+    location: "Luogo"
+  },
+  entryEditor: {
+    viewName: "Voce del diario",
+    title: "Titolo",
+    date: "Data",
+    photos: "Foto",
+    addPhotos: "Aggiungi foto",
+    removePhoto: "Rimuovi foto",
+    moveLeft: "Sposta a sinistra",
+    moveRight: "Sposta a destra",
+    writePlaceholder: "Scrivi della tua giornata\u2026",
+    openMarkdown: "Apri in Markdown",
+    saved: "Salvato",
+    saving: "Salvataggio\u2026",
+    saveFailed: "Salvataggio non riuscito",
+    pickImages: "Scegli foto",
+    addSelected: "Aggiungi selezionate",
+    noImages: "Nessuna foto",
+    write: "Scrivi",
+    preview: "Anteprima",
+    split: "Diviso",
+    bold: "Grassetto",
+    italic: "Corsivo",
+    heading: "Intestazione",
+    link: "Link",
+    list: "Elenco",
+    quote: "Citazione",
+    code: "Codice",
+    pickDate: "Scegli la data dal calendario",
+    pickWeather: "Scegli il meteo",
+    pickLocation: "Scegli il luogo sulla mappa",
+    locationName: "Nome del luogo",
+    useCoordinates: "Usa le coordinate",
+    useText: "Usa il testo",
+    applyLocation: "Usa questo luogo",
+    resolveLocation: "Ricerca del nome del luogo\u2026",
+    mapOfflineHint: "Tessere della mappa non disponibili offline \u2014 clicca sulla griglia per scegliere le coordinate",
+    searchPlaceholder: "Cerca un luogo nel mondo\u2026",
+    searching: "Ricerca\u2026",
+    noResults: "Nessun luogo trovato",
+    searchFailed: "Ricerca del luogo non riuscita",
+    weatherOptions: [
+      "\u2600\uFE0F Soleggiato",
+      "\u{1F324}\uFE0F Parzialmente nuvoloso",
+      "\u26C5 Nuvoloso",
+      "\u2601\uFE0F Coperto",
+      "\u{1F327}\uFE0F Pioggia",
+      "\u26C8\uFE0F Tempesta",
+      "\u{1F326}\uFE0F Rovesci",
+      "\u2744\uFE0F Neve",
+      "\u{1F32B}\uFE0F Nebbia",
+      "\u{1F4A8} Ventoso",
+      "\u{1F319} Notte serena",
+      "\u{1F308} Arcobaleno"
+    ]
+  },
+  mapView: {
+    emptyTitle: "Ancora nessun luogo sulla mappa",
+    emptyHint: "Aggiungi una localit\xE0 a una voce e il suo segnaposto apparir\xE0 qui.",
+    locatedCount: (n) => `${n} ${n === 1 ? "luogo" : "luoghi"}`,
+    missingCount: (n) => `${n} ${n === 1 ? "voce senza localit\xE0" : "voci senza localit\xE0"}`,
+    hint: "Trascina per esplorare \xB7 scorri per lo zoom \xB7 fai clic su un segnaposto per l\u2019anteprima",
+    recenter: "Mostra tutti i luoghi",
+    zoomIn: "Ingrandisci",
+    zoomOut: "Riduci",
+    entriesHere: (n) => `${n} ${n === 1 ? "voce qui" : "voci qui"}`
+  },
+  dateGroups: {
+    today: "Oggi",
+    yesterday: "Ieri"
+  },
+  weekdays: ["domenica", "luned\xEC", "marted\xEC", "mercoled\xEC", "gioved\xEC", "venerd\xEC", "sabato"],
+  monthNames: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+  formatDate: (date) => `${date.getDate()} ${STRINGS_IT.monthNames[date.getMonth()]} ${date.getFullYear()}, ${STRINGS_IT.weekdays[date.getDay()]}`,
+  formatMonthGroupKey: (year, month) => {
+    const name = STRINGS_IT.monthNames[month];
+    return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${year}`;
+  },
+  onThisDay: {
+    empty: "Nessuna registrazione per questo giorno",
+    emptyHint: "Scrivi una voce di diario in questo giorno negli anni a venire per vederla qui",
+    yearsAgo: (years) => years === 1 ? "1 anno fa" : `${years} anni fa`
+  },
+  calendar: {
+    prevMonth: "Mese precedente",
+    nextMonth: "Mese successivo",
+    goToToday: "Vai a oggi",
+    weekdayShort: ["D", "L", "M", "M", "G", "V", "S"]
+  },
+  card: {
+    deleteConfirm: (name) => `Sei sicuro di voler eliminare "${name}"?
+
+Questa azione non pu\xF2 essere annullata.`,
+    deleteFailed: "Impossibile eliminare il file. Riprova."
+  },
+  commands: {
+    openJournal: "Apri Apple Journal",
+    selectFolderFirst: "Seleziona prima una cartella per il diario nelle impostazioni",
+    refreshJournal: "Aggiorna Apple Journal"
+  },
+  settings: {
+    title: "Impostazioni Apple Journal",
+    sectionBasics: "Generali",
+    sectionTemplate: "Modello",
+    sectionDisplay: "Vista e aspetto",
+    sectionEditor: "Editor",
+    sectionInteraction: "Interazione",
+    sectionMaintenance: "Manutenzione",
+    sectionMap: "Mappa e ricerca luoghi",
+    mapProvider: "Fornitore della mappa",
+    mapProviderDesc: "Mapbox supporta tessere e ricerca di luoghi in tutto il mondo con un access token. OpenStreetMap \xE8 gratuito e non richiede chiavi.",
+    mapProviderOsm: "OpenStreetMap (gratuito, senza chiave)",
+    mapProviderMapbox: "Mapbox (richiede chiave API)",
+    mapApiKey: "Access token Mapbox",
+    mapApiKeyDesc: "Incolla il tuo access token pubblico Mapbox (pk....). Usato solo se Mapbox \xE8 selezionato; salvato localmente nelle impostazioni del plugin.",
+    mapProviderAmap: "Amap / \u9AD8\u5FB7\u5730\u56FE (richiede chiave API)",
+    mapApiKeyAmap: "Chiave API Web Service Amap",
+    mapApiKeyAmapDesc: "Crea una chiave di tipo \xABWeb\u670D\u52A1\xBB nella console Amap e abilita la Web Service API. Migliore copertura in Cina; salvata localmente.",
+    apiKeysEncryptedNote: "Le chiavi API sono salvate cifrate (AES-GCM) nelle impostazioni locali e mai in chiaro.",
+    dateField: "Campo data",
+    dateFieldDesc: 'Campo frontmatter per le date. Scegli "Nessuna selezione" per usare solo la data di creazione del file.',
+    noSelection: "Nessuna selezione",
+    custom: "Personalizzato...",
+    customFieldPlaceholder: "Inserisci il nome del campo personalizzato",
+    templateFolder: "Cartella dei modelli",
+    templateFolderDesc: "Cartella contenente i file modello (es. Templates).",
+    templateNone: "Nessuno",
+    templateFile: "File modello",
+    templateFileDesc: "Seleziona un file .md come modello per le nuove voci del diario.",
+    templateFileNone: "Nessuno (usa il formato predefinito)",
+    editorImageLayout: "Layout immagini in stile diario nell\u2019editor",
+    editorImageLayoutDesc: "In Live Preview, le immagini delle note nella cartella predefinita vengono mostrate con lo stesso layout delle schede del diario.",
+    useJournalEditor: "Usa l\u2019editor delle voci del diario",
+    useJournalEditorDesc: "Apri le voci in un editor dedicato con le foto raggruppate in alto e il testo sotto. Disattiva per usare l\u2019editor Markdown di Obsidian.",
+    defaultFolder: "Cartella predefinita",
+    defaultFolderDesc: "La cartella predefinita del diario. \xC8 necessario selezionare una cartella prima di aprire la vista journal tramite Ctrl+P. Il layout delle immagini si applica solo alle note in questa cartella.",
+    selectFolderPlaceholder: "Seleziona una cartella",
+    scanEntireVault: "Scansiona l\u2019intero Vault",
+    imageDisplayLimit: "Immagini massime per scheda",
+    imageDisplayLimitDesc: "Numero massimo di immagini da mostrare per scheda del diario",
+    imageGap: "Spazio tra le immagini",
+    imageGapDesc: "Spaziatura tra i contenitori delle immagini (pixel)",
+    openNoteMode: "Modalit\xE0 di apertura delle note",
+    openNoteModeDesc: "Comportamento al clic su una scheda del diario.",
+    openInNewTab: "Apri in una nuova scheda",
+    openInCurrentTab: "Apri nella scheda corrente",
+    tooltipNewTab: "Attualmente: apri in una nuova scheda",
+    tooltipCurrentTab: "Attualmente: apri nella scheda corrente",
+    tooltipOpenMode: "Nuova scheda: apri in una nuova scheda (predefinito). Scheda corrente: apri nella scheda corrente, usa Indietro per tornare.",
+    showJournalStats: "Mostra la barra delle statistiche",
+    showJournalStatsDesc: "Mostra giorni consecutivi, numero di parole e giorni con voci in alto nella vista journal",
+    storageUsage: "Utilizzo dello storage IndexedDB",
+    storageUsageCalculating: "Calcolo in corso...",
+    storageUsageError: "Impossibile recuperare",
+    storageUsageEntries: "Voci",
+    storageUsageThumbnails: "Miniature",
+    storageUsageTotal: "Totale",
+    storageQuotaNote: "Limite della cache delle miniature: 200 MB. Le voci pi\xF9 vecchie vengono rimosse quando viene superato.",
+    clearCache: "Svuota la cache",
+    clearCacheDesc: "Svuota la cache IndexedDB. Usa questa opzione se le voci non sono aggiornate o per liberare spazio. Alla prossima apertura la cache verr\xE0 ricostruita.",
+    clearCacheButton: "Svuota",
+    cacheCleared: "Cache del diario svuotata",
+    cacheNotInitialized: "Cache non inizializzata",
+    dateFieldCreatedTime: "Ora di creazione",
+    dateFieldCreatedAt: "Creato il",
+    dateFieldPublishDate: "Data di pubblicazione"
+  },
+  editor: {
+    deleteImage: "Elimina immagine"
+  }
+};
+
 // src/i18n/index.ts
 var LANGUAGE_MAP = {
   en: STRINGS_EN,
+  "en-us": STRINGS_EN,
+  "en-gb": STRINGS_EN,
   fr: STRINGS_FR,
   "fr-fr": STRINGS_FR,
   fr_fr: STRINGS_FR,
   zh: STRINGS_ZH_CN,
   "zh-cn": STRINGS_ZH_CN,
   zh_cn: STRINGS_ZH_CN,
+  "zh-hans": STRINGS_ZH_CN,
   "zh-tw": STRINGS_ZH_TW,
   zh_tw: STRINGS_ZH_TW,
-  ja: STRINGS_JA
+  "zh-hant": STRINGS_ZH_TW,
+  "zh-hk": STRINGS_ZH_TW,
+  ja: STRINGS_JA,
+  de: STRINGS_DE,
+  "de-de": STRINGS_DE,
+  es: STRINGS_ES,
+  "es-es": STRINGS_ES,
+  ko: STRINGS_KO,
+  "ko-kr": STRINGS_KO,
+  pt: STRINGS_PT,
+  "pt-br": STRINGS_PT,
+  "pt-pt": STRINGS_PT,
+  ru: STRINGS_RU,
+  it: STRINGS_IT
 };
 function resolveLocale() {
   const raw = (0, import_obsidian.getLanguage)() || "en";
@@ -24177,10 +25907,13 @@ function resolveLocale() {
 var currentLocale = resolveLocale();
 var _a;
 var strings = (_a = LANGUAGE_MAP[currentLocale]) != null ? _a : STRINGS_EN;
+function getCurrentLanguage() {
+  return (0, import_obsidian.getLanguage)() || "en";
+}
 
 // src/view/JournalView.tsx
-var import_client = __toESM(require_client());
-var import_react25 = __toESM(require_react());
+var import_client2 = __toESM(require_client());
+var import_react38 = __toESM(require_react());
 
 // src/context/JournalViewContext.tsx
 var import_react = __toESM(require_react());
@@ -24215,7 +25948,7 @@ var JournalViewProvider = ({
 };
 
 // src/components/JournalViewContainer.tsx
-var import_react24 = __toESM(require_react());
+var import_react37 = __toESM(require_react());
 
 // src/context/JournalDataContext.tsx
 var import_react2 = __toESM(require_react());
@@ -24404,15 +26137,32 @@ function getFrontmatterFromContent(content, key) {
   if (!fmMatch)
     return void 0;
   const block = fmMatch[1];
-  const re = new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*:\\s*(.+)$`, "m");
+  const re = new RegExp(`^${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[ \\t]*:[ \\t]*(.*)$`, "m");
   const m = block.match(re);
   if (!m)
     return void 0;
   const val = m[1].trim();
+  if (!val)
+    return void 0;
   if (val.startsWith('"') && val.endsWith('"') || val.startsWith("'") && val.endsWith("'")) {
     return val.slice(1, -1);
   }
   return val;
+}
+function extractMetadataField(file, content, app, keys) {
+  var _a2;
+  for (const key of keys) {
+    const metadata = app.metadataCache.getFileCache(file);
+    const value = (_a2 = metadata == null ? void 0 : metadata.frontmatter) == null ? void 0 : _a2[key];
+    if (typeof value === "string" && value.trim())
+      return value.trim();
+    if (typeof value === "number")
+      return String(value);
+    const raw = getFrontmatterFromContent(content, key);
+    if (typeof raw === "string" && raw.trim())
+      return raw.trim();
+  }
+  return void 0;
 }
 function extractDate(file, content, app, customDateField) {
   var _a2;
@@ -24435,20 +26185,43 @@ function extractDate(file, content, app, customDateField) {
   return new Date(file.stat.ctime);
 }
 function extractTitle(content, fileName, app, file) {
+  var _a2;
+  const metadata = app.metadataCache.getFileCache(file);
+  const metaTitle = (_a2 = metadata == null ? void 0 : metadata.frontmatter) == null ? void 0 : _a2["title"];
+  if (typeof metaTitle === "string" && metaTitle.trim())
+    return metaTitle.trim();
+  const frontmatterTitle = getFrontmatterFromContent(content, "title");
+  if (typeof frontmatterTitle === "string" && frontmatterTitle.trim()) {
+    return frontmatterTitle.trim();
+  }
+  const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, "");
+  const headingMatch = withoutFrontmatter.match(/^#\s+(.+)$/m);
+  if (headingMatch && headingMatch[1].trim()) {
+    return headingMatch[1].trim();
+  }
   return fileName;
 }
 function generatePreview(content, maxLength) {
-  const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, "");
-  const withoutImages = withoutFrontmatter.replace(
-    /!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\)/g,
-    ""
-  );
-  const withoutHeaders = withoutImages.replace(/^#+\s+/gm, "");
-  const text = withoutHeaders.replace(/[#*_`~[\]]()]/g, "").trim();
-  if (text.length <= maxLength) {
+  let text = content;
+  text = text.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
+  text = text.replace(/!\[\[[^\]]+\]\]/g, "").replace(/!\[[^\]]*\]\([^)]+\)/g, "");
+  text = text.replace(/^\s*#\s+.*$/gm, "");
+  text = text.replace(/[ \t]+/g, " ").replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  if (text.length <= maxLength)
     return text;
-  }
-  return text.substring(0, maxLength) + "...";
+  const slice = text.substring(0, maxLength);
+  const lastBreak = Math.max(slice.lastIndexOf("\n\n"), slice.lastIndexOf("\n"));
+  return (lastBreak > maxLength * 0.5 ? slice.substring(0, lastBreak) : slice).trimEnd() + "\u2026";
+}
+function generatePlainPreview(content, maxLength) {
+  let text = content;
+  text = text.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
+  text = text.replace(/!\[\[[^\]]+\]\]/g, "").replace(/!\[[^\]]*\]\([^)]+\)/g, "");
+  text = text.replace(/^\s*#\s+.*$/gm, "");
+  text = text.replace(/^\s*#{2,6}\s+/gm, "").replace(/^\s*>\s?/gm, "").replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*|__|~~|`/g, "").replace(/<[^>]+>/g, "").replace(/[ \t]+/g, " ").replace(/\r\n/g, "\n").replace(/\n{2,}/g, " ").trim();
+  if (text.length <= maxLength)
+    return text;
+  return text.substring(0, maxLength).trimEnd() + "\u2026";
 }
 function countWords(content) {
   const withoutFrontmatter = content.replace(/^---[\s\S]*?---\n/, "");
@@ -24489,8 +26262,8 @@ function groupByMonth(entries) {
 }
 
 // src/storage/constants.ts
-var DB_NAME_PREFIX = "journal-view-react";
-var IMAGE_EXTRACTION_VERSION = 2;
+var DB_NAME_PREFIX = "apple-journal";
+var IMAGE_EXTRACTION_VERSION = 4;
 var STORE_NAME = "journal-entries";
 var THUMBNAIL_STORE_NAME = "journal-thumbnails";
 var DB_VERSION = 2;
@@ -25070,6 +26843,8 @@ function journalEntryToCached(entry, dateFieldUsed) {
     title: entry.title,
     preview: entry.preview,
     wordCount: entry.wordCount,
+    weather: entry.weather,
+    location: entry.location,
     images: entry.images.map((img) => ({
       name: img.name,
       path: img.path,
@@ -25120,7 +26895,9 @@ function cachedToJournalEntry(cached, app) {
     content: "",
     images,
     preview: cached.preview,
-    wordCount: cached.wordCount
+    wordCount: cached.wordCount,
+    weather: cached.weather,
+    location: cached.location
   };
 }
 
@@ -25162,12 +26939,13 @@ function sortEntries(entries) {
     return b.file.path.localeCompare(a.file.path);
   });
 }
-var useJournalEntries = () => {
+var useJournalEntries = (refreshToken = 0) => {
   const { app, targetFolderPath, plugin } = useJournalView();
   const [entries, setEntries] = (0, import_react3.useState)([]);
   const [isLoading, setIsLoading] = (0, import_react3.useState)(true);
   const [error, setError] = (0, import_react3.useState)(null);
   const entriesMapRef = (0, import_react3.useRef)(/* @__PURE__ */ new Map());
+  const loadGenerationRef = (0, import_react3.useRef)(0);
   const loadEntryMetadata = async (file) => {
     var _a2;
     try {
@@ -25184,6 +26962,8 @@ var useJournalEntries = () => {
       const images = extractImagesFromContent(content, file, app);
       const preview = generatePreview(content, 200);
       const wordCount = countWords(content);
+      const weather = extractMetadataField(file, content, app, ["weather", "Weather"]);
+      const location = extractMetadataField(file, content, app, ["location", "Location", "place"]);
       return {
         file,
         date,
@@ -25191,13 +26971,15 @@ var useJournalEntries = () => {
         content,
         images,
         preview,
-        wordCount
+        wordCount,
+        weather,
+        location
       };
     } catch (e) {
       return null;
     }
   };
-  const getMarkdownFilesInFolder = (folder) => {
+  const getMarkdownFilesInFolder2 = (folder) => {
     const files = [];
     const processFolder = (f) => {
       for (const child of f.children) {
@@ -25213,6 +26995,8 @@ var useJournalEntries = () => {
   };
   const loadEntries = (0, import_react3.useCallback)(async () => {
     var _a2, _b, _c;
+    const generation = ++loadGenerationRef.current;
+    const isCurrent = () => generation === loadGenerationRef.current;
     setIsLoading(true);
     setError(null);
     try {
@@ -25220,7 +27004,7 @@ var useJournalEntries = () => {
       if (targetFolderPath) {
         const targetFolder = app.vault.getAbstractFileByPath(targetFolderPath);
         if (targetFolder instanceof import_obsidian5.TFolder) {
-          files = getMarkdownFilesInFolder(targetFolder);
+          files = getMarkdownFilesInFolder2(targetFolder);
         } else {
           files = app.vault.getMarkdownFiles();
         }
@@ -25261,6 +27045,8 @@ var useJournalEntries = () => {
         }
       }
       const buildAndSetResults = () => {
+        if (!isCurrent())
+          return;
         const results = sortEntries(Array.from(entriesMapRef.current.values()));
         setEntries((prev) => {
           if (prev.length !== results.length)
@@ -25285,6 +27071,8 @@ var useJournalEntries = () => {
               (file) => loadEntryMetadata(file).catch(() => null)
             )
           );
+          if (!isCurrent())
+            return;
           const toPersist = [];
           for (const entry of batchResults) {
             if (entry) {
@@ -25306,6 +27094,8 @@ var useJournalEntries = () => {
               (file) => loadEntryMetadata(file).catch(() => null)
             )
           );
+          if (!isCurrent())
+            return;
           for (const entry of batchResults) {
             if (entry)
               entriesMapRef.current.set(entry.file.path, entry);
@@ -25314,11 +27104,13 @@ var useJournalEntries = () => {
         }
       }
     } catch (err) {
-      setError(err instanceof Error ? err : new Error("Unknown error"));
+      if (isCurrent())
+        setError(err instanceof Error ? err : new Error("Unknown error"));
     } finally {
-      setIsLoading(false);
+      if (isCurrent())
+        setIsLoading(false);
     }
-  }, [app, targetFolderPath, plugin]);
+  }, [app, targetFolderPath, plugin, refreshToken]);
   const updateSingleEntry = (0, import_react3.useCallback)(async (file) => {
     var _a2, _b, _c;
     const entry = await loadEntryMetadata(file);
@@ -25753,110 +27545,2074 @@ var useJournalViewMode = () => {
 };
 var JournalViewModeProvider = ({ children }) => {
   const [viewMode, setViewMode] = (0, import_react7.useState)("list");
-  const cycleViewMode = () => {
-    setViewMode((prev) => prev === "list" ? "calendar" : "list");
-  };
-  return /* @__PURE__ */ import_react7.default.createElement(
-    JournalViewModeContext.Provider,
-    {
-      value: {
-        viewMode,
-        setViewMode,
-        cycleViewMode
-      }
-    },
-    children
-  );
+  return /* @__PURE__ */ import_react7.default.createElement(JournalViewModeContext.Provider, { value: { viewMode, setViewMode } }, children);
 };
 
 // src/components/JournalHeader.tsx
-var import_react8 = __toESM(require_react());
-var import_obsidian9 = require("obsidian");
-var JournalHeader = () => {
-  const { app, plugin, targetFolderPath } = useJournalView();
-  const { refresh } = useJournalData();
-  const { viewMode, cycleViewMode } = useJournalViewMode();
-  const handleCreateNote = async () => {
-    var _a2, _b, _c;
-    try {
-      let targetFolder = null;
-      if (targetFolderPath) {
-        const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-        if (folder instanceof import_obsidian9.TFolder) {
-          targetFolder = folder;
-        }
-      }
-      if (!targetFolder) {
-        const rootFolders = app.vault.getAllFolders();
-        if (rootFolders.length > 0) {
-          targetFolder = rootFolders[0].parent;
-        }
-      }
-      if (!targetFolder) {
-        return;
-      }
-      let fileContent = "";
-      const templatePath = (_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.templatePath;
-      if (templatePath) {
-        const today = new Date();
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1).padStart(2, "0");
-        const day = String(today.getDate()).padStart(2, "0");
-        const titleStr = `${year}\u5E74${month}\u6708${day}\u65E5`;
-        const timeStr = `${String(today.getHours()).padStart(2, "0")}-${String(today.getMinutes()).padStart(2, "0")}`;
-        const templateFile = app.vault.getAbstractFileByPath(templatePath);
-        if (templateFile instanceof import_obsidian9.TFile) {
-          try {
-            const raw = await app.vault.read(templateFile);
-            fileContent = raw.replace(/\{\{date\}\}/g, `${year}-${month}-${day}`).replace(/\{\{year\}\}/g, String(year)).replace(/\{\{month\}\}/g, month).replace(/\{\{day\}\}/g, day).replace(/\{\{title\}\}/g, titleStr).replace(/\{\{time\}\}/g, timeStr);
-          } catch (e) {
-          }
-        }
-      }
-      let finalPath = targetFolder.path === "/" ? "Untitled.md" : `${targetFolder.path}/Untitled.md`;
-      let counter = 1;
-      while (await app.vault.adapter.exists(finalPath)) {
-        finalPath = targetFolder.path === "/" ? `Untitled ${counter}.md` : `${targetFolder.path}/Untitled ${counter}.md`;
-        counter++;
-        if (counter > 100)
-          break;
-      }
-      const newFile = await app.vault.create(finalPath, fileContent);
-      const openInNewTab = ((_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.openInNewTab) !== false;
-      if (openInNewTab) {
-        await app.workspace.openLinkText(finalPath, "", true);
-      } else {
-        const activeLeaf = app.workspace.getMostRecentLeaf();
-        const targetLeaf = ((_c = activeLeaf == null ? void 0 : activeLeaf.getViewState) == null ? void 0 : _c.call(activeLeaf).type) === "journal-view-react" ? activeLeaf : app.workspace.getLeaf(false);
-        await (targetLeaf == null ? void 0 : targetLeaf.openFile(newFile, { active: true }));
-      }
-      setTimeout(() => {
-        void refresh();
-      }, 500);
-    } catch (e) {
+var import_react18 = __toESM(require_react());
+
+// src/utils/createEntry.ts
+var import_obsidian13 = require("obsidian");
+
+// src/view/JournalEntryView.tsx
+var import_obsidian12 = require("obsidian");
+var import_react17 = __toESM(require_react());
+var import_client = __toESM(require_client());
+
+// src/components/JournalEntryEditor.tsx
+var import_react16 = __toESM(require_react());
+
+// src/utils/coordinates.ts
+var PI = Math.PI;
+var A = 6378245;
+var EE = 0.006693421622965943;
+function outOfChina(lat, lon) {
+  return lon < 72.004 || lon > 137.8347 || lat < 0.8293 || lat > 55.8271;
+}
+function transformLat(x, y) {
+  let ret = -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+  ret += (20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2 / 3;
+  ret += (20 * Math.sin(y * PI) + 40 * Math.sin(y / 3 * PI)) * 2 / 3;
+  ret += (160 * Math.sin(y / 12 * PI) + 320 * Math.sin(y * PI / 30)) * 2 / 3;
+  return ret;
+}
+function transformLon(x, y) {
+  let ret = 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+  ret += (20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2 / 3;
+  ret += (20 * Math.sin(x * PI) + 40 * Math.sin(x / 3 * PI)) * 2 / 3;
+  ret += (150 * Math.sin(x / 12 * PI) + 300 * Math.sin(x / 30 * PI)) * 2 / 3;
+  return ret;
+}
+function wgs84ToGcj02(lat, lon) {
+  if (outOfChina(lat, lon))
+    return { lat, lon };
+  let dLat = transformLat(lon - 105, lat - 35);
+  let dLon = transformLon(lon - 105, lat - 35);
+  const radLat = lat / 180 * PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - EE * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  dLat = dLat * 180 / (A * (1 - EE) / (magic * sqrtMagic) * PI);
+  dLon = dLon * 180 / (A / sqrtMagic * Math.cos(radLat) * PI);
+  return { lat: lat + dLat, lon: lon + dLon };
+}
+function gcj02ToWgs84(lat, lon) {
+  if (outOfChina(lat, lon))
+    return { lat, lon };
+  let wgsLat = lat;
+  let wgsLon = lon;
+  for (let i = 0; i < 3; i++) {
+    const converted = wgs84ToGcj02(wgsLat, wgsLon);
+    wgsLat -= converted.lat - lat;
+    wgsLon -= converted.lon - lon;
+  }
+  return { lat: wgsLat, lon: wgsLon };
+}
+
+// src/utils/geocoding.ts
+function shortPlaceName(name, maxParts = 3) {
+  const parts = name.split(/[,，、]/).map((p) => p.trim()).filter(Boolean);
+  return parts.slice(0, maxParts).join(", ");
+}
+async function reverseGeocode(config, lat, lon, signal) {
+  var _a2, _b, _c, _d, _e, _f, _g;
+  const lang = currentGeoLanguage();
+  const key = config.apiKey.trim();
+  if (config.provider === "amap" && key) {
+    const gcj = wgs84ToGcj02(lat, lon);
+    const params2 = new URLSearchParams({
+      location: `${gcj.lon.toFixed(6)},${gcj.lat.toFixed(6)}`,
+      key,
+      extensions: "base",
+      output: "JSON"
+    });
+    const response2 = await fetch(`https://restapi.amap.com/v3/geocode/regeo?${params2.toString()}`, { signal });
+    if (!response2.ok)
+      throw new Error(`Amap regeo failed: ${response2.status}`);
+    const data2 = await response2.json();
+    if (data2.status !== "1")
+      throw new Error(`Amap: ${data2.info || "unknown error"}`);
+    const comp = (_a2 = data2.regeocode) == null ? void 0 : _a2.addressComponent;
+    if (comp) {
+      const parts = [comp.province, comp.city, comp.district, comp.township].filter((p) => !!p && p.trim() !== "").filter((p, i, arr) => arr.indexOf(p) === i);
+      if (parts.length)
+        return parts.join(" ");
     }
+    const poi = (_d = (_c = (_b = data2.regeocode) == null ? void 0 : _b.pois) == null ? void 0 : _c[0]) == null ? void 0 : _d.name;
+    if (poi)
+      return poi;
+    return shortPlaceName(((_e = data2.regeocode) == null ? void 0 : _e.formatted_address) || "", 4);
+  }
+  if (config.provider === "mapbox" && key) {
+    const params2 = new URLSearchParams({
+      limit: "1",
+      language: lang.mapbox,
+      access_token: key
+    });
+    if (lang.worldview)
+      params2.set("worldview", lang.worldview);
+    const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${lon},${lat}.json?${params2.toString()}`;
+    const response2 = await fetch(url, { signal });
+    if (!response2.ok)
+      throw new Error(`Mapbox reverse geocoding failed: ${response2.status}`);
+    const data2 = await response2.json();
+    return shortPlaceName(((_g = (_f = data2.features) == null ? void 0 : _f[0]) == null ? void 0 : _g.place_name) || "");
+  }
+  const params = new URLSearchParams({
+    format: "jsonv2",
+    lat: String(lat),
+    lon: String(lon),
+    zoom: "16",
+    "accept-language": lang.nominatim
+  });
+  const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`, { signal });
+  if (!response.ok)
+    throw new Error(`Nominatim reverse geocoding failed: ${response.status}`);
+  const data = await response.json();
+  if (data.name)
+    return shortPlaceName(data.name);
+  return shortPlaceName(data.display_name || "");
+}
+var GEO_LANGUAGES = {
+  en: { mapbox: "en", nominatim: "en" },
+  zh: { mapbox: "zh_Hans", nominatim: "zh-CN", worldview: "cn" },
+  "zh-cn": { mapbox: "zh_Hans", nominatim: "zh-CN", worldview: "cn" },
+  "zh-tw": { mapbox: "zh_TW", nominatim: "zh-TW", worldview: "cn" },
+  ja: { mapbox: "ja", nominatim: "ja", worldview: "jp" },
+  fr: { mapbox: "fr", nominatim: "fr" },
+  de: { mapbox: "de", nominatim: "de" },
+  es: { mapbox: "es", nominatim: "es" },
+  ko: { mapbox: "ko", nominatim: "ko" },
+  pt: { mapbox: "pt", nominatim: "pt" },
+  ru: { mapbox: "ru", nominatim: "ru" },
+  it: { mapbox: "it", nominatim: "it" },
+  nl: { mapbox: "nl", nominatim: "nl" },
+  pl: { mapbox: "pl", nominatim: "pl" },
+  tr: { mapbox: "tr", nominatim: "tr" },
+  ar: { mapbox: "ar", nominatim: "ar" },
+  id: { mapbox: "id", nominatim: "id" },
+  vi: { mapbox: "vi", nominatim: "vi" },
+  th: { mapbox: "th", nominatim: "th" },
+  uk: { mapbox: "uk", nominatim: "uk" }
+};
+function currentGeoLanguage() {
+  var _a2;
+  const raw = getCurrentLanguage().toLowerCase().replace("_", "-");
+  return (_a2 = GEO_LANGUAGES[raw]) != null ? _a2 : { mapbox: "en", nominatim: "en" };
+}
+function mapTileUrl(config, z, x, y) {
+  if (config.provider === "mapbox" && config.apiKey.trim()) {
+    const key = encodeURIComponent(config.apiKey.trim());
+    return `https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/${z}/${x}/${y}@2x?access_token=${key}`;
+  }
+  if (config.provider === "amap" && config.apiKey.trim()) {
+    const server = ((x + y) % 4 + 4) % 4 + 1;
+    return `https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`;
+  }
+  return `https://basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`;
+}
+function mapAttribution(config) {
+  if (config.provider === "mapbox" && config.apiKey.trim())
+    return "\xA9 Mapbox \xB7 \xA9 OpenStreetMap";
+  if (config.provider === "amap" && config.apiKey.trim())
+    return "\xA9 \u9AD8\u5FB7\u5730\u56FE \xB7 AutoNavi";
+  return "\xA9 OpenStreetMap \xB7 \xA9 CARTO";
+}
+async function searchPlaces(config, query, signal) {
+  var _a2, _b;
+  const q = query.trim();
+  if (!q)
+    return [];
+  const lang = currentGeoLanguage();
+  if (config.provider === "amap" && config.apiKey.trim()) {
+    const key = encodeURIComponent(config.apiKey.trim());
+    const params2 = new URLSearchParams({
+      keywords: q,
+      key,
+      offset: "6",
+      page: "1",
+      extensions: "base",
+      output: "JSON"
+    });
+    const url2 = `https://restapi.amap.com/v3/place/text?${params2.toString()}`;
+    const response2 = await fetch(url2, { signal });
+    if (!response2.ok)
+      throw new Error(`Amap place search failed: ${response2.status}`);
+    const data2 = await response2.json();
+    if (data2.status !== "1")
+      throw new Error(`Amap: ${data2.info || "unknown error"}`);
+    return ((_a2 = data2.pois) != null ? _a2 : []).filter((poi) => typeof poi.location === "string" && poi.location.includes(",")).map((poi) => {
+      const [lonStr, latStr] = poi.location.split(",");
+      const gcj = { lat: Number(latStr), lon: Number(lonStr) };
+      const wgs = gcj02ToWgs84(gcj.lat, gcj.lon);
+      const detail = [poi.province, poi.cityname, poi.address || poi.name].filter(Boolean).join(" ");
+      return {
+        name: poi.name || q,
+        detail,
+        lat: wgs.lat,
+        lon: wgs.lon
+      };
+    });
+  }
+  if (config.provider === "mapbox" && config.apiKey.trim()) {
+    const key = encodeURIComponent(config.apiKey.trim());
+    const params2 = new URLSearchParams({
+      limit: "6",
+      autocomplete: "true",
+      language: lang.mapbox,
+      access_token: key
+    });
+    if (lang.worldview)
+      params2.set("worldview", lang.worldview);
+    const url2 = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(q)}.json?${params2.toString()}`;
+    const response2 = await fetch(url2, { signal });
+    if (!response2.ok)
+      throw new Error(`Mapbox geocoding failed: ${response2.status}`);
+    const data2 = await response2.json();
+    return ((_b = data2.features) != null ? _b : []).filter((f) => Array.isArray(f.center) && f.center.length >= 2).map((f) => ({
+      name: f.text || f.place_name,
+      detail: f.place_name,
+      lat: f.center[1],
+      lon: f.center[0]
+    }));
+  }
+  const params = new URLSearchParams({
+    format: "jsonv2",
+    limit: "6",
+    addressdetails: "1",
+    "accept-language": lang.nominatim,
+    q
+  });
+  const url = `https://nominatim.openstreetmap.org/search?${params.toString()}`;
+  const response = await fetch(url, { signal });
+  if (!response.ok)
+    throw new Error(`Nominatim geocoding failed: ${response.status}`);
+  const data = await response.json();
+  return data.map((item) => {
+    const parts = item.display_name.split(",").map((p) => p.trim());
+    return {
+      name: item.name || parts[0] || item.display_name,
+      detail: item.display_name,
+      lat: Number(item.lat),
+      lon: Number(item.lon)
+    };
+  });
+}
+
+// src/utils/placeNames.ts
+var CACHE_KEY = "apple-journal-place-names";
+var MAX_CACHE = 500;
+var memoryCache = null;
+function loadCache() {
+  if (memoryCache)
+    return memoryCache;
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    memoryCache = new Map(Object.entries(parsed));
+  } catch (e) {
+    memoryCache = /* @__PURE__ */ new Map();
+  }
+  return memoryCache;
+}
+function saveCache() {
+  if (!memoryCache)
+    return;
+  try {
+    const entries = Array.from(memoryCache.entries());
+    const trimmed = entries.length > MAX_CACHE ? entries.slice(entries.length - MAX_CACHE) : entries;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(Object.fromEntries(trimmed)));
+  } catch (e) {
+  }
+}
+function parseCoordinateLocation(value) {
+  const match = value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (!match)
+    return null;
+  const lat = Number(match[1]);
+  const lon = Number(match[2]);
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180)
+    return null;
+  return { lat, lon };
+}
+function coordinateKey(lat, lon) {
+  return `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+}
+function getCachedPlaceName(key) {
+  return loadCache().get(key);
+}
+function setCachedPlaceName(key, name) {
+  const cache = loadCache();
+  cache.delete(key);
+  cache.set(key, name);
+  saveCache();
+}
+function mapConfigFromSettings(settings) {
+  var _a2, _b;
+  const provider = (settings == null ? void 0 : settings.mapProvider) === "mapbox" ? "mapbox" : (settings == null ? void 0 : settings.mapProvider) === "amap" ? "amap" : "osm";
+  const apiKey = provider === "mapbox" ? (_a2 = settings == null ? void 0 : settings.mapboxApiKey) != null ? _a2 : "" : provider === "amap" ? (_b = settings == null ? void 0 : settings.amapApiKey) != null ? _b : "" : "";
+  return { provider, apiKey };
+}
+async function resolvePlaceName(config, lat, lon) {
+  const key = coordinateKey(lat, lon);
+  const cached = getCachedPlaceName(key);
+  if (cached)
+    return cached;
+  return enqueue(() => reverseGeocode(config, lat, lon).then((name) => {
+    if (name)
+      setCachedPlaceName(key, name);
+    return name;
+  }).catch(() => ""));
+}
+var queue = Promise.resolve();
+var lastRequestAt = 0;
+function enqueue(task) {
+  const run = queue.then(async () => {
+    const gap = 1100 - (Date.now() - lastRequestAt);
+    if (gap > 0)
+      await new Promise((resolve) => window.setTimeout(resolve, gap));
+    lastRequestAt = Date.now();
+    return task();
+  });
+  queue = run.catch(() => {
+  });
+  return run;
+}
+async function geocodePlaceName(config, name, signal) {
+  try {
+    const results = await searchPlaces(config, name, signal);
+    if (signal == null ? void 0 : signal.aborted)
+      return null;
+    if (results.length === 0)
+      return null;
+    const first = results[0];
+    setCachedPlaceName(coordinateKey(first.lat, first.lon), name);
+    return { lat: first.lat, lon: first.lon, name };
+  } catch (e) {
+    return null;
+  }
+}
+
+// src/hooks/useJournalDraft.ts
+var import_react8 = __toESM(require_react());
+
+// src/utils/noteFormat.ts
+var IMAGE_LINK_REGEX = /!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\)/g;
+var FRONTMATTER_REGEX = /^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/;
+function formatValue(value) {
+  const trimmed = value.trim();
+  if (!trimmed)
+    return "";
+  if (/^["']/.test(trimmed))
+    return trimmed;
+  if (/[:#{}\[\],&*?|>%@`]|^\s|\s$/.test(trimmed)) {
+    return `"${trimmed.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+  }
+  return trimmed;
+}
+function parseJournalNote(content) {
+  let rest = content;
+  const frontmatter = {};
+  const fmMatch = rest.match(FRONTMATTER_REGEX);
+  if (fmMatch) {
+    for (const line of fmMatch[1].split(/\r?\n/)) {
+      const match = line.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
+      if (!match)
+        continue;
+      let value = match[2].trim();
+      if (value.startsWith('"') && value.endsWith('"') || value.startsWith("'") && value.endsWith("'")) {
+        value = value.slice(1, -1);
+      }
+      frontmatter[match[1]] = value;
+    }
+    rest = rest.slice(fmMatch[0].length);
+  }
+  const images = [];
+  rest = rest.replace(IMAGE_LINK_REGEX, (link) => {
+    images.push(link);
+    return "";
+  });
+  const text = rest.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  return { frontmatter, images, text };
+}
+function serializeJournalNote(note) {
+  const entries = Object.entries(note.frontmatter).filter(([key]) => key.trim().length > 0).map(([key, value]) => `${key}: ${formatValue(value)}`);
+  const frontmatter = entries.length > 0 ? `---
+${entries.join("\n")}
+---
+
+` : "";
+  const photos = note.images.length > 0 ? `${note.images.join("\n")}
+
+` : "";
+  return `${frontmatter}${photos}${note.text}`;
+}
+function imageLinkTarget(link) {
+  const wiki = link.match(/^!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$/);
+  if (wiki)
+    return wiki[1].trim();
+  const markdown = link.match(/^!\[[^\]]*\]\(([^)]+)\)$/);
+  if (markdown)
+    return markdown[1].trim();
+  return "";
+}
+function makeImageLink(path) {
+  return `![[${path}]]`;
+}
+
+// src/hooks/useJournalDraft.ts
+var EMPTY_DRAFT = {
+  frontmatter: {},
+  title: "",
+  date: "",
+  weather: "",
+  location: "",
+  locationName: "",
+  images: [],
+  text: ""
+};
+var AUTOSAVE_DELAY_MS = 600;
+var SAVED_VISIBLE_MS = 1800;
+function buildContent(draft) {
+  return serializeJournalNote({
+    frontmatter: {
+      ...draft.frontmatter,
+      date: draft.date,
+      weather: draft.weather,
+      location: draft.location,
+      title: draft.title
+    },
+    images: draft.images,
+    text: draft.text
+  });
+}
+function buildDraft(content) {
+  var _a2, _b, _c, _d;
+  const note = parseJournalNote(content);
+  const storedLocation = (_a2 = note.frontmatter.location) != null ? _a2 : "";
+  const coords = parseCoordinateLocation(storedLocation);
+  return {
+    frontmatter: note.frontmatter,
+    title: (_b = note.frontmatter.title) != null ? _b : "",
+    date: (_c = note.frontmatter.date) != null ? _c : "",
+    weather: (_d = note.frontmatter.weather) != null ? _d : "",
+    location: storedLocation,
+    locationName: coords ? getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || storedLocation : storedLocation,
+    images: note.images,
+    text: note.text
   };
-  return /* @__PURE__ */ import_react8.default.createElement("div", { className: "journal-header" }, /* @__PURE__ */ import_react8.default.createElement("div", { className: "journal-title-container" }, /* @__PURE__ */ import_react8.default.createElement("h1", { className: "journal-title-header" }, strings.view.title), /* @__PURE__ */ import_react8.default.createElement("div", { className: "journal-header-buttons" }, /* @__PURE__ */ import_react8.default.createElement(
+}
+function useJournalDraft(app, file, mapConfig) {
+  const [draft, setDraftState] = (0, import_react8.useState)(EMPTY_DRAFT);
+  const [status, setStatus] = (0, import_react8.useState)("idle");
+  const [resolvingLocation, setResolvingLocation] = (0, import_react8.useState)(false);
+  const draftRef = (0, import_react8.useRef)(EMPTY_DRAFT);
+  const loadedRef = (0, import_react8.useRef)(false);
+  const lastSavedRef = (0, import_react8.useRef)("");
+  const saveRevisionRef = (0, import_react8.useRef)(0);
+  const saveChainRef = (0, import_react8.useRef)(Promise.resolve());
+  const savedTimerRef = (0, import_react8.useRef)(null);
+  const persistRef = (0, import_react8.useRef)(async () => {
+  });
+  const patch = (0, import_react8.useCallback)((changes) => {
+    draftRef.current = { ...draftRef.current, ...changes };
+    setDraftState(draftRef.current);
+  }, []);
+  const replace = (0, import_react8.useCallback)((next) => {
+    draftRef.current = next;
+    setDraftState(next);
+  }, []);
+  (0, import_react8.useEffect)(() => {
+    let cancelled = false;
+    loadedRef.current = false;
+    setStatus("idle");
+    void (async () => {
+      try {
+        const content = await app.vault.read(file);
+        if (cancelled)
+          return;
+        const next = buildDraft(content);
+        replace(next);
+        lastSavedRef.current = buildContent(next);
+        loadedRef.current = true;
+        const coords = parseCoordinateLocation(next.location);
+        if (coords && next.locationName === next.location) {
+          void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((name) => {
+            if (!cancelled && name && draftRef.current.location === next.location) {
+              patch({ locationName: name });
+            }
+          });
+        }
+      } catch (e) {
+        loadedRef.current = false;
+      }
+    })();
+    return () => {
+      cancelled = true;
+      if (loadedRef.current)
+        void persistRef.current();
+      loadedRef.current = false;
+    };
+  }, [app, file, mapConfig.provider, mapConfig.apiKey, replace, patch]);
+  const persist = (0, import_react8.useCallback)(async () => {
+    if (!loadedRef.current)
+      return;
+    const content = buildContent(draftRef.current);
+    if (content === lastSavedRef.current)
+      return;
+    const revision = ++saveRevisionRef.current;
+    setStatus("saving");
+    saveChainRef.current = saveChainRef.current.then(async () => {
+      if (revision !== saveRevisionRef.current)
+        return;
+      try {
+        if (!app.vault.getAbstractFileByPath(file.path))
+          return;
+        await app.vault.modify(file, content);
+        lastSavedRef.current = content;
+        if (revision === saveRevisionRef.current) {
+          setStatus("saved");
+          if (savedTimerRef.current !== null)
+            window.clearTimeout(savedTimerRef.current);
+          savedTimerRef.current = window.setTimeout(() => setStatus("idle"), SAVED_VISIBLE_MS);
+        }
+      } catch (e) {
+        if (revision === saveRevisionRef.current)
+          setStatus("error");
+      }
+    });
+    await saveChainRef.current;
+  }, [app, file]);
+  persistRef.current = persist;
+  (0, import_react8.useEffect)(() => {
+    if (!loadedRef.current)
+      return;
+    const timer = window.setTimeout(() => void persist(), AUTOSAVE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [draft, persist]);
+  (0, import_react8.useEffect)(() => () => {
+    if (savedTimerRef.current !== null)
+      window.clearTimeout(savedTimerRef.current);
+    loadedRef.current = false;
+  }, []);
+  const commitLocationName = (0, import_react8.useCallback)(async (value) => {
+    const name = value.trim();
+    if (!name) {
+      patch({ location: "", locationName: "" });
+      return;
+    }
+    const current = draftRef.current;
+    if (name === current.locationName)
+      return;
+    const coords = parseCoordinateLocation(name);
+    if (coords) {
+      const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+      patch({ location: stored, locationName: stored });
+      const resolved = await resolvePlaceName(mapConfig, coords.lat, coords.lon);
+      if (resolved && draftRef.current.location === stored)
+        patch({ locationName: resolved });
+      return;
+    }
+    setResolvingLocation(true);
+    try {
+      const result = await geocodePlaceName(mapConfig, name);
+      if (draftRef.current.locationName !== name)
+        return;
+      if (result) {
+        patch({
+          location: `${result.lat.toFixed(4)}, ${result.lon.toFixed(4)}`,
+          locationName: name
+        });
+      } else {
+        patch({ location: name, locationName: name });
+      }
+    } finally {
+      setResolvingLocation(false);
+    }
+  }, [mapConfig, patch]);
+  const applyLocation = (0, import_react8.useCallback)((value, name) => {
+    const coords = parseCoordinateLocation(value);
+    if (coords) {
+      const key = coordinateKey(coords.lat, coords.lon);
+      const display = name || getCachedPlaceName(key) || value;
+      if (name)
+        setCachedPlaceName(key, name);
+      patch({ location: `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`, locationName: display });
+    } else {
+      patch({ location: value, locationName: name || value });
+    }
+  }, [patch]);
+  return {
+    draft,
+    patch,
+    status,
+    resolvingLocation,
+    commitLocationName,
+    applyLocation
+  };
+}
+
+// src/components/entry/EntryMetaFields.tsx
+var import_react13 = __toESM(require_react());
+
+// src/components/DateCalendarPicker.tsx
+var import_react11 = __toESM(require_react());
+
+// src/utils/calendarUtils.ts
+function dateToIso(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+function isSameDay2(date1, date2) {
+  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDate() === date2.getDate();
+}
+function getMonthGrid(cursorMonth) {
+  const year = cursorMonth.getFullYear();
+  const month = cursorMonth.getMonth();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const firstDay = new Date(year, month, 1);
+  const firstDayOfWeek = firstDay.getDay();
+  const prevMonthLastDate = new Date(year, month, 0).getDate();
+  const prevMonthDays = [];
+  for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+    const d = prevMonthLastDate - i;
+    const date = new Date(year, month - 1, d);
+    prevMonthDays.push({
+      date,
+      iso: dateToIso(date),
+      type: "prev",
+      isToday: isSameDay2(date, today)
+    });
+  }
+  const currentMonthDays = new Date(year, month + 1, 0).getDate();
+  const currentDays = [];
+  for (let d = 1; d <= currentMonthDays; d++) {
+    const date = new Date(year, month, d);
+    currentDays.push({
+      date,
+      iso: dateToIso(date),
+      type: "current",
+      isToday: isSameDay2(date, today)
+    });
+  }
+  const totalSoFar = prevMonthDays.length + currentDays.length;
+  const minRowsNeeded = Math.ceil(totalSoFar / 7);
+  const cellsNeeded = minRowsNeeded * 7;
+  const nextMonthDaysNeeded = Math.max(0, cellsNeeded - totalSoFar);
+  const nextDays = [];
+  for (let d = 1; d <= nextMonthDaysNeeded; d++) {
+    const date = new Date(year, month + 1, d);
+    nextDays.push({
+      date,
+      iso: dateToIso(date),
+      type: "next",
+      isToday: isSameDay2(date, today)
+    });
+  }
+  return [...prevMonthDays, ...currentDays, ...nextDays];
+}
+
+// src/hooks/useClickOutside.ts
+var import_react9 = __toESM(require_react());
+function useClickOutside(ref, active, onOutside) {
+  (0, import_react9.useEffect)(() => {
+    if (!active)
+      return;
+    const handlePointer = (event) => {
+      var _a2;
+      if (!((_a2 = ref.current) == null ? void 0 : _a2.contains(event.target)))
+        onOutside();
+    };
+    const handleEscape = (event) => {
+      if (event.key === "Escape")
+        onOutside();
+    };
+    document.addEventListener("mousedown", handlePointer);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handlePointer);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [ref, active, onOutside]);
+}
+
+// src/components/ui/Icon.tsx
+var import_react10 = __toESM(require_react());
+var PATHS = {
+  book: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" })),
+  calendar: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("rect", { x: "3", y: "4", width: "18", height: "18", rx: "3" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M16 2v4M8 2v4M3 10h18" })),
+  list: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M8 6h13M8 12h13M8 18h13" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "3.5", cy: "6", r: ".7", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "3.5", cy: "12", r: ".7", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "3.5", cy: "18", r: ".7", fill: "currentColor" })),
+  plus: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 5v14M5 12h14" }),
+  "chevron-left": /* @__PURE__ */ import_react10.default.createElement("path", { d: "m15 18-6-6 6-6" }),
+  "chevron-right": /* @__PURE__ */ import_react10.default.createElement("path", { d: "m9 18 6-6-6-6" }),
+  trash: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" })),
+  image: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("rect", { x: "3", y: "3", width: "18", height: "18", rx: "3" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "8.5", cy: "8.5", r: "1.5" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "m21 15-5-5L5 21" })),
+  pen: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 20h9" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" })),
+  external: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M15 3h6v6M10 14 21 3" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" })),
+  flame: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z" }),
+  words: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M4 5h16M4 10h10M4 15h16M4 20h10" })),
+  sparkles: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5ZM5 16l-.8 2.2L2 19l2.2.8L5 22l.8-2.2L8 19l-2.2-.8ZM19 14l-.8 2.2-2.2.8 2.2.8L19 20l.8-2.2L22 17l-2.2-.8Z" })),
+  bold: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z" })),
+  italic: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M19 4h-9M14 20H5M15 4 9 20" })),
+  heading: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M6 4v16M18 4v16M6 12h12" })),
+  link: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" })),
+  quote: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M3 21c3 0 7-1 7-8V5H3v8h4c0 4-2 5-4 5ZM14 21c3 0 7-1 7-8V5h-7v8h4c0 4-2 5-4 5Z" })),
+  code: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" })),
+  map: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M9 3v15M15 6v15" })),
+  pin: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "10", r: "2.5" })),
+  sun: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "4" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" })),
+  check: /* @__PURE__ */ import_react10.default.createElement("path", { d: "m5 12 4 4L19 6" }),
+  menu: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "5", cy: "12", r: "1", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "1", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "19", cy: "12", r: "1", fill: "currentColor" })),
+  clock: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "9" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 7v5l3 2" })),
+  minus: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M5 12h14" }),
+  crosshair: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "7" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 2v4M12 18v4M2 12h4M18 12h4" })),
+  x: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M18 6 6 18M6 6l12 12" })
+};
+var Icon = ({ name, size = 20, className, strokeWidth = 1.8 }) => /* @__PURE__ */ import_react10.default.createElement(
+  "svg",
+  {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: size,
+    height: size,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    className,
+    "aria-hidden": "true"
+  },
+  PATHS[name]
+);
+
+// src/components/DateCalendarPicker.tsx
+var DateCalendarPicker = ({ value, onChange }) => {
+  const [open, setOpen] = (0, import_react11.useState)(false);
+  const [cursor, setCursor] = (0, import_react11.useState)(() => {
+    var _a2;
+    return (_a2 = parseDate(value)) != null ? _a2 : new Date();
+  });
+  const rootRef = (0, import_react11.useRef)(null);
+  const close = (0, import_react11.useCallback)(() => setOpen(false), []);
+  useClickOutside(rootRef, open, close);
+  const selected = parseDate(value);
+  const selectedIso = selected ? dateToIso(selected) : "";
+  const days = (0, import_react11.useMemo)(() => getMonthGrid(cursor), [cursor]);
+  const month = cursor.getMonth();
+  const year = cursor.getFullYear();
+  return /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-field-control", ref: rootRef }, /* @__PURE__ */ import_react11.default.createElement(
+    "input",
+    {
+      type: "text",
+      value,
+      placeholder: "YYYY-MM-DD",
+      "aria-label": strings.entryEditor.date,
+      onChange: (event) => onChange(event.target.value)
+    }
+  ), /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
-      className: `clickable-icon nav-action-button journal-view-mode-toggle ${viewMode === "calendar" ? "journal-header-button-view-mode-active" : ""}`,
-      onClick: cycleViewMode,
-      "aria-label": viewMode === "list" ? strings.view.switchToCalendar : strings.view.switchToList
+      type: "button",
+      className: "aj-field-action",
+      title: strings.entryEditor.pickDate,
+      "aria-label": strings.entryEditor.pickDate,
+      "aria-expanded": open,
+      onClick: () => {
+        var _a2;
+        setCursor((_a2 = parseDate(value)) != null ? _a2 : new Date());
+        setOpen((previous) => !previous);
+      }
     },
-    viewMode === "list" ? /* @__PURE__ */ import_react8.default.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", className: "svg-icon lucide-calendar" }, /* @__PURE__ */ import_react8.default.createElement("rect", { x: "3", y: "4", width: "18", height: "18", rx: "2", ry: "2" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "16", y1: "2", x2: "16", y2: "6" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "8", y1: "2", x2: "8", y2: "6" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "3", y1: "10", x2: "21", y2: "10" })) : /* @__PURE__ */ import_react8.default.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", className: "svg-icon lucide-list" }, /* @__PURE__ */ import_react8.default.createElement("line", { x1: "8", y1: "6", x2: "21", y2: "6" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "8", y1: "12", x2: "21", y2: "12" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "8", y1: "18", x2: "21", y2: "18" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "3", y1: "6", x2: "3.01", y2: "6" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "3", y1: "12", x2: "3.01", y2: "12" }), /* @__PURE__ */ import_react8.default.createElement("line", { x1: "3", y1: "18", x2: "3.01", y2: "18" }))
-  ), /* @__PURE__ */ import_react8.default.createElement(
+    /* @__PURE__ */ import_react11.default.createElement(Icon, { name: "calendar", size: 16 })
+  ), open && /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-popover", role: "dialog", "aria-label": strings.entryEditor.pickDate }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-popover-header" }, /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", title: strings.calendar.prevMonth, onClick: () => setCursor(new Date(year, month - 1, 1)) }, /* @__PURE__ */ import_react11.default.createElement(Icon, { name: "chevron-left", size: 17 })), /* @__PURE__ */ import_react11.default.createElement("span", null, strings.formatMonthGroupKey(year, month)), /* @__PURE__ */ import_react11.default.createElement("button", { type: "button", title: strings.calendar.nextMonth, onClick: () => setCursor(new Date(year, month + 1, 1)) }, /* @__PURE__ */ import_react11.default.createElement(Icon, { name: "chevron-right", size: 17 }))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-popover-weekdays" }, strings.calendar.weekdayShort.map((label, index) => /* @__PURE__ */ import_react11.default.createElement("span", { key: index }, label))), /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-popover-days" }, days.map((day) => /* @__PURE__ */ import_react11.default.createElement(
     "button",
     {
-      className: "clickable-icon nav-action-button",
-      onClick: () => void handleCreateNote(),
-      "aria-label": strings.view.newNote
+      type: "button",
+      key: day.iso,
+      className: `${day.type !== "current" ? "is-outside" : ""} ${day.isToday ? "is-today" : ""} ${selectedIso === day.iso ? "is-selected" : ""}`,
+      "aria-label": day.iso,
+      "aria-pressed": selectedIso === day.iso,
+      onClick: () => {
+        onChange(day.iso);
+        setOpen(false);
+      }
     },
-    /* @__PURE__ */ import_react8.default.createElement("svg", { xmlns: "http://www.w3.org/2000/svg", width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", className: "svg-icon lucide-edit" }, /* @__PURE__ */ import_react8.default.createElement("path", { d: "M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" }), /* @__PURE__ */ import_react8.default.createElement("path", { d: "M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" }))
+    day.date.getDate()
+  ))), /* @__PURE__ */ import_react11.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-calendar-popover-today",
+      onClick: () => {
+        onChange(dateToIso(new Date()));
+        setOpen(false);
+      }
+    },
+    strings.calendar.goToToday
+  )));
+};
+
+// src/components/WeatherPicker.tsx
+var import_react12 = __toESM(require_react());
+var WeatherPicker = ({ value, onChange }) => {
+  const [open, setOpen] = (0, import_react12.useState)(false);
+  const rootRef = (0, import_react12.useRef)(null);
+  const close = (0, import_react12.useCallback)(() => setOpen(false), []);
+  useClickOutside(rootRef, open, close);
+  return /* @__PURE__ */ import_react12.default.createElement("div", { className: "aj-field-control", ref: rootRef }, /* @__PURE__ */ import_react12.default.createElement(
+    "input",
+    {
+      type: "text",
+      value,
+      placeholder: strings.entry.weather,
+      "aria-label": strings.entry.weather,
+      onChange: (event) => onChange(event.target.value)
+    }
+  ), /* @__PURE__ */ import_react12.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-field-action",
+      title: strings.entryEditor.pickWeather,
+      "aria-label": strings.entryEditor.pickWeather,
+      "aria-expanded": open,
+      onClick: () => setOpen((previous) => !previous)
+    },
+    /* @__PURE__ */ import_react12.default.createElement(Icon, { name: "sun", size: 16 })
+  ), open && /* @__PURE__ */ import_react12.default.createElement("div", { className: "aj-weather-popover", role: "dialog", "aria-label": strings.entryEditor.pickWeather }, strings.entryEditor.weatherOptions.map((option) => /* @__PURE__ */ import_react12.default.createElement(
+    "button",
+    {
+      type: "button",
+      key: option,
+      className: value === option ? "is-selected" : "",
+      "aria-pressed": value === option,
+      onClick: () => {
+        onChange(option);
+        setOpen(false);
+      }
+    },
+    option
   ))));
 };
 
+// src/utils/LocationMapModal.ts
+var import_obsidian9 = require("obsidian");
+
+// src/utils/MapSurface.ts
+var TILE = 256;
+var MAP_MIN_ZOOM = 2;
+var MAP_MAX_ZOOM = 18;
+var DEFAULT_CENTER = { lat: 31.2304, lon: 121.4737 };
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+function lonToWorldX(lon, zoom) {
+  return (lon + 180) / 360 * TILE * Math.pow(2, zoom);
+}
+function latToWorldY(lat, zoom) {
+  const rad = clamp(lat, -85, 85) * Math.PI / 180;
+  return (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2 * TILE * Math.pow(2, zoom);
+}
+function worldXToLon(x, zoom) {
+  return x / (TILE * Math.pow(2, zoom)) * 360 - 180;
+}
+function worldYToLat(y, zoom) {
+  return Math.atan(Math.sinh(Math.PI * (1 - 2 * y / (TILE * Math.pow(2, zoom))))) * 180 / Math.PI;
+}
+var MapSurface = class {
+  constructor(options) {
+    this.abort = new AbortController();
+    this.tileEls = /* @__PURE__ */ new Map();
+    this.failedTiles = /* @__PURE__ */ new Set();
+    this.markers = [];
+    this.center = { x: 0, y: 0 };
+    this.resizeObserver = null;
+    this.tilesFailed = false;
+    this.dragging = false;
+    this.destroyed = false;
+    var _a2, _b, _c, _d, _e;
+    this.container = options.container;
+    this.config = options.config;
+    this.minZoom = (_a2 = options.minZoom) != null ? _a2 : MAP_MIN_ZOOM;
+    this.maxZoom = (_b = options.maxZoom) != null ? _b : MAP_MAX_ZOOM;
+    this.zoom = clamp((_c = options.zoom) != null ? _c : 12, this.minZoom, this.maxZoom);
+    this.onClick = options.onClick;
+    this.onUserInteract = options.onUserInteract;
+    this.container.classList.add("aj-map-canvas");
+    this.markerLayer = document.createElement("div");
+    this.markerLayer.className = "aj-map-marker-layer";
+    this.container.appendChild(this.markerLayer);
+    this.attachEvents();
+    this.setCenter(((_d = options.center) != null ? _d : DEFAULT_CENTER).lat, ((_e = options.center) != null ? _e : DEFAULT_CENTER).lon, this.zoom);
+    this.resizeObserver = new ResizeObserver(() => {
+      if (!this.destroyed)
+        this.render();
+    });
+    this.resizeObserver.observe(this.container);
+  }
+  // ---------------------------------------------------------------- coords
+  toTileCoords(lat, lon) {
+    return this.config.provider === "amap" ? wgs84ToGcj02(lat, lon) : { lat, lon };
+  }
+  fromTileCoords(lat, lon) {
+    return this.config.provider === "amap" ? gcj02ToWgs84(lat, lon) : { lat, lon };
+  }
+  project(lat, lon, zoom) {
+    const tile = this.toTileCoords(lat, lon);
+    return { x: lonToWorldX(tile.lon, zoom), y: latToWorldY(tile.lat, zoom) };
+  }
+  // ---------------------------------------------------------------- public
+  getZoom() {
+    return this.zoom;
+  }
+  getCenter() {
+    const tile = {
+      lat: worldYToLat(this.center.y, this.zoom),
+      lon: worldXToLon(this.center.x, this.zoom)
+    };
+    return this.fromTileCoords(tile.lat, tile.lon);
+  }
+  setCenter(lat, lon, zoom) {
+    if (zoom !== void 0) {
+      const next = clamp(zoom, this.minZoom, this.maxZoom);
+      if (next !== this.zoom) {
+        this.zoom = next;
+        this.resetTileFailures();
+      }
+    }
+    const tile = this.toTileCoords(lat, lon);
+    this.center = { x: lonToWorldX(tile.lon, this.zoom), y: latToWorldY(tile.lat, this.zoom) };
+    this.render();
+  }
+  zoomBy(delta) {
+    var _a2;
+    const next = clamp(this.zoom + delta, this.minZoom, this.maxZoom);
+    if (next === this.zoom)
+      return;
+    const factor = Math.pow(2, next - this.zoom);
+    this.center = { x: this.center.x * factor, y: this.center.y * factor };
+    this.zoom = next;
+    this.resetTileFailures();
+    this.render();
+    (_a2 = this.onUserInteract) == null ? void 0 : _a2.call(this);
+  }
+  /** Center and zoom so all WGS-84 points are visible with padding. */
+  fitBounds(points, padding = 56) {
+    if (points.length === 0)
+      return;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    for (const point of points) {
+      const projected = this.project(point.lat, point.lon, 0);
+      minX = Math.min(minX, projected.x);
+      maxX = Math.max(maxX, projected.x);
+      minY = Math.min(minY, projected.y);
+      maxY = Math.max(maxY, projected.y);
+    }
+    const spanX = maxX - minX;
+    const spanY = maxY - minY;
+    const width = Math.max(this.container.clientWidth || 600, 200);
+    const height = Math.max(this.container.clientHeight || 420, 200);
+    const usableWidth = Math.max(width - padding * 2, 40);
+    const usableHeight = Math.max(height - padding * 2, 40);
+    let zoom = 12;
+    if (spanX > 0 || spanY > 0) {
+      const scaleX = spanX > 0 ? usableWidth / spanX : Infinity;
+      const scaleY = spanY > 0 ? usableHeight / spanY : Infinity;
+      const scale = Math.min(scaleX, scaleY);
+      zoom = clamp(Math.floor(Math.log2(Math.max(scale, Math.pow(2, this.minZoom)))), this.minZoom, Math.min(this.maxZoom, 14));
+    }
+    const factor = Math.pow(2, zoom);
+    this.zoom = zoom;
+    this.center = { x: (minX + maxX) / 2 * factor, y: (minY + maxY) / 2 * factor };
+    this.resetTileFailures();
+    this.render();
+  }
+  setMarkers(markers) {
+    this.markers = markers;
+    this.markerLayer.replaceChildren();
+    for (const marker of markers)
+      this.markerLayer.appendChild(marker.element);
+    this.positionMarkers();
+  }
+  destroy() {
+    var _a2;
+    if (this.destroyed)
+      return;
+    this.destroyed = true;
+    this.abort.abort();
+    (_a2 = this.resizeObserver) == null ? void 0 : _a2.disconnect();
+    this.resizeObserver = null;
+    this.tileEls.clear();
+    this.failedTiles.clear();
+    this.markers = [];
+    this.container.replaceChildren();
+  }
+  // --------------------------------------------------------------- internal
+  resetTileFailures() {
+    this.tilesFailed = false;
+    this.failedTiles.clear();
+    this.container.classList.remove("is-offline");
+  }
+  viewport() {
+    return { width: this.container.clientWidth, height: this.container.clientHeight };
+  }
+  positionMarkers() {
+    if (this.destroyed)
+      return;
+    const { width, height } = this.viewport();
+    const topLeftX = this.center.x - width / 2;
+    const topLeftY = this.center.y - height / 2;
+    for (const marker of this.markers) {
+      const world = this.project(marker.lat, marker.lon, this.zoom);
+      marker.element.style.left = `${world.x - topLeftX}px`;
+      marker.element.style.top = `${world.y - topLeftY}px`;
+    }
+  }
+  render() {
+    if (this.destroyed)
+      return;
+    const { width, height } = this.viewport();
+    if (width <= 0 || height <= 0)
+      return;
+    const topLeftX = this.center.x - width / 2;
+    const topLeftY = this.center.y - height / 2;
+    this.container.classList.toggle("is-offline", this.tilesFailed);
+    const firstTx = Math.floor(topLeftX / TILE);
+    const lastTx = Math.floor((topLeftX + width) / TILE);
+    const firstTy = Math.floor(topLeftY / TILE);
+    const lastTy = Math.floor((topLeftY + height) / TILE);
+    const maxTile = Math.pow(2, this.zoom);
+    const needed = /* @__PURE__ */ new Set();
+    for (let tx = firstTx; tx <= lastTx; tx++) {
+      for (let ty = firstTy; ty <= lastTy; ty++) {
+        if (ty < 0 || ty >= maxTile)
+          continue;
+        const wrappedX = (tx % maxTile + maxTile) % maxTile;
+        const key = `${this.zoom}/${wrappedX}/${ty}`;
+        needed.add(key);
+        if (this.failedTiles.has(key))
+          continue;
+        let img = this.tileEls.get(key);
+        if (!img) {
+          const element = document.createElement("img");
+          element.className = "aj-map-tile";
+          element.alt = "";
+          element.draggable = false;
+          element.src = mapTileUrl(this.config, this.zoom, wrappedX, ty);
+          element.addEventListener("error", () => {
+            this.failedTiles.add(key);
+            this.tilesFailed = true;
+            this.container.classList.add("is-offline");
+            element.remove();
+            this.tileEls.delete(key);
+          });
+          this.container.appendChild(element);
+          this.tileEls.set(key, element);
+          img = element;
+        }
+        img.style.left = `${tx * TILE - topLeftX}px`;
+        img.style.top = `${ty * TILE - topLeftY}px`;
+      }
+    }
+    for (const [key, img] of this.tileEls) {
+      if (!needed.has(key)) {
+        img.remove();
+        this.tileEls.delete(key);
+      }
+    }
+    this.positionMarkers();
+  }
+  attachEvents() {
+    const container = this.container;
+    const signal = this.abort.signal;
+    let startX = 0;
+    let startY = 0;
+    let startCenter = { x: 0, y: 0 };
+    let moved = false;
+    container.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0)
+        return;
+      const target = event.target;
+      if (target == null ? void 0 : target.closest(".aj-map-marker, .aj-map-pin"))
+        return;
+      this.dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      startCenter = { ...this.center };
+      try {
+        container.setPointerCapture(event.pointerId);
+      } catch (e) {
+      }
+    }, { signal });
+    container.addEventListener("pointermove", (event) => {
+      if (!this.dragging)
+        return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4)
+        moved = true;
+      if (!moved)
+        return;
+      this.center = { x: startCenter.x - dx, y: startCenter.y - dy };
+      this.render();
+    }, { signal });
+    container.addEventListener("pointerup", (event) => {
+      var _a2;
+      if (!this.dragging)
+        return;
+      this.dragging = false;
+      try {
+        container.releasePointerCapture(event.pointerId);
+      } catch (e) {
+      }
+      if (moved) {
+        (_a2 = this.onUserInteract) == null ? void 0 : _a2.call(this);
+        return;
+      }
+      if (!this.onClick)
+        return;
+      const rect = container.getBoundingClientRect();
+      const worldX = this.center.x - rect.width / 2 + (event.clientX - rect.left);
+      const worldY = this.center.y - rect.height / 2 + (event.clientY - rect.top);
+      const tileLat = worldYToLat(worldY, this.zoom);
+      const tileLon = worldXToLon(worldX, this.zoom);
+      const point = this.fromTileCoords(tileLat, tileLon);
+      this.onClick(point.lat, point.lon, event);
+    }, { signal });
+    container.addEventListener("pointercancel", () => {
+      this.dragging = false;
+    }, { signal });
+    container.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      this.zoomBy(event.deltaY < 0 ? 1 : -1);
+    }, { passive: false, signal });
+  }
+};
+
+// src/utils/LocationMapModal.ts
+function parseCoordinates(text) {
+  const match = text.match(/(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)/);
+  if (!match)
+    return null;
+  const lat = Number(match[1]);
+  const lon = Number(match[2]);
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180)
+    return null;
+  return { lat, lon };
+}
+var LocationMapModal = class extends import_obsidian9.Modal {
+  constructor(app, config, initialText, onPick) {
+    super(app);
+    this.pin = null;
+    this.surface = null;
+    this.pinEl = null;
+    this.nameInput = null;
+    this.searchResults = null;
+    this.abortController = null;
+    this.reverseController = null;
+    this.applyController = null;
+    this.searchTimer = null;
+    this.closed = false;
+    this.config = config;
+    this.initialText = initialText;
+    this.onPick = onPick;
+  }
+  onOpen() {
+    this.setTitle(strings.entryEditor.pickLocation);
+    this.contentEl.empty();
+    this.contentEl.addClass("aj-map-modal");
+    const parsed = parseCoordinates(this.initialText);
+    this.pin = parsed;
+    const searchInput = this.contentEl.createEl("input", {
+      type: "text",
+      placeholder: strings.entryEditor.searchPlaceholder,
+      cls: "aj-map-search-input"
+    });
+    searchInput.addEventListener("input", () => {
+      var _a2;
+      if (this.searchTimer !== null)
+        window.clearTimeout(this.searchTimer);
+      const query = searchInput.value.trim();
+      if (query.length < 2) {
+        (_a2 = this.abortController) == null ? void 0 : _a2.abort();
+        this.clearSearchResults();
+        return;
+      }
+      this.searchTimer = window.setTimeout(() => void this.runSearch(query), 400);
+    });
+    this.searchResults = this.contentEl.createDiv({ cls: "aj-map-search-results" });
+    const toolbar = this.contentEl.createDiv({ cls: "aj-map-toolbar" });
+    this.nameInput = toolbar.createEl("input", {
+      type: "text",
+      placeholder: strings.entryEditor.locationName,
+      value: parsed ? "" : this.initialText,
+      cls: "aj-map-name-input"
+    });
+    const zoomControls = toolbar.createDiv({ cls: "aj-map-zoom" });
+    zoomControls.createEl("button", { text: "\u2212", title: "-" }).addEventListener("click", () => {
+      var _a2;
+      return (_a2 = this.surface) == null ? void 0 : _a2.zoomBy(-1);
+    });
+    zoomControls.createEl("button", { text: "+", title: "+" }).addEventListener("click", () => {
+      var _a2;
+      return (_a2 = this.surface) == null ? void 0 : _a2.zoomBy(1);
+    });
+    const host = this.contentEl.createDiv({ cls: "aj-map-canvas" });
+    this.surface = new MapSurface({
+      container: host,
+      config: this.config,
+      center: parsed != null ? parsed : { lat: 31.2304, lon: 121.4737 },
+      zoom: 12,
+      onClick: (lat, lon) => {
+        this.pin = { lat, lon };
+        this.updatePin();
+        void this.resolvePlaceName(lat, lon);
+      }
+    });
+    this.pinEl = document.createElement("div");
+    this.pinEl.className = "aj-map-pin";
+    this.pinEl.textContent = "\u{1F4CD}";
+    this.updatePin();
+    const hint = this.contentEl.createDiv({ cls: "aj-map-hint" });
+    hint.createSpan({ text: strings.entryEditor.mapOfflineHint });
+    hint.createEl("a", {
+      text: mapAttribution(this.config),
+      attr: { href: "https://www.openstreetmap.org/copyright", target: "_blank", rel: "noopener" }
+    });
+    const buttons = this.contentEl.createDiv({ cls: "modal-button-container" });
+    buttons.createEl("button", { text: strings.common.cancel }).addEventListener("click", () => this.close());
+    buttons.createEl("button", { text: strings.entryEditor.applyLocation, cls: "mod-cta" }).addEventListener("click", () => {
+      var _a2, _b;
+      const name = ((_b = (_a2 = this.nameInput) == null ? void 0 : _a2.value) != null ? _b : "").trim();
+      if (this.pin) {
+        this.onPick(`${this.pin.lat.toFixed(4)}, ${this.pin.lon.toFixed(4)}`, name);
+        this.close();
+        return;
+      }
+      if (!name) {
+        this.close();
+        return;
+      }
+      void (async () => {
+        var _a3;
+        (_a3 = this.applyController) == null ? void 0 : _a3.abort();
+        const controller = new AbortController();
+        this.applyController = controller;
+        const coords = await geocodePlaceName(this.config, name, controller.signal);
+        if (this.closed || controller.signal.aborted)
+          return;
+        if (coords)
+          this.onPick(`${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`, coords.name);
+        else
+          this.onPick(name);
+        this.close();
+      })();
+    });
+  }
+  updatePin() {
+    if (!this.surface)
+      return;
+    this.surface.setMarkers(
+      this.pin && this.pinEl ? [{ id: "pin", lat: this.pin.lat, lon: this.pin.lon, element: this.pinEl }] : []
+    );
+  }
+  /** Fill the place-name field from the clicked map position. */
+  async resolvePlaceName(lat, lon) {
+    var _a2;
+    (_a2 = this.reverseController) == null ? void 0 : _a2.abort();
+    const controller = new AbortController();
+    this.reverseController = controller;
+    if (this.nameInput)
+      this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+    try {
+      const name = await reverseGeocode(this.config, lat, lon, controller.signal);
+      if (controller.signal.aborted || !name)
+        return;
+      if (this.nameInput)
+        this.nameInput.value = name;
+    } catch (e) {
+    } finally {
+      if (!controller.signal.aborted && this.nameInput) {
+        this.nameInput.placeholder = strings.entryEditor.locationName;
+      }
+    }
+  }
+  clearSearchResults() {
+    var _a2, _b;
+    (_a2 = this.searchResults) == null ? void 0 : _a2.empty();
+    (_b = this.searchResults) == null ? void 0 : _b.classList.remove("has-results");
+  }
+  async runSearch(query) {
+    var _a2;
+    (_a2 = this.abortController) == null ? void 0 : _a2.abort();
+    const controller = new AbortController();
+    this.abortController = controller;
+    const resultsEl = this.searchResults;
+    if (!resultsEl)
+      return;
+    resultsEl.empty();
+    resultsEl.createDiv({ cls: "aj-map-search-status", text: strings.entryEditor.searching });
+    try {
+      const results = await searchPlaces(this.config, query, controller.signal);
+      if (controller.signal.aborted)
+        return;
+      resultsEl.empty();
+      if (results.length === 0) {
+        resultsEl.createDiv({ cls: "aj-map-search-status", text: strings.entryEditor.noResults });
+        return;
+      }
+      resultsEl.addClass("has-results");
+      for (const result of results) {
+        const item = resultsEl.createDiv({ cls: "aj-map-search-item" });
+        item.createDiv({ cls: "aj-map-search-name", text: result.name });
+        item.createDiv({ cls: "aj-map-search-detail", text: result.detail });
+        item.addEventListener("click", () => this.selectResult(result));
+      }
+    } catch (error) {
+      if (controller.signal.aborted)
+        return;
+      resultsEl.empty();
+      resultsEl.createDiv({ cls: "aj-map-search-status", text: strings.entryEditor.searchFailed });
+      new import_obsidian9.Notice(`${strings.entryEditor.searchFailed}: ${error instanceof Error ? error.message : ""}`);
+    }
+  }
+  selectResult(result) {
+    var _a2, _b;
+    (_a2 = this.reverseController) == null ? void 0 : _a2.abort();
+    this.pin = { lat: result.lat, lon: result.lon };
+    (_b = this.surface) == null ? void 0 : _b.setCenter(result.lat, result.lon, Math.max(this.surface.getZoom(), 12));
+    this.updatePin();
+    if (this.nameInput)
+      this.nameInput.value = result.name;
+    this.clearSearchResults();
+  }
+  onClose() {
+    var _a2, _b, _c, _d;
+    this.closed = true;
+    (_a2 = this.abortController) == null ? void 0 : _a2.abort();
+    (_b = this.reverseController) == null ? void 0 : _b.abort();
+    (_c = this.applyController) == null ? void 0 : _c.abort();
+    if (this.searchTimer !== null)
+      window.clearTimeout(this.searchTimer);
+    (_d = this.surface) == null ? void 0 : _d.destroy();
+    this.surface = null;
+    this.pinEl = null;
+    this.contentEl.empty();
+  }
+};
+
+// src/components/entry/EntryMetaFields.tsx
+var EntryMetaFields = ({
+  app,
+  mapConfig,
+  title,
+  date,
+  weather,
+  location,
+  locationName,
+  resolvingLocation,
+  onTitleChange,
+  onDateChange,
+  onWeatherChange,
+  onLocationNameChange,
+  onLocationBlur,
+  onLocationPick
+}) => /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-fields" }, /* @__PURE__ */ import_react13.default.createElement(
+  "input",
+  {
+    className: "aj-entry-title",
+    value: title,
+    placeholder: strings.entryEditor.title,
+    "aria-label": strings.entryEditor.title,
+    onChange: (event) => onTitleChange(event.target.value)
+  }
+), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-field-row" }, /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "calendar", size: 12 }), strings.entryEditor.date), /* @__PURE__ */ import_react13.default.createElement(DateCalendarPicker, { value: date, onChange: onDateChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "sun", size: 12 }), strings.entry.weather), /* @__PURE__ */ import_react13.default.createElement(WeatherPicker, { value: weather, onChange: onWeatherChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field aj-meta-field-location" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "pin", size: 12 }), strings.entry.location), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-field-control" }, /* @__PURE__ */ import_react13.default.createElement(
+  "input",
+  {
+    type: "text",
+    value: locationName,
+    placeholder: resolvingLocation ? strings.entryEditor.resolveLocation : "\u2014",
+    "aria-label": strings.entry.location,
+    onChange: (event) => onLocationNameChange(event.target.value),
+    onBlur: onLocationBlur,
+    onKeyDown: (event) => {
+      if (event.key === "Enter")
+        event.target.blur();
+    }
+  }
+), /* @__PURE__ */ import_react13.default.createElement(
+  "button",
+  {
+    type: "button",
+    className: "aj-field-action",
+    title: strings.entryEditor.pickLocation,
+    "aria-label": strings.entryEditor.pickLocation,
+    onClick: () => new LocationMapModal(app, mapConfig, location, onLocationPick).open()
+  },
+  /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "map", size: 16 })
+)))));
+
+// src/components/entry/EntryGallery.tsx
+var import_react14 = __toESM(require_react());
+
+// src/utils/imageLinks.ts
+var import_obsidian11 = require("obsidian");
+
+// src/utils/ImagePickerModal.ts
+var import_obsidian10 = require("obsidian");
+var IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
+var ImagePickerModal = class extends import_obsidian10.Modal {
+  constructor(app, onPick) {
+    super(app);
+    this.selected = /* @__PURE__ */ new Set();
+    this.query = "";
+    this.onPick = onPick;
+  }
+  onOpen() {
+    this.setTitle(strings.entryEditor.pickImages);
+    this.contentEl.empty();
+    this.contentEl.addClass("aj-image-picker");
+    const search = this.contentEl.createEl("input", {
+      type: "text",
+      placeholder: strings.entryEditor.pickImages,
+      cls: "aj-image-picker-search"
+    });
+    search.addEventListener("input", () => {
+      this.query = search.value.toLowerCase().trim();
+      this.renderList();
+    });
+    const list = this.contentEl.createDiv({ cls: "aj-image-picker-list" });
+    list.dataset.role = "list";
+    const buttons = this.contentEl.createDiv({ cls: "modal-button-container" });
+    buttons.createEl("button", { text: strings.common.cancel }).addEventListener("click", () => this.close());
+    buttons.createEl("button", { text: strings.entryEditor.addSelected, cls: "mod-cta" }).addEventListener("click", () => {
+      this.onPick(Array.from(this.selected));
+      this.close();
+    });
+    this.renderList();
+    search.focus();
+  }
+  renderList() {
+    const list = this.contentEl.querySelector('[data-role="list"]');
+    if (!list)
+      return;
+    list.empty();
+    const files = this.app.vault.getFiles().filter((file) => IMAGE_EXTENSIONS.includes(file.extension.toLowerCase())).filter((file) => !this.query || file.path.toLowerCase().includes(this.query)).sort((a, b) => a.path.localeCompare(b.path));
+    if (files.length === 0) {
+      list.createEl("p", { text: strings.entryEditor.noImages, cls: "aj-image-picker-empty" });
+      return;
+    }
+    for (const file of files) {
+      const item = list.createDiv({ cls: "aj-image-picker-item" });
+      const label = item.createEl("label", { cls: "aj-image-picker-label" });
+      const checkbox = label.createEl("input", { type: "checkbox" });
+      checkbox.checked = this.selected.has(file.path);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked)
+          this.selected.add(file.path);
+        else
+          this.selected.delete(file.path);
+      });
+      try {
+        const img = label.createEl("img", {
+          cls: "aj-image-picker-thumb",
+          attr: { src: this.app.vault.getResourcePath(file), alt: file.basename }
+        });
+        img.loading = "lazy";
+      } catch (e) {
+      }
+      label.createSpan({ text: file.path, cls: "aj-image-picker-name" });
+    }
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
+// src/utils/imageLinks.ts
+function resolveImageUrl(app, link, sourcePath) {
+  const target = imageLinkTarget(link);
+  if (!target)
+    return "";
+  if (/^https?:\/\//i.test(target))
+    return target;
+  try {
+    const imageFile = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
+    if (imageFile instanceof import_obsidian11.TFile)
+      return app.vault.getResourcePath(imageFile);
+    const byPath = app.vault.getAbstractFileByPath(target);
+    if (byPath instanceof import_obsidian11.TFile)
+      return app.vault.getResourcePath(byPath);
+  } catch (e) {
+  }
+  return "";
+}
+function pickImages(app, onPick) {
+  new ImagePickerModal(app, (paths) => {
+    if (paths.length)
+      onPick(paths.map(makeImageLink));
+  }).open();
+}
+
+// src/components/entry/EntryGallery.tsx
+var EntryGallery = ({ app, sourcePath, images, onChange }) => {
+  const move = (index, direction) => {
+    const target = index + direction;
+    if (target < 0 || target >= images.length)
+      return;
+    const next = [...images];
+    [next[index], next[target]] = [next[target], next[index]];
+    onChange(next);
+  };
+  return /* @__PURE__ */ import_react14.default.createElement("section", { className: "aj-photo-section" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-section-heading" }, /* @__PURE__ */ import_react14.default.createElement("h2", null, strings.entryEditor.photos, images.length > 0 && /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-count" }, images.length)), /* @__PURE__ */ import_react14.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-add-photo-button",
+      onClick: () => pickImages(app, (links) => onChange([...images, ...links]))
+    },
+    /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "plus", size: 15, strokeWidth: 2.2 }),
+    strings.entryEditor.addPhotos
+  )), images.length === 0 ? /* @__PURE__ */ import_react14.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-photo-empty",
+      onClick: () => pickImages(app, (links) => onChange([...images, ...links]))
+    },
+    /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-photo-empty-icon" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 26 })),
+    /* @__PURE__ */ import_react14.default.createElement("span", null, strings.entryEditor.noImages),
+    /* @__PURE__ */ import_react14.default.createElement("small", null, strings.entryEditor.addPhotos)
+  ) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-grid" }, images.map((link, index) => {
+    const url = resolveImageUrl(app, link, sourcePath);
+    return /* @__PURE__ */ import_react14.default.createElement("figure", { className: "aj-photo-item", key: `${link}-${index}` }, url ? /* @__PURE__ */ import_react14.default.createElement("img", { src: url, alt: imageLinkTarget(link), loading: "lazy", draggable: false }) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-broken" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 22 })), /* @__PURE__ */ import_react14.default.createElement("figcaption", { className: "aj-photo-controls" }, /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        title: strings.entryEditor.moveLeft,
+        "aria-label": strings.entryEditor.moveLeft,
+        onClick: () => move(index, -1),
+        disabled: index === 0
+      },
+      /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "chevron-left", size: 14 })
+    ), /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        className: "is-danger",
+        title: strings.entryEditor.removePhoto,
+        "aria-label": strings.entryEditor.removePhoto,
+        onClick: () => onChange(images.filter((_, i) => i !== index))
+      },
+      /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "trash", size: 13 })
+    ), /* @__PURE__ */ import_react14.default.createElement(
+      "button",
+      {
+        type: "button",
+        title: strings.entryEditor.moveRight,
+        "aria-label": strings.entryEditor.moveRight,
+        onClick: () => move(index, 1),
+        disabled: index === images.length - 1
+      },
+      /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "chevron-right", size: 14 })
+    )));
+  })));
+};
+
+// src/components/MarkdownLiveEditor.tsx
+var import_react15 = __toESM(require_react());
+var import_state = require("@codemirror/state");
+var import_view = require("@codemirror/view");
+var import_commands = require("@codemirror/commands");
+function buildDecorations(doc) {
+  const entries = [];
+  const add = (from, to, deco) => entries.push({ from, to, deco });
+  for (let lineNo = 1; lineNo <= doc.lines; lineNo++) {
+    const line = doc.line(lineNo);
+    const text = line.text;
+    let offset = 0;
+    const heading = text.match(/^(\s*)(#{1,6})(\s+)/);
+    const quote = text.match(/^(\s*)(>)(\s?)/);
+    const list = text.match(/^(\s*)(?:[-*+]|\d+\.)(\s+)/);
+    if (heading) {
+      const prefix = heading[1].length + heading[2].length + heading[3].length;
+      add(line.from, line.from, import_view.Decoration.line({ class: `aj-md-h${heading[2].length}` }));
+      add(line.from + heading[1].length, line.from + prefix, import_view.Decoration.replace({}));
+      offset = prefix;
+    } else if (quote) {
+      const prefix = quote[1].length + quote[2].length + quote[3].length;
+      add(line.from, line.from, import_view.Decoration.line({ class: "aj-md-quote" }));
+      add(line.from + quote[1].length, line.from + prefix, import_view.Decoration.replace({}));
+      offset = prefix;
+    } else if (list) {
+      const prefix = list[0].length;
+      add(line.from, line.from, import_view.Decoration.line({ class: "aj-md-list" }));
+      add(line.from, line.from + prefix - list[2].length, import_view.Decoration.replace({}));
+      offset = prefix;
+    }
+    const rest = text.slice(offset);
+    const inline = /\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|__([^_\n]+)__|_([^_\n]+)_|`([^`\n]+)`|\[([^\]\n]+)\]\(([^)\n]+)\)/g;
+    let match;
+    while ((match = inline.exec(rest)) !== null) {
+      const start = line.from + offset + match.index;
+      const end = start + match[0].length;
+      if (match[1] !== void 0 || match[3] !== void 0) {
+        add(start, start + 2, import_view.Decoration.replace({}));
+        add(end - 2, end, import_view.Decoration.replace({}));
+        add(start + 2, end - 2, import_view.Decoration.mark({ class: "aj-md-bold" }));
+      } else if (match[2] !== void 0 || match[4] !== void 0) {
+        add(start, start + 1, import_view.Decoration.replace({}));
+        add(end - 1, end, import_view.Decoration.replace({}));
+        add(start + 1, end - 1, import_view.Decoration.mark({ class: "aj-md-italic" }));
+      } else if (match[5] !== void 0) {
+        add(start, start + 1, import_view.Decoration.replace({}));
+        add(end - 1, end, import_view.Decoration.replace({}));
+        add(start + 1, end - 1, import_view.Decoration.mark({ class: "aj-md-code" }));
+      } else if (match[6] !== void 0) {
+        const labelEnd = start + 1 + match[6].length;
+        add(labelEnd, end, import_view.Decoration.replace({}));
+        add(start, labelEnd, import_view.Decoration.mark({ class: "aj-md-link" }));
+      }
+    }
+  }
+  return import_view.Decoration.set(entries.map((entry) => entry.deco.range(entry.from, entry.to)), true);
+}
+var livePreviewPlugin = import_view.ViewPlugin.fromClass(
+  class {
+    constructor(view) {
+      this.decorations = buildDecorations(view.state.doc);
+    }
+    update(update) {
+      if (update.docChanged) {
+        this.decorations = buildDecorations(update.state.doc);
+      }
+    }
+  },
+  { decorations: (plugin) => plugin.decorations }
+);
+var editorTheme = import_view.EditorView.theme({
+  "&": {
+    backgroundColor: "transparent",
+    color: "var(--aj-ink)",
+    fontSize: "16px"
+  },
+  "&.cm-focused": { outline: "none" },
+  ".cm-scroller": {
+    overflow: "auto",
+    fontFamily: "inherit",
+    lineHeight: "1.8"
+  },
+  ".cm-content": {
+    padding: "12px 4px",
+    minHeight: "260px",
+    caretColor: "var(--aj-accent-deep)",
+    fontFamily: "inherit"
+  },
+  ".cm-line": { padding: "0" },
+  ".cm-placeholder": { color: "var(--aj-muted)", fontStyle: "italic" }
+});
+var MarkdownLiveEditor = (0, import_react15.forwardRef)(
+  ({ value, onChange, placeholderText }, ref) => {
+    const hostRef = (0, import_react15.useRef)(null);
+    const viewRef = (0, import_react15.useRef)(null);
+    const onChangeRef = (0, import_react15.useRef)(onChange);
+    onChangeRef.current = onChange;
+    (0, import_react15.useEffect)(() => {
+      const host = hostRef.current;
+      if (!host)
+        return;
+      const state = import_state.EditorState.create({
+        doc: value,
+        extensions: [
+          (0, import_commands.history)(),
+          import_view.keymap.of([...import_commands.defaultKeymap, ...import_commands.historyKeymap]),
+          import_view.EditorView.lineWrapping,
+          livePreviewPlugin,
+          (0, import_view.placeholder)(placeholderText != null ? placeholderText : ""),
+          editorTheme,
+          import_view.EditorView.updateListener.of((update) => {
+            if (update.docChanged)
+              onChangeRef.current(update.state.doc.toString());
+          })
+        ]
+      });
+      const view = new import_view.EditorView({ state, parent: host });
+      viewRef.current = view;
+      return () => {
+        view.destroy();
+        viewRef.current = null;
+      };
+    }, []);
+    (0, import_react15.useEffect)(() => {
+      const view = viewRef.current;
+      if (!view)
+        return;
+      const current = view.state.doc.toString();
+      if (current === value)
+        return;
+      view.dispatch({ changes: { from: 0, to: current.length, insert: value } });
+    }, [value]);
+    (0, import_react15.useImperativeHandle)(ref, () => ({
+      insert(before, after, placeholderValue) {
+        const view = viewRef.current;
+        if (!view)
+          return;
+        const { from, to } = view.state.selection.main;
+        const selected = view.state.sliceDoc(from, to) || placeholderValue;
+        view.dispatch({
+          changes: { from, to, insert: before + selected + after },
+          selection: {
+            anchor: from + before.length,
+            head: from + before.length + selected.length
+          }
+        });
+        view.focus();
+      },
+      focus() {
+        var _a2;
+        (_a2 = viewRef.current) == null ? void 0 : _a2.focus();
+      }
+    }));
+    return /* @__PURE__ */ import_react15.default.createElement("div", { ref: hostRef, className: "aj-live-editor" });
+  }
+);
+MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
+
+// src/components/JournalEntryEditor.tsx
+var FORMAT_BUTTONS = [
+  { icon: "bold", title: strings.entryEditor.bold, before: "**", after: "**", placeholder: "bold text" },
+  { icon: "italic", title: strings.entryEditor.italic, before: "*", after: "*", placeholder: "italic text" },
+  { icon: "heading", title: strings.entryEditor.heading, before: "## ", after: "", placeholder: "Heading" },
+  { icon: "link", title: strings.entryEditor.link, before: "[", after: "](url)", placeholder: "link text" },
+  { icon: "list", title: strings.entryEditor.list, before: "- ", after: "", placeholder: "List item" },
+  { icon: "quote", title: strings.entryEditor.quote, before: "> ", after: "", placeholder: "Quote" },
+  { icon: "code", title: strings.entryEditor.code, before: "`", after: "`", placeholder: "code" }
+];
+var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
+  const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
+  const {
+    draft,
+    patch,
+    status,
+    resolvingLocation,
+    commitLocationName,
+    applyLocation
+  } = useJournalDraft(app, file, mapConfig);
+  const editorRef = (0, import_react16.useRef)(null);
+  return /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-editor" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-topbar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: `aj-save-state is-${status}`, role: "status", "aria-live": "polite" }, status === "saving" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.saving), status === "saved" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "check", size: 14 }), strings.entryEditor.saved), status === "error" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "clock", size: 14 }), strings.entryEditor.saveFailed)), /* @__PURE__ */ import_react16.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-entry-text-button",
+      onClick: onOpenMarkdown,
+      title: strings.entryEditor.openMarkdown
+    },
+    /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "external", size: 14 }),
+    strings.entryEditor.openMarkdown
+  )), /* @__PURE__ */ import_react16.default.createElement(
+    EntryMetaFields,
+    {
+      app,
+      mapConfig,
+      title: draft.title,
+      date: draft.date,
+      weather: draft.weather,
+      location: draft.location,
+      locationName: draft.locationName,
+      resolvingLocation,
+      onTitleChange: (value) => patch({ title: value }),
+      onDateChange: (value) => patch({ date: value }),
+      onWeatherChange: (value) => patch({ weather: value }),
+      onLocationNameChange: (value) => patch({ locationName: value }),
+      onLocationBlur: () => void commitLocationName(draft.locationName),
+      onLocationPick: applyLocation
+    }
+  ), /* @__PURE__ */ import_react16.default.createElement(
+    EntryGallery,
+    {
+      app,
+      sourcePath: file.path,
+      images: draft.images,
+      onChange: (images) => patch({ images })
+    }
+  ), /* @__PURE__ */ import_react16.default.createElement("section", { className: "aj-writing-section" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-writing-toolbar" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "aj-writing-label" }, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "pen", size: 14 }), strings.entryEditor.write), /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-format-buttons" }, FORMAT_BUTTONS.map((button) => /* @__PURE__ */ import_react16.default.createElement(
+    "button",
+    {
+      type: "button",
+      key: button.title,
+      title: button.title,
+      "aria-label": button.title,
+      onClick: () => {
+        var _a2;
+        return (_a2 = editorRef.current) == null ? void 0 : _a2.insert(button.before, button.after, button.placeholder);
+      }
+    },
+    /* @__PURE__ */ import_react16.default.createElement(Icon, { name: button.icon, size: 16 })
+  )))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-writing-body" }, /* @__PURE__ */ import_react16.default.createElement(
+    MarkdownLiveEditor,
+    {
+      ref: editorRef,
+      value: draft.text,
+      onChange: (text) => patch({ text }),
+      placeholderText: strings.entryEditor.writePlaceholder
+    }
+  ))));
+};
+
+// src/view/JournalEntryView.tsx
+var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
+var JournalEntryView = class extends import_obsidian12.ItemView {
+  constructor(leaf, app, plugin) {
+    super(leaf);
+    this.root = null;
+    this.filePath = null;
+    this.appRef = app;
+    this.plugin = plugin != null ? plugin : null;
+  }
+  getViewType() {
+    return JOURNAL_ENTRY_VIEW_TYPE;
+  }
+  getDisplayText() {
+    var _a2;
+    if (!this.filePath)
+      return strings.entryEditor.viewName;
+    const name = (_a2 = this.filePath.split("/").pop()) != null ? _a2 : this.filePath;
+    return name.replace(/\.md$/i, "");
+  }
+  getIcon() {
+    return "book-open";
+  }
+  getState() {
+    var _a2;
+    return { filePath: (_a2 = this.filePath) != null ? _a2 : void 0 };
+  }
+  async setState(state) {
+    const s = state;
+    if (s && typeof s.filePath === "string") {
+      this.filePath = s.filePath;
+    }
+    this.renderReact();
+  }
+  /** Point this view at a (possibly different) file. */
+  setFilePath(path) {
+    this.filePath = path;
+    this.renderReact();
+  }
+  async onOpen() {
+    this.root = (0, import_client.createRoot)(this.contentEl);
+    this.renderReact();
+  }
+  onClose() {
+    var _a2;
+    (_a2 = this.root) == null ? void 0 : _a2.unmount();
+    this.root = null;
+    return Promise.resolve();
+  }
+  getFile() {
+    if (!this.filePath)
+      return null;
+    const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
+    return file instanceof import_obsidian12.TFile ? file : null;
+  }
+  renderReact() {
+    if (!this.root)
+      return;
+    const file = this.getFile();
+    if (!file) {
+      this.root.render(/* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-entry-missing" }, strings.common.error));
+      return;
+    }
+    this.root.render(
+      /* @__PURE__ */ import_react17.default.createElement(import_react17.default.StrictMode, null, /* @__PURE__ */ import_react17.default.createElement(
+        JournalEntryEditor,
+        {
+          app: this.appRef,
+          file,
+          plugin: this.plugin,
+          onOpenMarkdown: () => void this.openInMarkdown()
+        }
+      ))
+    );
+  }
+  async openInMarkdown() {
+    const file = this.getFile();
+    if (!file)
+      return;
+    await this.leaf.openFile(file, { active: true });
+  }
+};
+
+// src/utils/openEntry.ts
+async function openJournalEntry(app, file, newTab) {
+  const { workspace } = app;
+  const existing = workspace.getLeavesOfType(JOURNAL_ENTRY_VIEW_TYPE).find((leaf2) => {
+    const view = leaf2.view;
+    return view instanceof JournalEntryView && view.getState().filePath === file.path;
+  });
+  let leaf = existing != null ? existing : null;
+  if (!leaf) {
+    leaf = workspace.getLeaf(newTab);
+  }
+  if (!leaf)
+    return;
+  if (leaf.view instanceof JournalEntryView) {
+    leaf.view.setFilePath(file.path);
+  } else {
+    await leaf.setViewState({
+      type: JOURNAL_ENTRY_VIEW_TYPE,
+      state: { filePath: file.path },
+      active: true
+    });
+  }
+  void workspace.setActiveLeaf(leaf, { focus: true });
+  void workspace.revealLeaf(leaf);
+}
+async function openEntry(app, file, settings) {
+  var _a2;
+  const newTab = (settings == null ? void 0 : settings.openInNewTab) !== false;
+  if ((settings == null ? void 0 : settings.useJournalEditor) !== false) {
+    await openJournalEntry(app, file, newTab);
+    return;
+  }
+  if (newTab) {
+    await app.workspace.openLinkText(file.path, "", true);
+    return;
+  }
+  const activeLeaf = app.workspace.getMostRecentLeaf();
+  const leaf = ((_a2 = activeLeaf == null ? void 0 : activeLeaf.getViewState) == null ? void 0 : _a2.call(activeLeaf).type) === "apple-journal-view" ? activeLeaf : app.workspace.getLeaf(false);
+  await (leaf == null ? void 0 : leaf.openFile(file, { active: true }));
+}
+
+// src/utils/createEntry.ts
+var DEFAULT_TEMPLATE = [
+  "---",
+  "date: {{date}}",
+  "weather:",
+  "location:",
+  "title: {{title}}",
+  "---",
+  "",
+  "",
+  ""
+].join("\n");
+function fillTemplate(raw, tokens) {
+  let result = raw;
+  for (const [key, value] of Object.entries(tokens)) {
+    result = result.replace(new RegExp(`\\{\\{${key}\\}\\}`, "g"), value);
+  }
+  return result;
+}
+async function createNewEntry(app, plugin, targetFolderPath) {
+  var _a2, _b;
+  try {
+    let targetFolder = null;
+    if (targetFolderPath) {
+      const folder = app.vault.getAbstractFileByPath(targetFolderPath);
+      if (folder instanceof import_obsidian13.TFolder)
+        targetFolder = folder;
+    }
+    if (!targetFolder) {
+      const rootFolders = app.vault.getAllFolders();
+      targetFolder = rootFolders.length > 0 ? (_a2 = rootFolders[0].parent) != null ? _a2 : null : null;
+    }
+    if (!targetFolder)
+      targetFolder = app.vault.getRoot();
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    const dateStr = `${year}-${month}-${day}`;
+    const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    const tokens = {
+      date: dateStr,
+      year: String(year),
+      month,
+      day,
+      title: `${year}\u5E74${month}\u6708${day}\u65E5`,
+      time: timeStr
+    };
+    let content;
+    const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
+    if (templatePath) {
+      const templateFile = app.vault.getAbstractFileByPath(templatePath);
+      if (templateFile instanceof import_obsidian13.TFile) {
+        const raw = await app.vault.read(templateFile);
+        content = fillTemplate(raw, tokens);
+      } else {
+        content = fillTemplate(DEFAULT_TEMPLATE, tokens);
+      }
+    } else {
+      content = fillTemplate(DEFAULT_TEMPLATE, tokens);
+    }
+    const baseName = dateStr;
+    let finalPath = targetFolder.path === "/" ? `${baseName}.md` : `${targetFolder.path}/${baseName}.md`;
+    let counter = 1;
+    while (await app.vault.adapter.exists(finalPath)) {
+      finalPath = targetFolder.path === "/" ? `${baseName} ${counter}.md` : `${targetFolder.path}/${baseName} ${counter}.md`;
+      counter++;
+      if (counter > 100)
+        break;
+    }
+    const newFile = await app.vault.create(finalPath, content);
+    await openEntry(app, newFile, plugin == null ? void 0 : plugin.settings);
+    return newFile;
+  } catch (e) {
+    return null;
+  }
+}
+
+// src/components/JournalHeader.tsx
+var MODES = [
+  { mode: "list", icon: "list", label: strings.view.listMode },
+  { mode: "calendar", icon: "calendar", label: strings.view.calendarMode },
+  { mode: "map", icon: "map", label: strings.view.mapMode }
+];
+var JournalHeader = () => {
+  const { app, plugin, targetFolderPath } = useJournalView();
+  const { refresh } = useJournalData();
+  const { viewMode, setViewMode } = useJournalViewMode();
+  const handleCreateEntry = async () => {
+    const file = await createNewEntry(app, plugin, targetFolderPath);
+    if (file)
+      setTimeout(() => void refresh(), 500);
+  };
+  return /* @__PURE__ */ import_react18.default.createElement("header", { className: "journal-header" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-header-main" }, /* @__PURE__ */ import_react18.default.createElement("h1", { className: "journal-title-header" }, strings.view.title), /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-header-date" }, strings.formatDate(new Date()))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-header-actions" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-segmented", role: "tablist", "aria-label": strings.view.title }, MODES.map(({ mode, icon, label }) => /* @__PURE__ */ import_react18.default.createElement(
+    "button",
+    {
+      key: mode,
+      type: "button",
+      role: "tab",
+      "aria-selected": viewMode === mode,
+      className: `journal-segmented-item ${viewMode === mode ? "is-active" : ""}`,
+      onClick: () => setViewMode(mode),
+      title: label
+    },
+    /* @__PURE__ */ import_react18.default.createElement(Icon, { name: icon, size: 16 }),
+    /* @__PURE__ */ import_react18.default.createElement("span", null, label)
+  ))), /* @__PURE__ */ import_react18.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "journal-new-entry-button",
+      onClick: () => void handleCreateEntry(),
+      "aria-label": strings.view.newNote,
+      title: strings.view.newNote
+    },
+    /* @__PURE__ */ import_react18.default.createElement(Icon, { name: "plus", size: 17, strokeWidth: 2.2 }),
+    /* @__PURE__ */ import_react18.default.createElement("span", null, strings.view.newNote)
+  )));
+};
+
 // src/components/JournalStats.tsx
-var import_react9 = __toESM(require_react());
+var import_react19 = __toESM(require_react());
 
 // src/utils/StatisticsCalculator.ts
 var StatisticsCalculator = class {
@@ -25926,42 +29682,46 @@ var formatNumber = (num) => {
   if (num >= 1e4) {
     const w = Math.floor(num / 1e4);
     const remainder = Math.floor(num % 1e4 / 1e3);
-    if (remainder > 0) {
-      return `${w}.${remainder}w`;
-    }
-    return `${w}w`;
-  } else if (num >= 1e3) {
+    return remainder > 0 ? `${w}.${remainder}w` : `${w}w`;
+  }
+  if (num >= 1e3) {
     const k = Math.floor(num / 1e3);
     const remainder = Math.floor(num % 1e3 / 100);
-    if (remainder > 0) {
-      return `${k}.${remainder}k`;
-    }
-    return `${k}k`;
+    return remainder > 0 ? `${k}.${remainder}k` : `${k}k`;
   }
   return num.toString();
 };
-var createSVGIcon = (iconName, size = 20, color) => {
-  const iconColor = color || "currentColor";
-  const svgMap = {
-    flame: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>`,
-    message: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
-    calendar: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${iconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`
-  };
-  return svgMap[iconName];
-};
-var JournalStats = () => {
+var JournalStats = (0, import_react19.memo)(() => {
   const { entries } = useJournalData();
-  const consecutiveDays = StatisticsCalculator.calculateConsecutiveDays(entries);
-  const totalWords = StatisticsCalculator.calculateTotalWords(entries);
-  const totalDays = StatisticsCalculator.calculateTotalDays(entries);
-  return /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stats" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-item" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-content" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-icon journal-stat-icon-flame", dangerouslySetInnerHTML: { __html: createSVGIcon("flame", 20, "#ef4444") } }), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-value" }, formatNumber(consecutiveDays))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-label" }, strings.stats.consecutiveDays)), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-item" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-content" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-icon journal-stat-icon-message", dangerouslySetInnerHTML: { __html: createSVGIcon("message", 20, "#ef4444") } }), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-value" }, formatNumber(totalWords))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-label" }, strings.stats.totalWords)), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-item" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-content" }, /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-icon journal-stat-icon-calendar", dangerouslySetInnerHTML: { __html: createSVGIcon("calendar", 20, "#3b82f6") } }), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-value" }, formatNumber(totalDays))), /* @__PURE__ */ import_react9.default.createElement("div", { className: "journal-stat-label" }, strings.stats.totalDays)));
-};
+  const stats = (0, import_react19.useMemo)(() => [
+    {
+      icon: "flame",
+      tone: "flame",
+      label: strings.stats.consecutiveDays,
+      value: StatisticsCalculator.calculateConsecutiveDays(entries)
+    },
+    {
+      icon: "words",
+      tone: "words",
+      label: strings.stats.totalWords,
+      value: StatisticsCalculator.calculateTotalWords(entries)
+    },
+    {
+      icon: "calendar",
+      tone: "calendar",
+      label: strings.stats.totalDays,
+      value: StatisticsCalculator.calculateTotalDays(entries)
+    }
+  ], [entries]);
+  return /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stats" }, stats.map((stat) => /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-item", key: stat.tone }, /* @__PURE__ */ import_react19.default.createElement("div", { className: `journal-stat-icon journal-stat-icon-${stat.tone}` }, /* @__PURE__ */ import_react19.default.createElement(Icon, { name: stat.icon, size: 18 })), /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-text" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-value" }, formatNumber(stat.value)), /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-label" }, stat.label)))));
+});
+JournalStats.displayName = "JournalStats";
 
 // src/components/OnThisDaySection.tsx
-var import_react11 = __toESM(require_react());
+var import_react21 = __toESM(require_react());
 
 // src/components/OnThisDayTile.tsx
-var import_react10 = __toESM(require_react());
+var import_react20 = __toESM(require_react());
 
 // src/utils/onThisDay.ts
 function isOnThisDay(entry) {
@@ -25988,41 +29748,33 @@ function truncateTitle(title, maxLen) {
     return stripped;
   return stripped.slice(0, maxLen) + "\u2026";
 }
-var OnThisDayTile = (0, import_react10.memo)(
+var OnThisDayTile = (0, import_react20.memo)(
   ({ entry, yearsAgo }) => {
     const { app, plugin } = useJournalView();
-    const excerpt = generatePreview(entry.content || entry.preview || "", EXCERPT_PREVIEW_LIMIT);
+    const excerpt = generatePlainPreview(entry.content || entry.preview || "", EXCERPT_PREVIEW_LIMIT);
     const rawTitle = entry.title || entry.file.basename;
     const title = truncateTitle(rawTitle, TITLE_MAX_CHARS);
     const hasImage = entry.images.length > 0;
     const firstImage = hasImage ? entry.images[0] : null;
     const handleClick = () => {
-      var _a2, _b;
-      const openInNewTab = ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.openInNewTab) !== false;
-      if (openInNewTab) {
-        void app.workspace.openLinkText(entry.file.path, "", true);
-      } else {
-        const activeLeaf = app.workspace.getMostRecentLeaf();
-        const targetLeaf = ((_b = activeLeaf == null ? void 0 : activeLeaf.getViewState) == null ? void 0 : _b.call(activeLeaf).type) === "journal-view-react" ? activeLeaf : app.workspace.getLeaf(false);
-        void (targetLeaf == null ? void 0 : targetLeaf.openFile(entry.file, { active: true }));
-      }
+      void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
     };
     const label = yearsAgo != null ? yearsAgo : formatYearsAgo(entry);
-    return /* @__PURE__ */ import_react10.default.createElement(
+    return /* @__PURE__ */ import_react20.default.createElement(
       "button",
       {
         type: "button",
         className: `on-this-day-tile ${hasImage ? "" : "on-this-day-tile-no-image"}`,
         onClick: handleClick
       },
-      /* @__PURE__ */ import_react10.default.createElement("div", { className: "on-this-day-tile-inner" }, hasImage && firstImage ? /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement(
+      /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-inner" }, hasImage && firstImage ? /* @__PURE__ */ import_react20.default.createElement(import_react20.default.Fragment, null, /* @__PURE__ */ import_react20.default.createElement(
         "div",
         {
           className: "on-this-day-tile-bg",
           style: { backgroundImage: `url(${firstImage.url})` },
           "aria-hidden": true
         }
-      ), /* @__PURE__ */ import_react10.default.createElement("div", { className: "on-this-day-tile-overlay", "aria-hidden": true })) : null, /* @__PURE__ */ import_react10.default.createElement("div", { className: "on-this-day-tile-content" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "on-this-day-tile-title" }, title), /* @__PURE__ */ import_react10.default.createElement("div", { className: "on-this-day-tile-excerpt" }, /* @__PURE__ */ import_react10.default.createElement("div", { className: "on-this-day-tile-excerpt-inner" }, excerpt)), /* @__PURE__ */ import_react10.default.createElement("span", { className: "on-this-day-tile-label" }, label)))
+      ), /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-overlay", "aria-hidden": true })) : null, /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-content" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-title" }, title), /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-excerpt" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-excerpt-inner" }, excerpt)), /* @__PURE__ */ import_react20.default.createElement("span", { className: "on-this-day-tile-label" }, label)))
     );
   },
   (prev, next) => prev.entry.file.path === next.entry.file.path
@@ -26034,29 +29786,67 @@ var OnThisDaySection = () => {
   const onThisDayEntries = getOnThisDayEntries(entries);
   if (onThisDayEntries.length === 0)
     return null;
-  return /* @__PURE__ */ import_react11.default.createElement("div", { className: "on-this-day-section on-this-day-section-v2" }, /* @__PURE__ */ import_react11.default.createElement("div", { className: "on-this-day-tiles" }, onThisDayEntries.map((entry) => /* @__PURE__ */ import_react11.default.createElement(OnThisDayTile, { key: entry.file.path, entry, yearsAgo: formatYearsAgo(entry) }))));
+  return /* @__PURE__ */ import_react21.default.createElement("section", { className: "on-this-day-section on-this-day-section-v2" }, /* @__PURE__ */ import_react21.default.createElement("h2", { className: "aj-strip-title" }, /* @__PURE__ */ import_react21.default.createElement(Icon, { name: "sparkles", size: 15 }), strings.view.onThisDay), /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tiles" }, onThisDayEntries.map((entry) => /* @__PURE__ */ import_react21.default.createElement(OnThisDayTile, { key: entry.file.path, entry, yearsAgo: formatYearsAgo(entry) }))));
 };
 
 // src/components/JournalList.tsx
-var import_react17 = __toESM(require_react());
+var import_react29 = __toESM(require_react());
 
 // src/hooks/useJournalScroll.ts
-var import_react12 = __toESM(require_react());
+var import_react22 = __toESM(require_react());
 
-// node_modules/@tanstack/react-virtual/dist/esm/index.js
-var React8 = __toESM(require_react(), 1);
+// node_modules/.pnpm/@tanstack+react-virtual@3.1_8fbf72344da7391dd7103253e406c4ab/node_modules/@tanstack/react-virtual/dist/esm/index.js
+var React16 = __toESM(require_react(), 1);
 var import_react_dom = __toESM(require_react_dom(), 1);
 
-// node_modules/@tanstack/virtual-core/dist/esm/utils.js
-function memo2(getDeps, fn, opts) {
+// node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/lazy-measurements.js
+function getMeasurementKey(item) {
+  return typeof item === "object" ? item.key : item;
+}
+function createLazyMeasurementsView(cache, flat, built) {
+  const count = cache.length;
+  return new Proxy(cache, {
+    get(target, prop, receiver) {
+      if (typeof prop === "string") {
+        const c = prop.charCodeAt(0);
+        if (c >= 48 && c <= 57) {
+          const i = +prop;
+          if (Number.isInteger(i) && i >= 0 && i < count) {
+            let v = target[i];
+            if (typeof v !== "object") {
+              const s = flat[i * 2];
+              v = target[i] = {
+                index: i,
+                key: v,
+                start: s,
+                size: flat[i * 2 + 1],
+                end: s + flat[i * 2 + 1],
+                lane: 0
+              };
+              built.push(i);
+            }
+            return v;
+          }
+        }
+        if (prop === "length")
+          return count;
+      }
+      return Reflect.get(target, prop, receiver);
+    }
+  });
+}
+
+// node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/utils.js
+function memo3(getDeps, fn, opts) {
   var _a2;
   let deps = (_a2 = opts.initialDeps) != null ? _a2 : [];
   let result;
   let isInitial = true;
   function memoizedFunction() {
-    var _a3, _b, _c;
-    let depTime;
-    if (opts.key && ((_a3 = opts.debug) == null ? void 0 : _a3.call(opts)))
+    var _a3;
+    const debugEnabled = !!opts.key && !!((_a3 = opts.debug) == null ? void 0 : _a3.call(opts));
+    let depTime = 0;
+    if (debugEnabled)
       depTime = Date.now();
     const newDeps = getDeps();
     const depsChanged = newDeps.length !== deps.length || newDeps.some((dep, index) => deps[index] !== dep);
@@ -26064,11 +29854,11 @@ function memo2(getDeps, fn, opts) {
       return result;
     }
     deps = newDeps;
-    let resultTime;
-    if (opts.key && ((_b = opts.debug) == null ? void 0 : _b.call(opts)))
+    let resultTime = 0;
+    if (debugEnabled)
       resultTime = Date.now();
     result = fn(...newDeps);
-    if (opts.key && ((_c = opts.debug) == null ? void 0 : _c.call(opts))) {
+    if (debugEnabled) {
       const depEndTime = Math.round((Date.now() - depTime) * 100) / 100;
       const resultEndTime = Math.round((Date.now() - resultTime) * 100) / 100;
       const resultFpsPercentage = resultEndTime / 16;
@@ -26112,24 +29902,293 @@ function notUndefined(value, msg) {
 var approxEqual = (a, b) => Math.abs(a - b) < 1.01;
 var debounce = (targetWindow, fn, ms) => {
   let timeoutId;
-  return function(...args) {
-    targetWindow.clearTimeout(timeoutId);
-    timeoutId = targetWindow.setTimeout(() => fn.apply(this, args), ms);
-  };
+  return Object.assign(
+    function(...args) {
+      targetWindow.clearTimeout(timeoutId);
+      timeoutId = targetWindow.setTimeout(() => fn.apply(this, args), ms);
+    },
+    {
+      // The handle is closure-local, so a caller that has already
+      // unsubscribed has no way to stop a queued call. Teardown paths use
+      // this to drop the pending invocation instead of letting it land.
+      cancel: () => {
+        targetWindow.clearTimeout(timeoutId);
+      }
+    }
+  );
 };
 
-// node_modules/@tanstack/virtual-core/dist/esm/index.js
+// node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/scroll-classifier.js
+function classifyScrollEvent({
+  offset,
+  isScrolling,
+  elementMax,
+  holdOffset,
+  scrollOffset,
+  pendingWrite,
+  clampedMaxAtWrite,
+  ownWriteAt
+}) {
+  var _a2;
+  if (isScrolling && pendingWrite === null && offset === scrollOffset) {
+    return "spurious";
+  }
+  if (pendingWrite !== null && Math.abs(offset - pendingWrite.target) < 1.5) {
+    return "readBack";
+  }
+  if (pendingWrite !== null && !pendingWrite.smooth && elementMax !== null && pendingWrite.target > elementMax + holdOffset + 0.5 && Math.abs(offset - (elementMax + holdOffset)) < 1.5) {
+    return "clampedReadBack";
+  }
+  if (pendingWrite !== null && !pendingWrite.smooth && ((_a2 = pendingWrite.lowMaxes) == null ? void 0 : _a2.some((max) => Math.abs(offset - max) < 1.5))) {
+    return "clampedReadBack";
+  }
+  if (clampedMaxAtWrite !== null && Math.abs(offset - clampedMaxAtWrite) < 1.5) {
+    return "clampedEcho";
+  }
+  if (!isScrolling && ownWriteAt !== null && Math.abs(offset - ownWriteAt) < 1.5) {
+    return "restEcho";
+  }
+  return "external";
+}
+var isAnimating = (phase) => phase === "smooth" || phase === "smoothFinishing";
+function externalRetiresCommand({
+  kind,
+  offset,
+  command,
+  target,
+  prevOffset,
+  maxOffset
+}) {
+  let fresh;
+  const freshTarget = () => fresh != null ? fresh : fresh = target();
+  return kind !== "spurious" && kind !== "readBack" && // Our own write, clamped (`clampedReadBack`, #1310): the command is not
+  // retired by it, and reconcile retargets below the new max.
+  kind !== "clampedReadBack" && (command == null ? void 0 : command.index) != null && // Nothing has been written for a command waiting for the tail; these
+  // are the fling's events.
+  command.phase !== "queued" && // A non-smooth write lands at once, so any other scroll event is the
+  // user's, even before reconcile saw the target reached (the target may
+  // keep moving, or iOS ignored the write under a finger). A write the
+  // browser clamped because the sizer hasn't grown yet reads back at the
+  // max, which is also where the fresh target clamps, so the check below
+  // keeps it reconciling (#1294). While a smooth scroll's animation may
+  // still report, its events look like a user's, so it yields only once it
+  // has landed.
+  !isAnimating(command.phase) && !approxEqual(offset, command.lastTargetOffset) && !approxEqual(offset, freshTarget()) && // The max dropped below where the element was (our last write, or a
+  // compensation write since) and the browser clamped it there. The fresh
+  // target moved too (an `auto` target that now fits switches edges), so
+  // reconcile writes it.
+  !(prevOffset > offset && !approxEqual(prevOffset, offset) && approxEqual(offset, maxOffset())) && // Our own write reported again at rest (`restEcho`): nothing else has
+  // moved the element. Once the target has moved since the command wrote
+  // it, reconcile lands the command there (with `scrollend`, a correction's
+  // echo arrives before reconcile has run on the measurements behind it).
+  // While it has not, reconcile brings the element back only on a frame
+  // before this echo; with `scrollend` there is none, and the command ends
+  // here.
+  (kind !== "restEcho" || freshTarget() === command.lastTargetOffset) && // A compensation write's clamped echo (#1258) keeps the command. The
+  // order is deliberate, not tidiness: this clause stays after `target()`
+  // (and `clampedReadBack` before it) because `target()` can rebuild the
+  // measurements, so it must run for exactly the events it always did.
+  kind !== "clampedEcho";
+}
+var FLING_WINDOW_MS = 40;
+function flingSpedUp(samples) {
+  const last = samples[samples.length - 1];
+  if (last === void 0)
+    return false;
+  let j = samples.length - 2;
+  while (j >= 0 && last.t - samples[j].t < FLING_WINDOW_MS)
+    j--;
+  if (j < 0)
+    return false;
+  const mid = samples[j];
+  let k = j - 1;
+  while (k >= 0 && mid.t - samples[k].t < FLING_WINDOW_MS)
+    k--;
+  if (k < 0)
+    return false;
+  const first = samples[k];
+  const recent = (last.offset - mid.offset) / (last.t - mid.t);
+  const before = (mid.offset - first.offset) / (mid.t - first.t);
+  return recent * before >= 0 && Math.abs(recent) >= 2 * Math.abs(before) && Math.abs(recent) - Math.abs(before) >= 0.8;
+}
+function flingCaught(samples) {
+  const last = samples[samples.length - 1];
+  if (last === void 0)
+    return false;
+  let j = samples.length - 2;
+  while (j >= 0 && last.t - samples[j].t < FLING_WINDOW_MS)
+    j--;
+  if (j < 0)
+    return false;
+  const from = samples[j];
+  return Math.abs(last.offset - from.offset) / (last.t - from.t) >= 0.05;
+}
+
+// node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/ios-gesture.js
+var _isIOSResult;
+var isIOSWebKit = () => {
+  if (_isIOSResult !== void 0)
+    return _isIOSResult;
+  if (typeof navigator === "undefined")
+    return _isIOSResult = false;
+  if (/iP(hone|od|ad)/.test(navigator.userAgent))
+    return _isIOSResult = true;
+  const mtp = navigator.maxTouchPoints;
+  return _isIOSResult = navigator.platform === "MacIntel" && mtp !== void 0 && mtp > 0;
+};
+var _iosMomentumOverridesWritesResult;
+var iosMomentumOverridesWrites = () => {
+  if (_iosMomentumOverridesWritesResult !== void 0) {
+    return _iosMomentumOverridesWritesResult;
+  }
+  return _iosMomentumOverridesWritesResult = isIOSWebKit() && typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("overflow-anchor: auto");
+};
+var momentumOverridesWrites = () => !isIOSWebKit() || iosMomentumOverridesWrites();
+var _isWebKitResult;
+var isWebKit = () => {
+  if (_isWebKitResult !== void 0)
+    return _isWebKitResult;
+  if (typeof navigator === "undefined")
+    return _isWebKitResult = false;
+  const ua = navigator.userAgent;
+  return _isWebKitResult = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Android|jsdom|HappyDOM/.test(ua);
+};
+var touchListenerOptions = {
+  capture: true,
+  passive: true
+};
+var IosGesture = class {
+  constructor(host) {
+    this.host = host;
+    this._touch = null;
+    this.inMotion = () => this._touch !== null && this._touch.phase !== "lateFling";
+    this.dragging = () => {
+      var _a2;
+      return ((_a2 = this._touch) == null ? void 0 : _a2.phase) === "down" && this._touch.moved;
+    };
+    this.tail = () => {
+      var _a2;
+      return ((_a2 = this._touch) == null ? void 0 : _a2.phase) === "tail" ? this._touch.moved ? "fling" : "tap" : null;
+    };
+    this.onScroll = ({
+      isScrolling,
+      ownReadBack,
+      moved,
+      external
+    }) => {
+      var _a2, _b, _c;
+      if (isScrolling && ((_a2 = this._touch) == null ? void 0 : _a2.phase) === "tail") {
+        this._openTail(this._touch.moved || !ownReadBack, false);
+      } else if (((_b = this._touch) == null ? void 0 : _b.phase) === "lateFling") {
+        if (this.host.now() > this._touch.until) {
+          this._touch = null;
+        } else if (external && isScrolling && moved) {
+          this._openTail(true, false);
+        }
+      }
+      if (!ownReadBack && isScrolling && moved && ((_c = this._touch) == null ? void 0 : _c.phase) === "down") {
+        this._touch.moved = true;
+        return true;
+      }
+      return false;
+    };
+    this.touchStart = () => {
+      this.end();
+      this._touch = { phase: "down", moved: false };
+    };
+    this.touchEnd = () => {
+      var _a2;
+      const moved = ((_a2 = this._touch) == null ? void 0 : _a2.phase) === "down" && this._touch.moved;
+      this.end();
+      this._openTail(moved, moved);
+    };
+    this.end = () => {
+      var _a2;
+      const win = this.host.getWindow();
+      if (((_a2 = this._touch) == null ? void 0 : _a2.phase) === "tail" && win != null) {
+        win.clearTimeout(this._touch.timerId);
+      }
+      this._touch = null;
+    };
+    this.listen = (target) => {
+      const onTouchStart = () => this.touchStart();
+      const onTouchEnd = () => this.touchEnd();
+      target.addEventListener("touchstart", onTouchStart, touchListenerOptions);
+      target.addEventListener("touchend", onTouchEnd, touchListenerOptions);
+      target.addEventListener("touchcancel", onTouchEnd, touchListenerOptions);
+      return () => {
+        target.removeEventListener(
+          "touchstart",
+          onTouchStart,
+          touchListenerOptions
+        );
+        target.removeEventListener("touchend", onTouchEnd, touchListenerOptions);
+        target.removeEventListener(
+          "touchcancel",
+          onTouchEnd,
+          touchListenerOptions
+        );
+        this.end();
+      };
+    };
+    this._openTail = (moved, awaitingFling) => {
+      const win = this.host.getWindow();
+      if (win == null)
+        return;
+      this.end();
+      const tail = {
+        phase: "tail",
+        moved,
+        awaitingFling,
+        // Only fires while this tail is current: `end` clears it otherwise.
+        timerId: win.setTimeout(() => {
+          if (this.host.tailStillMoving()) {
+            this._openTail(tail.moved, tail.awaitingFling);
+            return;
+          }
+          this._touch = tail.awaitingFling ? { phase: "lateFling", until: this.host.now() + 1e3 } : null;
+          this.host.onTailClosed();
+        }, 150)
+      };
+      this._touch = tail;
+    };
+  }
+  get touch() {
+    return this._touch;
+  }
+};
+
+// node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/index.js
 var getRect = (element) => {
-  const { offsetWidth, offsetHeight } = element;
-  return { width: offsetWidth, height: offsetHeight };
+  const { clientWidth, clientHeight } = element;
+  return { width: clientWidth, height: clientHeight };
+};
+var createFrameQueue = (targetWindow) => {
+  const ids = /* @__PURE__ */ new Set();
+  return {
+    schedule: (fn) => {
+      const id = targetWindow.requestAnimationFrame(() => {
+        ids.delete(id);
+        fn();
+      });
+      ids.add(id);
+    },
+    cancel: () => {
+      ids.forEach((id) => targetWindow.cancelAnimationFrame(id));
+      ids.clear();
+    }
+  };
 };
 var defaultKeyExtractor = (index) => index;
 var defaultRangeExtractor = (range) => {
-  const start = Math.max(range.startIndex - range.overscan, 0);
-  const end = Math.min(range.endIndex + range.overscan, range.count - 1);
-  const arr = [];
-  for (let i = start; i <= end; i++) {
-    arr.push(i);
+  var _a2;
+  const overscan = range.overscan * Math.max((_a2 = range.lanes) != null ? _a2 : 1, 1);
+  const start = Math.max(range.startIndex - overscan, 0);
+  const end = Math.min(range.endIndex + overscan, range.count - 1);
+  const len = end - start + 1;
+  const arr = new Array(len);
+  for (let i = 0; i < len; i++) {
+    arr[i] = start + i;
   }
   return arr;
 };
@@ -26151,30 +30210,24 @@ var observeElementRect = (instance, cb) => {
     return () => {
     };
   }
-  const observer = new targetWindow.ResizeObserver((entries) => {
+  const frames = createFrameQueue(targetWindow);
+  const observer = new targetWindow.ResizeObserver(() => {
     const run = () => {
-      const entry = entries[0];
-      if (entry == null ? void 0 : entry.borderBoxSize) {
-        const box = entry.borderBoxSize[0];
-        if (box) {
-          handler({ width: box.inlineSize, height: box.blockSize });
-          return;
-        }
-      }
       handler(getRect(element));
     };
-    instance.options.useAnimationFrameWithResizeObserver ? requestAnimationFrame(run) : run();
+    instance.options.useAnimationFrameWithResizeObserver ? frames.schedule(run) : run();
   });
-  observer.observe(element, { box: "border-box" });
+  observer.observe(element, { box: "content-box" });
   return () => {
     observer.unobserve(element);
+    frames.cancel();
   };
 };
 var addEventListenerOptions = {
   passive: true
 };
 var supportsScrollend = typeof window == "undefined" ? true : "onscrollend" in window;
-var observeElementOffset = (instance, cb) => {
+var observeOffset = (instance, cb, readOffset) => {
   const element = instance.scrollElement;
   if (!element) {
     return;
@@ -26183,24 +30236,21 @@ var observeElementOffset = (instance, cb) => {
   if (!targetWindow) {
     return;
   }
+  const registerScrollendEvent = instance.options.useScrollendEvent && supportsScrollend;
   let offset = 0;
-  const fallback = instance.options.useScrollendEvent && supportsScrollend ? () => void 0 : debounce(
+  const fallback = registerScrollendEvent ? null : debounce(
     targetWindow,
-    () => {
-      cb(offset, false);
-    },
+    () => cb(readOffset(element), false),
     instance.options.isScrollingResetDelay
   );
   const createHandler = (isScrolling) => () => {
-    const { horizontal, isRtl } = instance.options;
-    offset = horizontal ? element["scrollLeft"] * (isRtl && -1 || 1) : element["scrollTop"];
-    fallback();
+    offset = readOffset(element);
+    fallback == null ? void 0 : fallback();
     cb(offset, isScrolling);
   };
   const handler = createHandler(true);
   const endHandler = createHandler(false);
   element.addEventListener("scroll", handler, addEventListenerOptions);
-  const registerScrollendEvent = instance.options.useScrollendEvent && supportsScrollend;
   if (registerScrollendEvent) {
     element.addEventListener("scrollend", endHandler, addEventListenerOptions);
   }
@@ -26209,9 +30259,20 @@ var observeElementOffset = (instance, cb) => {
     if (registerScrollendEvent) {
       element.removeEventListener("scrollend", endHandler);
     }
+    fallback == null ? void 0 : fallback.cancel();
   };
 };
+var observeElementOffset = (instance, cb) => observeOffset(instance, cb, (el) => {
+  const { horizontal, isRtl } = instance.options;
+  return horizontal ? el.scrollLeft * (isRtl && -1 || 1) : el.scrollTop;
+});
 var measureElement = (element, entry, instance) => {
+  var _a2;
+  if (instance.options.useCachedMeasurements) {
+    const index = instance.indexFromElement(element);
+    const key = instance.options.getItemKey(index);
+    return (_a2 = instance.itemSizeCache.get(key)) != null ? _a2 : instance.options.estimateSize(index);
+  }
   if (entry == null ? void 0 : entry.borderBoxSize) {
     const box = entry.borderBoxSize[0];
     if (box) {
@@ -26221,79 +30282,260 @@ var measureElement = (element, entry, instance) => {
       return size;
     }
   }
+  if (!entry) {
+    const index = instance.indexFromElement(element);
+    const key = instance.options.getItemKey(index);
+    const cachedSize = instance.itemSizeCache.get(key);
+    if (cachedSize !== void 0) {
+      return cachedSize;
+    }
+  }
   return element[instance.options.horizontal ? "offsetWidth" : "offsetHeight"];
 };
-var elementScroll = (offset, {
+var scrollWithAdjustments = (offset, {
   adjustments = 0,
   behavior
 }, instance) => {
-  var _a2, _b;
-  const toOffset = offset + adjustments;
-  (_b = (_a2 = instance.scrollElement) == null ? void 0 : _a2.scrollTo) == null ? void 0 : _b.call(_a2, {
-    [instance.options.horizontal ? "left" : "top"]: toOffset,
+  var _a2;
+  const { scrollElement, options } = instance;
+  const adjustedOffset = offset + adjustments;
+  const isRtl = options.horizontal && options.isRtl;
+  (_a2 = scrollElement == null ? void 0 : scrollElement.scrollTo) == null ? void 0 : _a2.call(scrollElement, {
+    [options.horizontal ? "left" : "top"]: isRtl ? -adjustedOffset : adjustedOffset,
     behavior
   });
 };
+var elementScroll = scrollWithAdjustments;
+var initialScrollPhase = (behavior, atTarget) => behavior === "smooth" ? atTarget ? "smoothLanded" : "smooth" : "instant";
+var isSmoothScroll = (state) => (state == null ? void 0 : state.phase) === "smooth" || (state == null ? void 0 : state.phase) === "smoothLanded";
+function isAppendWithTrim(prevCount, nextCount, getPreviousKey, getNextKey) {
+  if (nextCount === 0)
+    return false;
+  const firstKey = getNextKey(0);
+  const removedKeys = /* @__PURE__ */ new Set();
+  let removedCount = 0;
+  while (removedCount < prevCount) {
+    const key = getPreviousKey(removedCount);
+    if (key === firstKey)
+      break;
+    removedKeys.add(key);
+    removedCount++;
+  }
+  const retainedCount = prevCount - removedCount;
+  if (retainedCount === 0 || retainedCount >= nextCount)
+    return false;
+  for (let i = 0; i < retainedCount; i++) {
+    if (getNextKey(i) !== getPreviousKey(removedCount + i))
+      return false;
+  }
+  for (let i = retainedCount; i < nextCount; i++) {
+    if (removedKeys.has(getNextKey(i)))
+      return false;
+  }
+  return true;
+}
 var Virtualizer = class {
   constructor(opts) {
     this.unsubs = [];
+    this._ownInitialOffset = false;
+    this._detachedFrom = null;
+    this._lastSeenOffset = null;
     this.scrollElement = null;
     this.targetWindow = null;
     this.isScrolling = false;
-    this.currentScrollToIndex = null;
+    this._scrollState = null;
     this.measurementsCache = [];
+    this._singleLaneMeasurements = null;
     this.itemSizeCache = /* @__PURE__ */ new Map();
+    this.elementKeys = /* @__PURE__ */ new WeakMap();
+    this.itemSizeCacheVersion = 0;
+    this.builtMeasurementOptions = null;
+    this.builtItemSizeCacheVersion = -1;
+    this.pendingResizes = [];
     this.laneAssignments = /* @__PURE__ */ new Map();
-    this.pendingMeasuredCacheIndexes = [];
+    this.laneLastIndex = [];
+    this.pendingMin = null;
     this.prevLanes = void 0;
     this.lanesChangedFlag = false;
     this.lanesSettling = false;
+    this.initialMeasurementsCacheApplied = false;
+    this.pendingScrollAnchor = null;
     this.scrollRect = null;
     this.scrollOffset = null;
     this.scrollDirection = null;
-    this.scrollAdjustments = 0;
+    this._holdOffset = 0;
+    this._wheelTimer = null;
+    this._edgeFlushFrame = null;
+    this._reportedOverscroll = false;
+    this._trailing = 0;
+    this._drawnListEnd = Infinity;
+    this._iosGesture = new IosGesture({
+      getWindow: () => this.targetWindow,
+      now: () => this.now(),
+      // The end of a fling can move less than a pixel per scroll event, so
+      // events can stop for 150ms while the fling is still running (seen on
+      // an iPhone, 27.0.1). A command waiting for it would then be written
+      // into the fling and overridden. The element having moved since the
+      // last event means it has not ended: wait again. Not while our own
+      // write has yet to report: that moved it.
+      tailStillMoving: () => {
+        var _a2;
+        const state = this.scrollState;
+        if ((state == null ? void 0 : state.phase) !== "queued" || this.pendingWrite !== null) {
+          return false;
+        }
+        const now = this._readElementOffset();
+        if (now === null || this._lastElementOffset === null || Math.abs(now - this._lastElementOffset) < 1) {
+          return false;
+        }
+        this._lastElementOffset = now;
+        state.samples = [...(_a2 = state.samples) != null ? _a2 : [], { t: this.now(), offset: now }];
+        return true;
+      },
+      onTailClosed: () => {
+        var _a2;
+        const state = this.scrollState;
+        if ((state == null ? void 0 : state.phase) === "queued" && flingCaught((_a2 = state.samples) != null ? _a2 : [])) {
+          this.scrollState = null;
+        }
+        this._flushHoldIfReady(true);
+        this._writeAwaitingCommand();
+        this._retryClampedAdjustment();
+      }
+    });
+    this._lastElementOffset = null;
+    this.pendingWrite = null;
+    this._ownWriteAt = null;
+    this._clampedAdjustment = null;
     this.elementsCache = /* @__PURE__ */ new Map();
+    this._resizeBatch = null;
+    this._dropQueued = false;
+    this._remountedNodes = /* @__PURE__ */ new WeakSet();
+    this._measuringRemount = false;
+    this.now = () => {
+      var _a3;
+      var _a2, _b, _c;
+      return (_a3 = (_c = (_b = (_a2 = this.targetWindow) == null ? void 0 : _a2.performance) == null ? void 0 : _b.now) == null ? void 0 : _c.call(_b)) != null ? _a3 : Date.now();
+    };
     this.observer = /* @__PURE__ */ (() => {
       let _ro = null;
+      let _frames = null;
+      let delivering = false;
+      let observeQueued = false;
+      const pendingObservations = /* @__PURE__ */ new Set();
       const get = () => {
         if (_ro) {
           return _ro;
         }
-        if (!this.targetWindow || !this.targetWindow.ResizeObserver) {
+        const targetWindow = this.targetWindow;
+        if (!targetWindow || !targetWindow.ResizeObserver) {
           return null;
         }
-        return _ro = new this.targetWindow.ResizeObserver((entries) => {
-          entries.forEach((entry) => {
-            const run = () => {
-              this._measureElement(entry.target, entry);
-            };
-            this.options.useAnimationFrameWithResizeObserver ? requestAnimationFrame(run) : run();
-          });
+        const frames = _frames = createFrameQueue(targetWindow);
+        return _ro = new targetWindow.ResizeObserver((entries) => {
+          const run = () => {
+            const batch = { sync: false };
+            this._resizeBatch = batch;
+            try {
+              entries.forEach(measureEntry);
+            } finally {
+              this._resizeBatch = null;
+              if (batch.notify) {
+                this.notify(batch.sync);
+                this._noteClampMax();
+                this._flushHoldIfReady(true);
+                this._retryClampedAdjustment();
+                this.measureElement(null);
+              }
+            }
+          };
+          if (this.options.useAnimationFrameWithResizeObserver) {
+            frames.schedule(run);
+          } else {
+            delivering = true;
+            try {
+              run();
+            } finally {
+              delivering = false;
+            }
+          }
         });
+      };
+      const measureEntry = (entry) => {
+        const node = entry.target;
+        const index = this.indexFromElement(node);
+        if (!node.isConnected) {
+          this.observer.unobserve(node);
+          const cacheKey = this.elementKeys.get(node);
+          if (cacheKey !== void 0 && this.elementsCache.get(cacheKey) === node) {
+            this.elementsCache.delete(cacheKey);
+          }
+          return;
+        }
+        if (!this.isIndexInRange(index))
+          return;
+        if (this.shouldMeasureDuringScroll(index)) {
+          this._measuringRemount = this._remountedNodes.delete(node);
+          try {
+            this.resizeItem(index, this.options.measureElement(node, entry, this));
+          } finally {
+            this._measuringRemount = false;
+          }
+        }
       };
       return {
         disconnect: () => {
           var _a2;
           (_a2 = get()) == null ? void 0 : _a2.disconnect();
+          _frames == null ? void 0 : _frames.cancel();
+          pendingObservations.clear();
+          observeQueued = false;
           _ro = null;
+          _frames = null;
         },
         observe: (target) => {
-          var _a2;
-          return (_a2 = get()) == null ? void 0 : _a2.observe(target, { box: "border-box" });
+          const observer = get();
+          if (!observer)
+            return;
+          if (!delivering) {
+            observer.observe(target, { box: "border-box" });
+            return;
+          }
+          pendingObservations.add(target);
+          if (!observeQueued) {
+            observeQueued = true;
+            _frames == null ? void 0 : _frames.schedule(() => {
+              observeQueued = false;
+              pendingObservations.forEach((node) => {
+                if (node.isConnected)
+                  _ro == null ? void 0 : _ro.observe(node, { box: "border-box" });
+              });
+              pendingObservations.clear();
+            });
+          }
         },
         unobserve: (target) => {
           var _a2;
-          return (_a2 = get()) == null ? void 0 : _a2.unobserve(target);
+          pendingObservations.delete(target);
+          (_a2 = get()) == null ? void 0 : _a2.unobserve(target);
+        },
+        isDelivering: () => delivering,
+        asDelivery: (fn) => {
+          const prev = delivering;
+          delivering = true;
+          try {
+            fn();
+          } finally {
+            delivering = prev;
+          }
         }
       };
     })();
     this.range = null;
     this.setOptions = (opts2) => {
-      Object.entries(opts2).forEach(([key, value]) => {
-        if (typeof value === "undefined")
-          delete opts2[key];
-      });
-      this.options = {
+      var _a3, _b2;
+      var _a2, _b;
+      const merged = {
         debug: false,
         initialOffset: 0,
         overscan: 1,
@@ -26313,19 +30555,110 @@ var Virtualizer = class {
         indexAttribute: "data-index",
         initialMeasurementsCache: [],
         lanes: 1,
+        anchorTo: "start",
+        followOnAppend: false,
+        scrollEndThreshold: 1,
         isScrollingResetDelay: 150,
         enabled: true,
         isRtl: false,
         useScrollendEvent: false,
         useAnimationFrameWithResizeObserver: false,
-        ...opts2
+        laneAssignmentMode: "estimate",
+        useCachedMeasurements: false
       };
+      for (const key in opts2) {
+        const v = opts2[key];
+        if (v !== void 0)
+          merged[key] = v;
+      }
+      this._ownInitialOffset = opts2.initialOffset !== void 0;
+      const prevOptions = this.options;
+      let anchor = null;
+      let followOnAppend = null;
+      let edgeKeysChanged = false;
+      if (prevOptions !== void 0 && prevOptions.enabled && merged.enabled && merged.anchorTo === "end" && this.scrollElement !== null) {
+        const prevCount = prevOptions.count;
+        const nextCount = merged.count;
+        const fromPending = prevOptions.lanes === 1 && this.canShiftFromPendingResizes();
+        const measurements = fromPending ? this.measurementsCache : this.getMeasurements();
+        const previousItems = (_a3 = (_a2 = this._singleLaneMeasurements) == null ? void 0 : _a2.items) != null ? _a3 : measurements;
+        const getPreviousKey = (index) => getMeasurementKey(previousItems[index]);
+        const prevFirstKey = prevCount > 0 ? getPreviousKey(0) : null;
+        const prevLastKey = prevCount > 0 ? getPreviousKey(prevCount - 1) : null;
+        const didCountChange = nextCount !== prevCount;
+        const didEdgeKeysChange = didCountChange || prevCount > 0 && nextCount > 0 && (merged.getItemKey(0) !== prevFirstKey || merged.getItemKey(nextCount - 1) !== prevLastKey);
+        const didPaddingStartChange = merged.paddingStart !== prevOptions.paddingStart;
+        const didGetItemKeyChange = merged.getItemKey !== prevOptions.getItemKey && merged.scrollMargin === prevOptions.scrollMargin && this.scrollState === null && this.pendingScrollAnchor === null && this._clampedAdjustment === null;
+        if (didEdgeKeysChange || didPaddingStartChange || didGetItemKeyChange) {
+          edgeKeysChanged = didEdgeKeysChange;
+          let item = prevCount > 0 ? fromPending ? this.pendingItemForOffset(this.getScrollOffset()) : (_b2 = this.getVirtualItemForOffset(this.getScrollOffset())) != null ? _b2 : measurements[0] : null;
+          while (item && !fromPending && measurements[item.index].size === 0 && ((_b = measurements[item.index + 1]) == null ? void 0 : _b.start) === item.start) {
+            item = measurements[item.index + 1];
+          }
+          if (item) {
+            anchor = [
+              item.key,
+              this.getScrollOffset() - item.start,
+              item.start,
+              item.index
+            ];
+          }
+          const behavior = merged.followOnAppend === true ? "auto" : merged.followOnAppend || null;
+          if (behavior && nextCount > 0 && // The key check first: `isAtEnd` reads the element's layout, and
+          // a new `getItemKey` brings every render here.
+          (prevCount === 0 || merged.getItemKey(nextCount - 1) !== prevLastKey) && this.isAtEnd(prevOptions.scrollEndThreshold)) {
+            if (nextCount > prevCount || isAppendWithTrim(
+              prevCount,
+              nextCount,
+              getPreviousKey,
+              merged.getItemKey
+            )) {
+              followOnAppend = behavior;
+            }
+          }
+        }
+      }
+      this.options = merged;
+      if (edgeKeysChanged) {
+        this.pendingMin = 0;
+        this.itemSizeCacheVersion++;
+      }
+      let anchorDelta = null;
+      if (anchor && this.scrollOffset !== null && !this._awaitingCommandReadBack()) {
+        const [anchorKey, anchorOffset, anchorStart, anchorIndex] = anchor;
+        const newMeasurements = this.getMeasurements();
+        const { count, getItemKey } = this.options;
+        let idx = anchorIndex < count && getItemKey(anchorIndex) === anchorKey ? anchorIndex : 0;
+        while (idx < count && getItemKey(idx) !== anchorKey) {
+          idx++;
+        }
+        if (idx < count) {
+          const anchorItem = newMeasurements[idx];
+          if (anchorItem && (edgeKeysChanged || Math.abs(anchorItem.start - anchorStart) > 0.01)) {
+            const newOffset = Math.max(0, anchorItem.start + anchorOffset);
+            if (!followOnAppend && newOffset !== this.scrollOffset) {
+              anchorDelta = newOffset - this.scrollOffset;
+              this.scrollOffset = newOffset;
+            }
+          }
+        }
+      }
+      if (followOnAppend) {
+        this.pendingScrollAnchor = { kind: "follow", behavior: followOnAppend };
+      } else if (anchorDelta !== null) {
+        if (this._canWriteScroll()) {
+          this.pendingScrollAnchor = { kind: "anchor", delta: anchorDelta };
+        } else {
+          this._holdOffset += anchorDelta;
+          this._followAnchor(anchorDelta);
+        }
+      }
     };
     this.notify = (sync) => {
       var _a2, _b;
       (_b = (_a2 = this.options).onChange) == null ? void 0 : _b.call(_a2, this, sync);
     };
-    this.maybeNotify = memo2(
+    this.maybeNotify = memo3(
       () => {
         this.calculateRange();
         return [
@@ -26348,9 +30681,37 @@ var Virtualizer = class {
       }
     );
     this.cleanup = () => {
+      var _a2;
       this.unsubs.filter(Boolean).forEach((d) => d());
       this.unsubs = [];
+      this.scrollState = null;
       this.observer.disconnect();
+      if (this.rafId != null && this.targetWindow) {
+        this.targetWindow.cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      (_a2 = this._momentumStop) == null ? void 0 : _a2.restore();
+      this._momentumStop = null;
+      this.isScrolling = false;
+      this.scrollDirection = null;
+      this._holdOffset = 0;
+      if (this.targetWindow) {
+        if (this._wheelTimer !== null) {
+          this.targetWindow.clearTimeout(this._wheelTimer);
+        }
+        if (this._edgeFlushFrame !== null) {
+          this.targetWindow.cancelAnimationFrame(this._edgeFlushFrame);
+        }
+      }
+      this._wheelTimer = null;
+      this._edgeFlushFrame = null;
+      this._reportedOverscroll = false;
+      this._trailing = 0;
+      this._clampedAdjustment = null;
+      this.pendingWrite = null;
+      this._ownWriteAt = null;
+      if (this.scrollElement !== null)
+        this._detachedFrom = this.scrollElement;
       this.scrollElement = null;
       this.targetWindow = null;
     };
@@ -26375,30 +30736,292 @@ var Virtualizer = class {
         } else {
           this.targetWindow = (_a3 = (_a2 = this.scrollElement) == null ? void 0 : _a2.window) != null ? _a3 : null;
         }
+        if (!this._ownInitialOffset) {
+          const offset = this._readElementOffset();
+          if (offset !== null)
+            this.scrollOffset = offset;
+        } else if (scrollElement === this._detachedFrom && this.scrollOffset !== null) {
+          const offset = this._readElementOffset();
+          if (offset !== null && this._lastSeenOffset !== null && Math.abs(offset - this._lastSeenOffset) > 1) {
+            this.scrollOffset = offset;
+          }
+        }
+        this._detachedFrom = null;
         this.elementsCache.forEach((cached) => {
           this.observer.observe(cached);
         });
+        let observing = false;
         this.unsubs.push(
           this.options.observeElementRect(this, (rect) => {
+            if (this.options.useCachedMeasurements)
+              return;
             this.scrollRect = rect;
             this.maybeNotify();
+            if (observing)
+              this.measureElement(null);
           })
         );
+        observing = true;
         this.unsubs.push(
           this.options.observeElementOffset(this, (offset, isScrolling) => {
-            this.scrollAdjustments = 0;
-            this.scrollDirection = isScrolling ? this.getScrollOffset() < offset ? "forward" : "backward" : null;
+            var _a4;
+            var _a22, _b, _c, _d;
+            const elementMax = isScrolling ? this._elementMaxScrollOffset() : null;
+            this._readTrailing(elementMax);
+            const wasOverscrolled = this._reportedOverscroll;
+            this._reportedOverscroll = offset < 0 || elementMax !== null && offset > elementMax + 1;
+            const elementOffset = offset;
+            this._lastElementOffset = elementOffset;
+            this._lastSeenOffset = elementOffset;
+            offset = this._toLayoutOffset(offset);
+            const kind = this._classifyScrollEvent(
+              offset,
+              isScrolling,
+              elementMax
+            );
+            if (kind === "spurious")
+              return;
+            if (kind === "readBack") {
+              offset = this.pendingWrite.target;
+            } else if (kind === "clampedReadBack" && ((_a22 = this.scrollState) == null ? void 0 : _a22.index) != null && // Not `elementMax`: an adapter can report the read-back at rest.
+            offset < this.getMaxScrollOffset() - 1.5) {
+              this.scrollState.lastTargetOffset = offset;
+            } else if (externalRetiresCommand({
+              kind,
+              offset,
+              command: this.scrollState,
+              target: () => this.getScrollStateTarget(this.scrollState),
+              prevOffset: this.getScrollOffset(),
+              maxOffset: () => this.getMaxScrollOffset()
+            })) {
+              this.scrollState = null;
+            }
+            this.pendingWrite = null;
+            if (kind === "readBack" || kind === "clampedReadBack" || kind === "clampedEcho") {
+              this._ownWriteAt = offset;
+            } else if (kind !== "restEcho") {
+              this._ownWriteAt = null;
+            }
+            if (this._clampedAdjustment !== null && Math.abs(offset - this._clampedAdjustment.maxAtWrite) >= 1.5) {
+              this._clampedAdjustment = null;
+            }
+            const prevOffset = this.getScrollOffset();
+            const prevDirection = this.scrollDirection;
+            this.scrollDirection = isScrolling ? prevOffset === offset ? this.scrollDirection : prevOffset < offset ? "forward" : "backward" : null;
             this.scrollOffset = offset;
             this.isScrolling = isScrolling;
+            const queued = this.scrollState;
+            if ((queued == null ? void 0 : queued.phase) === "queued" && kind === "external" && isScrolling) {
+              if (wasOverscrolled || this._reportedOverscroll) {
+                queued.samples = [];
+              } else {
+                const t = this.now();
+                queued.samples = [
+                  ...((_a4 = queued.samples) != null ? _a4 : []).filter(
+                    (sample) => t - sample.t <= 200
+                  ),
+                  { t, offset: elementOffset }
+                ];
+                if (prevDirection !== null && this.scrollDirection !== prevDirection || flingSpedUp(queued.samples)) {
+                  this.scrollState = null;
+                }
+              }
+            }
+            if (this._iosGesture.onScroll({
+              isScrolling,
+              ownReadBack: kind === "readBack",
+              moved: offset !== prevOffset,
+              // Neither our write's read-back nor a frame of our smooth
+              // animation: the user or a fling moved it.
+              external: kind === "external" && ((_b = this.scrollState) == null ? void 0 : _b.phase) !== "smooth" && ((_c = this.scrollState) == null ? void 0 : _c.phase) !== "smoothFinishing"
+            }) && // The user scrolls: a command still waiting for the tail is
+            // theirs to override, like a written one would be.
+            ((_d = this.scrollState) == null ? void 0 : _d.phase) === "queued") {
+              this.scrollState = null;
+            }
+            this._flushHoldIfReady(true);
+            this._flushHoldAtTop();
+            if (this.scrollState) {
+              this.scheduleScrollReconcile();
+            }
             this.maybeNotify();
           })
         );
-        this._scrollToOffset(this.getScrollOffset(), {
-          adjustments: void 0,
-          behavior: void 0
-        });
+        if ("addEventListener" in this.scrollElement) {
+          const target = this.scrollElement;
+          this.unsubs.push(this._iosGesture.listen(target));
+          if (isWebKit()) {
+            const onWheel = () => {
+              const win = this.targetWindow;
+              if (win === null)
+                return;
+              if (this._wheelTimer !== null)
+                win.clearTimeout(this._wheelTimer);
+              this._wheelTimer = win.setTimeout(() => {
+                this._wheelTimer = null;
+                this._flushHoldIfReady(true);
+                this._retryClampedAdjustment();
+              }, 150);
+              this._flushHoldAtTop();
+            };
+            target.addEventListener("wheel", onWheel, addEventListenerOptions);
+            this.unsubs.push(() => target.removeEventListener("wheel", onWheel));
+          }
+        }
+        this._scrollToOffset(this.getScrollOffset());
+        this._readTrailing(this._elementMaxScrollOffset());
+        this.maybeNotify();
+      }
+      this._noteClampMax();
+      const anchor = this.pendingScrollAnchor;
+      this.pendingScrollAnchor = null;
+      if (anchor && this.scrollElement && this.options.enabled) {
+        if (anchor.kind === "anchor") {
+          this._clampedAdjustment = this._clampedBy(this.getScrollOffset());
+          if (!this._canWriteScroll()) {
+            this._holdOffset += anchor.delta;
+            this._followAnchor(anchor.delta);
+            this.notify(false);
+          } else if (isSmoothScroll(this.scrollState) && !this._landedBeforeAnchor(this.scrollState, anchor.delta)) {
+            this._clampedAdjustment = null;
+          } else {
+            this._followAnchor(anchor.delta);
+            this._scrollToOffset(this.getScrollOffset());
+          }
+        } else {
+          const replaced = this.scrollState;
+          const onSettled = (replaced == null ? void 0 : replaced.toEnd) ? replaced.onSettled : void 0;
+          if (replaced && onSettled)
+            replaced.onSettled = void 0;
+          this.scrollToEnd({ behavior: anchor.behavior, onSettled });
+        }
+      }
+      this._flushHoldIfReady(false);
+      this._retryClampedAdjustment(true);
+    };
+    this._classifyScrollEvent = (offset, isScrolling, elementMax) => {
+      var _a3;
+      var _a2;
+      return classifyScrollEvent({
+        offset,
+        isScrolling,
+        elementMax,
+        holdOffset: this._holdOffset,
+        scrollOffset: this.scrollOffset,
+        pendingWrite: this.pendingWrite,
+        clampedMaxAtWrite: (_a3 = (_a2 = this._clampedAdjustment) == null ? void 0 : _a2.maxAtWrite) != null ? _a3 : null,
+        ownWriteAt: this._ownWriteAt
+      });
+    };
+    this._retryClampedAdjustment = (committed = false) => {
+      var _a2;
+      if (!this.scrollElement || !this.options.enabled || !this._canWriteScroll()) {
+        return;
+      }
+      const clamped = this._clampedAdjustment;
+      if (clamped !== null) {
+        const { target: target2, maxAtWrite } = clamped;
+        const max = this.getMaxScrollOffset();
+        if (max > maxAtWrite + 0.5) {
+          this._clampedAdjustment = target2 > max + 0.5 ? { target: target2, maxAtWrite: max } : null;
+          this._scrollToOffset(target2);
+          return;
+        }
+      }
+      const target = (_a2 = clamped == null ? void 0 : clamped.target) != null ? _a2 : this.scrollOffset;
+      if (committed && target !== null && (clamped !== null || target > 0 && this._holdOffset === 0) && this._isUnscrollable()) {
+        this._clampedAdjustment = null;
+        const moved = this.scrollOffset !== null && this.scrollOffset > 0;
+        if (moved) {
+          this.scrollOffset = 0;
+        }
+        if (this.pendingWrite !== null && approxEqual(this.pendingWrite.target, target)) {
+          this.pendingWrite.target = 0;
+        }
+        if (this.scrollState !== null && this.scrollState.index == null) {
+          this.scrollState.lastTargetOffset = 0;
+        }
+        if (moved)
+          this.notify(false);
       }
     };
+    this._writeAwaitingCommand = () => {
+      const state = this.scrollState;
+      if (state === null || state.phase !== "queued")
+        return;
+      const { behavior } = state;
+      this.getMeasurements();
+      if (state.index != null && state.align === "auto") {
+        state.autoEdge = this.getAutoEdge(state.index);
+      }
+      const offset = this.getScrollStateTarget(state);
+      state.lastTargetOffset = offset;
+      this._clampedAdjustment = null;
+      state.phase = initialScrollPhase(
+        behavior,
+        state.index != null && approxEqual(offset, this.getScrollOffset())
+      );
+      this._scrollToOffset(offset, { behavior });
+      this.scheduleScrollReconcile();
+    };
+    this._readElementOffset = () => {
+      const el = this.scrollElement;
+      if (el == null)
+        return null;
+      const { horizontal, isRtl } = this.options;
+      if (typeof el.scrollTop === "number") {
+        return horizontal ? el.scrollLeft * (isRtl && -1 || 1) : el.scrollTop;
+      }
+      if (typeof el.scrollY === "number") {
+        return horizontal ? el.scrollX * (isRtl && -1 || 1) : el.scrollY;
+      }
+      return null;
+    };
+    this._canWriteScroll = () => !(isIOSWebKit() && this._iosGesture.inMotion()) && !this._reportedOverscroll && this._wheelTimer === null;
+    this._holdAtTop = () => {
+      if (this._holdOffset === 0)
+        return false;
+      const offset = this._readElementOffset();
+      return offset !== null && Math.min(offset, offset + this._holdOffset) < this.options.scrollMargin + 1;
+    };
+    this._flushHoldAtTop = () => {
+      const win = this.targetWindow;
+      if (win === null || this._wheelTimer === null || this._edgeFlushFrame !== null || !this._holdAtTop()) {
+        return;
+      }
+      this._edgeFlushFrame = win.requestAnimationFrame(() => {
+        this._edgeFlushFrame = win.requestAnimationFrame(() => {
+          this._edgeFlushFrame = null;
+          if (this._wheelTimer === null || !this._holdAtTop())
+            return;
+          win.clearTimeout(this._wheelTimer);
+          this._wheelTimer = null;
+          this._flushHoldIfReady(true);
+          this._retryClampedAdjustment();
+        });
+      });
+    };
+    this._flushHoldIfReady = (sync) => {
+      var _a3;
+      var _a2;
+      if (this._holdOffset === 0)
+        return;
+      if (!this.scrollElement || !this.options.enabled)
+        return;
+      if (!this._canWriteScroll())
+        return;
+      if (((_a2 = this.scrollState) == null ? void 0 : _a2.phase) === "smooth")
+        return;
+      this._holdOffset = 0;
+      if (this.scrollOffset !== null && this.scrollOffset < 0) {
+        this.scrollOffset = 0;
+      }
+      this.notify(sync);
+      const target = (_a3 = this.getCommandWrittenOffset()) != null ? _a3 : this.getScrollOffset();
+      this._clampedAdjustment = this._clampedBy(target);
+      this._scrollToOffset(target);
+    };
+    this.rafId = null;
     this.getSize = () => {
       var _a2;
       if (!this.options.enabled) {
@@ -26414,77 +31037,77 @@ var Virtualizer = class {
         this.scrollOffset = null;
         return 0;
       }
-      this.scrollOffset = (_a2 = this.scrollOffset) != null ? _a2 : typeof this.options.initialOffset === "function" ? this.options.initialOffset() : this.options.initialOffset;
+      this.scrollOffset = (_a2 = this.scrollOffset) != null ? _a2 : typeof this.options.initialOffset === "function" ? this.options.initialOffset(this) : this.options.initialOffset;
       return this.scrollOffset;
     };
-    this.getFurthestMeasurement = (measurements, index) => {
-      const furthestMeasurementsFound = /* @__PURE__ */ new Map();
-      const furthestMeasurements = /* @__PURE__ */ new Map();
-      for (let m = index - 1; m >= 0; m--) {
-        const measurement = measurements[m];
-        if (furthestMeasurementsFound.has(measurement.lane)) {
-          continue;
-        }
-        const previousFurthestMeasurement = furthestMeasurements.get(
-          measurement.lane
-        );
-        if (previousFurthestMeasurement == null || measurement.end > previousFurthestMeasurement.end) {
-          furthestMeasurements.set(measurement.lane, measurement);
-        } else if (measurement.end < previousFurthestMeasurement.end) {
-          furthestMeasurementsFound.set(measurement.lane, true);
-        }
-        if (furthestMeasurementsFound.size === this.options.lanes) {
-          break;
-        }
-      }
-      return furthestMeasurements.size === this.options.lanes ? Array.from(furthestMeasurements.values()).sort((a, b) => {
-        if (a.end === b.end) {
-          return a.index - b.index;
-        }
-        return a.end - b.end;
-      })[0] : void 0;
-    };
-    this.getMeasurementOptions = memo2(
+    this.getMeasurementOptions = memo3(
       () => [
         this.options.count,
         this.options.paddingStart,
         this.options.scrollMargin,
         this.options.getItemKey,
         this.options.enabled,
-        this.options.lanes
+        this.options.lanes,
+        this.options.laneAssignmentMode,
+        this.options.gap
       ],
-      (count, paddingStart, scrollMargin, getItemKey, enabled, lanes) => {
+      (count, paddingStart, scrollMargin, getItemKey, enabled, lanes, laneAssignmentMode, gap) => {
         const lanesChanged = this.prevLanes !== void 0 && this.prevLanes !== lanes;
         if (lanesChanged) {
           this.lanesChangedFlag = true;
         }
         this.prevLanes = lanes;
-        this.pendingMeasuredCacheIndexes = [];
+        this.pendingMin = null;
         return {
           count,
           paddingStart,
           scrollMargin,
           getItemKey,
           enabled,
-          lanes
+          lanes,
+          laneAssignmentMode,
+          gap
         };
       },
       {
         key: false
       }
     );
-    this.getMeasurements = memo2(
-      () => [this.getMeasurementOptions(), this.itemSizeCache],
-      ({ count, paddingStart, scrollMargin, getItemKey, enabled, lanes }, itemSizeCache) => {
+    this.laneKey = (index, key) => this.options.laneAssignmentMode === "measured" ? key : index;
+    this.isIndexInRange = (index) => index >= 0 && index < this.options.count;
+    this.getMeasurements = memo3(
+      () => [this.getMeasurementOptions(), this.itemSizeCacheVersion],
+      (measurementOptions, itemSizeCacheVersion) => {
+        var _a3;
+        var _a2;
+        const {
+          count,
+          paddingStart,
+          scrollMargin,
+          getItemKey,
+          enabled,
+          lanes,
+          laneAssignmentMode,
+          gap
+        } = measurementOptions;
+        const shiftResizes = lanes === 1 && this.pendingResizes.length > 0 && this.canShiftFromPendingResizes() && this.pendingResizes.every(
+          ({ index }) => getMeasurementKey(this._singleLaneMeasurements.items[index]) === getItemKey(index)
+        ) ? this.pendingResizes : null;
+        this.builtMeasurementOptions = measurementOptions;
+        this.builtItemSizeCacheVersion = itemSizeCacheVersion;
+        this.pendingResizes = [];
+        const itemSizeCache = this.itemSizeCache;
         if (!enabled) {
           this.measurementsCache = [];
+          this._singleLaneMeasurements = null;
           this.itemSizeCache.clear();
           this.laneAssignments.clear();
+          this.initialMeasurementsCacheApplied = false;
           return [];
         }
-        if (this.laneAssignments.size > count) {
+        if (laneAssignmentMode === "estimate" && this.laneAssignments.size > count) {
           for (const index of this.laneAssignments.keys()) {
-            if (index >= count) {
+            if (typeof index === "number" && index >= count) {
               this.laneAssignments.delete(index);
             }
           }
@@ -26493,47 +31116,144 @@ var Virtualizer = class {
           this.lanesChangedFlag = false;
           this.lanesSettling = true;
           this.measurementsCache = [];
+          this._singleLaneMeasurements = null;
           this.itemSizeCache.clear();
           this.laneAssignments.clear();
-          this.pendingMeasuredCacheIndexes = [];
+          this.pendingMin = null;
         }
-        if (this.measurementsCache.length === 0 && !this.lanesSettling) {
+        if (!this.initialMeasurementsCacheApplied && this.measurementsCache.length === 0 && !this.lanesSettling) {
+          this.initialMeasurementsCacheApplied = true;
           this.measurementsCache = this.options.initialMeasurementsCache;
           this.measurementsCache.forEach((item) => {
             this.itemSizeCache.set(item.key, item.size);
+            if (lanes > 1 && (laneAssignmentMode === "measured" || item.index >= lanes) && item.index < count && Number.isInteger(item.lane) && item.lane >= 0 && item.lane < lanes && getItemKey(item.index) === item.key) {
+              this.laneAssignments.set(
+                this.laneKey(item.index, item.key),
+                item.lane
+              );
+            }
           });
         }
-        const min = this.lanesSettling ? 0 : this.pendingMeasuredCacheIndexes.length > 0 ? Math.min(...this.pendingMeasuredCacheIndexes) : 0;
-        this.pendingMeasuredCacheIndexes = [];
+        const min = this.lanesSettling ? 0 : (_a3 = this.pendingMin) != null ? _a3 : 0;
+        this.pendingMin = null;
         if (this.lanesSettling && this.measurementsCache.length === count) {
           this.lanesSettling = false;
+        }
+        if (lanes === 1 && shiftResizes) {
+          const { flat, items, built } = this._singleLaneMeasurements;
+          const indices = Array.from(
+            new Set(shiftResizes.map((resize) => resize.index))
+          ).sort((a, b) => a - b);
+          const deltas = indices.map((index) => {
+            const measured = itemSizeCache.get(getMeasurementKey(items[index]));
+            const size = typeof measured === "number" ? measured : this.options.estimateSize(index);
+            const delta = size - flat[index * 2 + 1];
+            flat[index * 2 + 1] = size;
+            return delta;
+          });
+          let shift = 0;
+          for (let k = 0; k < indices.length; k++) {
+            shift += deltas[k];
+            if (shift === 0)
+              continue;
+            const end = k + 1 < indices.length ? indices[k + 1] + 1 : count;
+            for (let i = indices[k] + 1; i < end; i++)
+              flat[i * 2] += shift;
+          }
+          let kept = 0;
+          for (const index of built) {
+            if (index < indices[0])
+              built[kept++] = index;
+            else
+              items[index] = getMeasurementKey(items[index]);
+          }
+          built.length = kept;
+          this._singleLaneMeasurements = { flat, items, built };
+          const view = createLazyMeasurementsView(items, flat, built);
+          this.measurementsCache = view;
+          return view;
+        }
+        if (lanes === 1) {
+          const need = count * 2;
+          let flat = (_a2 = this._singleLaneMeasurements) == null ? void 0 : _a2.flat;
+          if (!flat || flat.length < need) {
+            const next = new Float64Array(need);
+            if (flat && min > 0)
+              next.set(flat.subarray(0, min * 2));
+            flat = next;
+          }
+          const items = min === 0 ? new Array(count) : this._singleLaneMeasurements.items.slice();
+          let runningStart;
+          if (min === 0) {
+            runningStart = paddingStart + scrollMargin;
+          } else {
+            const prevIdx = min - 1;
+            runningStart = flat[prevIdx * 2] + flat[prevIdx * 2 + 1] + gap;
+          }
+          for (let i = min; i < count; i++) {
+            const key = getItemKey(i);
+            items[i] = key;
+            const measuredSize = itemSizeCache.get(key);
+            const size = typeof measuredSize === "number" ? measuredSize : this.options.estimateSize(i);
+            flat[i * 2] = runningStart;
+            flat[i * 2 + 1] = size;
+            runningStart += size + gap;
+          }
+          const built = min === 0 ? [] : this._singleLaneMeasurements.built.filter((index) => index < min);
+          this._singleLaneMeasurements = { flat, items, built };
+          const view = createLazyMeasurementsView(items, flat, built);
+          this.measurementsCache = view;
+          return view;
         }
         const measurements = this.measurementsCache.slice(0, min);
         const laneLastIndex = new Array(lanes).fill(
           void 0
         );
+        const laneEnds = new Float64Array(lanes);
+        let filledLanes = 0;
         for (let m = 0; m < min; m++) {
           const item = measurements[m];
           if (item) {
+            if (laneLastIndex[item.lane] === void 0)
+              filledLanes++;
             laneLastIndex[item.lane] = m;
+            laneEnds[item.lane] = item.end;
           }
         }
         for (let i = min; i < count; i++) {
           const key = getItemKey(i);
-          const cachedLane = this.laneAssignments.get(i);
+          const laneKey = this.laneKey(i, key);
+          const cachedLane = this.laneAssignments.get(laneKey);
           let lane;
           let start;
+          const shouldCacheLane = laneAssignmentMode === "estimate" || itemSizeCache.has(key);
           if (cachedLane !== void 0 && this.options.lanes > 1) {
             lane = cachedLane;
             const prevIndex = laneLastIndex[lane];
             const prevInLane = prevIndex !== void 0 ? measurements[prevIndex] : void 0;
-            start = prevInLane ? prevInLane.end + this.options.gap : paddingStart + scrollMargin;
+            start = prevInLane ? prevInLane.end + gap : paddingStart + scrollMargin;
+          } else if (filledLanes === lanes) {
+            let bestLane = 0;
+            let bestEnd = laneEnds[0];
+            let bestIdx = laneLastIndex[0];
+            for (let l = 1; l < lanes; l++) {
+              const e = laneEnds[l];
+              if (e < bestEnd || e === bestEnd && laneLastIndex[l] < bestIdx) {
+                bestLane = l;
+                bestEnd = e;
+                bestIdx = laneLastIndex[l];
+              }
+            }
+            lane = bestLane;
+            start = bestEnd + gap;
+            if (shouldCacheLane) {
+              this.laneAssignments.set(laneKey, lane);
+            }
           } else {
-            const furthestMeasurement = this.options.lanes === 1 ? measurements[i - 1] : this.getFurthestMeasurement(measurements, i);
-            start = furthestMeasurement ? furthestMeasurement.end + this.options.gap : paddingStart + scrollMargin;
-            lane = furthestMeasurement ? furthestMeasurement.lane : i % this.options.lanes;
-            if (this.options.lanes > 1) {
-              this.laneAssignments.set(i, lane);
+            lane = laneLastIndex.indexOf(void 0);
+            start = paddingStart + scrollMargin;
+            if (shouldCacheLane) {
+              this.laneAssignments.set(laneKey, lane);
             }
           }
           const measuredSize = itemSizeCache.get(key);
@@ -26547,9 +31267,13 @@ var Virtualizer = class {
             key,
             lane
           };
+          if (laneLastIndex[lane] === void 0)
+            filledLanes++;
           laneLastIndex[lane] = i;
+          laneEnds[lane] = end;
         }
         this.measurementsCache = measurements;
+        this.laneLastIndex = laneLastIndex;
         return measurements;
       },
       {
@@ -26557,27 +31281,41 @@ var Virtualizer = class {
         debug: () => this.options.debug
       }
     );
-    this.calculateRange = memo2(
+    this.calculateRange = memo3(
       () => [
         this.getMeasurements(),
         this.getSize(),
         this.getScrollOffset(),
-        this.options.lanes
+        this.options.lanes,
+        // scrollOffset is measured in the scroll element and the layout total
+        // from the list start, so the list ends scrollMargin further down.
+        this._getLayoutTotalSize() + this.options.scrollMargin,
+        this._trailing
       ],
-      (measurements, outerSize, scrollOffset, lanes) => {
-        return this.range = measurements.length > 0 && outerSize > 0 ? calculateRange({
+      (measurements, outerSize, scrollOffset, lanes, listEnd, trailing) => {
+        if (measurements.length === 0 || outerSize === 0) {
+          this.range = null;
+          return null;
+        }
+        const maxScrollOffset = Math.max(listEnd + trailing - outerSize, 0);
+        this.range = calculateRangeImpl(
           measurements,
           outerSize,
-          scrollOffset,
-          lanes
-        }) : null;
+          Math.min(scrollOffset, maxScrollOffset),
+          lanes,
+          // Pass the typed array so binary search + forward-walk can read
+          // start/end directly from Float64Array, skipping the Proxy traps.
+          lanes === 1 && this._singleLaneMeasurements !== null ? this._singleLaneMeasurements.flat : null,
+          this.laneLastIndex
+        );
+        return this.range;
       },
       {
         key: "calculateRange",
         debug: () => this.options.debug
       }
     );
-    this.getVirtualIndexes = memo2(
+    this.getVirtualIndexes = memo3(
       () => {
         let startIndex = null;
         let endIndex = null;
@@ -26592,15 +31330,17 @@ var Virtualizer = class {
           this.options.overscan,
           this.options.count,
           startIndex,
-          endIndex
+          endIndex,
+          this.options.lanes
         ];
       },
-      (rangeExtractor, overscan, count, startIndex, endIndex) => {
+      (rangeExtractor, overscan, count, startIndex, endIndex, lanes) => {
         return startIndex === null || endIndex === null ? [] : rangeExtractor({
           startIndex,
           endIndex,
           overscan,
-          count
+          count,
+          lanes
         });
       },
       {
@@ -26619,68 +31359,234 @@ var Virtualizer = class {
       }
       return parseInt(indexStr, 10);
     };
-    this._measureElement = (node, entry) => {
-      const index = this.indexFromElement(node);
-      const item = this.measurementsCache[index];
-      if (!item) {
+    this.shouldMeasureDuringScroll = (index) => {
+      var _a3;
+      var _a2, _b;
+      if (((_a2 = this.scrollState) == null ? void 0 : _a2.phase) !== "smooth") {
+        return true;
+      }
+      const scrollIndex = (_a3 = this.scrollState.index) != null ? _a3 : (_b = this.getVirtualItemForOffset(this.scrollState.lastTargetOffset)) == null ? void 0 : _b.index;
+      if (scrollIndex !== void 0 && this.range) {
+        const bufferSize = Math.max(
+          this.options.overscan,
+          Math.ceil((this.range.endIndex - this.range.startIndex) / 2)
+        );
+        const minIndex = Math.max(0, scrollIndex - bufferSize);
+        const maxIndex = Math.min(
+          this.options.count - 1,
+          scrollIndex + bufferSize
+        );
+        return index >= minIndex && index <= maxIndex;
+      }
+      return true;
+    };
+    this.remeasureMountedRows = () => {
+      this.elementsCache.forEach((node) => {
+        this.observer.unobserve(node);
+        this.observer.observe(node);
+      });
+    };
+    this.dropDisconnected = () => {
+      this.elementsCache.forEach((cached, key) => {
+        if (!cached.isConnected) {
+          this.observer.unobserve(cached);
+          this.elementsCache.delete(key);
+        }
+      });
+    };
+    this.measureElement = (node) => {
+      if (!node) {
+        this.dropDisconnected();
+        if (!this._dropQueued) {
+          this._dropQueued = true;
+          queueMicrotask(() => {
+            this._dropQueued = false;
+            this.dropDisconnected();
+          });
+        }
         return;
       }
-      const key = item.key;
+      if (!node.isConnected && !node.getAttribute(this.options.indexAttribute)) {
+        const delivering = this.observer.isDelivering();
+        queueMicrotask(() => {
+          if (!node.getAttribute(this.options.indexAttribute)) {
+            this.indexFromElement(node);
+          } else if (delivering) {
+            this.observer.asDelivery(() => this.measureElement(node));
+          } else {
+            this.measureElement(node);
+          }
+        });
+        return;
+      }
+      const index = this.indexFromElement(node);
+      if (!this.isIndexInRange(index))
+        return;
+      const key = this.options.getItemKey(index);
       const prevNode = this.elementsCache.get(key);
       if (prevNode !== node) {
         if (prevNode) {
           this.observer.unobserve(prevNode);
         }
+        const prevKey = this.elementKeys.get(node);
+        if (prevKey !== void 0 && this.elementsCache.get(prevKey) === node) {
+          this.elementsCache.delete(prevKey);
+          this.observer.unobserve(node);
+        }
         this.observer.observe(node);
         this.elementsCache.set(key, node);
+        this.elementKeys.set(node, key);
+        if (prevKey !== void 0) {
+          this._remountedNodes.delete(node);
+        } else if (prevNode === void 0 && this.itemSizeCache.has(key)) {
+          this._remountedNodes.add(node);
+        }
       }
-      if (node.isConnected) {
-        this.resizeItem(index, this.options.measureElement(node, entry, this));
+      if (node.isConnected && (!this.isScrolling || this.scrollState) && this.shouldMeasureDuringScroll(index)) {
+        this.resizeItem(index, this.options.measureElement(node, void 0, this));
       }
+    };
+    this.onlyPendingResizesSinceBuild = () => this.itemSizeCacheVersion === this.builtItemSizeCacheVersion + this.pendingResizes.length;
+    this.canShiftFromPendingResizes = () => (this.options.lanes === 1 ? this._singleLaneMeasurements !== null : this.options.laneAssignmentMode === "estimate") && !this.lanesChangedFlag && !this.lanesSettling && this.getMeasurementOptions() === this.builtMeasurementOptions && this.onlyPendingResizesSinceBuild();
+    this.callbackItem = (index, key, start, size) => {
+      var _a2;
+      const cached = this.measurementsCache[index];
+      if (cached && cached.start === start && cached.size === size)
+        return cached;
+      return {
+        index,
+        key,
+        start,
+        size,
+        end: start + size,
+        lane: (_a2 = cached == null ? void 0 : cached.lane) != null ? _a2 : 0
+      };
     };
     this.resizeItem = (index, size) => {
-      var _a2;
-      const item = this.measurementsCache[index];
-      if (!item) {
+      var _a3, _b2;
+      var _a2, _b, _c, _d;
+      if (!this.isIndexInRange(index))
         return;
+      if (this.getMeasurementOptions() !== this.builtMeasurementOptions || !this.onlyPendingResizesSinceBuild()) {
+        this.getMeasurements();
       }
-      const itemSize = (_a2 = this.itemSizeCache.get(item.key)) != null ? _a2 : item.size;
+      let startShift = 0;
+      const lane = this.options.lanes === 1 ? 0 : (_a3 = (_a2 = this.measurementsCache[index]) == null ? void 0 : _a2.lane) != null ? _a3 : 0;
+      const endFromPending = this.options.anchorTo === "end" && this.options.lanes === 1 && !isSmoothScroll(this.scrollState) && this.canShiftFromPendingResizes();
+      let pendingDelta = 0;
+      if (((_b = this._resizeBatch) == null ? void 0 : _b.sync) || endFromPending) {
+        if (this.canShiftFromPendingResizes()) {
+          for (const resize of this.pendingResizes) {
+            if (resize.index < index && resize.lane === lane) {
+              startShift += resize.delta;
+            }
+            pendingDelta += resize.delta;
+          }
+        } else {
+          this.getMeasurements();
+        }
+      }
+      let cachedSize;
+      let itemStart;
+      let key;
+      const flat = (_c = this._singleLaneMeasurements) == null ? void 0 : _c.flat;
+      if (this.options.lanes === 1 && flat != null) {
+        key = this.options.getItemKey(index);
+        itemStart = flat[index * 2] + startShift;
+        cachedSize = flat[index * 2 + 1];
+      } else {
+        const item = this.measurementsCache[index];
+        if (!item)
+          return;
+        key = item.key;
+        itemStart = item.start + startShift;
+        cachedSize = item.size;
+      }
+      const itemSize = (_b2 = this.itemSizeCache.get(key)) != null ? _b2 : cachedSize;
       const delta = size - itemSize;
       if (delta !== 0) {
-        if (this.shouldAdjustScrollPositionOnItemSizeChange !== void 0 ? this.shouldAdjustScrollPositionOnItemSizeChange(item, delta, this) : item.start < this.getScrollOffset() + this.scrollAdjustments) {
-          if (this.options.debug) {
-            console.info("correction", delta);
-          }
-          this._scrollToOffset(this.getScrollOffset(), {
-            adjustments: this.scrollAdjustments += delta,
-            behavior: void 0
-          });
+        const pendingTotalSize = endFromPending ? this.singleLaneTotalSize(pendingDelta) : void 0;
+        const wasAtEnd = this.options.anchorTo === "end" && !isSmoothScroll(this.scrollState) && this.getVirtualDistanceFromEnd(pendingTotalSize) <= this.options.scrollEndThreshold;
+        const prevTotalSize = wasAtEnd ? pendingTotalSize != null ? pendingTotalSize : this._getLayoutTotalSize() : 0;
+        const nextTotalSize = wasAtEnd && endFromPending ? this.singleLaneTotalSize(pendingDelta + delta) : void 0;
+        const scrollOffset = this.getScrollOffset();
+        const isFirstMeasure = this._measuringRemount || !this.itemSizeCache.has(key);
+        const defaultShouldAdjust = isFirstMeasure ? (
+          // First measurement: compensate any item whose top sits above the
+          // fold — the estimate→actual delta must be corrected regardless of
+          // scroll direction, since the whole estimated block was above it.
+          // The same holds for a remounted row: the cached size is all the
+          // layout had for it while it was out of the range.
+          itemStart < scrollOffset
+        ) : (
+          // Re-measurement: only compensate an item that is ENTIRELY above the
+          // fold. An item that merely *spans* the fold (top above, bottom
+          // below — e.g. a streaming chat message growing at its bottom)
+          // changes size *below* the anchor point, so shifting scrollTop by the
+          // delta would drag the viewport downward on every growth (#1218).
+          // Also skip during backward scroll to avoid the "items jump while
+          // scrolling up" cascade.
+          itemStart + itemSize <= scrollOffset && this.scrollDirection !== "backward"
+        );
+        const shouldAdjustScroll = !isSmoothScroll(this.scrollState) && (this.shouldAdjustScrollPositionOnItemSizeChange !== void 0 ? this.shouldAdjustScrollPositionOnItemSizeChange(
+          // The callback expects a VirtualItem; build one lazily only
+          // when the consumer actually supplied a custom predicate. The
+          // cached one is stale once an earlier entry of this batch
+          // shifted it, or this row was resized since the last build.
+          this.callbackItem(index, key, itemStart, itemSize),
+          delta,
+          this
+        ) : defaultShouldAdjust);
+        if (this.pendingMin === null || index < this.pendingMin) {
+          this.pendingMin = index;
         }
-        this.pendingMeasuredCacheIndexes.push(item.index);
-        this.itemSizeCache = new Map(this.itemSizeCache.set(item.key, size));
-        this.notify(false);
-      }
-    };
-    this.measureElement = (node) => {
-      if (!node) {
-        this.elementsCache.forEach((cached, key) => {
-          if (!cached.isConnected) {
-            this.observer.unobserve(cached);
-            this.elementsCache.delete(key);
+        this.itemSizeCache.set(key, size);
+        this.itemSizeCacheVersion++;
+        this.pendingResizes.push({ index, delta, lane });
+        let adjustedSync = false;
+        if (!this._awaitingCommandReadBack()) {
+          if (wasAtEnd) {
+            adjustedSync = this.applyScrollAdjustment(
+              (nextTotalSize != null ? nextTotalSize : this._getLayoutTotalSize()) - prevTotalSize
+            );
+          } else if (shouldAdjustScroll) {
+            adjustedSync = this.applyScrollAdjustment(delta);
           }
-        });
-        return;
+        }
+        if (this._resizeBatch) {
+          this._resizeBatch.notify = true;
+          (_d = this._resizeBatch).sync || (_d.sync = adjustedSync);
+          return;
+        }
+        this.notify(adjustedSync);
+        this._noteClampMax();
+        this._flushHoldIfReady(true);
+        this._retryClampedAdjustment();
+      } else if (!this.options.useCachedMeasurements) {
+        if (!this.itemSizeCache.has(key))
+          this.itemSizeCache.set(key, size);
+        const laneKey = this.laneKey(index, key);
+        if (this.options.lanes > 1 && !this.laneAssignments.has(laneKey)) {
+          const item = this.getMeasurements()[index];
+          if (item)
+            this.laneAssignments.set(laneKey, item.lane);
+        }
       }
-      this._measureElement(node, void 0);
     };
-    this.getVirtualItems = memo2(
-      () => [this.getVirtualIndexes(), this.getMeasurements()],
-      (indexes, measurements) => {
+    this.getVirtualItems = memo3(
+      () => [this.getVirtualIndexes(), this.getMeasurements(), this._holdOffset],
+      (indexes, measurements, hold) => {
         const virtualItems = [];
         for (let k = 0, len = indexes.length; k < len; k++) {
           const i = indexes[k];
           const measurement = measurements[i];
-          virtualItems.push(measurement);
+          virtualItems.push(
+            hold === 0 ? measurement : {
+              ...measurement,
+              start: measurement.start - hold,
+              end: measurement.end - hold
+            }
+          );
         }
         return virtualItems;
       },
@@ -26690,28 +31596,142 @@ var Virtualizer = class {
       }
     );
     this.getVirtualItemForOffset = (offset) => {
+      var _a2;
       const measurements = this.getMeasurements();
       if (measurements.length === 0) {
         return void 0;
       }
-      return notUndefined(
-        measurements[findNearestBinarySearch(
-          0,
-          measurements.length - 1,
-          (index) => notUndefined(measurements[index]).start,
-          offset
-        )]
+      const flat = (_a2 = this._singleLaneMeasurements) == null ? void 0 : _a2.flat;
+      const useFlat = this.options.lanes === 1 && flat != null;
+      const idx = findNearestBinarySearch(
+        0,
+        measurements.length - 1,
+        useFlat ? (i) => flat[i * 2] : (i) => notUndefined(measurements[i]).start,
+        offset
       );
+      return notUndefined(measurements[idx]);
+    };
+    this._noteClampMax = () => {
+      var _a2;
+      if (!this._awaitingCommandReadBack())
+        return;
+      const elementMax = this._elementMaxScrollOffset();
+      if (elementMax === null)
+        return;
+      const write = this.pendingWrite;
+      const max = Math.max(elementMax, 0) + this._holdOffset;
+      if (max >= write.target)
+        return;
+      const lowMaxes = (_a2 = write.lowMaxes) != null ? _a2 : write.lowMaxes = [];
+      if (lowMaxes[lowMaxes.length - 1] !== max)
+        lowMaxes.push(max);
     };
     this.getMaxScrollOffset = () => {
-      if (!this.scrollElement)
-        return 0;
-      if ("scrollHeight" in this.scrollElement) {
-        return this.options.horizontal ? this.scrollElement.scrollWidth - this.scrollElement.clientWidth : this.scrollElement.scrollHeight - this.scrollElement.clientHeight;
-      } else {
-        const doc = this.scrollElement.document.documentElement;
-        return this.options.horizontal ? doc.scrollWidth - this.scrollElement.innerWidth : doc.scrollHeight - this.scrollElement.innerHeight;
+      var _a2;
+      return ((_a2 = this._elementMaxScrollOffset()) != null ? _a2 : 0) + this._holdOffset;
+    };
+    this._toLayoutOffset = (elementOffset) => {
+      var _a2;
+      let offset = elementOffset + this._holdOffset;
+      if (((_a2 = this.pendingScrollAnchor) == null ? void 0 : _a2.kind) === "anchor") {
+        offset += this.pendingScrollAnchor.delta;
       }
+      return offset;
+    };
+    this._readTrailing = (elementMax) => {
+      if (elementMax === null)
+        return;
+      const trailing = elementMax + this.getSize() - this._drawnListEnd;
+      this._trailing = trailing > 0 ? trailing : 0;
+    };
+    this._elementMaxScrollOffset = () => {
+      const el = this.scrollElement;
+      if (el === null)
+        return null;
+      if ("scrollHeight" in el) {
+        return this.options.horizontal ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight;
+      }
+      if ("document" in el) {
+        const doc = el.document.documentElement;
+        return this.options.horizontal ? doc.scrollWidth - el.innerWidth : doc.scrollHeight - el.innerHeight;
+      }
+      return null;
+    };
+    this._momentumStop = null;
+    this._stopMomentum = (done) => {
+      const el = this.scrollElement;
+      const win = this.targetWindow;
+      if (el === null || win === null)
+        return;
+      const scroller = "document" in el ? el.document.scrollingElement : el;
+      if (!(scroller == null ? void 0 : scroller.style))
+        return;
+      if (this._momentumStop) {
+        this._momentumStop.done = done;
+        return;
+      }
+      const { style } = scroller;
+      const property = this.options.horizontal ? "overflow-x" : "overflow-y";
+      const value = style.getPropertyValue(property);
+      const priority = style.getPropertyPriority(property);
+      const crossSize = () => this.options.horizontal ? scroller.clientHeight : scroller.clientWidth;
+      const crossSizeBefore = crossSize();
+      style.setProperty(property, "hidden", "important");
+      if (crossSize() !== crossSizeBefore) {
+        style.setProperty(property, value, priority);
+        return;
+      }
+      const stop = {
+        // False when the app replaced the hidden value: the fling may not
+        // have stopped.
+        restore: () => {
+          if (style.getPropertyValue(property) !== "hidden" || style.getPropertyPriority(property) !== "important") {
+            return false;
+          }
+          style.setProperty(property, value, priority);
+          return true;
+        },
+        done
+      };
+      this._momentumStop = stop;
+      win.requestAnimationFrame(
+        () => win.requestAnimationFrame(() => {
+          if (this._momentumStop !== stop)
+            return;
+          this._momentumStop = null;
+          if (stop.restore())
+            stop.done();
+        })
+      );
+    };
+    this._isUnscrollable = () => {
+      const layoutMax = this._getLayoutTotalSize() + this.options.scrollMargin - this.getSize();
+      if (layoutMax > 0)
+        return false;
+      if (this._drawnListEnd !== Math.max(this._getLayoutTotalSize() - this._holdOffset, 0) + this.options.scrollMargin) {
+        return false;
+      }
+      const elementMax = this._elementMaxScrollOffset();
+      return elementMax !== null && elementMax <= 0.5;
+    };
+    this._clampedBy = (target) => {
+      const elementMax = this._elementMaxScrollOffset();
+      if (elementMax === null)
+        return null;
+      const maxAtWrite = elementMax + this._holdOffset;
+      return target > maxAtWrite + 0.5 ? { target, maxAtWrite } : null;
+    };
+    this.getVirtualDistanceFromEnd = (totalSize = this._getLayoutTotalSize()) => {
+      return Math.max(
+        totalSize + this.options.scrollMargin - this.getSize() - this.getScrollOffset(),
+        0
+      );
+    };
+    this.getDistanceFromEnd = () => {
+      return Math.max(this.getMaxScrollOffset() - this.getScrollOffset(), 0);
+    };
+    this.isAtEnd = (threshold = this.options.scrollEndThreshold) => {
+      return this.getDistanceFromEnd() <= threshold;
     };
     this.getOffsetForAlignment = (toOffset, align, itemSize = 0) => {
       if (!this.scrollElement)
@@ -26729,153 +31749,512 @@ var Virtualizer = class {
       const maxOffset = this.getMaxScrollOffset();
       return Math.max(Math.min(maxOffset, toOffset), 0);
     };
-    this.getOffsetForIndex = (index, align = "auto") => {
+    this.getOffsetForIndex = (index, align = "auto") => this._getOffsetForIndex(index, align);
+    this.scrollToOffset = (toOffset, {
+      align = "start",
+      behavior = "auto",
+      onSettled
+    } = {}) => {
+      this._startScroll(
+        { index: null, align },
+        this.getOffsetForAlignment(toOffset, align),
+        behavior,
+        "absolute",
+        onSettled
+      );
+    };
+    this.scrollToIndex = (index, {
+      align: initialAlign = "auto",
+      behavior = "auto",
+      onSettled
+    } = {}) => {
       index = Math.max(0, Math.min(index, this.options.count - 1));
-      const item = this.measurementsCache[index];
-      if (!item) {
-        return void 0;
+      const offsetInfo = this.getOffsetForIndex(index, initialAlign);
+      if (!offsetInfo) {
+        if (onSettled)
+          queueMicrotask(() => onSettled(false));
+        return;
       }
-      const size = this.getSize();
-      const scrollOffset = this.getScrollOffset();
-      if (align === "auto") {
-        if (item.end >= scrollOffset + size - this.options.scrollPaddingEnd) {
-          align = "end";
-        } else if (item.start <= scrollOffset + this.options.scrollPaddingStart) {
-          align = "start";
-        } else {
-          return [scrollOffset, align];
-        }
-      }
-      if (align === "end" && index === this.options.count - 1) {
-        return [this.getMaxScrollOffset(), align];
-      }
-      const toOffset = align === "end" ? item.end + this.options.scrollPaddingEnd : item.start - this.options.scrollPaddingStart;
-      return [
-        this.getOffsetForAlignment(toOffset, align, item.size),
-        align
-      ];
+      const [offset] = offsetInfo;
+      const autoEdge = initialAlign === "auto" ? this.getAutoEdge(index) : void 0;
+      this._startScroll(
+        { index, align: initialAlign, autoEdge },
+        offset,
+        behavior,
+        "absolute",
+        onSettled
+      );
     };
-    this.isDynamicMode = () => this.elementsCache.size > 0;
-    this.scrollToOffset = (toOffset, { align = "start", behavior } = {}) => {
-      if (behavior === "smooth" && this.isDynamicMode()) {
-        console.warn(
-          "The `smooth` scroll behavior is not fully supported with dynamic size."
-        );
-      }
-      this._scrollToOffset(this.getOffsetForAlignment(toOffset, align), {
-        adjustments: void 0,
-        behavior
-      });
+    this.scrollBy = (delta, { behavior = "auto", onSettled } = {}) => {
+      var _a2;
+      const offset = this.getOffsetForAlignment(
+        ((_a2 = this.getCommandWrittenOffset()) != null ? _a2 : this.getScrollOffset()) + delta,
+        "start"
+      );
+      this._startScroll(
+        { index: null, align: "start" },
+        offset,
+        behavior,
+        "relative",
+        onSettled
+      );
     };
-    this.scrollToIndex = (index, { align: initialAlign = "auto", behavior } = {}) => {
-      if (behavior === "smooth" && this.isDynamicMode()) {
-        console.warn(
-          "The `smooth` scroll behavior is not fully supported with dynamic size."
+    this.scrollToEnd = ({ behavior = "auto", onSettled } = {}) => {
+      if (this.options.count > 0) {
+        this._startScroll(
+          { index: this.options.count - 1, align: "end", toEnd: true },
+          Math.max(this.getMaxScrollOffset(), 0),
+          behavior,
+          "absolute",
+          onSettled
         );
+        return;
       }
-      index = Math.max(0, Math.min(index, this.options.count - 1));
-      this.currentScrollToIndex = index;
-      let attempts = 0;
-      const maxAttempts = 10;
-      const tryScroll = (currentAlign) => {
-        if (!this.targetWindow)
-          return;
-        const offsetInfo = this.getOffsetForIndex(index, currentAlign);
-        if (!offsetInfo) {
-          console.warn("Failed to get offset for index:", index);
-          return;
-        }
-        const [offset, align] = offsetInfo;
-        this._scrollToOffset(offset, { adjustments: void 0, behavior });
-        this.targetWindow.requestAnimationFrame(() => {
-          const verify = () => {
-            if (this.currentScrollToIndex !== index)
-              return;
-            const currentOffset = this.getScrollOffset();
-            const afterInfo = this.getOffsetForIndex(index, align);
-            if (!afterInfo) {
-              console.warn("Failed to get offset for index:", index);
-              return;
-            }
-            if (!approxEqual(afterInfo[0], currentOffset)) {
-              scheduleRetry(align);
-            }
-          };
-          if (this.isDynamicMode()) {
-            this.targetWindow.requestAnimationFrame(verify);
-          } else {
-            verify();
-          }
-        });
-      };
-      const scheduleRetry = (align) => {
-        if (!this.targetWindow)
-          return;
-        if (this.currentScrollToIndex !== index)
-          return;
-        attempts++;
-        if (attempts < maxAttempts) {
-          if (this.options.debug) {
-            console.info("Schedule retry", attempts, maxAttempts);
-          }
-          this.targetWindow.requestAnimationFrame(() => tryScroll(align));
-        } else {
-          console.warn(
-            `Failed to scroll to index ${index} after ${maxAttempts} attempts.`
-          );
-        }
-      };
-      tryScroll(initialAlign);
+      this._startScroll(
+        { index: null, align: "start", toEnd: true },
+        this.getOffsetForAlignment(
+          Math.max(this.getTotalSize() - this.getSize(), 0),
+          "start"
+        ),
+        behavior,
+        "absolute",
+        onSettled
+      );
     };
-    this.scrollBy = (delta, { behavior } = {}) => {
-      if (behavior === "smooth" && this.isDynamicMode()) {
-        console.warn(
-          "The `smooth` scroll behavior is not fully supported with dynamic size."
-        );
+    this.cancelScroll = () => {
+      if (this.rafId != null && this.targetWindow) {
+        this.targetWindow.cancelAnimationFrame(this.rafId);
+        this.rafId = null;
       }
-      this._scrollToOffset(this.getScrollOffset() + delta, {
-        adjustments: void 0,
-        behavior
-      });
+      this.scrollState = null;
     };
     this.getTotalSize = () => {
+      const total = Math.max(this._getLayoutTotalSize() - this._holdOffset, 0);
+      this._drawnListEnd = total + this.options.scrollMargin;
+      return total;
+    };
+    this.pendingItemForOffset = (offset) => {
+      const { flat, items } = this._singleLaneMeasurements;
+      const start = (index2) => {
+        let shifted = flat[index2 * 2];
+        for (const resize of this.pendingResizes) {
+          if (resize.index < index2)
+            shifted += resize.delta;
+        }
+        return shifted;
+      };
+      let index = findNearestBinarySearch(
+        0,
+        this.options.count - 1,
+        start,
+        offset
+      );
+      while (index + 1 < this.options.count && start(index + 1) === start(index)) {
+        index++;
+      }
+      return {
+        key: getMeasurementKey(items[index]),
+        start: start(index),
+        index
+      };
+    };
+    this.singleLaneTotalSize = (pendingDelta) => {
+      const flat = this._singleLaneMeasurements.flat;
+      const last = this.options.count - 1;
+      return Math.max(
+        flat[last * 2] + flat[last * 2 + 1] + pendingDelta - this.options.scrollMargin + this.options.paddingEnd,
+        0
+      );
+    };
+    this._getLayoutTotalSize = () => {
       var _a3;
-      var _a2;
+      var _a2, _b;
       const measurements = this.getMeasurements();
       let end;
       if (measurements.length === 0) {
-        end = this.options.paddingStart;
+        end = this.options.scrollMargin + this.options.paddingStart;
       } else if (this.options.lanes === 1) {
-        end = (_a3 = (_a2 = measurements[measurements.length - 1]) == null ? void 0 : _a2.end) != null ? _a3 : 0;
-      } else {
-        const endByLane = Array(this.options.lanes).fill(null);
-        let endIndex = measurements.length - 1;
-        while (endIndex >= 0 && endByLane.some((val) => val === null)) {
-          const item = measurements[endIndex];
-          if (endByLane[item.lane] === null) {
-            endByLane[item.lane] = item.end;
-          }
-          endIndex--;
+        const lastIdx = measurements.length - 1;
+        const flat = (_a2 = this._singleLaneMeasurements) == null ? void 0 : _a2.flat;
+        if (flat != null) {
+          end = flat[lastIdx * 2] + flat[lastIdx * 2 + 1];
+        } else {
+          end = (_a3 = (_b = measurements[lastIdx]) == null ? void 0 : _b.end) != null ? _a3 : 0;
         }
-        end = Math.max(...endByLane.filter((val) => val !== null));
+      } else {
+        end = -Infinity;
+        for (const index of this.laneLastIndex) {
+          if (index !== void 0)
+            end = Math.max(end, measurements[index].end);
+        }
       }
       return Math.max(
         end - this.options.scrollMargin + this.options.paddingEnd,
         0
       );
     };
+    this.takeSnapshot = () => {
+      var _a2;
+      const snapshot = [];
+      if (this.itemSizeCache.size === 0)
+        return snapshot;
+      const m = this.getMeasurements();
+      const lazyItems = this.options.lanes === 1 ? (_a2 = this._singleLaneMeasurements) == null ? void 0 : _a2.items : null;
+      for (let i = 0; i < m.length; i++) {
+        const key = lazyItems ? getMeasurementKey(lazyItems[i]) : m[i].key;
+        if (this.itemSizeCache.has(key)) {
+          const item = m[i];
+          snapshot.push({
+            index: item.index,
+            key: item.key,
+            start: item.start,
+            size: item.size,
+            end: item.end,
+            lane: item.lane
+          });
+        }
+      }
+      return snapshot;
+    };
     this._scrollToOffset = (offset, {
       adjustments,
       behavior
-    }) => {
-      this.options.scrollToFn(offset, { behavior, adjustments }, this);
+    } = {}) => {
+      const write = {
+        target: offset + (adjustments != null ? adjustments : 0),
+        smooth: behavior === "smooth"
+      };
+      this.pendingWrite = write;
+      this.options.scrollToFn(
+        offset - this._holdOffset,
+        { behavior, adjustments },
+        this
+      );
+      const seen = this._readElementOffset();
+      if (seen !== null)
+        this._lastSeenOffset = seen;
+      return write;
     };
-    this.measure = () => {
-      this.itemSizeCache = /* @__PURE__ */ new Map();
-      this.laneAssignments = /* @__PURE__ */ new Map();
+    this.getCommandWrittenOffset = () => this.scrollState !== null && this.pendingWrite !== null && !this.pendingWrite.smooth ? this.pendingWrite.target : null;
+    this._awaitingCommandReadBack = () => {
+      const writtenOffset = this.getCommandWrittenOffset();
+      return !(isIOSWebKit() && this._iosGesture.dragging()) && writtenOffset !== null && !approxEqual(writtenOffset, this.getScrollOffset());
+    };
+    this._followOffsetTarget = (delta) => {
+      if (this.scrollState !== null && this.scrollState.index == null) {
+        this.scrollState.lastTargetOffset += delta;
+      }
+    };
+    this._landedBeforeAnchor = (state, delta) => state.phase !== "queued" && (state.stableFrames > 0 || approxEqual(this.getScrollOffset() - delta, state.lastTargetOffset));
+    this._followAnchor = (delta) => {
+      this._followOffsetTarget(delta);
+      const state = this.scrollState;
+      if ((state == null ? void 0 : state.index) != null && !state.toEnd && this._landedBeforeAnchor(state, delta)) {
+        state.reached = true;
+        this.scrollState = null;
+      }
+    };
+    this.measure = ({ keepMeasured = false } = {}) => {
+      this.pendingMin = null;
+      if (!keepMeasured) {
+        this.itemSizeCache.clear();
+        this.laneAssignments.clear();
+      }
+      this.itemSizeCacheVersion++;
       this.notify(false);
     };
     this.setOptions(opts);
+  }
+  // The in-flight command. Assigning here is the one way a command ends,
+  // whichever code path ends it, so its `onSettled` is called from the setter. A
+  // microtask keeps it out of the operation that ended the command, which
+  // may still be updating the position or about to notify.
+  get scrollState() {
+    return this._scrollState;
+  }
+  set scrollState(next) {
+    const prev = this._scrollState;
+    this._scrollState = next;
+    if ((prev == null ? void 0 : prev.phase) === "smooth" && (next == null ? void 0 : next.phase) !== "smooth") {
+      this.remeasureMountedRows();
+    }
+    if (prev !== null && prev !== next && prev.onSettled) {
+      const { onSettled, reached = false } = prev;
+      queueMicrotask(() => onSettled(reached));
+    }
+  }
+  /**
+   * @deprecated Always 0: a scroll correction is folded into `scrollOffset`
+   * at once, so there is never an outstanding adjustment to add to it. Read
+   * `scrollOffset` alone.
+   */
+  get scrollAdjustments() {
+    return 0;
+  }
+  // Returns `true` when it performed a synchronous `scrollTop` write this
+  // tick, `false` when the delta was zero or the write was deferred (iOS).
+  // `resizeItem` uses that to decide whether the follow-up `notify` must be
+  // synchronous so the grown transforms commit in the same paint (#1227).
+  applyScrollAdjustment(delta, behavior) {
+    if (delta === 0)
+      return false;
+    if (this.options.debug) {
+      console.info("correction", delta);
+    }
+    this._followOffsetTarget(delta);
+    if (!this._canWriteScroll()) {
+      this._holdOffset += delta;
+      if (this.scrollOffset !== null)
+        this.scrollOffset += delta;
+      return true;
+    } else {
+      const offset = this.getScrollOffset();
+      this._clampedAdjustment = this._clampedBy(offset + delta);
+      const write = this._scrollToOffset(offset, {
+        adjustments: delta,
+        behavior
+      });
+      if (write.target < 0)
+        write.target = 0;
+      const state = this.scrollState;
+      if (state !== null && state.index == null && state.lastTargetOffset < 0) {
+        state.lastTargetOffset = 0;
+      }
+      if (this.scrollOffset !== null) {
+        if (this.pendingWrite === write)
+          this.scrollOffset += delta;
+        if (this.scrollOffset < 0)
+          this.scrollOffset = 0;
+      }
+      return true;
+    }
+  }
+  scheduleScrollReconcile() {
+    if (!this.targetWindow) {
+      this.scrollState = null;
+      return;
+    }
+    if (this.rafId != null)
+      return;
+    this.rafId = this.targetWindow.requestAnimationFrame(() => {
+      this.rafId = null;
+      this.reconcileScroll();
+    });
+  }
+  getScrollStateTarget(state) {
+    const offsetInfo = state.index == null ? void 0 : state.toEnd ? [Math.max(this.getMaxScrollOffset(), 0)] : this._getOffsetForIndex(state.index, state.align, state.autoEdge);
+    return offsetInfo ? offsetInfo[0] : state.lastTargetOffset;
+  }
+  reconcileScroll() {
+    if (!this.scrollState)
+      return;
+    const el = this.scrollElement;
+    if (!el)
+      return;
+    if (this.options.count === 0 && this.scrollState.index != null && !this.scrollState.toEnd) {
+      this.scrollState = null;
+      return;
+    }
+    const MAX_RECONCILE_MS = 5e3;
+    if (this.now() - this.scrollState.startedAt > MAX_RECONCILE_MS) {
+      this.scrollState = null;
+      return;
+    }
+    if (this.scrollState.phase === "queued") {
+      this.scheduleScrollReconcile();
+      return;
+    }
+    if (this.scrollState.toEnd && this.scrollState.index == null && this.options.count > 0) {
+      this.scrollState.index = this.options.count - 1;
+      this.scrollState.align = "end";
+    }
+    this.getMeasurements();
+    const targetOffset = this.getScrollStateTarget(this.scrollState);
+    const STABLE_FRAMES = this.scrollState.index == null ? 1 : this.options.useAnimationFrameWithResizeObserver ? 3 : 2;
+    const targetChanged = targetOffset !== this.scrollState.lastTargetOffset;
+    if (!targetChanged && approxEqual(targetOffset, this.getScrollOffset())) {
+      if (this.scrollState.phase === "smooth") {
+        this.scrollState.phase = "smoothLanded";
+        this.remeasureMountedRows();
+      } else if (this.scrollState.phase === "smoothFinishing") {
+        this.scrollState.phase = "instant";
+      }
+      this.scrollState.stableFrames++;
+      if (this.scrollState.stableFrames >= STABLE_FRAMES) {
+        const state = this.scrollState;
+        state.reached = true;
+        if (this.getScrollOffset() !== targetOffset) {
+          this._scrollToOffset(targetOffset, { behavior: "auto" });
+        }
+        if (this.scrollState === state)
+          this.scrollState = null;
+        return;
+      }
+    } else {
+      this.scrollState.stableFrames = 0;
+      if (targetChanged) {
+        const viewport = this.getSize() || 600;
+        const distance = Math.abs(targetOffset - this.getScrollOffset());
+        const keepSmooth = isSmoothScroll(this.scrollState) && distance > viewport;
+        this.scrollState.lastTargetOffset = targetOffset;
+        if (keepSmooth) {
+          this.scrollState.phase = "smooth";
+        } else if (this.scrollState.phase === "smooth") {
+          this.scrollState.phase = "smoothFinishing";
+          this.remeasureMountedRows();
+        } else if (this.scrollState.phase === "smoothLanded") {
+          this.scrollState.phase = "instant";
+        }
+        this._clampedAdjustment = null;
+        this._scrollToOffset(targetOffset, {
+          behavior: keepSmooth ? "smooth" : "auto"
+        });
+      } else if (
+        // A correction moved the element and not the target: a row in
+        // another lane, or deltas that cancel out at the target. Nothing
+        // else would bring the element back.
+        this.scrollState.index != null && this.scrollState.phase === "instant" && this.pendingWrite === null && this._canWriteScroll()
+      ) {
+        this._clampedAdjustment = null;
+        this._scrollToOffset(targetOffset, { behavior: "auto" });
+      }
+    }
+    this.scheduleScrollReconcile();
+  }
+  // The edge of the viewport an item is past, which is the edge `auto`
+  // brings it to. None for an item in view, or one that fills the viewport.
+  getAutoEdge(index) {
+    const item = this.getMeasurements()[Math.max(0, Math.min(index, this.options.count - 1))];
+    if (!item)
+      return;
+    const size = this.getSize();
+    const scrollOffset = this.getScrollOffset();
+    const viewStart = scrollOffset + this.options.scrollPaddingStart;
+    const viewEnd = scrollOffset + size - this.options.scrollPaddingEnd;
+    const isLarger = size > 0 && item.size > viewEnd - viewStart;
+    if (isLarger && item.start <= viewStart && item.end >= viewEnd)
+      return;
+    if (item.end >= viewEnd)
+      return "end";
+    if (item.start <= viewStart)
+      return "start";
+    return;
+  }
+  // `autoEdge`: the edge an in-flight `auto` command brings the item to (see
+  // `ScrollState`), in place of the one the current position gives.
+  _getOffsetForIndex(index, align, autoEdge = align === "auto" ? this.getAutoEdge(index) : void 0) {
+    index = Math.max(0, Math.min(index, this.options.count - 1));
+    const size = this.getSize();
+    const scrollOffset = this.getScrollOffset();
+    const item = this.getMeasurements()[index];
+    if (!item)
+      return;
+    if (align === "auto") {
+      if (autoEdge === void 0)
+        return [scrollOffset, align];
+      const fits = size <= 0 || item.size <= size - this.options.scrollPaddingStart - this.options.scrollPaddingEnd;
+      align = autoEdge === "end" && fits ? "end" : "start";
+    }
+    if (align === "end" && index === this.options.count - 1) {
+      const maxOffset = this.getMaxScrollOffset();
+      const {
+        lanes,
+        paddingEnd,
+        scrollMargin,
+        scrollPaddingStart,
+        scrollPaddingEnd
+      } = this.options;
+      const ownEnd = item.end + scrollPaddingEnd - size;
+      let toOffset2 = maxOffset - paddingEnd + scrollPaddingEnd;
+      if (lanes > 1 && Math.min(toOffset2, maxOffset) + scrollPaddingStart > item.start) {
+        const tallestEnd = this._getLayoutTotalSize() + scrollMargin - paddingEnd;
+        toOffset2 = Math.max(toOffset2 - (tallestEnd - item.end), ownEnd);
+      }
+      toOffset2 = Math.min(toOffset2, maxOffset);
+      if (toOffset2 + scrollPaddingStart >= item.end)
+        toOffset2 = ownEnd;
+      return [Math.max(Math.min(toOffset2, maxOffset), 0), align];
+    }
+    const toOffset = align === "end" ? item.end + this.options.scrollPaddingEnd : item.start - this.options.scrollPaddingStart;
+    return [
+      this.getOffsetForAlignment(toOffset, align, item.size),
+      align
+    ];
+  }
+  // Every scroll command starts here: it becomes the in-flight command,
+  // writes its first target and leaves reconcile to retarget and retire it.
+  //
+  // Targets are layout offsets. A correction held for the wheel is written
+  // before the command (below). One held for a touch or a bounce is not
+  // dropped by a command: the write lands the element `_holdOffset` short
+  // of the target, under the rows exposed shifted by the same amount, and
+  // the flush moves both together once a write is possible. Unless the
+  // target is less than the hold (below).
+  //
+  // An index or end target that is already at its offset starts a smooth
+  // scroll as landed; an offset target never does, so its first scroll
+  // event is read as the user's (see the scroll handler in `_willUpdate`).
+  _startScroll(target, offset, behavior, kind, onSettled) {
+    if (this._wheelTimer !== null && this.targetWindow) {
+      this.targetWindow.clearTimeout(this._wheelTimer);
+      this._wheelTimer = null;
+      this.scrollState = null;
+      this._flushHoldIfReady(true);
+    }
+    this.pendingScrollAnchor = null;
+    this._clampedAdjustment = null;
+    const tail = this._iosGesture.tail();
+    if (kind === "absolute" && tail !== null) {
+      if (tail === "fling" && momentumOverridesWrites()) {
+        this._stopMomentum(() => {
+          const state = this.scrollState;
+          if ((state == null ? void 0 : state.phase) !== "queued" || // A finger came down: it owns the scroll until it lifts.
+          this._iosGesture.tail() !== "fling" || // In a bounce WebKit can drop the write (#1287): the tail
+          // decides, as without the stop. (Not `flingCaught`: our stop
+          // also ends the fling at speed, so a slow frame would read as
+          // a catch and the tail would drop the command.)
+          this._reportedOverscroll) {
+            return;
+          }
+          this._iosGesture.end();
+          this._flushHoldIfReady(true);
+          this._writeAwaitingCommand();
+        });
+        this.scrollState = {
+          ...target,
+          startedAt: this.now(),
+          lastTargetOffset: offset,
+          stableFrames: 0,
+          phase: "queued",
+          behavior,
+          samples: [],
+          onSettled
+        };
+        this.scheduleScrollReconcile();
+        return;
+      }
+      this._iosGesture.end();
+    }
+    if (offset < this._holdOffset && this._canWriteScroll()) {
+      this.scrollState = null;
+      this._flushHoldIfReady(true);
+      this._clampedAdjustment = null;
+      offset = Math.min(offset, Math.max(this.getMaxScrollOffset(), 0));
+    }
+    this.scrollState = {
+      ...target,
+      startedAt: this.now(),
+      lastTargetOffset: offset,
+      stableFrames: 0,
+      behavior,
+      phase: initialScrollPhase(
+        behavior,
+        target.index != null && approxEqual(offset, this.getScrollOffset())
+      ),
+      onSettled
+    };
+    this._scrollToOffset(offset, { behavior });
+    this.scheduleScrollReconcile();
   }
 };
 var findNearestBinarySearch = (low, high, getCurrentValue, value) => {
@@ -26896,26 +32275,41 @@ var findNearestBinarySearch = (low, high, getCurrentValue, value) => {
     return 0;
   }
 };
-function calculateRange({
-  measurements,
-  outerSize,
-  scrollOffset,
-  lanes
-}) {
-  const lastIndex = measurements.length - 1;
-  const getOffset = (index) => measurements[index].start;
-  if (measurements.length <= lanes) {
-    return {
-      startIndex: 0,
-      endIndex: lastIndex
-    };
+function findNearestBinarySearchFlat(flat, high, value) {
+  let low = 0;
+  while (low <= high) {
+    const middle = (low + high) / 2 | 0;
+    const currentValue = flat[middle * 2];
+    if (currentValue < value) {
+      low = middle + 1;
+    } else if (currentValue > value) {
+      high = middle - 1;
+    } else {
+      return middle;
+    }
   }
-  let startIndex = findNearestBinarySearch(
-    0,
-    lastIndex,
-    getOffset,
-    scrollOffset
-  );
+  return low > 0 ? low - 1 : 0;
+}
+function calculateRangeImpl(measurements, outerSize, scrollOffset, lanes, flat, laneLastIndex) {
+  const lastIndex = measurements.length - 1;
+  if (measurements.length <= lanes) {
+    return { startIndex: 0, endIndex: lastIndex };
+  }
+  if (lanes === 1 && flat !== null) {
+    const startIndex2 = findNearestBinarySearchFlat(
+      flat,
+      lastIndex,
+      scrollOffset
+    );
+    let endIndex2 = startIndex2;
+    const limit = scrollOffset + outerSize;
+    while (endIndex2 < lastIndex && flat[endIndex2 * 2] + flat[endIndex2 * 2 + 1] < limit) {
+      endIndex2++;
+    }
+    return { startIndex: startIndex2, endIndex: endIndex2 };
+  }
+  const getStart = (index) => measurements[index].start;
+  let startIndex = findNearestBinarySearch(0, lastIndex, getStart, scrollOffset);
   let endIndex = startIndex;
   if (lanes === 1) {
     while (endIndex < lastIndex && measurements[endIndex].end < scrollOffset + outerSize) {
@@ -26923,7 +32317,12 @@ function calculateRange({
     }
   } else if (lanes > 1) {
     const endPerLane = Array(lanes).fill(0);
-    while (endIndex < lastIndex && endPerLane.some((pos) => pos < scrollOffset + outerSize)) {
+    while (endIndex < lastIndex && endPerLane.some(
+      (pos, lane) => {
+        var _a2;
+        return pos < scrollOffset + outerSize && ((_a2 = laneLastIndex[lane]) != null ? _a2 : -1) >= endIndex;
+      }
+    )) {
       const item = measurements[endIndex];
       endPerLane[item.lane] = item.end;
       endIndex++;
@@ -26940,34 +32339,136 @@ function calculateRange({
   return { startIndex, endIndex };
 }
 
-// node_modules/@tanstack/react-virtual/dist/esm/index.js
-var useIsomorphicLayoutEffect = typeof document !== "undefined" ? React8.useLayoutEffect : React8.useEffect;
+// node_modules/.pnpm/@tanstack+react-virtual@3.1_8fbf72344da7391dd7103253e406c4ab/node_modules/@tanstack/react-virtual/dist/esm/index.js
+var useIsomorphicLayoutEffect = typeof document !== "undefined" ? React16.useLayoutEffect : React16.useEffect;
 function useVirtualizerBase({
   useFlushSync = true,
+  directDomUpdates = false,
+  directDomUpdatesMode = "transform",
   ...options
 }) {
-  const rerender = React8.useReducer(() => ({}), {})[1];
+  const [, dispatch] = React16.useReducer((x) => x + 1, 0);
+  const rerender = React16.useRef(dispatch).current;
+  const directRef = React16.useRef({
+    enabled: directDomUpdates,
+    mode: directDomUpdatesMode,
+    container: null,
+    lastSize: null,
+    // Keyed by the element itself so a remounted node (same key, new DOM
+    // node — e.g. when `enabled` is toggled off then on) is treated as fresh
+    // and gets its style written.
+    lastPositions: /* @__PURE__ */ new WeakMap(),
+    // The range and `isScrolling` of the last render.
+    renderedRange: null
+  });
+  directRef.current.enabled = directDomUpdates;
+  directRef.current.mode = directDomUpdatesMode;
+  const measuringFromRef = React16.useRef(false);
+  const applyContainerSize = (instance2) => {
+    const state = directRef.current;
+    if (!state.enabled || !state.container)
+      return;
+    const totalSize = instance2.getTotalSize();
+    if (totalSize !== state.lastSize) {
+      state.lastSize = totalSize;
+      const sizeAxis = instance2.options.horizontal ? "width" : "height";
+      state.container.style[sizeAxis] = `${totalSize}px`;
+    }
+  };
+  const applyItemPosition = (instance2, item, el) => {
+    const state = directRef.current;
+    const horizontal = !!instance2.options.horizontal;
+    const next = item.start - instance2.options.scrollMargin;
+    if (state.lastPositions.get(el) === next)
+      return;
+    state.lastPositions.set(el, next);
+    if (state.mode === "transform") {
+      el.style.transform = horizontal ? `translate3d(${next}px, 0, 0)` : `translate3d(0, ${next}px, 0)`;
+    } else {
+      el.style[horizontal ? "left" : "top"] = `${next}px`;
+    }
+  };
+  const applyDirectStyles = (instance2) => {
+    const state = directRef.current;
+    if (!state.enabled || !state.container)
+      return;
+    applyContainerSize(instance2);
+    for (const item of instance2.getVirtualItems()) {
+      const el = instance2.elementsCache.get(item.key);
+      if (el)
+        applyItemPosition(instance2, item, el);
+    }
+  };
   const resolvedOptions = {
     ...options,
     onChange: (instance2, sync) => {
       var _a2;
-      if (useFlushSync && sync) {
-        (0, import_react_dom.flushSync)(rerender);
-      } else {
-        rerender();
+      const state = directRef.current;
+      let shouldRerender = true;
+      if (state.enabled) {
+        applyDirectStyles(instance2);
+        const range = instance2.range;
+        const rendered = state.renderedRange;
+        shouldRerender = !rendered || rendered.isScrolling !== instance2.isScrolling || rendered.startIndex !== (range == null ? void 0 : range.startIndex) || rendered.endIndex !== (range == null ? void 0 : range.endIndex);
+      }
+      if (shouldRerender) {
+        if (useFlushSync && sync && !measuringFromRef.current) {
+          (0, import_react_dom.flushSync)(rerender);
+        } else {
+          rerender();
+        }
       }
       (_a2 = options.onChange) == null ? void 0 : _a2.call(options, instance2, sync);
     }
   };
-  const [instance] = React8.useState(
-    () => new Virtualizer(resolvedOptions)
-  );
+  const [instance] = React16.useState(() => {
+    const v = new Virtualizer(
+      resolvedOptions
+    );
+    const measureElement2 = v.measureElement;
+    v.measureElement = (node) => {
+      measuringFromRef.current = true;
+      try {
+        measureElement2(node);
+      } finally {
+        measuringFromRef.current = false;
+      }
+      const state = directRef.current;
+      if (node !== null && state.enabled && state.container) {
+        const item = v.measurementsCache[v.indexFromElement(node)];
+        if (item)
+          applyItemPosition(v, item, node);
+      }
+    };
+    return Object.assign(v, {
+      containerRef: (node) => {
+        const state = directRef.current;
+        state.container = node;
+        state.lastSize = null;
+        if (node !== null) {
+          applyDirectStyles(v);
+        }
+      }
+    });
+  });
   instance.setOptions(resolvedOptions);
+  if (directDomUpdates) {
+    const range = instance.calculateRange();
+    directRef.current.renderedRange = range && {
+      startIndex: range.startIndex,
+      endIndex: range.endIndex,
+      isScrolling: instance.isScrolling
+    };
+  }
   useIsomorphicLayoutEffect(() => {
     return instance._didMount();
   }, []);
   useIsomorphicLayoutEffect(() => {
+    applyContainerSize(instance);
     return instance._willUpdate();
+  });
+  useIsomorphicLayoutEffect(() => {
+    applyDirectStyles(instance);
   });
   return instance;
 }
@@ -26983,9 +32484,9 @@ function useVirtualizer(options) {
 // src/hooks/useJournalScroll.ts
 var sizeCache = /* @__PURE__ */ new Map();
 var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
-  const parentRef = (0, import_react12.useRef)(null);
-  const [isContainerVisible, setIsContainerVisible] = (0, import_react12.useState)(true);
-  const listItems = (0, import_react12.useMemo)(() => {
+  const parentRef = (0, import_react22.useRef)(null);
+  const [isContainerVisible, setIsContainerVisible] = (0, import_react22.useState)(true);
+  const listItems = (0, import_react22.useMemo)(() => {
     const items = [];
     const grouped = groupByMonth(entries);
     const sortedGroups = Object.keys(grouped).sort((a, b) => {
@@ -27032,7 +32533,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     }
     return items;
   }, [entries]);
-  const filePathToIndex = (0, import_react12.useMemo)(() => {
+  const filePathToIndex = (0, import_react22.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const item of listItems) {
       if (item.type === "card" && item.entry)
@@ -27040,7 +32541,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     }
     return map;
   }, [listItems]);
-  const estimateSize = (0, import_react12.useCallback)((index) => {
+  const estimateSize = (0, import_react22.useCallback)((index) => {
     if (sizeCache.has(index)) {
       return sizeCache.get(index);
     }
@@ -27081,18 +32582,18 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
       return element.getBoundingClientRect().height;
     }
   });
-  const restoreScroll = (0, import_react12.useCallback)((saved) => {
+  const restoreScroll = (0, import_react22.useCallback)((saved) => {
     if (saved <= 0)
       return;
     virtualizer.scrollToOffset(saved, { behavior: "auto" });
   }, [virtualizer]);
-  const scrollToFile = (0, import_react12.useCallback)((filePath) => {
+  const scrollToFile = (0, import_react22.useCallback)((filePath) => {
     const index = filePathToIndex.get(filePath);
     if (index !== void 0) {
       virtualizer.scrollToIndex(index, { align: "auto", behavior: "auto" });
     }
   }, [virtualizer, filePathToIndex]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     var _a2;
     const scrollEl = (_a2 = parentRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
     if (!scrollEl)
@@ -27125,7 +32626,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     ro.observe(scrollEl);
     return () => ro.disconnect();
   }, [virtualizer, scrollToFile, filePathToIndex]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     var _a2;
     const scrollEl = (_a2 = parentRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
     if (!scrollEl || !scrollPositionRef)
@@ -27156,15 +32657,15 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 };
 
 // src/components/JournalCard.tsx
-var import_react16 = __toESM(require_react());
-var import_obsidian12 = require("obsidian");
+var import_react28 = __toESM(require_react());
+var import_obsidian17 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
-var import_react14 = __toESM(require_react());
+var import_react24 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
-var import_react13 = __toESM(require_react());
-var import_obsidian10 = require("obsidian");
+var import_react23 = __toESM(require_react());
+var import_obsidian14 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -27174,17 +32675,17 @@ function shouldThrottleRegen(key) {
   return Date.now() - last < REGEN_THROTTLE_MS;
 }
 function useThumbnailUrl(image, app) {
-  const [thumbUrl, setThumbUrl] = (0, import_react13.useState)(null);
-  const objectUrlRef = (0, import_react13.useRef)(null);
+  const [thumbUrl, setThumbUrl] = (0, import_react23.useState)(null);
+  const objectUrlRef = (0, import_react23.useRef)(null);
   const isExternal = image.path.startsWith("http://") || image.path.startsWith("https://");
-  (0, import_react13.useEffect)(() => {
+  (0, import_react23.useEffect)(() => {
     var _a2;
     if (!app || !image.path || isExternal)
       return;
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian10.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian14.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -27225,7 +32726,7 @@ function useThumbnailUrl(image, app) {
     });
     return cleanup;
   }, [image.path, image.mtime, app, isExternal]);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react23.useEffect)(() => {
     var _a2;
     if (!app || !image.path || isExternal)
       return;
@@ -27234,7 +32735,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian10.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian14.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -27266,11 +32767,11 @@ function useThumbnailUrl(image, app) {
 var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
   const { app } = useJournalView();
   const displayUrl = useThumbnailUrl(image, app);
-  const [isLoaded, setIsLoaded] = (0, import_react14.useState)(skipLazyLoad);
-  const [hasError, setHasError] = (0, import_react14.useState)(false);
-  const containerRef = (0, import_react14.useRef)(null);
-  const imgRef = (0, import_react14.useRef)(null);
-  (0, import_react14.useEffect)(() => {
+  const [isLoaded, setIsLoaded] = (0, import_react24.useState)(skipLazyLoad);
+  const [hasError, setHasError] = (0, import_react24.useState)(false);
+  const containerRef = (0, import_react24.useRef)(null);
+  const imgRef = (0, import_react24.useRef)(null);
+  (0, import_react24.useEffect)(() => {
     if (skipLazyLoad)
       return;
     if (!containerRef.current)
@@ -27304,16 +32805,16 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
   };
   const shouldShowImg = skipLazyLoad || isLoaded;
   if (hasError) {
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: `journal-image-container journal-image-container--error ${className || ""}` }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "journal-image-placeholder" }));
+    return /* @__PURE__ */ import_react24.default.createElement("div", { className: `journal-image-container journal-image-container--error ${className || ""}` }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-image-placeholder" }));
   }
-  return /* @__PURE__ */ import_react14.default.createElement(
+  return /* @__PURE__ */ import_react24.default.createElement(
     "div",
     {
       ref: containerRef,
       className: `journal-image-container ${className || ""}`,
       onClick: handleClick
     },
-    shouldShowImg ? /* @__PURE__ */ import_react14.default.createElement(
+    shouldShowImg ? /* @__PURE__ */ import_react24.default.createElement(
       "img",
       {
         ref: imgRef,
@@ -27327,11 +32828,11 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
         draggable: false,
         onDragStart: (e) => e.preventDefault()
       }
-    ) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "journal-image-placeholder" }),
-    showMoreCount !== void 0 && showMoreCount > 0 && /* @__PURE__ */ import_react14.default.createElement("div", { className: "journal-image-more" }, "+", showMoreCount)
+    ) : /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-image-placeholder" }),
+    showMoreCount !== void 0 && showMoreCount > 0 && /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-image-more" }, "+", showMoreCount)
   );
 };
-var JournalImageContainer = (0, import_react14.memo)(({
+var JournalImageContainer = (0, import_react24.memo)(({
   images,
   totalImages,
   allImages,
@@ -27341,18 +32842,18 @@ var JournalImageContainer = (0, import_react14.memo)(({
   const containerClass = `journal-images journal-images-${imageCount === 1 ? "single" : imageCount === 2 ? "double" : imageCount === 3 ? "triple" : imageCount === 4 ? "quad" : "multiple"}`;
   const moreCount = totalImages > images.length ? totalImages - images.length : void 0;
   if (imageCount === 1) {
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[0], index: 0, showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 2) {
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[0], index: 0, skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[1], index: 1, showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[1], index: 1, showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 3) {
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-small", skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-small", showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-small", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-small", showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 4) {
-    return /* @__PURE__ */ import_react14.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-quad-left", skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-quad-right-top", skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement("div", { className: "journal-images-quad-right-bottom" }, /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-quad-right-bottom-left", skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[3], index: 3, className: "journal-image-container-quad-right-bottom-right", showMoreCount: moreCount, skipLazyLoad })));
+    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-quad-left", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-quad-right-top", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-images-quad-right-bottom" }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-quad-right-bottom-left", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[3], index: 3, className: "journal-image-container-quad-right-bottom-right", showMoreCount: moreCount, skipLazyLoad })));
   }
-  return /* @__PURE__ */ import_react14.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react14.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react14.default.createElement("div", { className: "journal-images-multiple-right-grid" }, images.slice(1, 5).map((image, index) => /* @__PURE__ */ import_react14.default.createElement(
+  return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-images-multiple-right-grid" }, images.slice(1, 5).map((image, index) => /* @__PURE__ */ import_react24.default.createElement(
     ImageItem,
     {
       key: index + 1,
@@ -27371,11 +32872,11 @@ var JournalImageContainer = (0, import_react14.memo)(({
 });
 
 // src/components/JournalCardMenu.tsx
-var import_react15 = __toESM(require_react());
+var import_react25 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian11 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian11.Modal {
+var import_obsidian15 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian15.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
@@ -27402,139 +32903,133 @@ var DeleteConfirmModal = class extends import_obsidian11.Modal {
 };
 
 // src/components/JournalCardMenu.tsx
-var MenuContext = (0, import_react15.createContext)(null);
+var MenuContext = (0, import_react25.createContext)(null);
 var MenuProvider = ({ children }) => {
-  const [openMenuId, setOpenMenuId] = (0, import_react15.useState)(null);
-  return /* @__PURE__ */ import_react15.default.createElement(MenuContext.Provider, { value: { openMenuId, setOpenMenuId } }, children);
+  const [openMenuId, setOpenMenuId] = (0, import_react25.useState)(null);
+  return /* @__PURE__ */ import_react25.default.createElement(MenuContext.Provider, { value: { openMenuId, setOpenMenuId } }, children);
 };
 var useMenuContext = () => {
-  const context = (0, import_react15.useContext)(MenuContext);
-  if (!context) {
+  const context = (0, import_react25.useContext)(MenuContext);
+  if (!context)
     throw new Error("useMenuContext must be used within MenuProvider");
-  }
   return context;
 };
 var JournalCardMenu = ({ app, entry, onDelete }) => {
   const { openMenuId, setOpenMenuId } = useMenuContext();
   const menuId = entry.file.path;
   const isOpen = openMenuId === menuId;
-  const menuRef = (0, import_react15.useRef)(null);
-  const buttonRef = (0, import_react15.useRef)(null);
-  (0, import_react15.useEffect)(() => {
-    if (!isOpen)
-      return;
-    const handleClickOutside = (e) => {
-      if (menuRef.current && buttonRef.current && !menuRef.current.contains(e.target) && !buttonRef.current.contains(e.target)) {
-        setOpenMenuId(null);
-      }
-    };
-    setTimeout(() => {
-      document.addEventListener("click", handleClickOutside);
-    }, 0);
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, [isOpen, setOpenMenuId]);
-  const handleButtonClick = (e) => {
-    e.stopPropagation();
-    if (isOpen) {
-      setOpenMenuId(null);
-    } else {
-      setOpenMenuId(menuId);
-    }
-  };
-  const handleDeleteClick = (e) => {
-    e.stopPropagation();
-    setOpenMenuId(null);
-    new DeleteConfirmModal(app, {
-      message: strings.card.deleteConfirm(entry.title || entry.file.basename),
-      confirmText: strings.common.delete,
-      cancelText: strings.common.cancel,
-      onConfirm: onDelete
-    }).open();
-  };
-  const [menuStyle, setMenuStyle] = (0, import_react15.useState)({});
-  (0, import_react15.useEffect)(() => {
-    if (!isOpen || !buttonRef.current || !menuRef.current) {
-      return;
-    }
-    const updateMenuPosition = () => {
-      if (!buttonRef.current || !menuRef.current)
-        return;
-      const buttonRect = buttonRef.current.getBoundingClientRect();
-      const card = buttonRef.current.closest(".journal-card");
-      if (!card)
-        return;
-      const cardRect = card.getBoundingClientRect();
-      const menuRect = menuRef.current.getBoundingClientRect();
-      const relativeTop = buttonRect.top - cardRect.top;
-      const relativeRight = cardRect.right - buttonRect.right;
-      setMenuStyle({
-        position: "absolute",
-        top: `${relativeTop - menuRect.height - 8}px`,
-        right: `${relativeRight}px`
-      });
-    };
-    setTimeout(updateMenuPosition, 0);
-  }, [isOpen]);
-  return /* @__PURE__ */ import_react15.default.createElement(import_react15.default.Fragment, null, /* @__PURE__ */ import_react15.default.createElement(
-    "div",
+  const rootRef = (0, import_react25.useRef)(null);
+  const close = (0, import_react25.useCallback)(() => setOpenMenuId(null), [setOpenMenuId]);
+  useClickOutside(rootRef, isOpen, close);
+  return /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-card-menu-wrap", ref: rootRef, onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ import_react25.default.createElement(
+    "button",
     {
-      ref: buttonRef,
+      type: "button",
       className: "journal-card-menu-button",
-      onClick: handleButtonClick,
-      "aria-label": "More options"
+      "aria-label": strings.common.more,
+      "aria-haspopup": "menu",
+      "aria-expanded": isOpen,
+      title: strings.common.more,
+      onClick: () => setOpenMenuId(isOpen ? null : menuId)
     },
-    /* @__PURE__ */ import_react15.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react15.default.createElement("circle", { cx: "12", cy: "12", r: "1" }), /* @__PURE__ */ import_react15.default.createElement("circle", { cx: "5", cy: "12", r: "1" }), /* @__PURE__ */ import_react15.default.createElement("circle", { cx: "19", cy: "12", r: "1" }))
-  ), isOpen && /* @__PURE__ */ import_react15.default.createElement(
-    "div",
+    /* @__PURE__ */ import_react25.default.createElement(Icon, { name: "menu", size: 18 })
+  ), isOpen && /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-card-menu", role: "menu" }, /* @__PURE__ */ import_react25.default.createElement(
+    "button",
     {
-      ref: menuRef,
-      className: "journal-card-menu",
-      style: menuStyle,
-      onClick: (e) => e.stopPropagation()
+      type: "button",
+      role: "menuitem",
+      className: "journal-card-menu-item",
+      onClick: () => {
+        setOpenMenuId(null);
+        new DeleteConfirmModal(app, {
+          message: strings.card.deleteConfirm(entry.title || entry.file.basename),
+          confirmText: strings.common.delete,
+          cancelText: strings.common.cancel,
+          onConfirm: onDelete
+        }).open();
+      }
     },
-    /* @__PURE__ */ import_react15.default.createElement("div", { className: "journal-card-menu-item", onClick: handleDeleteClick }, /* @__PURE__ */ import_react15.default.createElement("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react15.default.createElement("polyline", { points: "3 6 5 6 21 6" }), /* @__PURE__ */ import_react15.default.createElement("path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" })), /* @__PURE__ */ import_react15.default.createElement("span", null, strings.common.delete))
-  ));
+    /* @__PURE__ */ import_react25.default.createElement(Icon, { name: "trash", size: 15 }),
+    /* @__PURE__ */ import_react25.default.createElement("span", null, strings.common.delete)
+  )));
 };
 
+// src/components/MarkdownContent.tsx
+var import_react26 = __toESM(require_react());
+var import_obsidian16 = require("obsidian");
+var MarkdownContent = ({
+  app,
+  markdown,
+  sourcePath,
+  className
+}) => {
+  const containerRef = (0, import_react26.useRef)(null);
+  (0, import_react26.useEffect)(() => {
+    const el = containerRef.current;
+    if (!el)
+      return;
+    el.empty();
+    const component = new import_obsidian16.Component();
+    component.load();
+    void import_obsidian16.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    return () => {
+      component.unload();
+    };
+  }, [app, markdown, sourcePath]);
+  return /* @__PURE__ */ import_react26.default.createElement("div", { ref: containerRef, className });
+};
+
+// src/hooks/usePlaceNameDisplay.ts
+var import_react27 = __toESM(require_react());
+function usePlaceNameDisplay(location, config) {
+  const [display, setDisplay] = (0, import_react27.useState)(() => {
+    const coords = parseCoordinateLocation(location);
+    if (!coords)
+      return location;
+    return getCachedPlaceName(`${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`) || location;
+  });
+  (0, import_react27.useEffect)(() => {
+    let cancelled = false;
+    const coords = parseCoordinateLocation(location);
+    if (!coords) {
+      setDisplay(location);
+      return;
+    }
+    const key = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+    const cached = getCachedPlaceName(key);
+    if (cached) {
+      setDisplay(cached);
+      return;
+    }
+    setDisplay(location);
+    void resolvePlaceName(config, coords.lat, coords.lon).then((name) => {
+      if (!cancelled && name)
+        setDisplay(name);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [location, config.provider, config.apiKey]);
+  return display;
+}
+
 // src/components/JournalCard.tsx
-var JournalCard = (0, import_react16.memo)(({ entry, skipLazyLoad = false }) => {
+var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => {
   const { app, plugin } = useJournalView();
-  const cardRef = (0, import_react16.useRef)(null);
+  const cardRef = (0, import_react28.useRef)(null);
+  const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
+  const locationDisplay = usePlaceNameDisplay(entry.location || "", mapConfig);
   const handleCardClick = async (e) => {
-    var _a2;
     const target = e.target;
-    if (target.closest(".journal-image-container")) {
+    if (target.closest(".journal-image-container, .journal-card-menu-button, .journal-card-menu"))
       return;
-    }
-    if (target.closest(".journal-card-menu-button") || target.closest(".journal-card-menu")) {
-      return;
-    }
     lastOpenedFilePathRef.current = entry.file.path;
     try {
-      let openInNewTab = true;
-      if (((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.openInNewTab) !== void 0) {
-        openInNewTab = plugin.settings.openInNewTab;
-      }
-      if (openInNewTab) {
-        void app.workspace.openLinkText(entry.file.path, "", true);
-      } else {
-        const activeLeaf = app.workspace.getMostRecentLeaf();
-        let targetLeaf = activeLeaf;
-        if (activeLeaf && activeLeaf.getViewState().type === "journal-view-react") {
-          targetLeaf = activeLeaf;
-        } else {
-          targetLeaf = app.workspace.getLeaf(false);
-        }
-        if (targetLeaf) {
-          await targetLeaf.openFile(entry.file, { active: true });
-        }
-      }
+      await openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
     } catch (e2) {
     }
   };
-  return /* @__PURE__ */ import_react16.default.createElement("div", { ref: cardRef, className: "journal-card", onClick: (e) => void handleCardClick(e) }, entry.images.length > 0 && /* @__PURE__ */ import_react16.default.createElement(
+  return /* @__PURE__ */ import_react28.default.createElement("div", { ref: cardRef, className: "journal-card", onClick: (e) => void handleCardClick(e) }, entry.images.length > 0 && /* @__PURE__ */ import_react28.default.createElement(
     JournalImageContainer,
     {
       images: entry.images.slice(0, CONTENT.MAX_IMAGES_PER_CARD),
@@ -27542,7 +33037,15 @@ var JournalCard = (0, import_react16.memo)(({ entry, skipLazyLoad = false }) => 
       allImages: entry.images,
       skipLazyLoad
     }
-  ), entry.title && /* @__PURE__ */ import_react16.default.createElement("h3", { className: "journal-title" }, entry.title), /* @__PURE__ */ import_react16.default.createElement("div", { className: "journal-content" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "journal-preview" }, entry.preview)), /* @__PURE__ */ import_react16.default.createElement("div", { className: "journal-date-container" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "journal-date" }, formatDate(entry.date)), /* @__PURE__ */ import_react16.default.createElement(
+  ), entry.title && /* @__PURE__ */ import_react28.default.createElement("h3", { className: "journal-title" }, entry.title), (entry.weather || entry.location) && /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-entry-meta" }, entry.weather && /* @__PURE__ */ import_react28.default.createElement("span", { className: "journal-meta-item", title: strings.entry.weather }, /* @__PURE__ */ import_react28.default.createElement(Icon, { name: "sun", size: 13 }), entry.weather), locationDisplay && /* @__PURE__ */ import_react28.default.createElement("span", { className: "journal-meta-item", title: strings.entry.location }, /* @__PURE__ */ import_react28.default.createElement(Icon, { name: "pin", size: 13 }), locationDisplay)), /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-content" }, /* @__PURE__ */ import_react28.default.createElement(
+    MarkdownContent,
+    {
+      app,
+      markdown: entry.preview,
+      sourcePath: entry.file.path,
+      className: "journal-preview"
+    }
+  )), /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-date-container" }, /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-date" }, formatDate(entry.date)), /* @__PURE__ */ import_react28.default.createElement(
     JournalCardMenu,
     {
       app,
@@ -27552,14 +33055,17 @@ var JournalCard = (0, import_react16.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian12.Notice(strings.card.deleteFailed);
+            new import_obsidian17.Notice(strings.card.deleteFailed);
           }
         })();
       }
     }
   )));
 }, (prevProps, nextProps) => {
-  return prevProps.entry.file.path === nextProps.entry.file.path && prevProps.entry.file.stat.mtime === nextProps.entry.file.stat.mtime && prevProps.entry.title === nextProps.entry.title && prevProps.entry.preview === nextProps.entry.preview && prevProps.entry.images.length === nextProps.entry.images.length && prevProps.entry.date.getTime() === nextProps.entry.date.getTime();
+  return prevProps.entry.file.path === nextProps.entry.file.path && prevProps.entry.file.stat.mtime === nextProps.entry.file.stat.mtime && prevProps.entry.title === nextProps.entry.title && prevProps.entry.preview === nextProps.entry.preview && prevProps.entry.weather === nextProps.entry.weather && prevProps.entry.location === nextProps.entry.location && prevProps.entry.images.length === nextProps.entry.images.length && prevProps.entry.images.every((img, index) => {
+    const next = nextProps.entry.images[index];
+    return next && img.path === next.path && img.mtime === next.mtime;
+  }) && prevProps.entry.date.getTime() === nextProps.entry.date.getTime();
 });
 
 // src/components/JournalList.tsx
@@ -27568,10 +33074,10 @@ function getScrollContainer(parent) {
 }
 var JournalList = () => {
   const { entries } = useJournalData();
-  const scrollPositionRef = (0, import_react17.useRef)(0);
+  const scrollPositionRef = (0, import_react29.useRef)(0);
   const { parentRef, virtualizer, listItems, restoreScroll, scrollToFile, filePathToIndex } = useJournalScroll(entries, scrollPositionRef, lastOpenedFilePathRef);
-  const itemRefs = (0, import_react17.useRef)(/* @__PURE__ */ new Map());
-  (0, import_react17.useEffect)(() => {
+  const itemRefs = (0, import_react29.useRef)(/* @__PURE__ */ new Map());
+  (0, import_react29.useEffect)(() => {
     const path = lastOpenedFilePathRef.current;
     const saved = scrollPositionRef.current;
     if (!path && saved <= 0)
@@ -27584,7 +33090,7 @@ var JournalList = () => {
       }
     });
   }, [entries.length, restoreScroll, scrollToFile, filePathToIndex]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     const scrollEl = getScrollContainer(parentRef.current);
     if (scrollEl) {
       const rect = scrollEl.getBoundingClientRect();
@@ -27593,7 +33099,7 @@ var JournalList = () => {
       }
     }
   }, [entries.length, virtualizer]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     const handler = () => {
       const path = lastOpenedFilePathRef.current;
       const saved = scrollPositionRef.current;
@@ -27615,13 +33121,13 @@ var JournalList = () => {
     document.addEventListener(JOURNAL_VIEW_ACTIVE_EVENT, handler);
     return () => document.removeEventListener(JOURNAL_VIEW_ACTIVE_EVENT, handler);
   }, [virtualizer, restoreScroll, scrollToFile, filePathToIndex]);
-  return /* @__PURE__ */ import_react17.default.createElement(
+  return /* @__PURE__ */ import_react29.default.createElement(
     "div",
     {
       ref: parentRef,
       className: "journal-list-container"
     },
-    /* @__PURE__ */ import_react17.default.createElement(
+    /* @__PURE__ */ import_react29.default.createElement(
       "div",
       {
         style: {
@@ -27644,7 +33150,7 @@ var JournalList = () => {
           }
         };
         if (item.type === "month-header") {
-          return /* @__PURE__ */ import_react17.default.createElement(
+          return /* @__PURE__ */ import_react29.default.createElement(
             "div",
             {
               key: `month-${item.monthKey}`,
@@ -27659,11 +33165,11 @@ var JournalList = () => {
                 transform: `translateY(${virtualItem.start}px)`
               }
             },
-            /* @__PURE__ */ import_react17.default.createElement("h2", { className: "journal-month-title" }, item.monthKey)
+            /* @__PURE__ */ import_react29.default.createElement("h2", { className: "journal-month-title" }, item.monthKey)
           );
         }
         if (item.type === "card" && item.entry) {
-          return /* @__PURE__ */ import_react17.default.createElement(
+          return /* @__PURE__ */ import_react29.default.createElement(
             "div",
             {
               key: item.entry.file.path,
@@ -27678,7 +33184,7 @@ var JournalList = () => {
                 transform: `translateY(${virtualItem.start}px)`
               }
             },
-            /* @__PURE__ */ import_react17.default.createElement(JournalCard, { entry: item.entry, skipLazyLoad: true })
+            /* @__PURE__ */ import_react29.default.createElement(JournalCard, { entry: item.entry, skipLazyLoad: true })
           );
         }
         return null;
@@ -27688,94 +33194,35 @@ var JournalList = () => {
 };
 
 // src/components/JournalCalendar.tsx
-var import_react22 = __toESM(require_react());
+var import_react34 = __toESM(require_react());
 
 // src/hooks/useCalendarMonth.ts
-var import_react18 = __toESM(require_react());
-
-// src/utils/calendarUtils.ts
-function dateToIso(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-function isSameDay2(date1, date2) {
-  return date1.getFullYear() === date2.getFullYear() && date1.getMonth() === date2.getMonth() && date1.getDate() === date2.getDate();
-}
-function getMonthGrid(cursorMonth) {
-  const year = cursorMonth.getFullYear();
-  const month = cursorMonth.getMonth();
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const firstDay = new Date(year, month, 1);
-  const firstDayOfWeek = firstDay.getDay();
-  const prevMonthLastDate = new Date(year, month, 0).getDate();
-  const prevMonthDays = [];
-  for (let i = firstDayOfWeek - 1; i >= 0; i--) {
-    const d = prevMonthLastDate - i;
-    const date = new Date(year, month - 1, d);
-    prevMonthDays.push({
-      date,
-      iso: dateToIso(date),
-      type: "prev",
-      isToday: isSameDay2(date, today)
-    });
-  }
-  const currentMonthDays = new Date(year, month + 1, 0).getDate();
-  const currentDays = [];
-  for (let d = 1; d <= currentMonthDays; d++) {
-    const date = new Date(year, month, d);
-    currentDays.push({
-      date,
-      iso: dateToIso(date),
-      type: "current",
-      isToday: isSameDay2(date, today)
-    });
-  }
-  const totalSoFar = prevMonthDays.length + currentDays.length;
-  const minRowsNeeded = Math.ceil(totalSoFar / 7);
-  const cellsNeeded = minRowsNeeded * 7;
-  const nextMonthDaysNeeded = Math.max(0, cellsNeeded - totalSoFar);
-  const nextDays = [];
-  for (let d = 1; d <= nextMonthDaysNeeded; d++) {
-    const date = new Date(year, month + 1, d);
-    nextDays.push({
-      date,
-      iso: dateToIso(date),
-      type: "next",
-      isToday: isSameDay2(date, today)
-    });
-  }
-  return [...prevMonthDays, ...currentDays, ...nextDays];
-}
-
-// src/hooks/useCalendarMonth.ts
+var import_react30 = __toESM(require_react());
 function useCalendarMonth(entries) {
-  const [cursorMonth, setCursorMonth] = (0, import_react18.useState)(() => {
+  const [cursorMonth, setCursorMonth] = (0, import_react30.useState)(() => {
     const d = new Date();
     d.setDate(1);
     return d;
   });
-  const [selectedIso, setSelectedIso] = (0, import_react18.useState)(null);
-  const prevMonth = (0, import_react18.useCallback)(() => {
+  const [selectedIso, setSelectedIso] = (0, import_react30.useState)(null);
+  const prevMonth = (0, import_react30.useCallback)(() => {
     setCursorMonth((prev) => {
       const d = new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
       return d;
     });
   }, []);
-  const nextMonth = (0, import_react18.useCallback)(() => {
+  const nextMonth = (0, import_react30.useCallback)(() => {
     setCursorMonth((prev) => {
       const d = new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
       return d;
     });
   }, []);
-  const goToToday = (0, import_react18.useCallback)(() => {
+  const goToToday = (0, import_react30.useCallback)(() => {
     const d = new Date();
     d.setDate(1);
     setCursorMonth(d);
   }, []);
-  const { days, entriesByIso, firstImageUrlByIso } = (0, import_react18.useMemo)(() => {
+  const { days, entriesByIso, firstImageUrlByIso } = (0, import_react30.useMemo)(() => {
     const days2 = getMonthGrid(cursorMonth);
     const entriesByIso2 = /* @__PURE__ */ new Map();
     const firstImageUrlByIso2 = /* @__PURE__ */ new Map();
@@ -27805,9 +33252,9 @@ function useCalendarMonth(entries) {
 }
 
 // src/components/CalendarHeader.tsx
-var import_react19 = __toESM(require_react());
-var ChevronLeftIcon = () => /* @__PURE__ */ import_react19.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react19.default.createElement("polyline", { points: "15 18 9 12 15 6" }));
-var ChevronRightIcon = () => /* @__PURE__ */ import_react19.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react19.default.createElement("polyline", { points: "9 18 15 12 9 6" }));
+var import_react31 = __toESM(require_react());
+var ChevronLeftIcon = () => /* @__PURE__ */ import_react31.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react31.default.createElement("polyline", { points: "15 18 9 12 15 6" }));
+var ChevronRightIcon = () => /* @__PURE__ */ import_react31.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react31.default.createElement("polyline", { points: "9 18 15 12 9 6" }));
 var CalendarHeader = ({
   cursorMonth,
   onPrevMonth,
@@ -27817,7 +33264,7 @@ var CalendarHeader = ({
   const year = cursorMonth.getFullYear();
   const month = cursorMonth.getMonth() + 1;
   const monthLabel = `${year}.${String(month).padStart(2, "0")}`;
-  return /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-calendar-header" }, /* @__PURE__ */ import_react19.default.createElement(
+  return /* @__PURE__ */ import_react31.default.createElement("div", { className: "journal-calendar-header" }, /* @__PURE__ */ import_react31.default.createElement(
     "button",
     {
       type: "button",
@@ -27826,8 +33273,8 @@ var CalendarHeader = ({
       title: strings.calendar.prevMonth,
       "aria-label": strings.calendar.prevMonth
     },
-    /* @__PURE__ */ import_react19.default.createElement(ChevronLeftIcon, null)
-  ), /* @__PURE__ */ import_react19.default.createElement(
+    /* @__PURE__ */ import_react31.default.createElement(ChevronLeftIcon, null)
+  ), /* @__PURE__ */ import_react31.default.createElement(
     "button",
     {
       type: "button",
@@ -27836,7 +33283,7 @@ var CalendarHeader = ({
       title: strings.calendar.goToToday
     },
     monthLabel
-  ), /* @__PURE__ */ import_react19.default.createElement(
+  ), /* @__PURE__ */ import_react31.default.createElement(
     "button",
     {
       type: "button",
@@ -27845,16 +33292,16 @@ var CalendarHeader = ({
       title: strings.calendar.nextMonth,
       "aria-label": strings.calendar.nextMonth
     },
-    /* @__PURE__ */ import_react19.default.createElement(ChevronRightIcon, null)
+    /* @__PURE__ */ import_react31.default.createElement(ChevronRightIcon, null)
   ));
 };
 
 // src/components/CalendarGrid.tsx
-var import_react21 = __toESM(require_react());
+var import_react33 = __toESM(require_react());
 
 // src/components/CalendarDayCell.tsx
-var import_react20 = __toESM(require_react());
-var CalendarDayCell = (0, import_react20.memo)(function CalendarDayCell2({
+var import_react32 = __toESM(require_react());
+var CalendarDayCell = (0, import_react32.memo)(function CalendarDayCell2({
   day,
   entry,
   imageUrl,
@@ -27868,7 +33315,7 @@ var CalendarDayCell = (0, import_react20.memo)(function CalendarDayCell2({
     onClick(entry, day.iso);
   };
   const dayNum = day.date.getDate();
-  return /* @__PURE__ */ import_react20.default.createElement(
+  return /* @__PURE__ */ import_react32.default.createElement(
     "button",
     {
       type: "button",
@@ -27876,7 +33323,7 @@ var CalendarDayCell = (0, import_react20.memo)(function CalendarDayCell2({
       onClick: handleClick,
       title: hasEntry ? (_a2 = entry == null ? void 0 : entry.title) != null ? _a2 : day.iso : day.iso
     },
-    /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-calendar-day-cell-inner" }, imageUrl ? /* @__PURE__ */ import_react20.default.createElement(
+    /* @__PURE__ */ import_react32.default.createElement("span", { className: "journal-calendar-day-cell-inner" }, imageUrl ? /* @__PURE__ */ import_react32.default.createElement(
       "img",
       {
         src: imageUrl,
@@ -27884,7 +33331,7 @@ var CalendarDayCell = (0, import_react20.memo)(function CalendarDayCell2({
         className: "journal-calendar-day-image",
         loading: "lazy"
       }
-    ) : /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-calendar-day-placeholder" }), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-calendar-day-number" }, dayNum))
+    ) : /* @__PURE__ */ import_react32.default.createElement("span", { className: "journal-calendar-day-placeholder" }), /* @__PURE__ */ import_react32.default.createElement("span", { className: "journal-calendar-day-number" }, dayNum))
   );
 });
 
@@ -27897,14 +33344,14 @@ var CalendarGrid = ({
   selectedIso,
   onSelect
 }) => {
-  const { app } = useJournalView();
+  const { app, plugin } = useJournalView();
   const handleDayClick = (entry, iso) => {
     onSelect(iso);
     if (entry) {
-      void app.workspace.openLinkText(entry.file.path, "", true);
+      void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
     }
   };
-  return /* @__PURE__ */ import_react21.default.createElement("div", { className: "journal-calendar-grid" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "journal-calendar-weekdays" }, WEEKDAY_LABELS.map((label, index) => /* @__PURE__ */ import_react21.default.createElement("span", { key: `weekday-${index}`, className: "journal-calendar-weekday" }, label))), /* @__PURE__ */ import_react21.default.createElement("div", { className: "journal-calendar-days" }, days.map((day) => /* @__PURE__ */ import_react21.default.createElement(
+  return /* @__PURE__ */ import_react33.default.createElement("div", { className: "journal-calendar-grid" }, /* @__PURE__ */ import_react33.default.createElement("div", { className: "journal-calendar-weekdays" }, WEEKDAY_LABELS.map((label, index) => /* @__PURE__ */ import_react33.default.createElement("span", { key: `weekday-${index}`, className: "journal-calendar-weekday" }, label))), /* @__PURE__ */ import_react33.default.createElement("div", { className: "journal-calendar-days" }, days.map((day) => /* @__PURE__ */ import_react33.default.createElement(
     CalendarDayCell,
     {
       key: day.iso + day.type,
@@ -27931,7 +33378,7 @@ var JournalCalendar = () => {
     entriesByIso,
     firstImageUrlByIso
   } = useCalendarMonth(entries);
-  return /* @__PURE__ */ import_react22.default.createElement("div", { className: "journal-calendar-section" }, /* @__PURE__ */ import_react22.default.createElement(
+  return /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-section" }, /* @__PURE__ */ import_react34.default.createElement(
     CalendarHeader,
     {
       cursorMonth,
@@ -27939,7 +33386,7 @@ var JournalCalendar = () => {
       onNextMonth: nextMonth,
       onGoToToday: goToToday
     }
-  ), /* @__PURE__ */ import_react22.default.createElement(
+  ), /* @__PURE__ */ import_react34.default.createElement(
     CalendarGrid,
     {
       days,
@@ -27951,13 +33398,184 @@ var JournalCalendar = () => {
   ));
 };
 
-// src/components/JournalEmptyState.tsx
-var import_react23 = __toESM(require_react());
-var JournalEmptyState = () => {
-  useJournalView();
-  const handleScan = () => {
+// src/components/JournalMap.tsx
+var import_react35 = __toESM(require_react());
+function buildClusters(entries) {
+  const clusters = /* @__PURE__ */ new Map();
+  for (const entry of entries) {
+    if (!entry.location)
+      continue;
+    const coords = parseCoordinateLocation(entry.location);
+    if (!coords)
+      continue;
+    const key = coordinateKey(coords.lat, coords.lon);
+    let cluster = clusters.get(key);
+    if (!cluster) {
+      cluster = { key, lat: coords.lat, lon: coords.lon, entries: [] };
+      clusters.set(key, cluster);
+    }
+    cluster.entries.push(entry);
+  }
+  return Array.from(clusters.values());
+}
+var MapPopupItem = ({ entry, onOpen }) => {
+  var _a2;
+  const { plugin } = useJournalView();
+  const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
+  const placeName = usePlaceNameDisplay(entry.location || "", mapConfig);
+  const thumb = (_a2 = entry.images[0]) == null ? void 0 : _a2.url;
+  return /* @__PURE__ */ import_react35.default.createElement("button", { type: "button", className: "aj-map-popup-item", onClick: onOpen }, thumb ? /* @__PURE__ */ import_react35.default.createElement("img", { className: "aj-map-popup-thumb", src: thumb, alt: "", loading: "lazy" }) : /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-thumb aj-map-popup-thumb-empty" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "book", size: 17 })), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-text" }, /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-title" }, entry.title || entry.file.basename), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-meta" }, strings.formatDate(entry.date), placeName ? ` \xB7 ${placeName}` : "")), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-open" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "chevron-right", size: 16 })));
+};
+var JournalMap = () => {
+  var _a2;
+  const { app, plugin } = useJournalView();
+  const { entries } = useJournalData();
+  const [selectedKey, setSelectedKey] = (0, import_react35.useState)(null);
+  const hostRef = (0, import_react35.useRef)(null);
+  const surfaceRef = (0, import_react35.useRef)(null);
+  const fittedRef = (0, import_react35.useRef)(false);
+  const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
+  const clusters = (0, import_react35.useMemo)(() => buildClusters(entries), [entries]);
+  const locatedEntries = (0, import_react35.useMemo)(
+    () => clusters.reduce((sum, cluster) => sum + cluster.entries.length, 0),
+    [clusters]
+  );
+  const missingCount = entries.length - locatedEntries;
+  (0, import_react35.useEffect)(() => {
+    const host = hostRef.current;
+    if (!host)
+      return;
+    const surface = new MapSurface({
+      container: host,
+      config: { provider: mapConfig.provider, apiKey: mapConfig.apiKey },
+      zoom: 12,
+      onClick: () => setSelectedKey(null)
+    });
+    surfaceRef.current = surface;
+    fittedRef.current = false;
+    return () => {
+      surface.destroy();
+      surfaceRef.current = null;
+    };
+  }, [mapConfig.provider, mapConfig.apiKey]);
+  (0, import_react35.useEffect)(() => {
+    const surface = surfaceRef.current;
+    if (!surface)
+      return;
+    const markers = clusters.map((cluster) => {
+      var _a3;
+      const element = document.createElement("button");
+      element.type = "button";
+      element.className = `aj-map-marker${selectedKey === cluster.key ? " is-selected" : ""}`;
+      const first = cluster.entries[0];
+      const thumb = (_a3 = first.images[0]) == null ? void 0 : _a3.url;
+      if (thumb) {
+        const img = document.createElement("img");
+        img.src = thumb;
+        img.alt = "";
+        img.loading = "lazy";
+        img.draggable = false;
+        element.appendChild(img);
+        element.classList.add("has-thumb");
+      } else {
+        const dot = document.createElement("span");
+        dot.className = "aj-map-marker-dot";
+        element.appendChild(dot);
+      }
+      if (cluster.entries.length > 1) {
+        const badge = document.createElement("span");
+        badge.className = "aj-map-marker-count";
+        badge.textContent = String(cluster.entries.length);
+        element.appendChild(badge);
+      }
+      const label = cluster.entries.map((entry) => entry.title || entry.file.basename).join(" \xB7 ");
+      element.title = label;
+      element.setAttribute("aria-label", label);
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setSelectedKey((previous) => previous === cluster.key ? null : cluster.key);
+      });
+      return { id: cluster.key, lat: cluster.lat, lon: cluster.lon, element };
+    });
+    surface.setMarkers(markers);
+    if (!fittedRef.current && clusters.length > 0) {
+      fittedRef.current = true;
+      surface.fitBounds(clusters.map((cluster) => ({ lat: cluster.lat, lon: cluster.lon })));
+    }
+  }, [clusters, selectedKey, mapConfig.provider, mapConfig.apiKey]);
+  const selectedCluster = selectedKey ? (_a2 = clusters.find((cluster) => cluster.key === selectedKey)) != null ? _a2 : null : null;
+  const handleOpen = (entry) => {
+    lastOpenedFilePathRef.current = entry.file.path;
+    void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
   };
-  return /* @__PURE__ */ import_react23.default.createElement("div", { className: "journal-welcome" }, /* @__PURE__ */ import_react23.default.createElement("div", { className: "journal-welcome-card" }, /* @__PURE__ */ import_react23.default.createElement("h2", null, strings.emptyState.welcomeTitle), /* @__PURE__ */ import_react23.default.createElement("p", null, strings.emptyState.noEntries), /* @__PURE__ */ import_react23.default.createElement("button", { className: "journal-welcome-button", onClick: handleScan }, strings.emptyState.startScan)));
+  const fitAll = () => {
+    var _a3;
+    (_a3 = surfaceRef.current) == null ? void 0 : _a3.fitBounds(clusters.map((cluster) => ({ lat: cluster.lat, lon: cluster.lon })));
+  };
+  return /* @__PURE__ */ import_react35.default.createElement("section", { className: "aj-journal-map" }, /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-shell" }, /* @__PURE__ */ import_react35.default.createElement("div", { ref: hostRef, className: "aj-map-surface", "aria-label": strings.view.mapMode, role: "application" }), clusters.length > 0 && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-topline" }, /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-badge" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "pin", size: 13 }), strings.mapView.locatedCount(clusters.length)), missingCount > 0 && /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-badge is-muted" }, strings.mapView.missingCount(missingCount))), clusters.length > 0 && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-controls" }, /* @__PURE__ */ import_react35.default.createElement(
+    "button",
+    {
+      type: "button",
+      title: strings.mapView.zoomIn,
+      "aria-label": strings.mapView.zoomIn,
+      onClick: () => {
+        var _a3;
+        return (_a3 = surfaceRef.current) == null ? void 0 : _a3.zoomBy(1);
+      }
+    },
+    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "plus", size: 17 })
+  ), /* @__PURE__ */ import_react35.default.createElement(
+    "button",
+    {
+      type: "button",
+      title: strings.mapView.zoomOut,
+      "aria-label": strings.mapView.zoomOut,
+      onClick: () => {
+        var _a3;
+        return (_a3 = surfaceRef.current) == null ? void 0 : _a3.zoomBy(-1);
+      }
+    },
+    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "minus", size: 17 })
+  ), /* @__PURE__ */ import_react35.default.createElement(
+    "button",
+    {
+      type: "button",
+      title: strings.mapView.recenter,
+      "aria-label": strings.mapView.recenter,
+      onClick: fitAll
+    },
+    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "crosshair", size: 17 })
+  )), clusters.length === 0 && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-empty" }, /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-empty-icon" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "map", size: 26 })), /* @__PURE__ */ import_react35.default.createElement("h2", null, strings.mapView.emptyTitle), /* @__PURE__ */ import_react35.default.createElement("p", null, strings.mapView.emptyHint)), selectedCluster && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-popup", role: "dialog", "aria-label": strings.mapView.entriesHere(selectedCluster.entries.length) }, /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-popup-head" }, /* @__PURE__ */ import_react35.default.createElement("span", null, strings.mapView.entriesHere(selectedCluster.entries.length)), /* @__PURE__ */ import_react35.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-map-popup-close",
+      "aria-label": strings.common.close,
+      title: strings.common.close,
+      onClick: () => setSelectedKey(null)
+    },
+    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "x", size: 15 })
+  )), /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-popup-list" }, selectedCluster.entries.map((entry) => /* @__PURE__ */ import_react35.default.createElement(
+    MapPopupItem,
+    {
+      key: entry.file.path,
+      entry,
+      onOpen: () => handleOpen(entry)
+    }
+  )))), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-credit" }, mapAttribution(mapConfig))), clusters.length > 0 && /* @__PURE__ */ import_react35.default.createElement("p", { className: "aj-map-help" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "map", size: 14 }), strings.mapView.hint));
+};
+
+// src/components/JournalEmptyState.tsx
+var import_react36 = __toESM(require_react());
+var JournalEmptyState = ({ refresh }) => {
+  const { app, plugin, targetFolderPath } = useJournalView();
+  const handleStart = async () => {
+    const file = await createNewEntry(app, plugin, targetFolderPath);
+    if (file) {
+      setTimeout(() => void (refresh == null ? void 0 : refresh()), 500);
+    }
+  };
+  return /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-welcome" }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-welcome-card" }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-welcome-mark", "aria-hidden": "true" }, "J"), /* @__PURE__ */ import_react36.default.createElement("h2", null, strings.emptyState.welcomeTitle), /* @__PURE__ */ import_react36.default.createElement("p", null, strings.emptyState.noEntries), /* @__PURE__ */ import_react36.default.createElement("button", { className: "journal-welcome-button", onClick: () => void handleStart() }, strings.emptyState.startScan)));
 };
 
 // src/components/JournalViewContainer.tsx
@@ -27966,21 +33584,24 @@ var JournalViewWithWatchers = () => {
   useFileSystemWatchers();
   const { plugin } = useJournalView();
   const showStats = ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.showJournalStats) === true;
-  return /* @__PURE__ */ import_react24.default.createElement(JournalViewModeProvider, null, /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-content-wrapper" }, /* @__PURE__ */ import_react24.default.createElement(JournalHeader, null), showStats && /* @__PURE__ */ import_react24.default.createElement(JournalStats, null), /* @__PURE__ */ import_react24.default.createElement(JournalViewContentArea, null)));
+  return /* @__PURE__ */ import_react37.default.createElement(JournalViewModeProvider, null, /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-content-wrapper" }, /* @__PURE__ */ import_react37.default.createElement(JournalHeader, null), showStats && /* @__PURE__ */ import_react37.default.createElement(JournalStats, null), /* @__PURE__ */ import_react37.default.createElement(JournalViewContentArea, null)));
 };
 var JournalViewContentArea = () => {
   const { viewMode } = useJournalViewMode();
-  if (viewMode === "calendar") {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-calendar-with-list" }, /* @__PURE__ */ import_react24.default.createElement(JournalCalendar, null), /* @__PURE__ */ import_react24.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react24.default.createElement(JournalList, null));
+  if (viewMode === "map") {
+    return /* @__PURE__ */ import_react37.default.createElement(JournalMap, null);
   }
-  return /* @__PURE__ */ import_react24.default.createElement(import_react24.default.Fragment, null, /* @__PURE__ */ import_react24.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react24.default.createElement(JournalList, null));
+  if (viewMode === "calendar") {
+    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-calendar-with-list" }, /* @__PURE__ */ import_react37.default.createElement(JournalCalendar, null), /* @__PURE__ */ import_react37.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react37.default.createElement(JournalList, null));
+  }
+  return /* @__PURE__ */ import_react37.default.createElement(import_react37.default.Fragment, null, /* @__PURE__ */ import_react37.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react37.default.createElement(JournalList, null));
 };
 var LOADING_DELAY_MS = 200;
-var JournalViewContent = () => {
-  const { entries, isLoading, error, refresh, updateSingleEntry, updateEntryAfterRename } = useJournalEntries();
-  const [showLoadingUI, setShowLoadingUI] = import_react24.default.useState(false);
+var JournalViewContent = ({ refreshKey }) => {
+  const { entries, isLoading, error, refresh, updateSingleEntry, updateEntryAfterRename } = useJournalEntries(refreshKey);
+  const [showLoadingUI, setShowLoadingUI] = import_react37.default.useState(false);
   useThumbnailPrewarm(entries);
-  import_react24.default.useEffect(() => {
+  import_react37.default.useEffect(() => {
     if (!isLoading) {
       setShowLoadingUI(false);
       return;
@@ -27989,7 +33610,7 @@ var JournalViewContent = () => {
     return () => clearTimeout(t);
   }, [isLoading]);
   if (isLoading && entries.length > 0) {
-    return /* @__PURE__ */ import_react24.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react24.default.createElement(
+    return /* @__PURE__ */ import_react37.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react37.default.createElement(
       JournalDataProvider,
       {
         entries,
@@ -27999,23 +33620,23 @@ var JournalViewContent = () => {
         updateSingleEntry,
         updateEntryAfterRename
       },
-      /* @__PURE__ */ import_react24.default.createElement(JournalViewWithWatchers, null)
+      /* @__PURE__ */ import_react37.default.createElement(JournalViewWithWatchers, null)
     ));
   }
   if (isLoading) {
     if (showLoadingUI) {
-      return /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-loading" }, strings.common.loading);
+      return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-loading" }, strings.common.loading);
     }
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-loading journal-empty", style: { minHeight: 120 } });
+    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-loading journal-empty", style: { minHeight: 120 } });
   }
   if (error !== null && error !== void 0) {
     const errorMessage = error.message || String(error);
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react24.default.createElement("div", null, strings.common.error, ": ", errorMessage));
+    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react37.default.createElement("div", null, strings.common.error, ": ", errorMessage));
   }
   if (entries.length === 0) {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react24.default.createElement(JournalEmptyState, null));
+    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react37.default.createElement(JournalEmptyState, { refresh }));
   }
-  return /* @__PURE__ */ import_react24.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react24.default.createElement(
+  return /* @__PURE__ */ import_react37.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react37.default.createElement(
     JournalDataProvider,
     {
       entries,
@@ -28025,14 +33646,14 @@ var JournalViewContent = () => {
       updateSingleEntry,
       updateEntryAfterRename
     },
-    /* @__PURE__ */ import_react24.default.createElement(JournalViewWithWatchers, null)
+    /* @__PURE__ */ import_react37.default.createElement(JournalViewWithWatchers, null)
   ));
 };
-var JournalViewContainer = () => {
-  const containerRef = (0, import_react24.useRef)(null);
+var JournalViewContainer = ({ refreshKey = 0 }) => {
+  const containerRef = (0, import_react37.useRef)(null);
   const scrollbarWidth = useScrollbarWidth();
-  const [hasOverflow, setHasOverflow] = import_react24.default.useState(false);
-  (0, import_react24.useEffect)(() => {
+  const [hasOverflow, setHasOverflow] = import_react37.default.useState(false);
+  (0, import_react37.useEffect)(() => {
     const el = containerRef.current;
     if (!el)
       return;
@@ -28052,31 +33673,31 @@ var JournalViewContainer = () => {
       mutationObserver.disconnect();
     };
   }, []);
-  (0, import_react24.useEffect)(() => {
+  (0, import_react37.useEffect)(() => {
     if (!containerRef.current)
       return;
     const compensation = hasOverflow ? scrollbarWidth : 0;
     containerRef.current.style.setProperty("--scrollbar-width", `${compensation}px`);
   }, [scrollbarWidth, hasOverflow]);
-  return /* @__PURE__ */ import_react24.default.createElement("div", { ref: containerRef, className: "journal-view-container" }, /* @__PURE__ */ import_react24.default.createElement(JournalViewContent, null));
+  return /* @__PURE__ */ import_react37.default.createElement("div", { ref: containerRef, className: "journal-view-container" }, /* @__PURE__ */ import_react37.default.createElement(JournalViewContent, { refreshKey }));
 };
 
 // src/view/JournalView.tsx
-var JOURNAL_VIEW_TYPE = "journal-view-react";
-var JOURNAL_VIEW_ACTIVE_EVENT = "journal-view-react:active";
-var JournalView = class extends import_obsidian13.ItemView {
+var JOURNAL_VIEW_TYPE = "apple-journal-view";
+var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
+var JournalView = class extends import_obsidian18.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
     this.plugin = null;
     this.targetFolderPath = null;
     this.activeLeafEventRef = null;
+    this.refreshRevision = 0;
     this.plugin = plugin || null;
   }
   refresh() {
-    if (this.root) {
-      this.renderReact();
-    }
+    this.refreshRevision += 1;
+    this.renderReact();
     return Promise.resolve();
   }
   getViewType() {
@@ -28136,7 +33757,7 @@ var JournalView = class extends import_obsidian13.ItemView {
     if (((_d = (_c = this.plugin) == null ? void 0 : _c.settings) == null ? void 0 : _d.imageGap) !== void 0) {
       document.documentElement.style.setProperty("--journal-image-gap", `${this.plugin.settings.imageGap}px`);
     }
-    this.root = (0, import_client.createRoot)(container);
+    this.root = (0, import_client2.createRoot)(container);
     this.renderReact();
     return Promise.resolve();
   }
@@ -28160,7 +33781,7 @@ var JournalView = class extends import_obsidian13.ItemView {
       document.documentElement.style.setProperty("--journal-image-gap", `${this.plugin.settings.imageGap}px`);
     }
     this.root.render(
-      /* @__PURE__ */ import_react25.default.createElement(import_react25.default.StrictMode, null, /* @__PURE__ */ import_react25.default.createElement(
+      /* @__PURE__ */ import_react38.default.createElement(import_react38.default.StrictMode, null, /* @__PURE__ */ import_react38.default.createElement(
         JournalViewProvider,
         {
           app: this.app,
@@ -28171,7 +33792,7 @@ var JournalView = class extends import_obsidian13.ItemView {
             this.renderReact();
           }
         },
-        /* @__PURE__ */ import_react25.default.createElement(JournalViewContainer, null)
+        /* @__PURE__ */ import_react38.default.createElement(JournalViewContainer, { refreshKey: this.refreshRevision })
       ))
     );
   }
@@ -28189,333 +33810,240 @@ var DEFAULT_SETTINGS = {
   imageGap: 4,
   openInNewTab: true,
   enableEditorImageLayout: false,
-  showJournalStats: false
+  useJournalEditor: true,
+  showJournalStats: false,
+  mapProvider: "osm",
+  mapboxApiKey: "",
+  amapApiKey: ""
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian20 = require("obsidian");
+
+// src/settings/vaultHelpers.ts
+var import_obsidian19 = require("obsidian");
+function getAllFolders(app) {
+  return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
+}
+function getMarkdownFilesRecursive(folder) {
+  const files = [];
+  for (const child of folder.children) {
+    if (child instanceof import_obsidian19.TFile && child.extension === "md")
+      files.push(child);
+    else if (child instanceof import_obsidian19.TFolder)
+      files.push(...getMarkdownFilesRecursive(child));
+  }
+  return files;
+}
+function getMarkdownFilesInFolder(app, folderPath) {
+  var _a2;
+  if (!folderPath)
+    return [];
+  const folder = app.vault.getAbstractFileByPath(folderPath);
+  if (!(folder instanceof import_obsidian19.TFolder))
+    return [];
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian19.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+}
+function getFrontmatterFields(app, folderPath) {
+  var _a2;
+  const fields = /* @__PURE__ */ new Set();
+  if (!folderPath)
+    return fields;
+  const folder = app.vault.getAbstractFileByPath(folderPath);
+  if (!(folder instanceof import_obsidian19.TFolder))
+    return fields;
+  for (const file of getMarkdownFilesRecursive(folder)) {
+    const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
+    if (!frontmatter)
+      continue;
+    for (const key of Object.keys(frontmatter))
+      fields.add(key);
+  }
+  return fields;
+}
+
+// src/settings/JournalSettingTab.ts
 var ENTIRE_VAULT = "__entire_vault__";
-var JournalSettingTab = class extends import_obsidian14.PluginSettingTab {
+var SEPARATOR = "---separator---";
+var DATE_FIELD_BASE_KEYS = [
+  CREATION_ONLY_DATE_FIELD,
+  "date",
+  "Date",
+  "created",
+  "created_time",
+  "created_at",
+  "publish_date",
+  "publishDate",
+  "custom"
+];
+function formatBytes(bytes) {
+  if (bytes < 1024)
+    return `${bytes} B`;
+  if (bytes < 1024 * 1024)
+    return `${(bytes / 1024).toFixed(2)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
   display() {
-    var _a2, _b;
     const { containerEl } = this;
     containerEl.empty();
-    new import_obsidian14.Setting(containerEl).setName(strings.settings.title).setHeading();
-    const createSection = (parent, title) => {
-      const section = parent.createDiv({ cls: "journal-settings-section" });
-      new import_obsidian14.Setting(section).setName(title).setHeading();
-      return section;
-    };
-    const getAllFolders = () => {
-      const folders = [];
-      const processFolder = (folder) => {
-        folders.push(folder);
-        for (const child of folder.children) {
-          if (child instanceof import_obsidian14.TFolder) {
-            processFolder(child);
-          }
-        }
-      };
-      const rootFolders = this.app.vault.getAllFolders();
-      for (const folder of rootFolders) {
-        processFolder(folder);
-      }
-      return folders.sort((a, b) => a.path.localeCompare(b.path));
-    };
-    const extractFrontmatterFields = (folderPath) => {
-      const fields = /* @__PURE__ */ new Set();
-      if (!folderPath)
-        return fields;
-      const folder = this.app.vault.getAbstractFileByPath(folderPath);
-      if (!(folder instanceof import_obsidian14.TFolder))
-        return fields;
-      const getMarkdownFiles = (f) => {
-        const files2 = [];
-        for (const child of f.children) {
-          if (child instanceof import_obsidian14.TFile && child.extension === "md") {
-            files2.push(child);
-          } else if (child instanceof import_obsidian14.TFolder) {
-            files2.push(...getMarkdownFiles(child));
-          }
-        }
-        return files2;
-      };
-      const files = getMarkdownFiles(folder);
-      for (const file of files) {
-        const metadata = this.app.metadataCache.getFileCache(file);
-        if (metadata == null ? void 0 : metadata.frontmatter) {
-          for (const key in metadata.frontmatter) {
-            if (Object.prototype.hasOwnProperty.call(metadata.frontmatter, key)) {
-              fields.add(key);
-            }
-          }
-        }
-      }
-      return fields;
-    };
-    const getMarkdownFilesInFolder = (folderPath) => {
-      if (!folderPath)
-        return [];
-      const folder = this.app.vault.getAbstractFileByPath(folderPath);
-      if (!(folder instanceof import_obsidian14.TFolder))
-        return [];
-      return (folder.children || []).filter((c) => c instanceof import_obsidian14.TFile && c.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
-    };
-    const sectionBasics = createSection(containerEl, strings.settings.sectionBasics);
-    let dateFieldSetting;
-    new import_obsidian14.Setting(sectionBasics).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    containerEl.addClass("aj-settings");
+    const container = containerEl.createDiv({ cls: "journal-settings-section" });
+    new import_obsidian20.Setting(container).setName(strings.settings.title).setHeading();
+    this.renderBasics(container);
+    this.renderTemplate(container);
+    this.renderEditor(container);
+    this.renderMap(container);
+    this.renderInteraction(container);
+    this.renderMaintenance(container);
+  }
+  createSection(parent, title) {
+    const section = parent.createDiv({ cls: "journal-settings-section" });
+    new import_obsidian20.Setting(section).setName(title).setHeading();
+    return section;
+  }
+  get currentFolder() {
+    return this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
+  }
+  async refreshView() {
+    if (this.plugin.view)
+      await this.plugin.view.refresh();
+  }
+  renderBasics(container) {
+    const section = this.createSection(container, strings.settings.sectionBasics);
+    new import_obsidian20.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
-      dropdown.addOption("__entire_vault__", strings.settings.scanEntireVault);
-      const folders = getAllFolders();
-      for (const folder of folders) {
+      dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
+      for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
-      }
-      const currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
-      dropdown.setValue(currentPath);
+      dropdown.setValue(this.currentFolder);
       dropdown.onChange((value) => {
         void (async () => {
-          this.plugin.settings.defaultFolderPath = value && value !== "" ? value : null;
-          this.plugin.settings.folderPath = value || "";
+          this.plugin.settings.defaultFolderPath = value || null;
+          this.plugin.settings.folderPath = value;
           await this.plugin.saveSettings();
-          const dateFieldDropdown = dateFieldSetting.settingEl.querySelector("select");
-          if (dateFieldDropdown)
-            updateDropdownOptions(dateFieldDropdown, value && value !== ENTIRE_VAULT ? value : null);
-          updateDateFieldVisibility();
+          renderDateField();
           if (this.plugin.view) {
-            if (value && value !== ENTIRE_VAULT) {
-              const folder = this.app.vault.getAbstractFileByPath(value);
-              this.plugin.view.targetFolderPath = folder instanceof import_obsidian14.TFolder ? folder.path : null;
-            } else {
-              this.plugin.view.targetFolderPath = null;
-            }
-            await this.plugin.view.refresh();
+            this.plugin.view.targetFolderPath = value && value !== ENTIRE_VAULT ? value : null;
+            await this.refreshView();
           }
         })();
       });
     });
-    dateFieldSetting = new import_obsidian14.Setting(sectionBasics).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
-      dropdown.addOption(CREATION_ONLY_DATE_FIELD, strings.settings.noSelection);
-      dropdown.addOption("date", "Date");
-      dropdown.addOption("Date", "Date");
-      dropdown.addOption("created", "Created");
-      dropdown.addOption("created_time", "Created time");
-      dropdown.addOption("created_at", "Created at");
-      dropdown.addOption("publish_date", "Publish date");
-      dropdown.addOption("publishDate", "Publish date");
-      let currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
-      if (currentPath) {
-        const folderFields = extractFrontmatterFields(currentPath);
-        const commonFields = /* @__PURE__ */ new Set([CREATION_ONLY_DATE_FIELD, "date", "Date", "created", "created_time", "created_at", "publish_date", "publishDate"]);
-        const sortedFields = Array.from(folderFields).filter((field) => !commonFields.has(field)).sort();
-        if (sortedFields.length > 0) {
-          dropdown.addOption("---separator---", "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500");
-          for (const field of sortedFields) {
-            dropdown.addOption(field, field);
-          }
-        }
-      }
-      dropdown.addOption("custom", strings.settings.custom);
-      currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
-      const raw = currentPath ? this.plugin.settings.folderDateFields[currentPath] : void 0;
-      const currentDateField = raw === "" || raw === void 0 ? CREATION_ONLY_DATE_FIELD : raw;
-      if (currentDateField) {
-        const optionExists = Array.from(dropdown.selectEl.options).some((opt) => opt.value === currentDateField);
-        if (optionExists && currentDateField !== "---separator---") {
-          dropdown.setValue(currentDateField);
-        } else {
-          dropdown.setValue("custom");
-        }
-      } else {
-        dropdown.setValue(CREATION_ONLY_DATE_FIELD);
-      }
-      dropdown.onChange((value) => {
-        void (async () => {
-          var _a3;
-          if (value === "---separator---") {
-            dropdown.setValue(currentDateField || CREATION_ONLY_DATE_FIELD);
-            return;
-          }
-          const folderPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
-          if (folderPath) {
-            if (value === "custom") {
-              const customInput = document.createElement("input");
-              customInput.type = "text";
-              customInput.placeholder = strings.settings.customFieldPlaceholder;
-              const currentDateField2 = folderPath ? (_a3 = this.plugin.settings.folderDateFields[folderPath]) != null ? _a3 : CREATION_ONLY_DATE_FIELD : "";
-              const optionExists = Array.from(dropdown.selectEl.options).some((opt) => opt.value === currentDateField2 && opt.value !== "---separator---");
-              customInput.value = currentDateField2 && !optionExists ? currentDateField2 : "";
-              customInput.classList.add("journal-settings-custom-input");
-              const existingInput = dateFieldSetting.settingEl.querySelector(".custom-date-field-input");
-              if (existingInput) {
-                existingInput.remove();
-              }
-              customInput.classList.add("custom-date-field-input");
-              dateFieldSetting.settingEl.appendChild(customInput);
-              customInput.focus();
-              const handleCustomInput = async () => {
-                const customValue = customInput.value.trim();
-                if (customValue) {
-                  this.plugin.settings.folderDateFields[folderPath] = customValue;
-                } else {
-                  delete this.plugin.settings.folderDateFields[folderPath];
-                }
-                await this.plugin.saveSettings();
-                if (this.plugin.view) {
-                  await this.plugin.view.refresh();
-                }
-              };
-              customInput.addEventListener("blur", () => void handleCustomInput());
-              customInput.addEventListener("keydown", (e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  void handleCustomInput();
-                  customInput.blur();
-                }
-              });
-            } else {
-              const existingInput = dateFieldSetting.settingEl.querySelector(".custom-date-field-input");
-              if (existingInput) {
-                existingInput.remove();
-              }
-              if (value) {
-                this.plugin.settings.folderDateFields[folderPath] = value;
-              } else {
-                delete this.plugin.settings.folderDateFields[folderPath];
-              }
-              await this.plugin.saveSettings();
-              if (this.plugin.view) {
-                await this.plugin.view.refresh();
-              }
-            }
-          }
-        })();
+    const folderForDate = () => {
+      const path = this.currentFolder;
+      return path && path !== ENTIRE_VAULT ? path : "";
+    };
+    const currentDateField = () => {
+      const raw = this.plugin.settings.folderDateFields[folderForDate()];
+      return raw === void 0 || raw === "" ? CREATION_ONLY_DATE_FIELD : raw;
+    };
+    let customInput = null;
+    const removeCustomInput = () => {
+      customInput == null ? void 0 : customInput.remove();
+      customInput = null;
+    };
+    const commitCustomField = async (folder) => {
+      var _a2;
+      const value = (_a2 = customInput == null ? void 0 : customInput.value.trim()) != null ? _a2 : "";
+      if (value)
+        this.plugin.settings.folderDateFields[folder] = value;
+      else
+        delete this.plugin.settings.folderDateFields[folder];
+      await this.plugin.saveSettings();
+      await this.refreshView();
+    };
+    const showCustomInput = (folder, existingValue) => {
+      removeCustomInput();
+      const input = createEl("input", {
+        type: "text",
+        cls: "journal-settings-custom-input custom-date-field-input",
+        placeholder: strings.settings.customFieldPlaceholder
       });
-    });
-    const updateDropdownOptions = (dropdown, folderPath) => {
-      var _a3;
-      const currentValue = dropdown.value;
-      const defaultOptions = [CREATION_ONLY_DATE_FIELD, "date", "Date", "created", "created_time", "created_at", "publish_date", "publishDate", "custom"];
-      const optionsToKeep = new Set(defaultOptions);
-      for (let i = dropdown.options.length - 1; i >= 0; i--) {
-        const option = dropdown.options[i];
-        if (!optionsToKeep.has(option.value)) {
-          dropdown.remove(i);
-        }
-      }
-      if (folderPath) {
-        const folderFields = extractFrontmatterFields(folderPath);
-        const commonFields = /* @__PURE__ */ new Set([CREATION_ONLY_DATE_FIELD, "", "date", "Date", "created", "created_time", "created_at", "publish_date", "publishDate"]);
-        const sortedFields = Array.from(folderFields).filter((field) => !commonFields.has(field)).sort();
-        if (sortedFields.length > 0) {
-          const customOptionIndex = Array.from(dropdown.options).findIndex((opt) => opt.value === "custom");
-          if (customOptionIndex >= 0) {
-            const hasSeparator = Array.from(dropdown.options).some((opt) => opt.value === "---separator---");
-            if (!hasSeparator) {
-              const separatorOption = new Option("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500", "---separator---");
-              separatorOption.disabled = true;
-              dropdown.insertBefore(separatorOption, dropdown.options[customOptionIndex]);
-            }
-            for (let i = sortedFields.length - 1; i >= 0; i--) {
-              const field = sortedFields[i];
-              const option = new Option(field, field);
-              dropdown.insertBefore(option, dropdown.options[customOptionIndex + (hasSeparator ? 1 : 2)]);
-            }
-          }
-        }
-      }
-      if (currentValue && Array.from(dropdown.options).some((opt) => opt.value === currentValue)) {
-        dropdown.value = currentValue;
-      } else {
-        const currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
-        const currentDateField = currentPath ? (_a3 = this.plugin.settings.folderDateFields[currentPath]) != null ? _a3 : CREATION_ONLY_DATE_FIELD : "";
-        const optionExists = Array.from(dropdown.options).some((opt) => opt.value === currentDateField && opt.value !== "---separator---");
-        dropdown.value = optionExists ? currentDateField : currentDateField ? "custom" : CREATION_ONLY_DATE_FIELD;
-      }
+      const standard = new Set(DATE_FIELD_BASE_KEYS);
+      input.value = existingValue && !standard.has(existingValue) ? existingValue : "";
+      dateFieldSetting.settingEl.appendChild(input);
+      customInput = input;
+      input.addEventListener("blur", () => void commitCustomField(folder));
+      input.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter")
+          return;
+        event.preventDefault();
+        void commitCustomField(folder);
+        input.blur();
+      });
+      input.focus();
     };
-    const updateDateFieldVisibility = () => {
-      const currentPath = this.plugin.settings.defaultFolderPath || this.plugin.settings.folderPath || "";
-      if (currentPath && currentPath !== ENTIRE_VAULT) {
-        dateFieldSetting.settingEl.classList.remove("journal-settings-hidden");
-        const dropdown = dateFieldSetting.settingEl.querySelector("select");
-        if (dropdown) {
-          updateDropdownOptions(dropdown, currentPath);
-          const raw = this.plugin.settings.folderDateFields[currentPath];
-          const currentDateField = raw === "" || raw === void 0 ? CREATION_ONLY_DATE_FIELD : raw;
-          if (currentDateField) {
-            const optionExists = Array.from(dropdown.options).some((opt) => opt.value === currentDateField && opt.value !== "---separator---");
-            if (optionExists) {
-              dropdown.value = currentDateField;
-            } else {
-              dropdown.value = "custom";
-              let customInput = dateFieldSetting.settingEl.querySelector(".custom-date-field-input");
-              if (!customInput) {
-                customInput = document.createElement("input");
-                customInput.type = "text";
-                customInput.placeholder = strings.settings.customFieldPlaceholder;
-                customInput.classList.add("custom-date-field-input", "journal-settings-custom-input");
-                dateFieldSetting.settingEl.appendChild(customInput);
-                const handleCustomInput = async () => {
-                  const customValue = customInput.value.trim();
-                  if (customValue) {
-                    this.plugin.settings.folderDateFields[currentPath] = customValue;
-                  } else {
-                    delete this.plugin.settings.folderDateFields[currentPath];
-                  }
-                  await this.plugin.saveSettings();
-                  if (this.plugin.view) {
-                    await this.plugin.view.refresh();
-                  }
-                };
-                customInput.addEventListener("blur", () => void handleCustomInput());
-                customInput.addEventListener("keydown", (e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    void handleCustomInput();
-                    customInput.blur();
-                  }
-                });
-              }
-              customInput.value = currentDateField;
-            }
-          } else {
-            dropdown.value = CREATION_ONLY_DATE_FIELD;
-            const existingInput = dateFieldSetting.settingEl.querySelector(".custom-date-field-input");
-            if (existingInput) {
-              existingInput.remove();
-            }
-          }
-        }
-      } else {
-        dateFieldSetting.settingEl.classList.add("journal-settings-hidden");
-      }
-    };
-    const sectionTemplate = createSection(containerEl, strings.settings.sectionTemplate);
-    new import_obsidian14.Setting(sectionTemplate).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
-      dropdown.addOption("", strings.settings.templateNone);
-      for (const folder of getAllFolders()) {
-        dropdown.addOption(folder.path, folder.path);
-      }
-      dropdown.setValue(this.plugin.settings.templateFolderPath || "");
+    const dateFieldSetting = new import_obsidian20.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
+        if (value === SEPARATOR) {
+          renderDateField();
+          return;
+        }
+        const folder = folderForDate();
+        if (!folder)
+          return;
+        if (value === "custom") {
+          showCustomInput(folder, currentDateField());
+          return;
+        }
+        removeCustomInput();
+        this.plugin.settings.folderDateFields[folder] = value;
         void (async () => {
-          this.plugin.settings.templateFolderPath = value || null;
-          this.plugin.settings.templatePath = null;
           await this.plugin.saveSettings();
-          await updateTemplateFileDropdown();
+          await this.refreshView();
         })();
       });
     });
-    const templateFileSetting = new import_obsidian14.Setting(sectionTemplate).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
-      dropdown.addOption("", strings.settings.templateFileNone);
-      const files = getMarkdownFilesInFolder(this.plugin.settings.templateFolderPath);
-      for (const file of files) {
-        dropdown.addOption(file.path, file.path);
+    const renderDateField = () => {
+      const folder = folderForDate();
+      dateFieldSetting.settingEl.classList.toggle("journal-settings-hidden", !folder);
+      if (!folder) {
+        removeCustomInput();
+        return;
       }
-      dropdown.setValue(this.plugin.settings.templatePath || "");
+      const select = dateFieldSetting.settingEl.querySelector("select");
+      if (!select)
+        return;
+      const current = currentDateField();
+      const base = new Set(DATE_FIELD_BASE_KEYS);
+      const extra = Array.from(getFrontmatterFields(this.app, folder)).filter((field) => !base.has(field)).sort();
+      select.empty();
+      const add = (value, label) => select.add(new Option(label, value));
+      add(CREATION_ONLY_DATE_FIELD, strings.settings.noSelection);
+      add("date", "Date");
+      add("Date", "Date");
+      add("created", "Created");
+      add("created_time", strings.settings.dateFieldCreatedTime);
+      add("created_at", strings.settings.dateFieldCreatedAt);
+      add("publish_date", strings.settings.dateFieldPublishDate);
+      add("publishDate", strings.settings.dateFieldPublishDate);
+      if (extra.length > 0) {
+        const separator = new Option("\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500", SEPARATOR);
+        separator.disabled = true;
+        select.add(separator);
+        for (const field of extra)
+          add(field, field);
+      }
+      add("custom", strings.settings.custom);
+      const known = /* @__PURE__ */ new Set([...DATE_FIELD_BASE_KEYS, ...extra]);
+      if (known.has(current) && current !== "custom") {
+        select.value = current;
+        removeCustomInput();
+      } else {
+        select.value = "custom";
+        showCustomInput(folder, current);
+      }
+    };
+    renderDateField();
+  }
+  renderTemplate(container) {
+    const section = this.createSection(container, strings.settings.sectionTemplate);
+    const templateFileSetting = new import_obsidian20.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -28523,104 +34051,166 @@ var JournalSettingTab = class extends import_obsidian14.PluginSettingTab {
         })();
       });
     });
-    const updateTemplateFileDropdown = async () => {
-      const selectEl = templateFileSetting.settingEl.querySelector("select");
-      if (!selectEl)
+    const refreshTemplateFiles = () => {
+      const select = templateFileSetting.settingEl.querySelector("select");
+      if (!select)
         return;
-      while (selectEl.options.length > 0) {
-        selectEl.remove(0);
-      }
-      selectEl.add(new Option(strings.settings.templateFileNone, ""));
-      const files = getMarkdownFilesInFolder(this.plugin.settings.templateFolderPath);
-      for (const file of files) {
-        selectEl.add(new Option(file.path, file.path));
-      }
-      const validPath = this.plugin.settings.templatePath && files.some((f) => f.path === this.plugin.settings.templatePath);
-      selectEl.value = validPath ? this.plugin.settings.templatePath : "";
-      if (!validPath && this.plugin.settings.templatePath) {
-        this.plugin.settings.templatePath = null;
+      const files = getMarkdownFilesInFolder(this.app, this.plugin.settings.templateFolderPath);
+      select.empty();
+      select.add(new Option(strings.settings.templateFileNone, ""));
+      for (const file of files)
+        select.add(new Option(file.path, file.path));
+      const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
+      select.value = valid ? this.plugin.settings.templatePath : "";
+    };
+    new import_obsidian20.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+      dropdown.addOption("", strings.settings.templateNone);
+      for (const folder of getAllFolders(this.app))
+        dropdown.addOption(folder.path, folder.path);
+      dropdown.setValue(this.plugin.settings.templateFolderPath || "");
+      dropdown.onChange((value) => {
+        void (async () => {
+          this.plugin.settings.templateFolderPath = value || null;
+          this.plugin.settings.templatePath = null;
+          await this.plugin.saveSettings();
+          refreshTemplateFiles();
+        })();
+      });
+    });
+    section.appendChild(templateFileSetting.settingEl);
+    refreshTemplateFiles();
+  }
+  addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
+    new import_obsidian20.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+      toggle.setValue(getValue()).onChange((value) => {
+        void (async () => {
+          await setValue(value);
+          onChanged == null ? void 0 : onChanged(value);
+        })();
+      });
+    });
+  }
+  renderEditor(container) {
+    const section = this.createSection(container, strings.settings.sectionEditor);
+    this.addToggleSetting(
+      section,
+      strings.settings.useJournalEditor,
+      strings.settings.useJournalEditorDesc,
+      () => this.plugin.settings.useJournalEditor !== false,
+      async (value) => {
+        this.plugin.settings.useJournalEditor = value;
         await this.plugin.saveSettings();
       }
+    );
+    this.addToggleSetting(
+      section,
+      strings.settings.editorImageLayout,
+      strings.settings.editorImageLayoutDesc,
+      () => this.plugin.settings.enableEditorImageLayout === true,
+      async (value) => {
+        this.plugin.settings.enableEditorImageLayout = value;
+        await this.plugin.saveSettings();
+      }
+    );
+  }
+  renderMap(container) {
+    const section = this.createSection(container, strings.settings.sectionMap);
+    let mapboxSetting = null;
+    let amapSetting = null;
+    const syncKeyVisibility = (provider) => {
+      mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
+      amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    void updateTemplateFileDropdown();
-    const sectionEditor = createSection(containerEl, strings.settings.sectionEditor);
-    new import_obsidian14.Setting(sectionEditor).setName(strings.settings.editorImageLayout).setDesc(strings.settings.editorImageLayoutDesc).addToggle((toggle) => {
-      toggle.setValue(this.plugin.settings.enableEditorImageLayout === true).onChange((value) => {
+    new import_obsidian20.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+      dropdown.addOption("osm", strings.settings.mapProviderOsm);
+      dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
+      dropdown.addOption("amap", strings.settings.mapProviderAmap);
+      dropdown.setValue(this.plugin.settings.mapProvider || "osm");
+      dropdown.onChange((value) => {
         void (async () => {
-          this.plugin.settings.enableEditorImageLayout = value;
+          this.plugin.settings.mapProvider = value;
+          await this.plugin.saveSettings();
+          syncKeyVisibility(value);
+          await this.refreshView();
+        })();
+      });
+    });
+    mapboxSetting = new import_obsidian20.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+      text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
+        void (async () => {
+          this.plugin.settings.mapboxApiKey = value.trim();
           await this.plugin.saveSettings();
         })();
       });
     });
-    updateDateFieldVisibility();
-    const sectionInteraction = createSection(containerEl, strings.settings.sectionInteraction);
-    new import_obsidian14.Setting(sectionInteraction).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    amapSetting = new import_obsidian20.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+      text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
+        void (async () => {
+          this.plugin.settings.amapApiKey = value.trim();
+          await this.plugin.saveSettings();
+        })();
+      });
+    });
+    syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
+    new import_obsidian20.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+  }
+  renderInteraction(container) {
+    const section = this.createSection(container, strings.settings.sectionInteraction);
+    let toggleRef = null;
+    new import_obsidian20.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+      toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
           this.plugin.settings.openInNewTab = value;
           await this.plugin.saveSettings();
-          toggle.setTooltip(value ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab);
+          toggleRef == null ? void 0 : toggleRef.setTooltip(value ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab);
         })();
       });
     }).addExtraButton((button) => {
       button.setIcon("info").setTooltip(strings.settings.tooltipOpenMode).onClick(() => {
       });
     });
-    const sectionMaintenance = createSection(containerEl, strings.settings.sectionMaintenance);
-    const formatBytes = (bytes) => {
-      if (bytes < 1024)
-        return `${bytes} B`;
-      if (bytes < 1024 * 1024)
-        return `${(bytes / 1024).toFixed(2)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    };
+  }
+  renderMaintenance(container) {
+    const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian14.Setting(sectionMaintenance).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian20.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
-    const sizePromise = (_b = (_a2 = getStorage()) == null ? void 0 : _a2.getStorageSizeEstimate) == null ? void 0 : _b.call(_a2);
-    if (sizePromise) {
-      void sizePromise.then((size) => {
-        if (size) {
-          const entries = formatBytes(size.entriesBytes);
-          const thumbnails = formatBytes(size.thumbnailsBytes);
-          const total = formatBytes(size.totalBytes);
-          storageSetting.setDesc(
-            `${strings.settings.storageUsageEntries}: ${entries}, ${strings.settings.storageUsageThumbnails}: ${thumbnails}, ${strings.settings.storageUsageTotal}: ${total}
+    const renderStorageSize = () => {
+      var _a2, _b;
+      const promise = (_b = (_a2 = getStorage()) == null ? void 0 : _a2.getStorageSizeEstimate) == null ? void 0 : _b.call(_a2);
+      if (!promise)
+        return;
+      void promise.then((size) => {
+        if (!size)
+          return;
+        const entries = formatBytes(size.entriesBytes);
+        const thumbnails = formatBytes(size.thumbnailsBytes);
+        const total = formatBytes(size.totalBytes);
+        storageSetting.setDesc(
+          `${strings.settings.storageUsageEntries}: ${entries}, ${strings.settings.storageUsageThumbnails}: ${thumbnails}, ${strings.settings.storageUsageTotal}: ${total}
 
 ${quotaNote}`
-          );
-        }
-      }).catch(() => {
-        storageSetting.setDesc(`${strings.settings.storageUsageError}
+        );
+      }).catch(() => storageSetting.setDesc(`${strings.settings.storageUsageError}
 
-${quotaNote}`);
-      });
-    }
-    new import_obsidian14.Setting(sectionMaintenance).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+${quotaNote}`));
+    };
+    renderStorageSize();
+    new import_obsidian20.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
-          if (storage) {
-            await storage.clear();
-            thumbnailBlobCache.clear();
-            if (this.plugin.view)
-              await this.plugin.view.refresh();
-            new import_obsidian14.Notice("Journal cache cleared");
-            storage.getStorageSizeEstimate().then((size) => {
-              const entries = formatBytes(size.entriesBytes);
-              const thumbnails = formatBytes(size.thumbnailsBytes);
-              const total = formatBytes(size.totalBytes);
-              storageSetting.setDesc(
-                `${strings.settings.storageUsageEntries}: ${entries}, ${strings.settings.storageUsageThumbnails}: ${thumbnails}, ${strings.settings.storageUsageTotal}: ${total}
-
-${quotaNote}`
-              );
-            }).catch(() => {
-            });
-          } else {
-            new import_obsidian14.Notice("Cache not initialized");
+          if (!storage) {
+            new import_obsidian20.Notice(strings.settings.cacheNotInitialized);
+            return;
           }
+          await storage.clear();
+          thumbnailBlobCache.clear();
+          await this.refreshView();
+          new import_obsidian20.Notice(strings.settings.cacheCleared);
+          renderStorageSize();
         })().catch(() => {
         });
       });
@@ -28629,7 +34219,7 @@ ${quotaNote}`
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -28719,7 +34309,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian15.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -28733,7 +34323,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian15.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -28772,7 +34362,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian15.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian21.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -28814,7 +34404,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian15.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -29085,7 +34675,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian15.TFile))
+      if (!(imageFile instanceof import_obsidian21.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -29226,7 +34816,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian15.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -29362,12 +34952,90 @@ var EditorImageLayout = class {
   }
 };
 
+// src/utils/secretStorage.ts
+var PREFIX = "enc:v1:";
+var PEPPER = "apple-journal-for-obsidian/secret-storage/v1";
+var PBKDF2_ITERATIONS = 1e5;
+function bytesToBase64(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i++)
+    binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+function base64ToBytes(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++)
+    bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+function generateSalt() {
+  return bytesToBase64(crypto.getRandomValues(new Uint8Array(16)));
+}
+async function deriveKey(saltBase64) {
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(PEPPER),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    {
+      name: "PBKDF2",
+      salt: base64ToBytes(saltBase64),
+      iterations: PBKDF2_ITERATIONS,
+      hash: "SHA-256"
+    },
+    keyMaterial,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["encrypt", "decrypt"]
+  );
+}
+async function encryptSecret(plain, salt) {
+  if (!plain)
+    return "";
+  try {
+    const key = await deriveKey(salt);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ciphertext = await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv },
+      key,
+      new TextEncoder().encode(plain)
+    );
+    const combined = new Uint8Array(iv.length + ciphertext.byteLength);
+    combined.set(iv, 0);
+    combined.set(new Uint8Array(ciphertext), iv.length);
+    return PREFIX + bytesToBase64(combined);
+  } catch (e) {
+    return "";
+  }
+}
+async function decryptSecret(stored, salt) {
+  if (!stored)
+    return "";
+  if (!stored.startsWith(PREFIX))
+    return stored;
+  try {
+    const key = await deriveKey(salt);
+    const combined = base64ToBytes(stored.slice(PREFIX.length));
+    const iv = combined.slice(0, 12);
+    const ciphertext = combined.slice(12);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ciphertext);
+    return new TextDecoder().decode(plain);
+  } catch (e) {
+    return "";
+  }
+}
+
 // src/main.ts
-var _JournalViewPlugin = class extends import_obsidian16.Plugin {
+var _AppleJournalPlugin = class extends import_obsidian22.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
     this.editorImageLayout = null;
+    this.cryptoSalt = "";
   }
   async onload() {
     await this.loadSettings();
@@ -29380,6 +35048,17 @@ var _JournalViewPlugin = class extends import_obsidian16.Plugin {
       const view = new JournalView(leaf, this.app, this);
       this.view = view;
       return view;
+    });
+    this.registerView(JOURNAL_ENTRY_VIEW_TYPE, (leaf) => {
+      return new JournalEntryView(leaf, this.app, this);
+    });
+    this.addRibbonIcon("book-open", strings.commands.openJournal, () => {
+      void (async () => {
+        try {
+          await this.activateView();
+        } catch (e) {
+        }
+      })();
     });
     this.addCommand({
       id: "open-journal-view",
@@ -29402,6 +35081,18 @@ var _JournalViewPlugin = class extends import_obsidian16.Plugin {
         }
       }
     });
+    this.addCommand({
+      id: "edit-in-journal-editor",
+      name: strings.entryEditor.viewName,
+      checkCallback: (checking) => {
+        const file = this.app.workspace.getActiveFile();
+        if (!file || file.extension !== "md")
+          return false;
+        if (!checking)
+          void openJournalEntry(this.app, file, true);
+        return true;
+      }
+    });
     this.addSettingTab(new JournalSettingTab(this.app, this));
     this.app.workspace.onLayoutReady(() => {
       const existingLeaf = this.app.workspace.getLeavesOfType(JOURNAL_VIEW_TYPE)[0];
@@ -29419,7 +35110,7 @@ var _JournalViewPlugin = class extends import_obsidian16.Plugin {
     var _a2, _b;
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian16.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian22.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -29440,16 +35131,16 @@ var _JournalViewPlugin = class extends import_obsidian16.Plugin {
     }
     if (leaf && leaf.view instanceof JournalView) {
       let targetPath = null;
-      if (folderSetting === _JournalViewPlugin.ENTIRE_VAULT) {
+      if (folderSetting === _AppleJournalPlugin.ENTIRE_VAULT) {
         targetPath = null;
       } else if (this.settings.defaultFolderPath) {
         const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian16.TFolder) {
+        if (defaultFolder instanceof import_obsidian22.TFolder) {
           targetPath = defaultFolder.path;
         }
       } else if (this.settings.folderPath) {
         const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian16.TFolder) {
+        if (folder instanceof import_obsidian22.TFolder) {
           targetPath = folder.path;
         }
       }
@@ -29465,20 +35156,43 @@ var _JournalViewPlugin = class extends import_obsidian16.Plugin {
     }
   }
   async loadSettings() {
-    const data = await this.loadData() || {};
-    const migrated = { ...data };
+    const raw = await this.loadData() || {};
+    const migrated = { ...raw };
     if ("defaultTemplate" in migrated) {
       delete migrated.defaultTemplate;
     }
+    let salt = typeof raw.cryptoSalt === "string" && raw.cryptoSalt ? raw.cryptoSalt : generateSalt();
+    const secrets = raw.secrets && typeof raw.secrets === "object" ? raw.secrets : {};
+    const needMigration = !raw.cryptoSalt || typeof raw.mapApiKey === "string" || "mapboxApiKey" in raw || "amapApiKey" in raw;
+    const legacyKey = typeof raw.mapApiKey === "string" ? await decryptSecret(raw.mapApiKey, salt) : "";
+    const mapboxEnc = secrets.mapboxApiKey || (typeof raw.mapboxApiKey === "string" && raw.mapProvider === "mapbox" ? raw.mapApiKey : "");
+    const amapEnc = secrets.amapApiKey || (typeof raw.mapApiKey === "string" && raw.mapProvider === "amap" ? raw.mapApiKey : "");
+    migrated.mapboxApiKey = await decryptSecret(mapboxEnc, salt) || (raw.mapProvider === "mapbox" ? legacyKey : "");
+    migrated.amapApiKey = await decryptSecret(amapEnc, salt) || (raw.mapProvider === "amap" ? legacyKey : "");
+    delete migrated.mapApiKey;
+    delete migrated.secrets;
+    delete migrated.cryptoSalt;
     this.settings = Object.assign({}, DEFAULT_SETTINGS, migrated);
+    this.cryptoSalt = salt;
+    if (needMigration)
+      await this.saveSettings();
   }
   async saveSettings() {
-    await this.saveData(this.settings);
+    const salt = this.cryptoSalt || generateSalt();
+    this.cryptoSalt = salt;
+    const plain = { ...this.settings };
+    delete plain.mapboxApiKey;
+    delete plain.amapApiKey;
+    const secrets = {
+      mapboxApiKey: await encryptSecret(this.settings.mapboxApiKey || "", salt),
+      amapApiKey: await encryptSecret(this.settings.amapApiKey || "", salt)
+    };
+    await this.saveData({ ...plain, cryptoSalt: salt, secrets });
   }
 };
-var JournalViewPlugin = _JournalViewPlugin;
-JournalViewPlugin.ENTIRE_VAULT = "__entire_vault__";
-var main_default = JournalViewPlugin;
+var AppleJournalPlugin = _AppleJournalPlugin;
+AppleJournalPlugin.ENTIRE_VAULT = "__entire_vault__";
+var main_default = AppleJournalPlugin;
 /*! Bundled license information:
 
 react/cjs/react.development.js:
