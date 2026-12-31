@@ -5,11 +5,15 @@
  * Resolved names are cached in localStorage so the home feed renders names
  * without repeated network requests.
  */
-import { reverseGeocode, searchPlaces, type MapConfig } from './geocoding';
+import { reverseGeocode, searchPlaces, type MapConfig, type MapProvider } from './geocoding';
 import type { JournalPluginSettings } from '../settings';
 
 const CACHE_KEY = 'apple-journal-place-names';
 const MAX_CACHE = 500;
+const NOMINATIM_MIN_INTERVAL_MS = 1100;
+const REVERSE_TIMEOUT_MS = 6000;
+const NOMINATIM_TIMEOUT_MS = 12000;
+const RETRY_DELAY_MS = 350;
 
 let memoryCache: Map<string, string> | null = null;
 
@@ -56,13 +60,24 @@ export function coordinateKey(lat: number, lon: number): string {
 }
 
 export function getCachedPlaceName(key: string): string | undefined {
-	return loadCache().get(key);
+	const value = loadCache().get(key);
+	if (!value) return undefined;
+	const trimmed = value.trim();
+	// Never let a raw coordinate pair leak into the UI as a place name.
+	if (!trimmed || isCoordinateLocation(trimmed)) return undefined;
+	return trimmed;
 }
 
 export function setCachedPlaceName(key: string, name: string): void {
 	const cache = loadCache();
+	const trimmed = name.trim();
+	if (!trimmed || isCoordinateLocation(trimmed)) {
+		cache.delete(key);
+		saveCache();
+		return;
+	}
 	cache.delete(key);
-	cache.set(key, name);
+	cache.set(key, trimmed);
 	saveCache();
 }
 
@@ -81,6 +96,58 @@ export function mapConfigFromSettings(settings?: JournalPluginSettings | null): 
 	return { provider, apiKey };
 }
 
+/** The provider that will actually be queried (falls back to OSM without a key). */
+function effectiveProvider(config: MapConfig): MapProvider {
+	const key = config.apiKey.trim();
+	if (config.provider === 'amap' && key) return 'amap';
+	if (config.provider === 'mapbox' && key) return 'mapbox';
+	return 'osm';
+}
+
+function delay(ms: number): Promise<void> {
+	return new Promise((resolve) => globalThis.setTimeout(resolve, ms));
+}
+
+async function reverseWithTimeout(config: MapConfig, lat: number, lon: number, timeoutMs: number): Promise<string> {
+	const controller = new AbortController();
+	const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+	try {
+		return await reverseGeocode(config, lat, lon, controller.signal);
+	} finally {
+		globalThis.clearTimeout(timer);
+	}
+}
+
+async function reverseWithRetry(config: MapConfig, provider: MapProvider, lat: number, lon: number): Promise<string> {
+	const timeout = provider === 'osm' ? NOMINATIM_TIMEOUT_MS : REVERSE_TIMEOUT_MS;
+	try {
+		return await reverseWithTimeout(config, lat, lon, timeout);
+	} catch (error) {
+		// OSM/Nominatim has a strict 1 req/s policy; don't retry it immediately.
+		// API/key errors are deterministic; only network failures and timeouts are retried.
+		const retryable = error instanceof TypeError || (error as { name?: string } | null)?.name === 'AbortError';
+		if (provider === 'osm' || !retryable) throw error;
+		await delay(RETRY_DELAY_MS);
+		return reverseWithTimeout(config, lat, lon, timeout);
+	}
+}
+
+// Serialize only Nominatim requests (1 req/s policy); Amap/Mapbox can run immediately.
+let nominatimQueue: Promise<unknown> = Promise.resolve();
+let lastNominatimAt = 0;
+function enqueueNominatim<T>(task: () => Promise<T>): Promise<T> {
+	const run = nominatimQueue.then(async () => {
+		const gap = NOMINATIM_MIN_INTERVAL_MS - (Date.now() - lastNominatimAt);
+		if (gap > 0) await delay(gap);
+		lastNominatimAt = Date.now();
+		return task();
+	});
+	nominatimQueue = run.catch(() => {});
+	return run;
+}
+
+const inFlight = new Map<string, Promise<string>>();
+
 /** Resolve a place name for coordinates, using the cache first. */
 export async function resolvePlaceName(
 	config: MapConfig,
@@ -90,24 +157,26 @@ export async function resolvePlaceName(
 	const key = coordinateKey(lat, lon);
 	const cached = getCachedPlaceName(key);
 	if (cached) return cached;
-	return enqueue(() => reverseGeocode(config, lat, lon).then((name) => {
-		if (name) setCachedPlaceName(key, name);
-		return name;
-	}).catch(() => ''));
-}
+	const existing = inFlight.get(key);
+	if (existing) return existing;
 
-// Serialize reverse geocoding to respect Nominatim's 1 req/s policy and avoid bursts.
-let queue: Promise<unknown> = Promise.resolve();
-let lastRequestAt = 0;
-function enqueue<T>(task: () => Promise<T>): Promise<T> {
-	const run = queue.then(async () => {
-		const gap = 1100 - (Date.now() - lastRequestAt);
-		if (gap > 0) await new Promise((resolve) => window.setTimeout(resolve, gap));
-		lastRequestAt = Date.now();
-		return task();
+	const provider = effectiveProvider(config);
+	const task = (async () => {
+		try {
+			const lookup = () => reverseWithRetry(config, provider, lat, lon);
+			const name = provider === 'osm' ? await enqueueNominatim(lookup) : await lookup();
+			if (!name) return '';
+			setCachedPlaceName(key, name);
+			return name;
+		} catch {
+			return '';
+		}
+	})();
+	inFlight.set(key, task);
+	void task.finally(() => {
+		if (inFlight.get(key) === task) inFlight.delete(key);
 	});
-	queue = run.catch(() => {});
-	return run;
+	return task;
 }
 
 /** Forward-geocode a typed place name into coordinates. */

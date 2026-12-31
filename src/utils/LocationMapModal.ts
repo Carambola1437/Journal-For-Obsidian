@@ -1,7 +1,7 @@
 import { App, Modal, Notice } from 'obsidian';
 import { strings } from '../i18n';
-import { mapAttribution, reverseGeocode, searchPlaces, type GeoResult, type MapConfig } from './geocoding';
-import { geocodePlaceName } from './placeNames';
+import { mapAttribution, searchPlaces, type GeoResult, type MapConfig } from './geocoding';
+import { geocodePlaceName, resolvePlaceName as lookupPlaceName } from './placeNames';
 import { MapSurface } from './MapSurface';
 
 function parseCoordinates(text: string): { lat: number; lon: number } | null {
@@ -34,6 +34,10 @@ export class LocationMapModal extends Modal {
 	private applyController: AbortController | null = null;
 	private searchTimer: number | null = null;
 	private closed = false;
+	private photoOptionsEl: HTMLElement | null = null;
+	private photoButtons: HTMLButtonElement[] = [];
+	private photoToken = 0;
+	private photoBusy = false;
 
 	constructor(
 		app: App,
@@ -53,6 +57,10 @@ export class LocationMapModal extends Modal {
 		this.setTitle(strings.entryEditor.pickLocation);
 		this.contentEl.empty();
 		this.contentEl.addClass('aj-map-modal');
+		this.photoOptionsEl = null;
+		this.photoButtons = [];
+		this.photoToken = 0;
+		this.photoBusy = false;
 
 		const parsed = parseCoordinates(this.initialText);
 		this.pin = parsed;
@@ -79,6 +87,7 @@ export class LocationMapModal extends Modal {
 		// applied until the user explicitly picks one of these options.
 		if (this.photoLocations.length > 0) {
 			const photoOptions = this.contentEl.createDiv({ cls: 'aj-map-photo-options' });
+			this.photoOptionsEl = photoOptions;
 			photoOptions.createDiv({ cls: 'aj-map-photo-options-title', text: strings.entryEditor.photoLocationsTitle });
 			const row = photoOptions.createDiv({ cls: 'aj-map-photo-row' });
 			for (const option of this.photoLocations) {
@@ -86,6 +95,7 @@ export class LocationMapModal extends Modal {
 					type: 'button',
 					cls: 'aj-map-photo-option',
 				});
+				this.photoButtons.push(button);
 				button.title = strings.entryEditor.usePhotoLocation(option.name);
 				button.setAttribute('aria-label', `${strings.entryEditor.usePhotoLocation(option.name)} · ${option.name}`);
 				const thumbWrap = button.createSpan({ cls: 'aj-map-photo-thumb-wrap' });
@@ -102,8 +112,7 @@ export class LocationMapModal extends Modal {
 				thumbWrap.createSpan({ cls: 'aj-map-photo-pin', text: '📍' });
 				button.createSpan({ cls: 'aj-map-photo-caption', text: option.name });
 				button.addEventListener('click', () => {
-					this.onPick(`${option.lat.toFixed(4)}, ${option.lon.toFixed(4)}`);
-					this.close();
+					void this.pickPhotoLocation(option);
 				});
 			}
 		}
@@ -127,6 +136,7 @@ export class LocationMapModal extends Modal {
 			center: parsed ?? { lat: 31.2304, lon: 121.4737 },
 			zoom: 12,
 			onClick: (lat, lon) => {
+				this.cancelPhotoPick();
 				this.pin = { lat, lon };
 				this.updatePin();
 				void this.resolvePlaceName(lat, lon);
@@ -152,10 +162,19 @@ export class LocationMapModal extends Modal {
 		buttons
 			.createEl('button', { text: strings.entryEditor.applyLocation, cls: 'mod-cta' })
 			.addEventListener('click', () => {
+				if (this.photoBusy) return;
 				const name = (this.nameInput?.value ?? '').trim();
 				if (this.pin) {
-					this.onPick(`${this.pin.lat.toFixed(4)}, ${this.pin.lon.toFixed(4)}`, name);
-					this.close();
+					const pin = { lat: this.pin.lat, lon: this.pin.lon };
+					const coords = `${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`;
+					if (name) {
+						this.onPick(coords, name);
+						this.close();
+						return;
+					}
+					// Resolve the map place name before applying, so the editor
+					// never has to display raw coordinates as a place name.
+					void this.applyPinWithResolvedName(pin, coords);
 					return;
 				}
 				if (!name) {
@@ -175,6 +194,77 @@ export class LocationMapModal extends Modal {
 			});
 	}
 
+	private setPhotoBusy(busy: boolean): void {
+		this.photoBusy = busy;
+		this.photoOptionsEl?.classList.toggle('is-resolving', busy);
+		for (const button of this.photoButtons) button.disabled = busy;
+	}
+
+	private cancelPhotoPick(): void {
+		this.photoToken++;
+		if (this.photoBusy) this.setPhotoBusy(false);
+	}
+
+	/** Resolve a photo's GPS to the map's place name, then apply it. */
+	private async pickPhotoLocation(option: { name: string; lat: number; lon: number }): Promise<void> {
+		if (this.closed || this.photoBusy) return;
+		this.reverseController?.abort();
+		const pin = { lat: option.lat, lon: option.lon };
+		this.pin = pin;
+		this.surface?.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 14));
+		this.updatePin();
+		if (this.nameInput) {
+			this.nameInput.value = '';
+			this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+		}
+		this.setPhotoBusy(true);
+		const token = ++this.photoToken;
+		let name = '';
+		try {
+			name = await lookupPlaceName(this.config, pin.lat, pin.lon);
+		} catch {
+			name = '';
+		}
+		if (this.closed || token !== this.photoToken) return;
+		this.setPhotoBusy(false);
+		if (!name) {
+			if (this.nameInput) {
+				this.nameInput.placeholder = strings.entryEditor.locationName;
+				this.nameInput.focus();
+			}
+			new Notice(strings.entryEditor.resolveLocationFailed);
+			return;
+		}
+		if (this.nameInput) this.nameInput.value = name;
+		this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, name);
+		this.close();
+	}
+
+	/** Apply a pin chosen on the map, resolving its place name first. */
+	private async applyPinWithResolvedName(pin: { lat: number; lon: number }, coords: string): Promise<void> {
+		if (this.closed || this.photoBusy) return;
+		this.setPhotoBusy(true);
+		const token = ++this.photoToken;
+		if (this.nameInput) this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+		let name = '';
+		try {
+			name = await lookupPlaceName(this.config, pin.lat, pin.lon);
+		} catch {
+			name = '';
+		}
+		if (this.closed || token !== this.photoToken) return;
+		this.setPhotoBusy(false);
+		if (this.nameInput) this.nameInput.placeholder = strings.entryEditor.locationName;
+		if (!name) {
+			new Notice(strings.entryEditor.resolveLocationFailed);
+			this.nameInput?.focus();
+			return;
+		}
+		if (this.nameInput) this.nameInput.value = name;
+		this.onPick(coords, name);
+		this.close();
+	}
+
 	private updatePin(): void {
 		if (!this.surface) return;
 		this.surface.setMarkers(
@@ -191,8 +281,8 @@ export class LocationMapModal extends Modal {
 		this.reverseController = controller;
 		if (this.nameInput) this.nameInput.placeholder = strings.entryEditor.resolveLocation;
 		try {
-			const name = await reverseGeocode(this.config, lat, lon, controller.signal);
-			if (controller.signal.aborted || !name) return;
+			const name = await lookupPlaceName(this.config, lat, lon);
+			if (controller.signal.aborted || this.closed || !name) return;
 			if (this.nameInput) this.nameInput.value = name;
 		} catch {
 			// Reverse lookup unavailable — the user can still type a place name.
@@ -242,6 +332,7 @@ export class LocationMapModal extends Modal {
 	}
 
 	private selectResult(result: GeoResult): void {
+		this.cancelPhotoPick();
 		this.reverseController?.abort();
 		this.pin = { lat: result.lat, lon: result.lon };
 		this.surface?.setCenter(result.lat, result.lon, Math.max(this.surface.getZoom(), 12));
@@ -252,6 +343,10 @@ export class LocationMapModal extends Modal {
 
 	onClose(): void {
 		this.closed = true;
+		this.photoToken++;
+		this.photoBusy = false;
+		this.photoButtons = [];
+		this.photoOptionsEl = null;
 		this.abortController?.abort();
 		this.reverseController?.abort();
 		this.applyController?.abort();

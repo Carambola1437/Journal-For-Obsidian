@@ -85,6 +85,8 @@ export const STRINGS_DE = {
 		useText: 'Text verwenden',
 		applyLocation: 'Diesen Ort verwenden',
 		resolveLocation: 'Ortsname wird ermittelt…',
+		resolveLocationFailed: 'Ortsname konnte nicht ermittelt werden. Prüfe Kartenanbieter oder API-Schlüssel in den Einstellungen.',
+		unknownPlace: 'Unbekannter Ort',
 		mapOfflineHint: 'Kartenkacheln offline nicht verfügbar — klicke auf das Raster, um Koordinaten zu wählen',
 		searchPlaceholder: 'Beliebigen Ort auf der Welt suchen…',
 		searching: 'Wird gesucht…',

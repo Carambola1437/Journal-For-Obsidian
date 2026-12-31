@@ -85,6 +85,8 @@ export const STRINGS_FR = {
 		useText: 'Utiliser le texte',
 		applyLocation: 'Utiliser ce lieu',
 		resolveLocation: 'Recherche du nom du lieu…',
+		resolveLocationFailed: 'Impossible de trouver le nom du lieu. Vérifiez le fournisseur de carte ou la clé API dans les paramètres.',
+		unknownPlace: 'Lieu inconnu',
 		mapOfflineHint: 'Tuiles indisponibles hors ligne — cliquez sur la grille pour choisir des coordonnées',
 		searchPlaceholder: 'Rechercher un lieu dans le monde…',
 		searching: 'Recherche…',

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { strings } from '../i18n';
 import type { MapConfig } from '../utils/geocoding';
-import { getCachedPlaceName, parseCoordinateLocation, resolvePlaceName } from '../utils/placeNames';
+import { coordinateKey, getCachedPlaceName, parseCoordinateLocation, resolvePlaceName } from '../utils/placeNames';
 
 /**
  * Convert a stored location (coordinates or plain text) into a display name.
@@ -10,30 +11,34 @@ export function usePlaceNameDisplay(location: string, config: MapConfig): string
 	const [display, setDisplay] = useState<string>(() => {
 		const coords = parseCoordinateLocation(location);
 		if (!coords) return location;
-		return getCachedPlaceName(`${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`) || location;
+		return getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || '';
 	});
+	const [failed, setFailed] = useState(false);
 
 	useEffect(() => {
 		let cancelled = false;
+		setFailed(false);
 		const coords = parseCoordinateLocation(location);
 		if (!coords) {
 			setDisplay(location);
 			return;
 		}
-		const key = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+		const key = coordinateKey(coords.lat, coords.lon);
 		const cached = getCachedPlaceName(key);
 		if (cached) {
 			setDisplay(cached);
 			return;
 		}
-		setDisplay(location);
+		setDisplay('');
 		void resolvePlaceName(config, coords.lat, coords.lon).then((name) => {
-			if (!cancelled && name) setDisplay(name);
+			if (cancelled) return;
+			if (name) setDisplay(name);
+			else setFailed(true);
 		});
 		return () => {
 			cancelled = true;
 		};
 	}, [location, config.provider, config.apiKey]);
 
-	return display;
+	return display || (failed ? strings.entryEditor.unknownPlace : '');
 }

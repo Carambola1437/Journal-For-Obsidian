@@ -85,6 +85,8 @@ export const STRINGS_ZH_CN = {
 		useText: '使用文字',
 		applyLocation: '使用此地点',
 		resolveLocation: '正在获取地点名称…',
+		resolveLocationFailed: '无法获取地点名称，请检查地图服务或 API Key 设置。',
+		unknownPlace: '未知地点',
 		mapOfflineHint: '离线时无法加载地图瓦片，可点击网格选择坐标',
 		searchPlaceholder: '搜索世界上的地点…',
 		searching: '搜索中…',

@@ -1727,10 +1727,10 @@ var require_react_development = __commonJS({
               ReactCurrentActQueue.isBatchingLegacy = true;
               result = callback();
               if (!prevIsBatchingLegacy && ReactCurrentActQueue.didScheduleLegacyUpdate) {
-                var queue2 = ReactCurrentActQueue.current;
-                if (queue2 !== null) {
+                var queue = ReactCurrentActQueue.current;
+                if (queue !== null) {
                   ReactCurrentActQueue.didScheduleLegacyUpdate = false;
-                  flushActQueue(queue2);
+                  flushActQueue(queue);
                 }
               }
             } catch (error2) {
@@ -1811,12 +1811,12 @@ var require_react_development = __commonJS({
         }
         function recursivelyFlushAsyncActWork(returnValue, resolve, reject) {
           {
-            var queue2 = ReactCurrentActQueue.current;
-            if (queue2 !== null) {
+            var queue = ReactCurrentActQueue.current;
+            if (queue !== null) {
               try {
-                flushActQueue(queue2);
+                flushActQueue(queue);
                 enqueueTask(function() {
-                  if (queue2.length === 0) {
+                  if (queue.length === 0) {
                     ReactCurrentActQueue.current = null;
                     resolve(returnValue);
                   } else {
@@ -1832,21 +1832,21 @@ var require_react_development = __commonJS({
           }
         }
         var isFlushing = false;
-        function flushActQueue(queue2) {
+        function flushActQueue(queue) {
           {
             if (!isFlushing) {
               isFlushing = true;
               var i = 0;
               try {
-                for (; i < queue2.length; i++) {
-                  var callback = queue2[i];
+                for (; i < queue.length; i++) {
+                  var callback = queue[i];
                   do {
                     callback = callback(true);
                   } while (callback !== null);
                 }
-                queue2.length = 0;
+                queue.length = 0;
               } catch (error2) {
-                queue2 = queue2.slice(i + 1);
+                queue = queue.slice(i + 1);
                 throw error2;
               } finally {
                 isFlushing = false;
@@ -2189,9 +2189,9 @@ var require_scheduler_development = __commonJS({
           var currentTime = exports.unstable_now();
           var startTime2;
           if (typeof options === "object" && options !== null) {
-            var delay = options.delay;
-            if (typeof delay === "number" && delay > 0) {
-              startTime2 = currentTime + delay;
+            var delay2 = options.delay;
+            if (typeof delay2 === "number" && delay2 > 0) {
+              startTime2 = currentTime + delay2;
             } else {
               startTime2 = currentTime;
             }
@@ -11042,10 +11042,10 @@ var require_react_dom_development = __commonJS({
             var previousUpdatePriority = getCurrentUpdatePriority();
             try {
               var isSync = true;
-              var queue2 = syncQueue;
+              var queue = syncQueue;
               setCurrentUpdatePriority(DiscreteEventPriority);
-              for (; i < queue2.length; i++) {
-                var callback = queue2[i];
+              for (; i < queue.length; i++) {
+                var callback = queue[i];
                 do {
                   callback = callback(isSync);
                 } while (callback !== null);
@@ -12740,66 +12740,66 @@ var require_react_dom_development = __commonJS({
           return value;
         }
         var concurrentQueues = null;
-        function pushConcurrentUpdateQueue(queue2) {
+        function pushConcurrentUpdateQueue(queue) {
           if (concurrentQueues === null) {
-            concurrentQueues = [queue2];
+            concurrentQueues = [queue];
           } else {
-            concurrentQueues.push(queue2);
+            concurrentQueues.push(queue);
           }
         }
         function finishQueueingConcurrentUpdates() {
           if (concurrentQueues !== null) {
             for (var i = 0; i < concurrentQueues.length; i++) {
-              var queue2 = concurrentQueues[i];
-              var lastInterleavedUpdate = queue2.interleaved;
+              var queue = concurrentQueues[i];
+              var lastInterleavedUpdate = queue.interleaved;
               if (lastInterleavedUpdate !== null) {
-                queue2.interleaved = null;
+                queue.interleaved = null;
                 var firstInterleavedUpdate = lastInterleavedUpdate.next;
-                var lastPendingUpdate = queue2.pending;
+                var lastPendingUpdate = queue.pending;
                 if (lastPendingUpdate !== null) {
                   var firstPendingUpdate = lastPendingUpdate.next;
                   lastPendingUpdate.next = firstInterleavedUpdate;
                   lastInterleavedUpdate.next = firstPendingUpdate;
                 }
-                queue2.pending = lastInterleavedUpdate;
+                queue.pending = lastInterleavedUpdate;
               }
             }
             concurrentQueues = null;
           }
         }
-        function enqueueConcurrentHookUpdate(fiber, queue2, update, lane) {
-          var interleaved = queue2.interleaved;
+        function enqueueConcurrentHookUpdate(fiber, queue, update, lane) {
+          var interleaved = queue.interleaved;
           if (interleaved === null) {
             update.next = update;
-            pushConcurrentUpdateQueue(queue2);
+            pushConcurrentUpdateQueue(queue);
           } else {
             update.next = interleaved.next;
             interleaved.next = update;
           }
-          queue2.interleaved = update;
+          queue.interleaved = update;
           return markUpdateLaneFromFiberToRoot(fiber, lane);
         }
-        function enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue2, update, lane) {
-          var interleaved = queue2.interleaved;
+        function enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue, update, lane) {
+          var interleaved = queue.interleaved;
           if (interleaved === null) {
             update.next = update;
-            pushConcurrentUpdateQueue(queue2);
+            pushConcurrentUpdateQueue(queue);
           } else {
             update.next = interleaved.next;
             interleaved.next = update;
           }
-          queue2.interleaved = update;
+          queue.interleaved = update;
         }
-        function enqueueConcurrentClassUpdate(fiber, queue2, update, lane) {
-          var interleaved = queue2.interleaved;
+        function enqueueConcurrentClassUpdate(fiber, queue, update, lane) {
+          var interleaved = queue.interleaved;
           if (interleaved === null) {
             update.next = update;
-            pushConcurrentUpdateQueue(queue2);
+            pushConcurrentUpdateQueue(queue);
           } else {
             update.next = interleaved.next;
             interleaved.next = update;
           }
-          queue2.interleaved = update;
+          queue.interleaved = update;
           return markUpdateLaneFromFiberToRoot(fiber, lane);
         }
         function enqueueConcurrentRenderForLane(fiber, lane) {
@@ -12853,7 +12853,7 @@ var require_react_dom_development = __commonJS({
           currentlyProcessingQueue = null;
         }
         function initializeUpdateQueue(fiber) {
-          var queue2 = {
+          var queue = {
             baseState: fiber.memoizedState,
             firstBaseUpdate: null,
             lastBaseUpdate: null,
@@ -12864,12 +12864,12 @@ var require_react_dom_development = __commonJS({
             },
             effects: null
           };
-          fiber.updateQueue = queue2;
+          fiber.updateQueue = queue;
         }
         function cloneUpdateQueue(current2, workInProgress2) {
-          var queue2 = workInProgress2.updateQueue;
+          var queue = workInProgress2.updateQueue;
           var currentQueue = current2.updateQueue;
-          if (queue2 === currentQueue) {
+          if (queue === currentQueue) {
             var clone = {
               baseState: currentQueue.baseState,
               firstBaseUpdate: currentQueue.firstBaseUpdate,
@@ -12932,14 +12932,14 @@ var require_react_dom_development = __commonJS({
           }
         }
         function enqueueCapturedUpdate(workInProgress2, capturedUpdate) {
-          var queue2 = workInProgress2.updateQueue;
+          var queue = workInProgress2.updateQueue;
           var current2 = workInProgress2.alternate;
           if (current2 !== null) {
             var currentQueue = current2.updateQueue;
-            if (queue2 === currentQueue) {
+            if (queue === currentQueue) {
               var newFirst = null;
               var newLast = null;
-              var firstBaseUpdate = queue2.firstBaseUpdate;
+              var firstBaseUpdate = queue.firstBaseUpdate;
               if (firstBaseUpdate !== null) {
                 var update = firstBaseUpdate;
                 do {
@@ -12968,26 +12968,26 @@ var require_react_dom_development = __commonJS({
               } else {
                 newFirst = newLast = capturedUpdate;
               }
-              queue2 = {
+              queue = {
                 baseState: currentQueue.baseState,
                 firstBaseUpdate: newFirst,
                 lastBaseUpdate: newLast,
                 shared: currentQueue.shared,
                 effects: currentQueue.effects
               };
-              workInProgress2.updateQueue = queue2;
+              workInProgress2.updateQueue = queue;
               return;
             }
           }
-          var lastBaseUpdate = queue2.lastBaseUpdate;
+          var lastBaseUpdate = queue.lastBaseUpdate;
           if (lastBaseUpdate === null) {
-            queue2.firstBaseUpdate = capturedUpdate;
+            queue.firstBaseUpdate = capturedUpdate;
           } else {
             lastBaseUpdate.next = capturedUpdate;
           }
-          queue2.lastBaseUpdate = capturedUpdate;
+          queue.lastBaseUpdate = capturedUpdate;
         }
-        function getStateFromUpdate(workInProgress2, queue2, update, prevState, nextProps, instance) {
+        function getStateFromUpdate(workInProgress2, queue, update, prevState, nextProps, instance) {
           switch (update.tag) {
             case ReplaceState: {
               var payload = update.payload;
@@ -13049,16 +13049,16 @@ var require_react_dom_development = __commonJS({
           return prevState;
         }
         function processUpdateQueue(workInProgress2, props, instance, renderLanes2) {
-          var queue2 = workInProgress2.updateQueue;
+          var queue = workInProgress2.updateQueue;
           hasForceUpdate = false;
           {
-            currentlyProcessingQueue = queue2.shared;
+            currentlyProcessingQueue = queue.shared;
           }
-          var firstBaseUpdate = queue2.firstBaseUpdate;
-          var lastBaseUpdate = queue2.lastBaseUpdate;
-          var pendingQueue = queue2.shared.pending;
+          var firstBaseUpdate = queue.firstBaseUpdate;
+          var lastBaseUpdate = queue.lastBaseUpdate;
+          var pendingQueue = queue.shared.pending;
           if (pendingQueue !== null) {
-            queue2.shared.pending = null;
+            queue.shared.pending = null;
             var lastPendingUpdate = pendingQueue;
             var firstPendingUpdate = lastPendingUpdate.next;
             lastPendingUpdate.next = null;
@@ -13083,7 +13083,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           if (firstBaseUpdate !== null) {
-            var newState = queue2.baseState;
+            var newState = queue.baseState;
             var newLanes = NoLanes;
             var newBaseState = null;
             var newFirstBaseUpdate = null;
@@ -13123,15 +13123,15 @@ var require_react_dom_development = __commonJS({
                   };
                   newLastBaseUpdate = newLastBaseUpdate.next = _clone;
                 }
-                newState = getStateFromUpdate(workInProgress2, queue2, update, newState, props, instance);
+                newState = getStateFromUpdate(workInProgress2, queue, update, newState, props, instance);
                 var callback = update.callback;
                 if (callback !== null && // If the update was already committed, we should not queue its
                 // callback again.
                 update.lane !== NoLane) {
                   workInProgress2.flags |= Callback;
-                  var effects = queue2.effects;
+                  var effects = queue.effects;
                   if (effects === null) {
-                    queue2.effects = [update];
+                    queue.effects = [update];
                   } else {
                     effects.push(update);
                   }
@@ -13139,7 +13139,7 @@ var require_react_dom_development = __commonJS({
               }
               update = update.next;
               if (update === null) {
-                pendingQueue = queue2.shared.pending;
+                pendingQueue = queue.shared.pending;
                 if (pendingQueue === null) {
                   break;
                 } else {
@@ -13147,18 +13147,18 @@ var require_react_dom_development = __commonJS({
                   var _firstPendingUpdate = _lastPendingUpdate.next;
                   _lastPendingUpdate.next = null;
                   update = _firstPendingUpdate;
-                  queue2.lastBaseUpdate = _lastPendingUpdate;
-                  queue2.shared.pending = null;
+                  queue.lastBaseUpdate = _lastPendingUpdate;
+                  queue.shared.pending = null;
                 }
               }
             } while (true);
             if (newLastBaseUpdate === null) {
               newBaseState = newState;
             }
-            queue2.baseState = newBaseState;
-            queue2.firstBaseUpdate = newFirstBaseUpdate;
-            queue2.lastBaseUpdate = newLastBaseUpdate;
-            var lastInterleaved = queue2.shared.interleaved;
+            queue.baseState = newBaseState;
+            queue.firstBaseUpdate = newFirstBaseUpdate;
+            queue.lastBaseUpdate = newLastBaseUpdate;
+            var lastInterleaved = queue.shared.interleaved;
             if (lastInterleaved !== null) {
               var interleaved = lastInterleaved;
               do {
@@ -13166,7 +13166,7 @@ var require_react_dom_development = __commonJS({
                 interleaved = interleaved.next;
               } while (interleaved !== lastInterleaved);
             } else if (firstBaseUpdate === null) {
-              queue2.shared.lanes = NoLanes;
+              queue.shared.lanes = NoLanes;
             }
             markSkippedUpdateLanes(newLanes);
             workInProgress2.lanes = newLanes;
@@ -13550,9 +13550,9 @@ var require_react_dom_development = __commonJS({
           if (didScheduleRenderPhaseUpdate) {
             var hook = currentlyRenderingFiber$1.memoizedState;
             while (hook !== null) {
-              var queue2 = hook.queue;
-              if (queue2 !== null) {
-                queue2.pending = null;
+              var queue = hook.queue;
+              if (queue !== null) {
+                queue.pending = null;
               }
               hook = hook.next;
             }
@@ -13646,7 +13646,7 @@ var require_react_dom_development = __commonJS({
             initialState = initialArg;
           }
           hook.memoizedState = hook.baseState = initialState;
-          var queue2 = {
+          var queue = {
             pending: null,
             interleaved: null,
             lanes: NoLanes,
@@ -13654,20 +13654,20 @@ var require_react_dom_development = __commonJS({
             lastRenderedReducer: reducer,
             lastRenderedState: initialState
           };
-          hook.queue = queue2;
-          var dispatch = queue2.dispatch = dispatchReducerAction.bind(null, currentlyRenderingFiber$1, queue2);
+          hook.queue = queue;
+          var dispatch = queue.dispatch = dispatchReducerAction.bind(null, currentlyRenderingFiber$1, queue);
           return [hook.memoizedState, dispatch];
         }
         function updateReducer(reducer, initialArg, init) {
           var hook = updateWorkInProgressHook();
-          var queue2 = hook.queue;
-          if (queue2 === null) {
+          var queue = hook.queue;
+          if (queue === null) {
             throw new Error("Should have a queue. This is likely a bug in React. Please file an issue.");
           }
-          queue2.lastRenderedReducer = reducer;
+          queue.lastRenderedReducer = reducer;
           var current2 = currentHook;
           var baseQueue = current2.baseQueue;
-          var pendingQueue = queue2.pending;
+          var pendingQueue = queue.pending;
           if (pendingQueue !== null) {
             if (baseQueue !== null) {
               var baseFirst = baseQueue.next;
@@ -13681,7 +13681,7 @@ var require_react_dom_development = __commonJS({
               }
             }
             current2.baseQueue = baseQueue = pendingQueue;
-            queue2.pending = null;
+            queue.pending = null;
           }
           if (baseQueue !== null) {
             var first = baseQueue.next;
@@ -13742,9 +13742,9 @@ var require_react_dom_development = __commonJS({
             hook.memoizedState = newState;
             hook.baseState = newBaseState;
             hook.baseQueue = newBaseQueueLast;
-            queue2.lastRenderedState = newState;
+            queue.lastRenderedState = newState;
           }
-          var lastInterleaved = queue2.interleaved;
+          var lastInterleaved = queue.interleaved;
           if (lastInterleaved !== null) {
             var interleaved = lastInterleaved;
             do {
@@ -13754,23 +13754,23 @@ var require_react_dom_development = __commonJS({
               interleaved = interleaved.next;
             } while (interleaved !== lastInterleaved);
           } else if (baseQueue === null) {
-            queue2.lanes = NoLanes;
+            queue.lanes = NoLanes;
           }
-          var dispatch = queue2.dispatch;
+          var dispatch = queue.dispatch;
           return [hook.memoizedState, dispatch];
         }
         function rerenderReducer(reducer, initialArg, init) {
           var hook = updateWorkInProgressHook();
-          var queue2 = hook.queue;
-          if (queue2 === null) {
+          var queue = hook.queue;
+          if (queue === null) {
             throw new Error("Should have a queue. This is likely a bug in React. Please file an issue.");
           }
-          queue2.lastRenderedReducer = reducer;
-          var dispatch = queue2.dispatch;
-          var lastRenderPhaseUpdate = queue2.pending;
+          queue.lastRenderedReducer = reducer;
+          var dispatch = queue.dispatch;
+          var lastRenderPhaseUpdate = queue.pending;
           var newState = hook.memoizedState;
           if (lastRenderPhaseUpdate !== null) {
-            queue2.pending = null;
+            queue.pending = null;
             var firstRenderPhaseUpdate = lastRenderPhaseUpdate.next;
             var update = firstRenderPhaseUpdate;
             do {
@@ -13785,7 +13785,7 @@ var require_react_dom_development = __commonJS({
             if (hook.baseQueue === null) {
               hook.baseState = newState;
             }
-            queue2.lastRenderedState = newState;
+            queue.lastRenderedState = newState;
           }
           return [newState, dispatch];
         }
@@ -13940,7 +13940,7 @@ var require_react_dom_development = __commonJS({
             initialState = initialState();
           }
           hook.memoizedState = hook.baseState = initialState;
-          var queue2 = {
+          var queue = {
             pending: null,
             interleaved: null,
             lanes: NoLanes,
@@ -13948,8 +13948,8 @@ var require_react_dom_development = __commonJS({
             lastRenderedReducer: basicStateReducer,
             lastRenderedState: initialState
           };
-          hook.queue = queue2;
-          var dispatch = queue2.dispatch = dispatchSetState.bind(null, currentlyRenderingFiber$1, queue2);
+          hook.queue = queue;
+          var dispatch = queue.dispatch = dispatchSetState.bind(null, currentlyRenderingFiber$1, queue);
           return [hook.memoizedState, dispatch];
         }
         function updateState(initialState) {
@@ -14263,7 +14263,7 @@ var require_react_dom_development = __commonJS({
           var id = hook.memoizedState;
           return id;
         }
-        function dispatchReducerAction(fiber, queue2, action) {
+        function dispatchReducerAction(fiber, queue, action) {
           {
             if (typeof arguments[3] === "function") {
               error("State updates from the useState() and useReducer() Hooks don't support the second callback argument. To execute a side effect after rendering, declare it in the component body with useEffect().");
@@ -14278,18 +14278,18 @@ var require_react_dom_development = __commonJS({
             next: null
           };
           if (isRenderPhaseUpdate(fiber)) {
-            enqueueRenderPhaseUpdate(queue2, update);
+            enqueueRenderPhaseUpdate(queue, update);
           } else {
-            var root2 = enqueueConcurrentHookUpdate(fiber, queue2, update, lane);
+            var root2 = enqueueConcurrentHookUpdate(fiber, queue, update, lane);
             if (root2 !== null) {
               var eventTime = requestEventTime();
               scheduleUpdateOnFiber(root2, fiber, lane, eventTime);
-              entangleTransitionUpdate(root2, queue2, lane);
+              entangleTransitionUpdate(root2, queue, lane);
             }
           }
           markUpdateInDevTools(fiber, lane);
         }
-        function dispatchSetState(fiber, queue2, action) {
+        function dispatchSetState(fiber, queue, action) {
           {
             if (typeof arguments[3] === "function") {
               error("State updates from the useState() and useReducer() Hooks don't support the second callback argument. To execute a side effect after rendering, declare it in the component body with useEffect().");
@@ -14304,11 +14304,11 @@ var require_react_dom_development = __commonJS({
             next: null
           };
           if (isRenderPhaseUpdate(fiber)) {
-            enqueueRenderPhaseUpdate(queue2, update);
+            enqueueRenderPhaseUpdate(queue, update);
           } else {
             var alternate = fiber.alternate;
             if (fiber.lanes === NoLanes && (alternate === null || alternate.lanes === NoLanes)) {
-              var lastRenderedReducer = queue2.lastRenderedReducer;
+              var lastRenderedReducer = queue.lastRenderedReducer;
               if (lastRenderedReducer !== null) {
                 var prevDispatcher;
                 {
@@ -14316,12 +14316,12 @@ var require_react_dom_development = __commonJS({
                   ReactCurrentDispatcher$1.current = InvalidNestedHooksDispatcherOnUpdateInDEV;
                 }
                 try {
-                  var currentState = queue2.lastRenderedState;
+                  var currentState = queue.lastRenderedState;
                   var eagerState = lastRenderedReducer(currentState, action);
                   update.hasEagerState = true;
                   update.eagerState = eagerState;
                   if (objectIs(eagerState, currentState)) {
-                    enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue2, update, lane);
+                    enqueueConcurrentHookUpdateAndEagerlyBailout(fiber, queue, update, lane);
                     return;
                   }
                 } catch (error2) {
@@ -14332,11 +14332,11 @@ var require_react_dom_development = __commonJS({
                 }
               }
             }
-            var root2 = enqueueConcurrentHookUpdate(fiber, queue2, update, lane);
+            var root2 = enqueueConcurrentHookUpdate(fiber, queue, update, lane);
             if (root2 !== null) {
               var eventTime = requestEventTime();
               scheduleUpdateOnFiber(root2, fiber, lane, eventTime);
-              entangleTransitionUpdate(root2, queue2, lane);
+              entangleTransitionUpdate(root2, queue, lane);
             }
           }
           markUpdateInDevTools(fiber, lane);
@@ -14345,23 +14345,23 @@ var require_react_dom_development = __commonJS({
           var alternate = fiber.alternate;
           return fiber === currentlyRenderingFiber$1 || alternate !== null && alternate === currentlyRenderingFiber$1;
         }
-        function enqueueRenderPhaseUpdate(queue2, update) {
+        function enqueueRenderPhaseUpdate(queue, update) {
           didScheduleRenderPhaseUpdateDuringThisPass = didScheduleRenderPhaseUpdate = true;
-          var pending = queue2.pending;
+          var pending = queue.pending;
           if (pending === null) {
             update.next = update;
           } else {
             update.next = pending.next;
             pending.next = update;
           }
-          queue2.pending = update;
+          queue.pending = update;
         }
-        function entangleTransitionUpdate(root2, queue2, lane) {
+        function entangleTransitionUpdate(root2, queue, lane) {
           if (isTransitionLane(lane)) {
-            var queueLanes = queue2.lanes;
+            var queueLanes = queue.lanes;
             queueLanes = intersectLanes(queueLanes, root2.pendingLanes);
             var newQueueLanes = mergeLanes(queueLanes, lane);
-            queue2.lanes = newQueueLanes;
+            queue.lanes = newQueueLanes;
             markRootEntangled(root2, newQueueLanes);
           }
         }
@@ -23568,10 +23568,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian24 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23659,6 +23659,8 @@ var STRINGS_EN = {
     useText: "Use text",
     applyLocation: "Use this place",
     resolveLocation: "Looking up place name\u2026",
+    resolveLocationFailed: "Couldn\u2019t look up the place name. Check the map provider or API key in settings.",
+    unknownPlace: "Unknown place",
     mapOfflineHint: "Map tiles unavailable offline \u2014 click the grid to pick coordinates",
     searchPlaceholder: "Search any place in the world\u2026",
     searching: "Searching\u2026",
@@ -23875,6 +23877,8 @@ var STRINGS_FR = {
     useText: "Utiliser le texte",
     applyLocation: "Utiliser ce lieu",
     resolveLocation: "Recherche du nom du lieu\u2026",
+    resolveLocationFailed: "Impossible de trouver le nom du lieu. V\xE9rifiez le fournisseur de carte ou la cl\xE9 API dans les param\xE8tres.",
+    unknownPlace: "Lieu inconnu",
     mapOfflineHint: "Tuiles indisponibles hors ligne \u2014 cliquez sur la grille pour choisir des coordonn\xE9es",
     searchPlaceholder: "Rechercher un lieu dans le monde\u2026",
     searching: "Recherche\u2026",
@@ -24091,6 +24095,8 @@ var STRINGS_ZH_CN = {
     useText: "\u4F7F\u7528\u6587\u5B57",
     applyLocation: "\u4F7F\u7528\u6B64\u5730\u70B9",
     resolveLocation: "\u6B63\u5728\u83B7\u53D6\u5730\u70B9\u540D\u79F0\u2026",
+    resolveLocationFailed: "\u65E0\u6CD5\u83B7\u53D6\u5730\u70B9\u540D\u79F0\uFF0C\u8BF7\u68C0\u67E5\u5730\u56FE\u670D\u52A1\u6216 API Key \u8BBE\u7F6E\u3002",
+    unknownPlace: "\u672A\u77E5\u5730\u70B9",
     mapOfflineHint: "\u79BB\u7EBF\u65F6\u65E0\u6CD5\u52A0\u8F7D\u5730\u56FE\u74E6\u7247\uFF0C\u53EF\u70B9\u51FB\u7F51\u683C\u9009\u62E9\u5750\u6807",
     searchPlaceholder: "\u641C\u7D22\u4E16\u754C\u4E0A\u7684\u5730\u70B9\u2026",
     searching: "\u641C\u7D22\u4E2D\u2026",
@@ -24307,6 +24313,8 @@ var STRINGS_ZH_TW = {
     useText: "\u4F7F\u7528\u6587\u5B57",
     applyLocation: "\u4F7F\u7528\u6B64\u5730\u9EDE",
     resolveLocation: "\u6B63\u5728\u53D6\u5F97\u5730\u9EDE\u540D\u7A31\u2026",
+    resolveLocationFailed: "\u7121\u6CD5\u53D6\u5F97\u5730\u9EDE\u540D\u7A31\uFF0C\u8ACB\u6AA2\u67E5\u5730\u5716\u670D\u52D9\u6216 API Key \u8A2D\u5B9A\u3002",
+    unknownPlace: "\u672A\u77E5\u5730\u9EDE",
     mapOfflineHint: "\u96E2\u7DDA\u6642\u7121\u6CD5\u8F09\u5165\u5730\u5716\u5716\u78DA\uFF0C\u53EF\u9EDE\u64CA\u7DB2\u683C\u9078\u64C7\u5EA7\u6A19",
     searchPlaceholder: "\u641C\u5C0B\u4E16\u754C\u4E0A\u7684\u5730\u9EDE\u2026",
     searching: "\u641C\u5C0B\u4E2D\u2026",
@@ -24523,6 +24531,8 @@ var STRINGS_JA = {
     useText: "\u30C6\u30AD\u30B9\u30C8\u3092\u4F7F\u3046",
     applyLocation: "\u3053\u306E\u5834\u6240\u3092\u4F7F\u3046",
     resolveLocation: "\u5834\u6240\u306E\u540D\u524D\u3092\u53D6\u5F97\u4E2D\u2026",
+    resolveLocationFailed: "\u5834\u6240\u306E\u540D\u524D\u3092\u53D6\u5F97\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u8A2D\u5B9A\u306E\u5730\u56F3\u30D7\u30ED\u30D0\u30A4\u30C0\u30FC\u307E\u305F\u306F API \u30AD\u30FC\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    unknownPlace: "\u4E0D\u660E\u306A\u5834\u6240",
     mapOfflineHint: "\u30AA\u30D5\u30E9\u30A4\u30F3\u3067\u306F\u5730\u56F3\u30BF\u30A4\u30EB\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3002\u30B0\u30EA\u30C3\u30C9\u3092\u30AF\u30EA\u30C3\u30AF\u3057\u3066\u5EA7\u6A19\u3092\u9078\u629E\u3067\u304D\u307E\u3059",
     searchPlaceholder: "\u4E16\u754C\u4E2D\u306E\u5834\u6240\u3092\u691C\u7D22\u2026",
     searching: "\u691C\u7D22\u4E2D\u2026",
@@ -24739,6 +24749,8 @@ var STRINGS_DE = {
     useText: "Text verwenden",
     applyLocation: "Diesen Ort verwenden",
     resolveLocation: "Ortsname wird ermittelt\u2026",
+    resolveLocationFailed: "Ortsname konnte nicht ermittelt werden. Pr\xFCfe Kartenanbieter oder API-Schl\xFCssel in den Einstellungen.",
+    unknownPlace: "Unbekannter Ort",
     mapOfflineHint: "Kartenkacheln offline nicht verf\xFCgbar \u2014 klicke auf das Raster, um Koordinaten zu w\xE4hlen",
     searchPlaceholder: "Beliebigen Ort auf der Welt suchen\u2026",
     searching: "Wird gesucht\u2026",
@@ -24955,6 +24967,8 @@ var STRINGS_ES = {
     useText: "Usar texto",
     applyLocation: "Usar este lugar",
     resolveLocation: "Buscando nombre del lugar\u2026",
+    resolveLocationFailed: "No se pudo obtener el nombre del lugar. Revisa el proveedor del mapa o la clave API en los ajustes.",
+    unknownPlace: "Lugar desconocido",
     mapOfflineHint: "Mosaicos del mapa no disponibles sin conexi\xF3n \u2014 haz clic en la cuadr\xEDcula para elegir coordenadas",
     searchPlaceholder: "Buscar cualquier lugar del mundo\u2026",
     searching: "Buscando\u2026",
@@ -25171,6 +25185,8 @@ var STRINGS_KO = {
     useText: "\uD14D\uC2A4\uD2B8 \uC0AC\uC6A9",
     applyLocation: "\uC774 \uC7A5\uC18C \uC0AC\uC6A9",
     resolveLocation: "\uC7A5\uC18C \uC774\uB984 \uD655\uC778 \uC911\u2026",
+    resolveLocationFailed: "\uC7A5\uC18C \uC774\uB984\uC744 \uAC00\uC838\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC124\uC815\uC5D0\uC11C \uC9C0\uB3C4 \uC81C\uACF5\uC790\uB098 API \uD0A4\uB97C \uD655\uC778\uD558\uC138\uC694.",
+    unknownPlace: "\uC54C \uC218 \uC5C6\uB294 \uC7A5\uC18C",
     mapOfflineHint: "\uC624\uD504\uB77C\uC778\uC5D0\uC11C\uB294 \uC9C0\uB3C4 \uD0C0\uC77C\uC744 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uACA9\uC790\uB97C \uD074\uB9AD\uD558\uC5EC \uC88C\uD45C\uB97C \uC120\uD0DD\uD558\uC138\uC694",
     searchPlaceholder: "\uC804 \uC138\uACC4\uC758 \uC7A5\uC18C\uB97C \uAC80\uC0C9\u2026",
     searching: "\uAC80\uC0C9 \uC911\u2026",
@@ -25387,6 +25403,8 @@ var STRINGS_PT = {
     useText: "Usar texto",
     applyLocation: "Usar este local",
     resolveLocation: "Procurando nome do local\u2026",
+    resolveLocationFailed: "N\xE3o foi poss\xEDvel obter o nome do local. Verifique o provedor do mapa ou a chave de API nas configura\xE7\xF5es.",
+    unknownPlace: "Local desconhecido",
     mapOfflineHint: "Blocos do mapa indispon\xEDveis offline \u2014 clique na grade para escolher coordenadas",
     searchPlaceholder: "Pesquisar qualquer lugar do mundo\u2026",
     searching: "Pesquisando\u2026",
@@ -25603,6 +25621,8 @@ var STRINGS_RU = {
     useText: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043A\u0441\u0442",
     applyLocation: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u044D\u0442\u043E \u043C\u0435\u0441\u0442\u043E",
     resolveLocation: "\u041E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u043C\u0435\u0441\u0442\u0430\u2026",
+    resolveLocationFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u043C\u0435\u0441\u0442\u0430. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u043A\u0430\u0440\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0441\u0435\u0440\u0432\u0438\u0441 \u0438\u043B\u0438 API-\u043A\u043B\u044E\u0447 \u0432 \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430\u0445.",
+    unknownPlace: "\u041D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u043E\u0435 \u043C\u0435\u0441\u0442\u043E",
     mapOfflineHint: "\u0424\u0440\u0430\u0433\u043C\u0435\u043D\u0442\u044B \u043A\u0430\u0440\u0442\u044B \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B \u0431\u0435\u0437 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0430 \u2014 \u043D\u0430\u0436\u043C\u0438\u0442\u0435 \u043D\u0430 \u0441\u0435\u0442\u043A\u0443, \u0447\u0442\u043E\u0431\u044B \u0443\u043A\u0430\u0437\u0430\u0442\u044C \u043A\u043E\u043E\u0440\u0434\u0438\u043D\u0430\u0442\u044B",
     searchPlaceholder: "\u041F\u043E\u0438\u0441\u043A \u043B\u044E\u0431\u043E\u0433\u043E \u043C\u0435\u0441\u0442\u0430 \u0432 \u043C\u0438\u0440\u0435\u2026",
     searching: "\u041F\u043E\u0438\u0441\u043A\u2026",
@@ -25822,6 +25842,8 @@ var STRINGS_IT = {
     useText: "Usa il testo",
     applyLocation: "Usa questo luogo",
     resolveLocation: "Ricerca del nome del luogo\u2026",
+    resolveLocationFailed: "Impossibile ottenere il nome del luogo. Controlla il provider della mappa o la chiave API nelle impostazioni.",
+    unknownPlace: "Luogo sconosciuto",
     mapOfflineHint: "Tessere della mappa non disponibili offline \u2014 clicca sulla griglia per scegliere le coordinate",
     searchPlaceholder: "Cerca un luogo nel mondo\u2026",
     searching: "Ricerca\u2026",
@@ -27640,10 +27662,10 @@ var JournalViewModeProvider = ({ children }) => {
 var import_react18 = __toESM(require_react());
 
 // src/utils/createEntry.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 
 // src/view/JournalEntryView.tsx
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 var import_react17 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
@@ -27702,8 +27724,30 @@ function shortPlaceName(name, maxParts = 3) {
   const parts = name.split(/[,，、]/).map((p) => p.trim()).filter(Boolean);
   return parts.slice(0, maxParts).join(", ");
 }
+function textValue(value) {
+  if (typeof value === "string")
+    return value.trim();
+  if (Array.isArray(value)) {
+    return value.filter((item) => typeof item === "string").map((item) => item.trim()).filter(Boolean).join(" ");
+  }
+  return "";
+}
+function conciseAmapAddress(address, comp) {
+  const raw = address.trim();
+  if (!raw)
+    return "";
+  const province = textValue(comp == null ? void 0 : comp.province);
+  const city = textValue(comp == null ? void 0 : comp.city);
+  const prefixes = [province + city, province, city].filter((prefix) => prefix.length > 0);
+  for (const prefix of prefixes) {
+    if (raw.startsWith(prefix) && raw.length > prefix.length) {
+      return raw.slice(prefix.length).trim();
+    }
+  }
+  return raw;
+}
 async function reverseGeocode(config, lat, lon, signal) {
-  var _a2, _b, _c, _d, _e, _f, _g;
+  var _a2, _b;
   const lang = currentGeoLanguage();
   const key = config.apiKey.trim();
   if (config.provider === "amap" && key) {
@@ -27711,8 +27755,10 @@ async function reverseGeocode(config, lat, lon, signal) {
     const params2 = new URLSearchParams({
       location: `${gcj.lon.toFixed(6)},${gcj.lat.toFixed(6)}`,
       key,
-      extensions: "base",
-      output: "JSON"
+      extensions: "all",
+      output: "JSON",
+      radius: "500",
+      roadlevel: "0"
     });
     const response2 = await fetch(`https://restapi.amap.com/v3/geocode/regeo?${params2.toString()}`, { signal });
     if (!response2.ok)
@@ -27720,16 +27766,26 @@ async function reverseGeocode(config, lat, lon, signal) {
     const data2 = await response2.json();
     if (data2.status !== "1")
       throw new Error(`Amap: ${data2.info || "unknown error"}`);
-    const comp = (_a2 = data2.regeocode) == null ? void 0 : _a2.addressComponent;
+    const regeo = data2.regeocode;
+    const comp = regeo == null ? void 0 : regeo.addressComponent;
+    const pois = regeo && Array.isArray(regeo.pois) ? regeo.pois : [];
+    const nearest = pois.map((poi) => ({ name: textValue(poi.name), distance: Number(poi.distance) })).filter((poi) => poi.name !== "" && Number.isFinite(poi.distance)).sort((a, b) => a.distance - b.distance)[0];
+    if (nearest && nearest.distance <= 80)
+      return nearest.name;
+    const formatted = textValue(regeo == null ? void 0 : regeo.formatted_address);
+    if (formatted) {
+      const concise = conciseAmapAddress(formatted, comp);
+      if (concise)
+        return concise;
+    }
     if (comp) {
-      const parts = [comp.province, comp.city, comp.district, comp.township].filter((p) => !!p && p.trim() !== "").filter((p, i, arr) => arr.indexOf(p) === i);
+      const parts = [comp.province, comp.city, comp.district, comp.township].map(textValue).filter((p) => p !== "").filter((p, i, arr) => arr.indexOf(p) === i);
       if (parts.length)
         return parts.join(" ");
     }
-    const poi = (_d = (_c = (_b = data2.regeocode) == null ? void 0 : _b.pois) == null ? void 0 : _c[0]) == null ? void 0 : _d.name;
-    if (poi)
-      return poi;
-    return shortPlaceName(((_e = data2.regeocode) == null ? void 0 : _e.formatted_address) || "", 4);
+    if (nearest)
+      return nearest.name;
+    return shortPlaceName(formatted, 4);
   }
   if (config.provider === "mapbox" && key) {
     const params2 = new URLSearchParams({
@@ -27744,7 +27800,7 @@ async function reverseGeocode(config, lat, lon, signal) {
     if (!response2.ok)
       throw new Error(`Mapbox reverse geocoding failed: ${response2.status}`);
     const data2 = await response2.json();
-    return shortPlaceName(((_g = (_f = data2.features) == null ? void 0 : _f[0]) == null ? void 0 : _g.place_name) || "");
+    return shortPlaceName(((_b = (_a2 = data2.features) == null ? void 0 : _a2[0]) == null ? void 0 : _b.place_name) || "");
   }
   const params = new URLSearchParams({
     format: "jsonv2",
@@ -27890,6 +27946,10 @@ async function searchPlaces(config, query, signal) {
 // src/utils/placeNames.ts
 var CACHE_KEY = "apple-journal-place-names";
 var MAX_CACHE = 500;
+var NOMINATIM_MIN_INTERVAL_MS = 1100;
+var REVERSE_TIMEOUT_MS = 6e3;
+var NOMINATIM_TIMEOUT_MS = 12e3;
+var RETRY_DELAY_MS = 350;
 var memoryCache = null;
 function loadCache() {
   if (memoryCache)
@@ -27913,6 +27973,9 @@ function saveCache() {
   } catch (e) {
   }
 }
+function isCoordinateLocation(value) {
+  return /^\s*-?\d+(?:\.\d+)?\s*[,，]\s*-?\d+(?:\.\d+)?\s*$/.test(value);
+}
 function parseCoordinateLocation(value) {
   const match = value.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)\s*$/);
   if (!match)
@@ -27927,12 +27990,24 @@ function coordinateKey(lat, lon) {
   return `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
 }
 function getCachedPlaceName(key) {
-  return loadCache().get(key);
+  const value = loadCache().get(key);
+  if (!value)
+    return void 0;
+  const trimmed = value.trim();
+  if (!trimmed || isCoordinateLocation(trimmed))
+    return void 0;
+  return trimmed;
 }
 function setCachedPlaceName(key, name) {
   const cache = loadCache();
+  const trimmed = name.trim();
+  if (!trimmed || isCoordinateLocation(trimmed)) {
+    cache.delete(key);
+    saveCache();
+    return;
+  }
   cache.delete(key);
-  cache.set(key, name);
+  cache.set(key, trimmed);
   saveCache();
 }
 function mapConfigFromSettings(settings) {
@@ -27941,30 +28016,80 @@ function mapConfigFromSettings(settings) {
   const apiKey = provider === "mapbox" ? (_a2 = settings == null ? void 0 : settings.mapboxApiKey) != null ? _a2 : "" : provider === "amap" ? (_b = settings == null ? void 0 : settings.amapApiKey) != null ? _b : "" : "";
   return { provider, apiKey };
 }
+function effectiveProvider(config) {
+  const key = config.apiKey.trim();
+  if (config.provider === "amap" && key)
+    return "amap";
+  if (config.provider === "mapbox" && key)
+    return "mapbox";
+  return "osm";
+}
+function delay(ms) {
+  return new Promise((resolve) => globalThis.setTimeout(resolve, ms));
+}
+async function reverseWithTimeout(config, lat, lon, timeoutMs) {
+  const controller = new AbortController();
+  const timer = globalThis.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await reverseGeocode(config, lat, lon, controller.signal);
+  } finally {
+    globalThis.clearTimeout(timer);
+  }
+}
+async function reverseWithRetry(config, provider, lat, lon) {
+  const timeout = provider === "osm" ? NOMINATIM_TIMEOUT_MS : REVERSE_TIMEOUT_MS;
+  try {
+    return await reverseWithTimeout(config, lat, lon, timeout);
+  } catch (error) {
+    const retryable = error instanceof TypeError || (error == null ? void 0 : error.name) === "AbortError";
+    if (provider === "osm" || !retryable)
+      throw error;
+    await delay(RETRY_DELAY_MS);
+    return reverseWithTimeout(config, lat, lon, timeout);
+  }
+}
+var nominatimQueue = Promise.resolve();
+var lastNominatimAt = 0;
+function enqueueNominatim(task) {
+  const run = nominatimQueue.then(async () => {
+    const gap = NOMINATIM_MIN_INTERVAL_MS - (Date.now() - lastNominatimAt);
+    if (gap > 0)
+      await delay(gap);
+    lastNominatimAt = Date.now();
+    return task();
+  });
+  nominatimQueue = run.catch(() => {
+  });
+  return run;
+}
+var inFlight = /* @__PURE__ */ new Map();
 async function resolvePlaceName(config, lat, lon) {
   const key = coordinateKey(lat, lon);
   const cached = getCachedPlaceName(key);
   if (cached)
     return cached;
-  return enqueue(() => reverseGeocode(config, lat, lon).then((name) => {
-    if (name)
+  const existing = inFlight.get(key);
+  if (existing)
+    return existing;
+  const provider = effectiveProvider(config);
+  const task = (async () => {
+    try {
+      const lookup = () => reverseWithRetry(config, provider, lat, lon);
+      const name = provider === "osm" ? await enqueueNominatim(lookup) : await lookup();
+      if (!name)
+        return "";
       setCachedPlaceName(key, name);
-    return name;
-  }).catch(() => ""));
-}
-var queue = Promise.resolve();
-var lastRequestAt = 0;
-function enqueue(task) {
-  const run = queue.then(async () => {
-    const gap = 1100 - (Date.now() - lastRequestAt);
-    if (gap > 0)
-      await new Promise((resolve) => window.setTimeout(resolve, gap));
-    lastRequestAt = Date.now();
-    return task();
+      return name;
+    } catch (e) {
+      return "";
+    }
+  })();
+  inFlight.set(key, task);
+  void task.finally(() => {
+    if (inFlight.get(key) === task)
+      inFlight.delete(key);
   });
-  queue = run.catch(() => {
-  });
-  return run;
+  return task;
 }
 async function geocodePlaceName(config, name, signal) {
   try {
@@ -27983,6 +28108,7 @@ async function geocodePlaceName(config, name, signal) {
 
 // src/hooks/useJournalDraft.ts
 var import_react8 = __toESM(require_react());
+var import_obsidian9 = require("obsidian");
 
 // src/utils/noteFormat.ts
 var IMAGE_LINK_REGEX = /!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\)/g;
@@ -28085,7 +28211,7 @@ function buildDraft(content) {
     date: (_c = note.frontmatter.date) != null ? _c : "",
     weather: (_d = note.frontmatter.weather) != null ? _d : "",
     location: storedLocation,
-    locationName: coords ? getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || storedLocation : storedLocation,
+    locationName: coords ? getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || "" : storedLocation,
     images: note.images,
     text: note.text
   };
@@ -28102,6 +28228,7 @@ function useJournalDraft(app, file, mapConfig) {
   const savedTimerRef = (0, import_react8.useRef)(null);
   const persistRef = (0, import_react8.useRef)(async () => {
   });
+  const locationRequestRef = (0, import_react8.useRef)(0);
   const patch = (0, import_react8.useCallback)((changes) => {
     draftRef.current = { ...draftRef.current, ...changes };
     setDraftState(draftRef.current);
@@ -28113,6 +28240,8 @@ function useJournalDraft(app, file, mapConfig) {
   (0, import_react8.useEffect)(() => {
     let cancelled = false;
     loadedRef.current = false;
+    const loadRequest = ++locationRequestRef.current;
+    setResolvingLocation(false);
     setStatus("idle");
     void (async () => {
       try {
@@ -28124,10 +28253,15 @@ function useJournalDraft(app, file, mapConfig) {
         lastSavedRef.current = buildContent(next);
         loadedRef.current = true;
         const coords = parseCoordinateLocation(next.location);
-        if (coords && next.locationName === next.location) {
+        if (coords && !next.locationName) {
+          setResolvingLocation(true);
           void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((name) => {
-            if (!cancelled && name && draftRef.current.location === next.location) {
+            if (!cancelled && name && draftRef.current.location === next.location && draftRef.current.locationName === "") {
               patch({ locationName: name });
+            }
+          }).finally(() => {
+            if (!cancelled && loadRequest === locationRequestRef.current) {
+              setResolvingLocation(false);
             }
           });
         }
@@ -28186,6 +28320,8 @@ function useJournalDraft(app, file, mapConfig) {
   const commitLocationName = (0, import_react8.useCallback)(async (value) => {
     const name = value.trim();
     if (!name) {
+      locationRequestRef.current++;
+      setResolvingLocation(false);
       patch({ location: "", locationName: "" });
       return;
     }
@@ -28195,12 +28331,20 @@ function useJournalDraft(app, file, mapConfig) {
     const coords = parseCoordinateLocation(name);
     if (coords) {
       const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
-      patch({ location: stored, locationName: stored });
+      const requestId2 = ++locationRequestRef.current;
+      patch({ location: stored, locationName: "" });
+      setResolvingLocation(true);
       const resolved = await resolvePlaceName(mapConfig, coords.lat, coords.lon);
-      if (resolved && draftRef.current.location === stored)
+      if (requestId2 === locationRequestRef.current)
+        setResolvingLocation(false);
+      if (resolved && draftRef.current.location === stored && draftRef.current.locationName === "") {
         patch({ locationName: resolved });
+      } else if (!resolved && requestId2 === locationRequestRef.current && draftRef.current.location === stored && draftRef.current.locationName === "") {
+        new import_obsidian9.Notice(strings.entryEditor.resolveLocationFailed);
+      }
       return;
     }
+    const requestId = ++locationRequestRef.current;
     setResolvingLocation(true);
     try {
       const result = await geocodePlaceName(mapConfig, name);
@@ -28215,28 +28359,42 @@ function useJournalDraft(app, file, mapConfig) {
         patch({ location: name, locationName: name });
       }
     } finally {
-      setResolvingLocation(false);
+      if (requestId === locationRequestRef.current)
+        setResolvingLocation(false);
     }
   }, [mapConfig, patch]);
   const applyLocation = (0, import_react8.useCallback)((value, name) => {
     const coords = parseCoordinateLocation(value);
-    if (coords) {
-      const key = coordinateKey(coords.lat, coords.lon);
-      const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
-      const cached = name || getCachedPlaceName(key);
-      if (name)
-        setCachedPlaceName(key, name);
-      patch({ location: stored, locationName: cached || value });
-      if (!cached) {
-        setResolvingLocation(true);
-        void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((resolved) => {
-          if (resolved && draftRef.current.location === stored)
-            patch({ locationName: resolved });
-        }).finally(() => setResolvingLocation(false));
-      }
-    } else {
+    if (!coords) {
+      locationRequestRef.current++;
+      setResolvingLocation(false);
       patch({ location: value, locationName: name || value });
+      return;
     }
+    const key = coordinateKey(coords.lat, coords.lon);
+    const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+    const provided = (name != null ? name : "").trim();
+    if (provided)
+      setCachedPlaceName(key, provided);
+    const cached = provided || getCachedPlaceName(key) || "";
+    const requestId = ++locationRequestRef.current;
+    if (cached) {
+      setResolvingLocation(false);
+      patch({ location: stored, locationName: cached });
+      return;
+    }
+    patch({ location: stored, locationName: "" });
+    setResolvingLocation(true);
+    void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((resolved) => {
+      const stillCurrent = requestId === locationRequestRef.current && draftRef.current.location === stored && draftRef.current.locationName === "";
+      if (resolved && stillCurrent)
+        patch({ locationName: resolved });
+      if (!resolved && stillCurrent)
+        new import_obsidian9.Notice(strings.entryEditor.resolveLocationFailed);
+    }).finally(() => {
+      if (requestId === locationRequestRef.current)
+        setResolvingLocation(false);
+    });
   }, [mapConfig, patch]);
   return {
     draft,
@@ -28511,7 +28669,7 @@ var WeatherPicker = ({ value, onChange }) => {
 };
 
 // src/utils/LocationMapModal.ts
-var import_obsidian9 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 
 // src/utils/MapSurface.ts
 var TILE = 256;
@@ -28819,7 +28977,7 @@ function parseCoordinates(text) {
     return null;
   return { lat, lon };
 }
-var LocationMapModal = class extends import_obsidian9.Modal {
+var LocationMapModal = class extends import_obsidian10.Modal {
   constructor(app, config, initialText, onPick, photoLocations = []) {
     super(app);
     this.pin = null;
@@ -28832,6 +28990,10 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     this.applyController = null;
     this.searchTimer = null;
     this.closed = false;
+    this.photoOptionsEl = null;
+    this.photoButtons = [];
+    this.photoToken = 0;
+    this.photoBusy = false;
     this.config = config;
     this.initialText = initialText;
     this.onPick = onPick;
@@ -28841,6 +29003,10 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     this.setTitle(strings.entryEditor.pickLocation);
     this.contentEl.empty();
     this.contentEl.addClass("aj-map-modal");
+    this.photoOptionsEl = null;
+    this.photoButtons = [];
+    this.photoToken = 0;
+    this.photoBusy = false;
     const parsed = parseCoordinates(this.initialText);
     this.pin = parsed;
     const searchInput = this.contentEl.createEl("input", {
@@ -28863,6 +29029,7 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     this.searchResults = this.contentEl.createDiv({ cls: "aj-map-search-results" });
     if (this.photoLocations.length > 0) {
       const photoOptions = this.contentEl.createDiv({ cls: "aj-map-photo-options" });
+      this.photoOptionsEl = photoOptions;
       photoOptions.createDiv({ cls: "aj-map-photo-options-title", text: strings.entryEditor.photoLocationsTitle });
       const row = photoOptions.createDiv({ cls: "aj-map-photo-row" });
       for (const option of this.photoLocations) {
@@ -28870,6 +29037,7 @@ var LocationMapModal = class extends import_obsidian9.Modal {
           type: "button",
           cls: "aj-map-photo-option"
         });
+        this.photoButtons.push(button);
         button.title = strings.entryEditor.usePhotoLocation(option.name);
         button.setAttribute("aria-label", `${strings.entryEditor.usePhotoLocation(option.name)} \xB7 ${option.name}`);
         const thumbWrap = button.createSpan({ cls: "aj-map-photo-thumb-wrap" });
@@ -28886,8 +29054,7 @@ var LocationMapModal = class extends import_obsidian9.Modal {
         thumbWrap.createSpan({ cls: "aj-map-photo-pin", text: "\u{1F4CD}" });
         button.createSpan({ cls: "aj-map-photo-caption", text: option.name });
         button.addEventListener("click", () => {
-          this.onPick(`${option.lat.toFixed(4)}, ${option.lon.toFixed(4)}`);
-          this.close();
+          void this.pickPhotoLocation(option);
         });
       }
     }
@@ -28914,6 +29081,7 @@ var LocationMapModal = class extends import_obsidian9.Modal {
       center: parsed != null ? parsed : { lat: 31.2304, lon: 121.4737 },
       zoom: 12,
       onClick: (lat, lon) => {
+        this.cancelPhotoPick();
         this.pin = { lat, lon };
         this.updatePin();
         void this.resolvePlaceName(lat, lon);
@@ -28933,10 +29101,18 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     buttons.createEl("button", { text: strings.common.cancel }).addEventListener("click", () => this.close());
     buttons.createEl("button", { text: strings.entryEditor.applyLocation, cls: "mod-cta" }).addEventListener("click", () => {
       var _a2, _b;
+      if (this.photoBusy)
+        return;
       const name = ((_b = (_a2 = this.nameInput) == null ? void 0 : _a2.value) != null ? _b : "").trim();
       if (this.pin) {
-        this.onPick(`${this.pin.lat.toFixed(4)}, ${this.pin.lon.toFixed(4)}`, name);
-        this.close();
+        const pin = { lat: this.pin.lat, lon: this.pin.lon };
+        const coords = `${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`;
+        if (name) {
+          this.onPick(coords, name);
+          this.close();
+          return;
+        }
+        void this.applyPinWithResolvedName(pin, coords);
         return;
       }
       if (!name) {
@@ -28959,6 +29135,86 @@ var LocationMapModal = class extends import_obsidian9.Modal {
       })();
     });
   }
+  setPhotoBusy(busy) {
+    var _a2;
+    this.photoBusy = busy;
+    (_a2 = this.photoOptionsEl) == null ? void 0 : _a2.classList.toggle("is-resolving", busy);
+    for (const button of this.photoButtons)
+      button.disabled = busy;
+  }
+  cancelPhotoPick() {
+    this.photoToken++;
+    if (this.photoBusy)
+      this.setPhotoBusy(false);
+  }
+  /** Resolve a photo's GPS to the map's place name, then apply it. */
+  async pickPhotoLocation(option) {
+    var _a2, _b;
+    if (this.closed || this.photoBusy)
+      return;
+    (_a2 = this.reverseController) == null ? void 0 : _a2.abort();
+    const pin = { lat: option.lat, lon: option.lon };
+    this.pin = pin;
+    (_b = this.surface) == null ? void 0 : _b.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 14));
+    this.updatePin();
+    if (this.nameInput) {
+      this.nameInput.value = "";
+      this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+    }
+    this.setPhotoBusy(true);
+    const token = ++this.photoToken;
+    let name = "";
+    try {
+      name = await resolvePlaceName(this.config, pin.lat, pin.lon);
+    } catch (e) {
+      name = "";
+    }
+    if (this.closed || token !== this.photoToken)
+      return;
+    this.setPhotoBusy(false);
+    if (!name) {
+      if (this.nameInput) {
+        this.nameInput.placeholder = strings.entryEditor.locationName;
+        this.nameInput.focus();
+      }
+      new import_obsidian10.Notice(strings.entryEditor.resolveLocationFailed);
+      return;
+    }
+    if (this.nameInput)
+      this.nameInput.value = name;
+    this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, name);
+    this.close();
+  }
+  /** Apply a pin chosen on the map, resolving its place name first. */
+  async applyPinWithResolvedName(pin, coords) {
+    var _a2;
+    if (this.closed || this.photoBusy)
+      return;
+    this.setPhotoBusy(true);
+    const token = ++this.photoToken;
+    if (this.nameInput)
+      this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+    let name = "";
+    try {
+      name = await resolvePlaceName(this.config, pin.lat, pin.lon);
+    } catch (e) {
+      name = "";
+    }
+    if (this.closed || token !== this.photoToken)
+      return;
+    this.setPhotoBusy(false);
+    if (this.nameInput)
+      this.nameInput.placeholder = strings.entryEditor.locationName;
+    if (!name) {
+      new import_obsidian10.Notice(strings.entryEditor.resolveLocationFailed);
+      (_a2 = this.nameInput) == null ? void 0 : _a2.focus();
+      return;
+    }
+    if (this.nameInput)
+      this.nameInput.value = name;
+    this.onPick(coords, name);
+    this.close();
+  }
   updatePin() {
     if (!this.surface)
       return;
@@ -28975,8 +29231,8 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     if (this.nameInput)
       this.nameInput.placeholder = strings.entryEditor.resolveLocation;
     try {
-      const name = await reverseGeocode(this.config, lat, lon, controller.signal);
-      if (controller.signal.aborted || !name)
+      const name = await resolvePlaceName(this.config, lat, lon);
+      if (controller.signal.aborted || this.closed || !name)
         return;
       if (this.nameInput)
         this.nameInput.value = name;
@@ -29023,11 +29279,12 @@ var LocationMapModal = class extends import_obsidian9.Modal {
         return;
       resultsEl.empty();
       resultsEl.createDiv({ cls: "aj-map-search-status", text: strings.entryEditor.searchFailed });
-      new import_obsidian9.Notice(`${strings.entryEditor.searchFailed}: ${error instanceof Error ? error.message : ""}`);
+      new import_obsidian10.Notice(`${strings.entryEditor.searchFailed}: ${error instanceof Error ? error.message : ""}`);
     }
   }
   selectResult(result) {
     var _a2, _b;
+    this.cancelPhotoPick();
     (_a2 = this.reverseController) == null ? void 0 : _a2.abort();
     this.pin = { lat: result.lat, lon: result.lon };
     (_b = this.surface) == null ? void 0 : _b.setCenter(result.lat, result.lon, Math.max(this.surface.getZoom(), 12));
@@ -29039,6 +29296,10 @@ var LocationMapModal = class extends import_obsidian9.Modal {
   onClose() {
     var _a2, _b, _c, _d;
     this.closed = true;
+    this.photoToken++;
+    this.photoBusy = false;
+    this.photoButtons = [];
+    this.photoOptionsEl = null;
     (_a2 = this.abortController) == null ? void 0 : _a2.abort();
     (_b = this.reverseController) == null ? void 0 : _b.abort();
     (_c = this.applyController) == null ? void 0 : _c.abort();
@@ -29106,15 +29367,15 @@ var EntryMetaFields = ({
 
 // src/components/entry/EntryGallery.tsx
 var import_react14 = __toESM(require_react());
-var import_obsidian12 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 
 // src/utils/imageLinks.ts
-var import_obsidian11 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 
 // src/utils/ImagePickerModal.ts
-var import_obsidian10 = require("obsidian");
+var import_obsidian11 = require("obsidian");
 var IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
-var ImagePickerModal = class extends import_obsidian10.Modal {
+var ImagePickerModal = class extends import_obsidian11.Modal {
   constructor(app, onPick) {
     super(app);
     this.selected = /* @__PURE__ */ new Set();
@@ -29191,10 +29452,10 @@ function resolveImageUrl(app, link, sourcePath) {
     return target;
   try {
     const imageFile = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-    if (imageFile instanceof import_obsidian11.TFile)
+    if (imageFile instanceof import_obsidian12.TFile)
       return app.vault.getResourcePath(imageFile);
     const byPath = app.vault.getAbstractFileByPath(target);
-    if (byPath instanceof import_obsidian11.TFile)
+    if (byPath instanceof import_obsidian12.TFile)
       return app.vault.getResourcePath(byPath);
   } catch (e) {
   }
@@ -29899,10 +30160,10 @@ var EntryGallery = ({ app, sourcePath, images, onChange }) => {
         onChange([...imagesRef.current, ...result.links]);
       }
       if (result.failed > 0) {
-        new import_obsidian12.Notice(strings.entryEditor.importFailed);
+        new import_obsidian13.Notice(strings.entryEditor.importFailed);
       }
     } catch (e) {
-      new import_obsidian12.Notice(strings.entryEditor.importFailed);
+      new import_obsidian13.Notice(strings.entryEditor.importFailed);
     } finally {
       setImporting(null);
     }
@@ -30132,19 +30393,19 @@ var MarkdownLiveEditor = (0, import_react15.forwardRef)(
 MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
 
 // src/utils/photoMetadata.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 function resolveImageFile(app, link, sourcePath) {
   const target = imageLinkTarget(link);
   if (!target || /^https?:\/\//i.test(target))
     return null;
   try {
     const dest = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-    if (dest instanceof import_obsidian13.TFile)
+    if (dest instanceof import_obsidian14.TFile)
       return dest;
   } catch (e) {
   }
   const direct = app.vault.getAbstractFileByPath(target);
-  return direct instanceof import_obsidian13.TFile ? direct : null;
+  return direct instanceof import_obsidian14.TFile ? direct : null;
 }
 async function getPhotoMetadata(app, file) {
   const cached = getCachedPhotoMetadata(file.path, file.stat.mtime);
@@ -30300,7 +30561,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
 
 // src/view/JournalEntryView.tsx
 var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
-var JournalEntryView = class extends import_obsidian14.ItemView {
+var JournalEntryView = class extends import_obsidian15.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -30351,7 +30612,7 @@ var JournalEntryView = class extends import_obsidian14.ItemView {
     if (!this.filePath)
       return null;
     const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
-    return file instanceof import_obsidian14.TFile ? file : null;
+    return file instanceof import_obsidian15.TFile ? file : null;
   }
   renderReact() {
     if (!this.root)
@@ -30447,7 +30708,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     let targetFolder = null;
     if (targetFolderPath) {
       const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-      if (folder instanceof import_obsidian15.TFolder)
+      if (folder instanceof import_obsidian16.TFolder)
         targetFolder = folder;
     }
     if (!targetFolder) {
@@ -30474,7 +30735,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
     if (templatePath) {
       const templateFile = app.vault.getAbstractFileByPath(templatePath);
-      if (templateFile instanceof import_obsidian15.TFile) {
+      if (templateFile instanceof import_obsidian16.TFile) {
         const raw = await app.vault.read(templateFile);
         content = fillTemplate(raw, tokens);
       } else {
@@ -33589,14 +33850,14 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 
 // src/components/JournalCard.tsx
 var import_react28 = __toESM(require_react());
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
 var import_react24 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
 var import_react23 = __toESM(require_react());
-var import_obsidian16 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -33616,7 +33877,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian16.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian17.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -33666,7 +33927,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian16.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian17.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -33806,8 +34067,8 @@ var JournalImageContainer = (0, import_react24.memo)(({
 var import_react25 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian17 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian17.Modal {
+var import_obsidian18 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian18.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
@@ -33887,7 +34148,7 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
 
 // src/components/MarkdownContent.tsx
 var import_react26 = __toESM(require_react());
-var import_obsidian18 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 var MarkdownContent = ({
   app,
   markdown,
@@ -33900,9 +34161,9 @@ var MarkdownContent = ({
     if (!el)
       return;
     el.empty();
-    const component = new import_obsidian18.Component();
+    const component = new import_obsidian19.Component();
     component.load();
-    void import_obsidian18.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    void import_obsidian19.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
     return () => {
       component.unload();
     };
@@ -33917,31 +34178,37 @@ function usePlaceNameDisplay(location, config) {
     const coords = parseCoordinateLocation(location);
     if (!coords)
       return location;
-    return getCachedPlaceName(`${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`) || location;
+    return getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || "";
   });
+  const [failed, setFailed] = (0, import_react27.useState)(false);
   (0, import_react27.useEffect)(() => {
     let cancelled = false;
+    setFailed(false);
     const coords = parseCoordinateLocation(location);
     if (!coords) {
       setDisplay(location);
       return;
     }
-    const key = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+    const key = coordinateKey(coords.lat, coords.lon);
     const cached = getCachedPlaceName(key);
     if (cached) {
       setDisplay(cached);
       return;
     }
-    setDisplay(location);
+    setDisplay("");
     void resolvePlaceName(config, coords.lat, coords.lon).then((name) => {
-      if (!cancelled && name)
+      if (cancelled)
+        return;
+      if (name)
         setDisplay(name);
+      else
+        setFailed(true);
     });
     return () => {
       cancelled = true;
     };
   }, [location, config.provider, config.apiKey]);
-  return display;
+  return display || (failed ? strings.entryEditor.unknownPlace : "");
 }
 
 // src/components/JournalCard.tsx
@@ -33986,7 +34253,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian19.Notice(strings.card.deleteFailed);
+            new import_obsidian20.Notice(strings.card.deleteFailed);
           }
         })();
       }
@@ -34616,7 +34883,7 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
 // src/view/JournalView.tsx
 var JOURNAL_VIEW_TYPE = "apple-journal-view";
 var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
-var JournalView = class extends import_obsidian20.ItemView {
+var JournalView = class extends import_obsidian21.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -34749,19 +35016,19 @@ var DEFAULT_SETTINGS = {
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 
 // src/settings/vaultHelpers.ts
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 function getAllFolders(app) {
   return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
 }
 function getMarkdownFilesRecursive(folder) {
   const files = [];
   for (const child of folder.children) {
-    if (child instanceof import_obsidian21.TFile && child.extension === "md")
+    if (child instanceof import_obsidian22.TFile && child.extension === "md")
       files.push(child);
-    else if (child instanceof import_obsidian21.TFolder)
+    else if (child instanceof import_obsidian22.TFolder)
       files.push(...getMarkdownFilesRecursive(child));
   }
   return files;
@@ -34771,9 +35038,9 @@ function getMarkdownFilesInFolder(app, folderPath) {
   if (!folderPath)
     return [];
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian21.TFolder))
+  if (!(folder instanceof import_obsidian22.TFolder))
     return [];
-  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian21.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian22.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
 }
 function getFrontmatterFields(app, folderPath) {
   var _a2;
@@ -34781,7 +35048,7 @@ function getFrontmatterFields(app, folderPath) {
   if (!folderPath)
     return fields;
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian21.TFolder))
+  if (!(folder instanceof import_obsidian22.TFolder))
     return fields;
   for (const file of getMarkdownFilesRecursive(folder)) {
     const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
@@ -34814,7 +35081,7 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
-var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
+var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -34824,7 +35091,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("aj-settings");
     const container = containerEl.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian22.Setting(container).setName(strings.settings.title).setHeading();
+    new import_obsidian23.Setting(container).setName(strings.settings.title).setHeading();
     this.renderBasics(container);
     this.renderTemplate(container);
     this.renderEditor(container);
@@ -34834,7 +35101,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
   }
   createSection(parent, title) {
     const section = parent.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian22.Setting(section).setName(title).setHeading();
+    new import_obsidian23.Setting(section).setName(title).setHeading();
     return section;
   }
   get currentFolder() {
@@ -34846,7 +35113,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
   }
   renderBasics(container) {
     const section = this.createSection(container, strings.settings.sectionBasics);
-    new import_obsidian22.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian23.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
       dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
       for (const folder of getAllFolders(this.app))
@@ -34909,7 +35176,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
       });
       input.focus();
     };
-    const dateFieldSetting = new import_obsidian22.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
+    const dateFieldSetting = new import_obsidian23.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         if (value === SEPARATOR) {
           renderDateField();
@@ -34974,7 +35241,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
   }
   renderTemplate(container) {
     const section = this.createSection(container, strings.settings.sectionTemplate);
-    const templateFileSetting = new import_obsidian22.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
+    const templateFileSetting = new import_obsidian23.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -34994,7 +35261,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
       const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
       select.value = valid ? this.plugin.settings.templatePath : "";
     };
-    new import_obsidian22.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian23.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.templateNone);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
@@ -35012,7 +35279,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
     refreshTemplateFiles();
   }
   addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
-    new import_obsidian22.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+    new import_obsidian23.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
       toggle.setValue(getValue()).onChange((value) => {
         void (async () => {
           await setValue(value);
@@ -35052,7 +35319,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
       mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
       amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    new import_obsidian22.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+    new import_obsidian23.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
       dropdown.addOption("osm", strings.settings.mapProviderOsm);
       dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
       dropdown.addOption("amap", strings.settings.mapProviderAmap);
@@ -35066,7 +35333,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
         })();
       });
     });
-    mapboxSetting = new import_obsidian22.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+    mapboxSetting = new import_obsidian23.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
       text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.mapboxApiKey = value.trim();
@@ -35074,7 +35341,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
         })();
       });
     });
-    amapSetting = new import_obsidian22.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+    amapSetting = new import_obsidian23.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
       text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.amapApiKey = value.trim();
@@ -35083,12 +35350,12 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
       });
     });
     syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
-    new import_obsidian22.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+    new import_obsidian23.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
   }
   renderInteraction(container) {
     const section = this.createSection(container, strings.settings.sectionInteraction);
     let toggleRef = null;
-    new import_obsidian22.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    new import_obsidian23.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
       toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
@@ -35105,7 +35372,7 @@ var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
   renderMaintenance(container) {
     const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian22.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian23.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
     const renderStorageSize = () => {
@@ -35129,18 +35396,18 @@ ${quotaNote}`
 ${quotaNote}`));
     };
     renderStorageSize();
-    new import_obsidian22.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+    new import_obsidian23.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
           if (!storage) {
-            new import_obsidian22.Notice(strings.settings.cacheNotInitialized);
+            new import_obsidian23.Notice(strings.settings.cacheNotInitialized);
             return;
           }
           await storage.clear();
           thumbnailBlobCache.clear();
           await this.refreshView();
-          new import_obsidian22.Notice(strings.settings.cacheCleared);
+          new import_obsidian23.Notice(strings.settings.cacheCleared);
           renderStorageSize();
         })().catch(() => {
         });
@@ -35150,7 +35417,7 @@ ${quotaNote}`));
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -35168,11 +35435,11 @@ var EditorImageLayout = class {
   scheduleProcessWithRetries() {
     this.cancelScheduledProcess();
     const delays = [30, 100, 250, 500, 900];
-    delays.forEach((delay) => {
+    delays.forEach((delay2) => {
       const id = window.setTimeout(() => {
         this.scheduleTimeouts = this.scheduleTimeouts.filter((t) => t !== id);
         this.processActiveEditor();
-      }, delay);
+      }, delay2);
       this.scheduleTimeouts.push(id);
     });
   }
@@ -35240,7 +35507,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -35254,7 +35521,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -35293,7 +35560,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian23.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian24.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -35335,7 +35602,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -35606,7 +35873,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian23.TFile))
+      if (!(imageFile instanceof import_obsidian24.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -35747,7 +36014,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -35961,7 +36228,7 @@ async function decryptSecret(stored, salt) {
 }
 
 // src/main.ts
-var _AppleJournalPlugin = class extends import_obsidian24.Plugin {
+var _AppleJournalPlugin = class extends import_obsidian25.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
@@ -36041,7 +36308,7 @@ var _AppleJournalPlugin = class extends import_obsidian24.Plugin {
     var _a2, _b;
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian24.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian25.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -36066,12 +36333,12 @@ var _AppleJournalPlugin = class extends import_obsidian24.Plugin {
         targetPath = null;
       } else if (this.settings.defaultFolderPath) {
         const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian24.TFolder) {
+        if (defaultFolder instanceof import_obsidian25.TFolder) {
           targetPath = defaultFolder.path;
         }
       } else if (this.settings.folderPath) {
         const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian24.TFolder) {
+        if (folder instanceof import_obsidian25.TFolder) {
           targetPath = folder.path;
         }
       }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { App, TFile } from 'obsidian';
+import { App, Notice, TFile } from 'obsidian';
+import { strings } from '../i18n';
 import { parseJournalNote, serializeJournalNote } from '../utils/noteFormat';
 import type { MapConfig } from '../utils/geocoding';
 import {
@@ -65,7 +66,7 @@ function buildDraft(content: string): JournalDraft {
 		weather: note.frontmatter.weather ?? '',
 		location: storedLocation,
 		locationName: coords
-			? (getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || storedLocation)
+			? (getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || '')
 			: storedLocation,
 		images: note.images,
 		text: note.text,
@@ -88,6 +89,8 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 	const saveChainRef = useRef<Promise<void>>(Promise.resolve());
 	const savedTimerRef = useRef<number | null>(null);
 	const persistRef = useRef<() => Promise<void>>(async () => {});
+	// Identifies the latest place-name lookup so stale responses cannot win.
+	const locationRequestRef = useRef(0);
 
 	const patch = useCallback((changes: Partial<JournalDraft>) => {
 		draftRef.current = { ...draftRef.current, ...changes };
@@ -103,6 +106,8 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 	useEffect(() => {
 		let cancelled = false;
 		loadedRef.current = false;
+		const loadRequest = ++locationRequestRef.current;
+		setResolvingLocation(false);
 		setStatus('idle');
 
 		void (async () => {
@@ -117,10 +122,20 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 				loadedRef.current = true;
 
 				const coords = parseCoordinateLocation(next.location);
-				if (coords && next.locationName === next.location) {
+				if (coords && !next.locationName) {
+					setResolvingLocation(true);
 					void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((name) => {
-						if (!cancelled && name && draftRef.current.location === next.location) {
+						if (
+							!cancelled
+							&& name
+							&& draftRef.current.location === next.location
+							&& draftRef.current.locationName === ''
+						) {
 							patch({ locationName: name });
+						}
+					}).finally(() => {
+						if (!cancelled && loadRequest === locationRequestRef.current) {
+							setResolvingLocation(false);
 						}
 					});
 				}
@@ -182,6 +197,8 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 	const commitLocationName = useCallback(async (value: string) => {
 		const name = value.trim();
 		if (!name) {
+			locationRequestRef.current++;
+			setResolvingLocation(false);
 			patch({ location: '', locationName: '' });
 			return;
 		}
@@ -191,12 +208,29 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 		const coords = parseCoordinateLocation(name);
 		if (coords) {
 			const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
-			patch({ location: stored, locationName: stored });
+			const requestId = ++locationRequestRef.current;
+			patch({ location: stored, locationName: '' });
+			setResolvingLocation(true);
 			const resolved = await resolvePlaceName(mapConfig, coords.lat, coords.lon);
-			if (resolved && draftRef.current.location === stored) patch({ locationName: resolved });
+			if (requestId === locationRequestRef.current) setResolvingLocation(false);
+			if (
+				resolved
+				&& draftRef.current.location === stored
+				&& draftRef.current.locationName === ''
+			) {
+				patch({ locationName: resolved });
+			} else if (
+				!resolved
+				&& requestId === locationRequestRef.current
+				&& draftRef.current.location === stored
+				&& draftRef.current.locationName === ''
+			) {
+				new Notice(strings.entryEditor.resolveLocationFailed);
+			}
 			return;
 		}
 
+		const requestId = ++locationRequestRef.current;
 		setResolvingLocation(true);
 		try {
 			const result = await geocodePlaceName(mapConfig, name);
@@ -210,30 +244,45 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 				patch({ location: name, locationName: name });
 			}
 		} finally {
-			setResolvingLocation(false);
+			if (requestId === locationRequestRef.current) setResolvingLocation(false);
 		}
 	}, [mapConfig, patch]);
 
 	/** Store a place picked from the map modal. */
 	const applyLocation = useCallback((value: string, name?: string) => {
 		const coords = parseCoordinateLocation(value);
-		if (coords) {
-			const key = coordinateKey(coords.lat, coords.lon);
-			const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
-			const cached = name || getCachedPlaceName(key);
-			if (name) setCachedPlaceName(key, name);
-			patch({ location: stored, locationName: cached || value });
-			if (!cached) {
-				// Coordinates came without a name (e.g. a photo's EXIF GPS):
-				// resolve the place name in the background, storing coordinates only.
-				setResolvingLocation(true);
-				void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((resolved) => {
-					if (resolved && draftRef.current.location === stored) patch({ locationName: resolved });
-				}).finally(() => setResolvingLocation(false));
-			}
-		} else {
+		if (!coords) {
+			locationRequestRef.current++;
+			setResolvingLocation(false);
 			patch({ location: value, locationName: name || value });
+			return;
 		}
+
+		const key = coordinateKey(coords.lat, coords.lon);
+		const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+		const provided = (name ?? '').trim();
+		if (provided) setCachedPlaceName(key, provided);
+		const cached = provided || getCachedPlaceName(key) || '';
+		const requestId = ++locationRequestRef.current;
+		if (cached) {
+			setResolvingLocation(false);
+			patch({ location: stored, locationName: cached });
+			return;
+		}
+
+		// Coordinates without a name: never show the raw pair as the place name.
+		// Keep the field empty (with its resolving placeholder) until we have one.
+		patch({ location: stored, locationName: '' });
+		setResolvingLocation(true);
+		void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((resolved) => {
+			const stillCurrent = requestId === locationRequestRef.current
+				&& draftRef.current.location === stored
+				&& draftRef.current.locationName === '';
+			if (resolved && stillCurrent) patch({ locationName: resolved });
+			if (!resolved && stillCurrent) new Notice(strings.entryEditor.resolveLocationFailed);
+		}).finally(() => {
+			if (requestId === locationRequestRef.current) setResolvingLocation(false);
+		});
 	}, [mapConfig, patch]);
 
 	return {

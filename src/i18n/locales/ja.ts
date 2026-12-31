@@ -85,6 +85,8 @@ export const STRINGS_JA = {
 		useText: 'テキストを使う',
 		applyLocation: 'この場所を使う',
 		resolveLocation: '場所の名前を取得中…',
+		resolveLocationFailed: '場所の名前を取得できませんでした。設定の地図プロバイダーまたは API キーを確認してください。',
+		unknownPlace: '不明な場所',
 		mapOfflineHint: 'オフラインでは地図タイルを読み込めません。グリッドをクリックして座標を選択できます',
 		searchPlaceholder: '世界中の場所を検索…',
 		searching: '検索中…',

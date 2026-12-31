@@ -4833,6 +4833,11 @@ body.on-this-day-modal-open {
 	background: var(--aj-paper-soft);
 }
 
+.aj-map-photo-options.is-resolving .aj-map-photo-option {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
 .aj-map-photo-options-title {
 	margin: 0;
 	font-family: var(--aj-sans);

@@ -83,6 +83,8 @@ export const STRINGS_EN = {
 		useText: 'Use text',
 		applyLocation: 'Use this place',
 		resolveLocation: 'Looking up place name…',
+		resolveLocationFailed: 'Couldn’t look up the place name. Check the map provider or API key in settings.',
+		unknownPlace: 'Unknown place',
 		mapOfflineHint: 'Map tiles unavailable offline — click the grid to pick coordinates',
 		searchPlaceholder: 'Search any place in the world…',
 		searching: 'Searching…',

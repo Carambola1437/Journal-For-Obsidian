@@ -30,6 +30,34 @@ function shortPlaceName(name: string, maxParts = 3): string {
 	return parts.slice(0, maxParts).join(', ');
 }
 
+/** Amap sometimes returns `[]` for empty address parts (e.g. city in municipalities). */
+function textValue(value: unknown): string {
+	if (typeof value === 'string') return value.trim();
+	if (Array.isArray(value)) {
+		return value
+			.filter((item): item is string => typeof item === 'string')
+			.map((item) => item.trim())
+			.filter(Boolean)
+			.join(' ');
+	}
+	return '';
+}
+
+/** Turn Amap's full formatted address into a concise place name. */
+function conciseAmapAddress(address: string, comp?: Record<string, unknown>): string {
+	const raw = address.trim();
+	if (!raw) return '';
+	const province = textValue(comp?.province);
+	const city = textValue(comp?.city);
+	const prefixes = [province + city, province, city].filter((prefix) => prefix.length > 0);
+	for (const prefix of prefixes) {
+		if (raw.startsWith(prefix) && raw.length > prefix.length) {
+			return raw.slice(prefix.length).trim();
+		}
+	}
+	return raw;
+}
+
 /** Look up a human-readable place name for a WGS-84 coordinate. */
 export async function reverseGeocode(
 	config: MapConfig,
@@ -45,8 +73,10 @@ export async function reverseGeocode(
 		const params = new URLSearchParams({
 			location: `${gcj.lon.toFixed(6)},${gcj.lat.toFixed(6)}`,
 			key,
-			extensions: 'base',
+			extensions: 'all',
 			output: 'JSON',
+			radius: '500',
+			roadlevel: '0',
 		});
 		const response = await fetch(`https://restapi.amap.com/v3/geocode/regeo?${params.toString()}`, { signal });
 		if (!response.ok) throw new Error(`Amap regeo failed: ${response.status}`);
@@ -55,21 +85,34 @@ export async function reverseGeocode(
 			info?: string;
 			regeocode?: {
 				formatted_address?: string;
-				addressComponent?: Record<string, string>;
-				pois?: Array<{ name?: string }>;
+				addressComponent?: Record<string, unknown>;
+				pois?: Array<{ name?: unknown; distance?: unknown }>;
 			};
 		};
 		if (data.status !== '1') throw new Error(`Amap: ${data.info || 'unknown error'}`);
-		const comp = data.regeocode?.addressComponent;
+		const regeo = data.regeocode;
+		const comp = regeo?.addressComponent;
+		const pois = regeo && Array.isArray(regeo.pois) ? regeo.pois : [];
+		const nearest = pois
+			.map((poi) => ({ name: textValue(poi.name), distance: Number(poi.distance) }))
+			.filter((poi) => poi.name !== '' && Number.isFinite(poi.distance))
+			.sort((a, b) => a.distance - b.distance)[0];
+		// Use the actual place shown on the map when it is right at the point.
+		if (nearest && nearest.distance <= 80) return nearest.name;
+		const formatted = textValue(regeo?.formatted_address);
+		if (formatted) {
+			const concise = conciseAmapAddress(formatted, comp);
+			if (concise) return concise;
+		}
 		if (comp) {
 			const parts = [comp.province, comp.city, comp.district, comp.township]
-				.filter((p): p is string => !!p && p.trim() !== '')
+				.map(textValue)
+				.filter((p): p is string => p !== '')
 				.filter((p, i, arr) => arr.indexOf(p) === i);
 			if (parts.length) return parts.join(' ');
 		}
-		const poi = data.regeocode?.pois?.[0]?.name;
-		if (poi) return poi;
-		return shortPlaceName(data.regeocode?.formatted_address || '', 4);
+		if (nearest) return nearest.name;
+		return shortPlaceName(formatted, 4);
 	}
 
 	if (config.provider === 'mapbox' && key) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 — Photo places always resolve to a place name
+
+- Selecting a photo’s location now **resolves the map place name before applying it**. The editor never shows the raw coordinate pair as the place name: the field displays “Looking up place name…” while the lookup runs, then the resolved name.
+- If the lookup fails, a clear notice asks you to check the map provider or API key, and the name field stays blank instead of showing coordinates. The coordinates themselves are still stored in the note’s frontmatter.
+- Amap reverse geocoding now requests POIs (`extensions=all`) and uses the nearest POI at the point (within 80 m) or a concise formatted address — e.g. “琨阳购物广场” or “肃宁县肃宁镇市场小区12号楼” — instead of only the province/city/district/township. It also handles `city: []` for municipalities.
+- Reverse-geocoding requests are de-duplicated, time out after 6–12 s, retry transient network failures, and are only serialized for Nominatim; Amap/Mapbox no longer wait behind the 1.1 s Nominatim queue.
+- Cache entries that contain raw coordinates are ignored, and home/map cards no longer fall back to coordinates when a name is unavailable.
+- Two new localized strings for all 11 locales (171 keys).
+
 ## 0.1.3 — Photo time & place options as thumbnails
 
 - The photo shortcuts inside the date picker are now a **thumbnail grid** (photo preview + detected date) under the title “Use a photo’s time”, instead of filename-only text rows.

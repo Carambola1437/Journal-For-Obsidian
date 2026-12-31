@@ -85,6 +85,8 @@ export const STRINGS_KO = {
 		useText: '텍스트 사용',
 		applyLocation: '이 장소 사용',
 		resolveLocation: '장소 이름 확인 중…',
+		resolveLocationFailed: '장소 이름을 가져오지 못했습니다. 설정에서 지도 제공자나 API 키를 확인하세요.',
+		unknownPlace: '알 수 없는 장소',
 		mapOfflineHint: '오프라인에서는 지도 타일을 사용할 수 없습니다. 격자를 클릭하여 좌표를 선택하세요',
 		searchPlaceholder: '전 세계의 장소를 검색…',
 		searching: '검색 중…',

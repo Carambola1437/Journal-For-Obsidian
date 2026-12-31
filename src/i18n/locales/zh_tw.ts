@@ -85,6 +85,8 @@ export const STRINGS_ZH_TW = {
 		useText: '使用文字',
 		applyLocation: '使用此地點',
 		resolveLocation: '正在取得地點名稱…',
+		resolveLocationFailed: '無法取得地點名稱，請檢查地圖服務或 API Key 設定。',
+		unknownPlace: '未知地點',
 		mapOfflineHint: '離線時無法載入地圖圖磚，可點擊網格選擇座標',
 		searchPlaceholder: '搜尋世界上的地點…',
 		searching: '搜尋中…',
