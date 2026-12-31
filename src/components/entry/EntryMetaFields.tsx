@@ -17,6 +17,10 @@ interface EntryMetaFieldsProps {
 	location: string;
 	locationName: string;
 	resolvingLocation: boolean;
+	/** Capture dates read from photos in this entry (EXIF). */
+	photoTimes?: Array<{ name: string; date: string; time?: string }>;
+	/** GPS locations read from photos in this entry (EXIF). */
+	photoLocations?: Array<{ name: string; lat: number; lon: number }>;
 	onTitleChange: (value: string) => void;
 	onDateChange: (value: string) => void;
 	onWeatherChange: (value: string) => void;
@@ -35,6 +39,8 @@ export const EntryMetaFields: React.FC<EntryMetaFieldsProps> = ({
 	location,
 	locationName,
 	resolvingLocation,
+	photoTimes = [],
+	photoLocations = [],
 	onTitleChange,
 	onDateChange,
 	onWeatherChange,
@@ -53,7 +59,7 @@ export const EntryMetaFields: React.FC<EntryMetaFieldsProps> = ({
 		<div className="aj-entry-field-row">
 			<label className="aj-meta-field">
 				<span><Icon name="calendar" size={12} />{strings.entryEditor.date}</span>
-				<DateCalendarPicker value={date} onChange={onDateChange} />
+				<DateCalendarPicker value={date} onChange={onDateChange} photoTimes={photoTimes} />
 			</label>
 			<label className="aj-meta-field">
 				<span><Icon name="sun" size={12} />{strings.entry.weather}</span>
@@ -78,7 +84,7 @@ export const EntryMetaFields: React.FC<EntryMetaFieldsProps> = ({
 						className="aj-field-action"
 						title={strings.entryEditor.pickLocation}
 						aria-label={strings.entryEditor.pickLocation}
-						onClick={() => new LocationMapModal(app, mapConfig, location, onLocationPick).open()}
+						onClick={() => new LocationMapModal(app, mapConfig, location, onLocationPick, photoLocations).open()}
 					>
 						<Icon name="map" size={16} />
 					</button>

@@ -1,7 +1,7 @@
 {
 	"id": "apple-journal",
 	"name": "Apple Journal",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"minAppVersion": "1.4.0",
 	"description": "An Apple Journal–style diary for Obsidian: a daily writing feed, calendar, On This Day memories, photo grids, weather and location — all in one place.",
 	"author": "Apple Journal for Obsidian",

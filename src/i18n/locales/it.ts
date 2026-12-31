@@ -63,6 +63,8 @@ export const STRINGS_IT = {
 		addFromVault: 'Dal vault',
 		importingPhotos: (n: number) => `Importazione di ${n} foto…`,
 		importFailed: 'Alcune foto non sono state importate',
+		usePhotoTime: (name: string) => `Usa l’orario di ${name}`,
+		usePhotoLocation: (name: string) => `Usa il luogo di ${name}`,
 		write: 'Scrivi',
 		preview: 'Anteprima',
 		split: 'Diviso',

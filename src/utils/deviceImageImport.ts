@@ -1,5 +1,7 @@
 import type { App, TFile } from 'obsidian';
 import { makeImageLink } from './noteFormat';
+import { parsePhotoMetadata } from './exif';
+import { savePhotoMetadata } from './photoMetadataStore';
 
 /**
  * Import photos chosen from the device (phone album / camera roll / file
@@ -55,7 +57,11 @@ function sanitizeBaseName(name: string): string {
  * when the current WebView can decode them, so the photo also renders on
  * desktop Obsidian. Other formats keep their original bytes untouched.
  */
-async function readImageBytes(file: File, ext: string): Promise<{ data: ArrayBuffer; ext: string }> {
+async function readImageBytes(
+	file: File,
+	original: ArrayBuffer,
+	ext: string
+): Promise<{ data: ArrayBuffer; ext: string }> {
 	const isHeic = ext === 'heic' || ext === 'heif' || file.type === 'image/heic' || file.type === 'image/heif';
 	if (isHeic && typeof createImageBitmap === 'function') {
 		try {
@@ -78,7 +84,7 @@ async function readImageBytes(file: File, ext: string): Promise<{ data: ArrayBuf
 			// Cannot decode HEIC here — keep the original file and let the OS handle it.
 		}
 	}
-	return { data: await file.arrayBuffer(), ext };
+	return { data: original, ext };
 }
 
 async function getAvailablePath(app: App, filename: string, sourcePath: string): Promise<string> {
@@ -130,10 +136,14 @@ export async function importDeviceImages(
 	for (let index = 0; index < candidates.length; index++) {
 		const file = candidates[index];
 		try {
-			const { data, ext } = await readImageBytes(file, targetExtension(file));
+			const original = await file.arrayBuffer();
+			// Read EXIF from the original bytes before any HEIC → JPEG conversion.
+			const metadata = parsePhotoMetadata(original);
+			const { data, ext } = await readImageBytes(file, original, targetExtension(file));
 			const filename = `${sanitizeBaseName(file.name)}.${ext}`;
 			const path = await getAvailablePath(app, filename, sourcePath);
 			const created = await app.vault.createBinary(path, data);
+			savePhotoMetadata(created.path, created.stat.mtime, metadata);
 			imported.push(created);
 			links.push(makeImageLink(created.path));
 		} catch {

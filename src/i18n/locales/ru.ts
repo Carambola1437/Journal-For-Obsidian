@@ -63,6 +63,8 @@ export const STRINGS_RU = {
 		addFromVault: 'Из хранилища',
 		importingPhotos: (n: number) => `Импорт фото: ${n}…`,
 		importFailed: 'Некоторые фотографии не удалось импортировать',
+		usePhotoTime: (name: string) => `Использовать время ${name}`,
+		usePhotoLocation: (name: string) => `Использовать место ${name}`,
 		write: 'Редактор',
 		preview: 'Предпросмотр',
 		split: 'Разделённый',

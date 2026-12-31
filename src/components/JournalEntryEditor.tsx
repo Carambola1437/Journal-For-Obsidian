@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { App, TFile } from 'obsidian';
 import { strings } from '../i18n';
 import type { JournalViewPluginLike } from '../types';
@@ -8,6 +8,7 @@ import { EntryMetaFields } from './entry/EntryMetaFields';
 import { EntryGallery } from './entry/EntryGallery';
 import { MarkdownLiveEditor, type MarkdownLiveEditorHandle } from './MarkdownLiveEditor';
 import { Icon, type IconName } from './ui/Icon';
+import { loadPhotoMetadataCandidates, type PhotoMetadataCandidate } from '../utils/photoMetadata';
 
 interface JournalEntryEditorProps {
 	app: App;
@@ -52,6 +53,42 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 		applyLocation,
 	} = useJournalDraft(app, file, mapConfig);
 	const editorRef = useRef<MarkdownLiveEditorHandle>(null);
+	const [photoMeta, setPhotoMeta] = useState<PhotoMetadataCandidate[]>([]);
+
+	// Detect capture time / GPS from the entry's photos. These are only offered
+	// as optional shortcuts inside the date and location pickers — never applied
+	// automatically to the journal fields.
+	useEffect(() => {
+		let cancelled = false;
+		const images = draft.images;
+		if (images.length === 0) {
+			setPhotoMeta([]);
+			return;
+		}
+		void loadPhotoMetadataCandidates(app, images, file.path)
+			.then((list) => {
+				if (!cancelled) setPhotoMeta(list);
+			})
+			.catch(() => {
+				if (!cancelled) setPhotoMeta([]);
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [app, file, draft.images]);
+
+	const photoTimes = useMemo(
+		() => photoMeta
+			.filter((item) => !!item.date)
+			.map((item) => ({ name: item.name, date: item.date as string, time: item.time })),
+		[photoMeta]
+	);
+	const photoLocations = useMemo(
+		() => photoMeta
+			.filter((item) => item.lat !== undefined && item.lon !== undefined)
+			.map((item) => ({ name: item.name, lat: item.lat as number, lon: item.lon as number })),
+		[photoMeta]
+	);
 
 	return (
 		<div className="aj-entry-editor">
@@ -81,6 +118,8 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 				location={draft.location}
 				locationName={draft.locationName}
 				resolvingLocation={resolvingLocation}
+				photoTimes={photoTimes}
+				photoLocations={photoLocations}
 				onTitleChange={(value) => patch({ title: value })}
 				onDateChange={(value) => patch({ date: value })}
 				onWeatherChange={(value) => patch({ weather: value })}

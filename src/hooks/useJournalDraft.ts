@@ -219,13 +219,22 @@ export function useJournalDraft(app: App, file: TFile, mapConfig: MapConfig) {
 		const coords = parseCoordinateLocation(value);
 		if (coords) {
 			const key = coordinateKey(coords.lat, coords.lon);
-			const display = name || getCachedPlaceName(key) || value;
+			const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+			const cached = name || getCachedPlaceName(key);
 			if (name) setCachedPlaceName(key, name);
-			patch({ location: `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`, locationName: display });
+			patch({ location: stored, locationName: cached || value });
+			if (!cached) {
+				// Coordinates came without a name (e.g. a photo's EXIF GPS):
+				// resolve the place name in the background, storing coordinates only.
+				setResolvingLocation(true);
+				void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((resolved) => {
+					if (resolved && draftRef.current.location === stored) patch({ locationName: resolved });
+				}).finally(() => setResolvingLocation(false));
+			}
 		} else {
 			patch({ location: value, locationName: name || value });
 		}
-	}, [patch]);
+	}, [mapConfig, patch]);
 
 	return {
 		draft,

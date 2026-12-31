@@ -63,6 +63,8 @@ export const STRINGS_JA = {
 		addFromVault: 'Vault から選択',
 		importingPhotos: (n: number) => `${n} 枚の写真を読み込み中…`,
 		importFailed: '一部の写真を読み込めませんでした',
+		usePhotoTime: (name: string) => `「${name}」の日時を使う`,
+		usePhotoLocation: (name: string) => `「${name}」の場所を使う`,
 		write: '編集',
 		preview: 'プレビュー',
 		split: '分割',

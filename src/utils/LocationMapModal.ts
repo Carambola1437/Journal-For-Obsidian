@@ -22,6 +22,7 @@ export class LocationMapModal extends Modal {
 	private config: MapConfig;
 	private initialText: string;
 	private onPick: (value: string, name?: string) => void;
+	private photoLocations: Array<{ name: string; lat: number; lon: number }>;
 
 	private pin: { lat: number; lon: number } | null = null;
 	private surface: MapSurface | null = null;
@@ -34,11 +35,18 @@ export class LocationMapModal extends Modal {
 	private searchTimer: number | null = null;
 	private closed = false;
 
-	constructor(app: App, config: MapConfig, initialText: string, onPick: (value: string, name?: string) => void) {
+	constructor(
+		app: App,
+		config: MapConfig,
+		initialText: string,
+		onPick: (value: string, name?: string) => void,
+		photoLocations: Array<{ name: string; lat: number; lon: number }> = []
+	) {
 		super(app);
 		this.config = config;
 		this.initialText = initialText;
 		this.onPick = onPick;
+		this.photoLocations = photoLocations;
 	}
 
 	onOpen(): void {
@@ -66,6 +74,24 @@ export class LocationMapModal extends Modal {
 			this.searchTimer = window.setTimeout(() => void this.runSearch(query), 400);
 		});
 		this.searchResults = this.contentEl.createDiv({ cls: 'aj-map-search-results' });
+
+		// Shortcuts from EXIF GPS of photos already in this entry. Nothing is
+		// applied until the user explicitly picks one of these options.
+		if (this.photoLocations.length > 0) {
+			const photoOptions = this.contentEl.createDiv({ cls: 'aj-map-photo-options' });
+			for (const option of this.photoLocations) {
+				const button = photoOptions.createEl('button', {
+					type: 'button',
+					cls: 'aj-map-photo-option',
+				});
+				button.createSpan({ cls: 'aj-map-photo-option-icon', text: '📍' });
+				button.createSpan({ text: strings.entryEditor.usePhotoLocation(option.name) });
+				button.addEventListener('click', () => {
+					this.onPick(`${option.lat.toFixed(4)}, ${option.lon.toFixed(4)}`);
+					this.close();
+				});
+			}
+		}
 
 		const toolbar = this.contentEl.createDiv({ cls: 'aj-map-toolbar' });
 		this.nameInput = toolbar.createEl('input', {

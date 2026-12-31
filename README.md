@@ -52,6 +52,7 @@ An **Apple Journal–style diary** for Obsidian. It turns a folder of Markdown n
 ### Journal entry editor
 - Clicking an entry opens a dedicated editor where **photos are grouped at the top and prose is written below** — images never sit in the middle of your text.
 - Add photos straight from the phone album / camera roll (or the desktop file picker) with **From album**, or pick existing images with **From vault**. Imported photos are copied into your Obsidian attachment folder and embedded in the note; you can remove or reorder them with the controls on each thumbnail.
+- Photos with EXIF metadata are scanned for capture time and GPS. Nothing is auto-filled: open the date picker to choose **“Use <photo>'s time”**, or open the location picker to choose **“Use <photo>'s location”**.
 - Title, date, weather and location are editable fields; the note is saved automatically.
 - The writing area is a single-area **Markdown Live Preview editor** with a formatting toolbar: markers are hidden in place while you type, so there is no split pane. Home-page cards render their excerpts as Markdown using Obsidian's own renderer.
 - The underlying Markdown file keeps the same order (frontmatter → image links → text), so the layout also holds when opened in Obsidian's Markdown editor.

@@ -1093,7 +1093,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState16(initialState) {
+        function useState17(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1105,7 +1105,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect17(create, deps) {
+        function useEffect18(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1121,7 +1121,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useCallback(callback, deps);
         }
-        function useMemo6(create, deps) {
+        function useMemo7(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useMemo(create, deps);
         }
@@ -1888,15 +1888,15 @@ var require_react_development = __commonJS({
         exports.useContext = useContext5;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect17;
+        exports.useEffect = useEffect18;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle2;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect2;
-        exports.useMemo = useMemo6;
+        exports.useMemo = useMemo7;
         exports.useReducer = useReducer2;
         exports.useRef = useRef19;
-        exports.useState = useState16;
+        exports.useState = useState17;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -23568,10 +23568,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23637,6 +23637,8 @@ var STRINGS_EN = {
     addFromVault: "From vault",
     importingPhotos: (n) => `Importing ${n} photo${n === 1 ? "" : "s"}\u2026`,
     importFailed: "Some photos could not be imported",
+    usePhotoTime: (name) => `Use ${name}'s time`,
+    usePhotoLocation: (name) => `Use ${name}'s location`,
     write: "Write",
     preview: "Preview",
     split: "Split",
@@ -23849,6 +23851,8 @@ var STRINGS_FR = {
     addFromVault: "Depuis le coffre",
     importingPhotos: (n) => `Importation de ${n} photo${n === 1 ? "" : "s"}\u2026`,
     importFailed: "Certaines photos n\u2019ont pas pu \xEAtre import\xE9es",
+    usePhotoTime: (name) => `Utiliser la date de ${name}`,
+    usePhotoLocation: (name) => `Utiliser le lieu de ${name}`,
     write: "\xC9crire",
     preview: "Aper\xE7u",
     split: "Fractionn\xE9",
@@ -24061,6 +24065,8 @@ var STRINGS_ZH_CN = {
     addFromVault: "\u4ECE Vault \u9009\u62E9",
     importingPhotos: (n) => `\u6B63\u5728\u5BFC\u5165 ${n} \u5F20\u7167\u7247\u2026`,
     importFailed: "\u90E8\u5206\u7167\u7247\u5BFC\u5165\u5931\u8D25",
+    usePhotoTime: (name) => `\u4F7F\u7528 ${name} \u7684\u65F6\u95F4`,
+    usePhotoLocation: (name) => `\u4F7F\u7528 ${name} \u7684\u5730\u70B9`,
     write: "\u7F16\u8F91",
     preview: "\u9884\u89C8",
     split: "\u5206\u680F",
@@ -24273,6 +24279,8 @@ var STRINGS_ZH_TW = {
     addFromVault: "\u5F9E Vault \u9078\u64C7",
     importingPhotos: (n) => `\u6B63\u5728\u532F\u5165 ${n} \u5F35\u7167\u7247\u2026`,
     importFailed: "\u90E8\u5206\u7167\u7247\u532F\u5165\u5931\u6557",
+    usePhotoTime: (name) => `\u4F7F\u7528 ${name} \u7684\u6642\u9593`,
+    usePhotoLocation: (name) => `\u4F7F\u7528 ${name} \u7684\u5730\u9EDE`,
     write: "\u7DE8\u8F2F",
     preview: "\u9810\u89BD",
     split: "\u5206\u6B04",
@@ -24485,6 +24493,8 @@ var STRINGS_JA = {
     addFromVault: "Vault \u304B\u3089\u9078\u629E",
     importingPhotos: (n) => `${n} \u679A\u306E\u5199\u771F\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026`,
     importFailed: "\u4E00\u90E8\u306E\u5199\u771F\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F",
+    usePhotoTime: (name) => `\u300C${name}\u300D\u306E\u65E5\u6642\u3092\u4F7F\u3046`,
+    usePhotoLocation: (name) => `\u300C${name}\u300D\u306E\u5834\u6240\u3092\u4F7F\u3046`,
     write: "\u7DE8\u96C6",
     preview: "\u30D7\u30EC\u30D3\u30E5\u30FC",
     split: "\u5206\u5272",
@@ -24697,6 +24707,8 @@ var STRINGS_DE = {
     addFromVault: "Aus dem Vault",
     importingPhotos: (n) => `${n} Foto${n === 1 ? "" : "s"} werden importiert\u2026`,
     importFailed: "Einige Fotos konnten nicht importiert werden",
+    usePhotoTime: (name) => `Zeit von ${name} verwenden`,
+    usePhotoLocation: (name) => `Ort von ${name} verwenden`,
     write: "Schreiben",
     preview: "Vorschau",
     split: "Geteilt",
@@ -24909,6 +24921,8 @@ var STRINGS_ES = {
     addFromVault: "Desde el almac\xE9n",
     importingPhotos: (n) => `Importando ${n} foto${n === 1 ? "" : "s"}\u2026`,
     importFailed: "No se pudieron importar algunas fotos",
+    usePhotoTime: (name) => `Usar la fecha de ${name}`,
+    usePhotoLocation: (name) => `Usar la ubicaci\xF3n de ${name}`,
     write: "Escribir",
     preview: "Vista previa",
     split: "Dividida",
@@ -25121,6 +25135,8 @@ var STRINGS_KO = {
     addFromVault: "Vault\uC5D0\uC11C \uC120\uD0DD",
     importingPhotos: (n) => `\uC0AC\uC9C4 ${n}\uC7A5\uC744 \uAC00\uC838\uC624\uB294 \uC911\u2026`,
     importFailed: "\uC77C\uBD80 \uC0AC\uC9C4\uC744 \uAC00\uC838\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
+    usePhotoTime: (name) => `${name}\uC758 \uC2DC\uAC04 \uC0AC\uC6A9`,
+    usePhotoLocation: (name) => `${name}\uC758 \uC704\uCE58 \uC0AC\uC6A9`,
     write: "\uD3B8\uC9D1",
     preview: "\uBBF8\uB9AC\uBCF4\uAE30",
     split: "\uBD84\uD560",
@@ -25333,6 +25349,8 @@ var STRINGS_PT = {
     addFromVault: "Do cofre",
     importingPhotos: (n) => `Importando ${n} foto${n === 1 ? "" : "s"}\u2026`,
     importFailed: "Algumas fotos n\xE3o puderam ser importadas",
+    usePhotoTime: (name) => `Usar a data de ${name}`,
+    usePhotoLocation: (name) => `Usar o local de ${name}`,
     write: "Escrever",
     preview: "Pr\xE9-visualizar",
     split: "Dividir",
@@ -25545,6 +25563,8 @@ var STRINGS_RU = {
     addFromVault: "\u0418\u0437 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430",
     importingPhotos: (n) => `\u0418\u043C\u043F\u043E\u0440\u0442 \u0444\u043E\u0442\u043E: ${n}\u2026`,
     importFailed: "\u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C",
+    usePhotoTime: (name) => `\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0432\u0440\u0435\u043C\u044F ${name}`,
+    usePhotoLocation: (name) => `\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u043C\u0435\u0441\u0442\u043E ${name}`,
     write: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
     preview: "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440",
     split: "\u0420\u0430\u0437\u0434\u0435\u043B\u0451\u043D\u043D\u044B\u0439",
@@ -25760,6 +25780,8 @@ var STRINGS_IT = {
     addFromVault: "Dal vault",
     importingPhotos: (n) => `Importazione di ${n} foto\u2026`,
     importFailed: "Alcune foto non sono state importate",
+    usePhotoTime: (name) => `Usa l\u2019orario di ${name}`,
+    usePhotoLocation: (name) => `Usa il luogo di ${name}`,
     write: "Scrivi",
     preview: "Anteprima",
     split: "Diviso",
@@ -27596,10 +27618,10 @@ var JournalViewModeProvider = ({ children }) => {
 var import_react18 = __toESM(require_react());
 
 // src/utils/createEntry.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 
 // src/view/JournalEntryView.tsx
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 var import_react17 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
@@ -28098,7 +28120,7 @@ function useJournalDraft(app, file, mapConfig) {
       loadedRef.current = false;
     };
   }, [app, file, mapConfig.provider, mapConfig.apiKey, replace, patch]);
-  const persist = (0, import_react8.useCallback)(async () => {
+  const persist2 = (0, import_react8.useCallback)(async () => {
     if (!loadedRef.current)
       return;
     const content = buildContent(draftRef.current);
@@ -28127,13 +28149,13 @@ function useJournalDraft(app, file, mapConfig) {
     });
     await saveChainRef.current;
   }, [app, file]);
-  persistRef.current = persist;
+  persistRef.current = persist2;
   (0, import_react8.useEffect)(() => {
     if (!loadedRef.current)
       return;
-    const timer = window.setTimeout(() => void persist(), AUTOSAVE_DELAY_MS);
+    const timer = window.setTimeout(() => void persist2(), AUTOSAVE_DELAY_MS);
     return () => window.clearTimeout(timer);
-  }, [draft, persist]);
+  }, [draft, persist2]);
   (0, import_react8.useEffect)(() => () => {
     if (savedTimerRef.current !== null)
       window.clearTimeout(savedTimerRef.current);
@@ -28178,14 +28200,22 @@ function useJournalDraft(app, file, mapConfig) {
     const coords = parseCoordinateLocation(value);
     if (coords) {
       const key = coordinateKey(coords.lat, coords.lon);
-      const display = name || getCachedPlaceName(key) || value;
+      const stored = `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`;
+      const cached = name || getCachedPlaceName(key);
       if (name)
         setCachedPlaceName(key, name);
-      patch({ location: `${coords.lat.toFixed(4)}, ${coords.lon.toFixed(4)}`, locationName: display });
+      patch({ location: stored, locationName: cached || value });
+      if (!cached) {
+        setResolvingLocation(true);
+        void resolvePlaceName(mapConfig, coords.lat, coords.lon).then((resolved) => {
+          if (resolved && draftRef.current.location === stored)
+            patch({ locationName: resolved });
+        }).finally(() => setResolvingLocation(false));
+      }
     } else {
       patch({ location: value, locationName: name || value });
     }
-  }, [patch]);
+  }, [mapConfig, patch]);
   return {
     draft,
     patch,
@@ -28334,7 +28364,7 @@ var Icon = ({ name, size = 20, className, strokeWidth = 1.8 }) => /* @__PURE__ *
 );
 
 // src/components/DateCalendarPicker.tsx
-var DateCalendarPicker = ({ value, onChange }) => {
+var DateCalendarPicker = ({ value, onChange, photoTimes = [] }) => {
   const [open, setOpen] = (0, import_react11.useState)(false);
   const [cursor, setCursor] = (0, import_react11.useState)(() => {
     var _a2;
@@ -28397,7 +28427,22 @@ var DateCalendarPicker = ({ value, onChange }) => {
       }
     },
     strings.calendar.goToToday
-  )));
+  ), photoTimes.length > 0 && /* @__PURE__ */ import_react11.default.createElement("div", { className: "aj-calendar-photo-times" }, photoTimes.map((item, index) => /* @__PURE__ */ import_react11.default.createElement(
+    "button",
+    {
+      type: "button",
+      key: `${item.name}-${index}`,
+      className: "aj-photo-time-option",
+      title: item.time ? `${item.date} ${item.time}` : item.date,
+      onClick: () => {
+        onChange(item.date);
+        setOpen(false);
+      }
+    },
+    /* @__PURE__ */ import_react11.default.createElement(Icon, { name: "clock", size: 13 }),
+    /* @__PURE__ */ import_react11.default.createElement("span", { className: "aj-photo-time-label" }, strings.entryEditor.usePhotoTime(item.name)),
+    /* @__PURE__ */ import_react11.default.createElement("span", { className: "aj-photo-time-date" }, item.date)
+  )))));
 };
 
 // src/components/WeatherPicker.tsx
@@ -28753,7 +28798,7 @@ function parseCoordinates(text) {
   return { lat, lon };
 }
 var LocationMapModal = class extends import_obsidian9.Modal {
-  constructor(app, config, initialText, onPick) {
+  constructor(app, config, initialText, onPick, photoLocations = []) {
     super(app);
     this.pin = null;
     this.surface = null;
@@ -28768,6 +28813,7 @@ var LocationMapModal = class extends import_obsidian9.Modal {
     this.config = config;
     this.initialText = initialText;
     this.onPick = onPick;
+    this.photoLocations = photoLocations;
   }
   onOpen() {
     this.setTitle(strings.entryEditor.pickLocation);
@@ -28793,6 +28839,21 @@ var LocationMapModal = class extends import_obsidian9.Modal {
       this.searchTimer = window.setTimeout(() => void this.runSearch(query), 400);
     });
     this.searchResults = this.contentEl.createDiv({ cls: "aj-map-search-results" });
+    if (this.photoLocations.length > 0) {
+      const photoOptions = this.contentEl.createDiv({ cls: "aj-map-photo-options" });
+      for (const option of this.photoLocations) {
+        const button = photoOptions.createEl("button", {
+          type: "button",
+          cls: "aj-map-photo-option"
+        });
+        button.createSpan({ cls: "aj-map-photo-option-icon", text: "\u{1F4CD}" });
+        button.createSpan({ text: strings.entryEditor.usePhotoLocation(option.name) });
+        button.addEventListener("click", () => {
+          this.onPick(`${option.lat.toFixed(4)}, ${option.lon.toFixed(4)}`);
+          this.close();
+        });
+      }
+    }
     const toolbar = this.contentEl.createDiv({ cls: "aj-map-toolbar" });
     this.nameInput = toolbar.createEl("input", {
       type: "text",
@@ -28963,6 +29024,8 @@ var EntryMetaFields = ({
   location,
   locationName,
   resolvingLocation,
+  photoTimes = [],
+  photoLocations = [],
   onTitleChange,
   onDateChange,
   onWeatherChange,
@@ -28978,7 +29041,7 @@ var EntryMetaFields = ({
     "aria-label": strings.entryEditor.title,
     onChange: (event) => onTitleChange(event.target.value)
   }
-), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-field-row" }, /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "calendar", size: 12 }), strings.entryEditor.date), /* @__PURE__ */ import_react13.default.createElement(DateCalendarPicker, { value: date, onChange: onDateChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "sun", size: 12 }), strings.entry.weather), /* @__PURE__ */ import_react13.default.createElement(WeatherPicker, { value: weather, onChange: onWeatherChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field aj-meta-field-location" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "pin", size: 12 }), strings.entry.location), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-field-control" }, /* @__PURE__ */ import_react13.default.createElement(
+), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-field-row" }, /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "calendar", size: 12 }), strings.entryEditor.date), /* @__PURE__ */ import_react13.default.createElement(DateCalendarPicker, { value: date, onChange: onDateChange, photoTimes })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "sun", size: 12 }), strings.entry.weather), /* @__PURE__ */ import_react13.default.createElement(WeatherPicker, { value: weather, onChange: onWeatherChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field aj-meta-field-location" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "pin", size: 12 }), strings.entry.location), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-field-control" }, /* @__PURE__ */ import_react13.default.createElement(
   "input",
   {
     type: "text",
@@ -28999,7 +29062,7 @@ var EntryMetaFields = ({
     className: "aj-field-action",
     title: strings.entryEditor.pickLocation,
     "aria-label": strings.entryEditor.pickLocation,
-    onClick: () => new LocationMapModal(app, mapConfig, location, onLocationPick).open()
+    onClick: () => new LocationMapModal(app, mapConfig, location, onLocationPick, photoLocations).open()
   },
   /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "map", size: 16 })
 )))));
@@ -29107,6 +29170,557 @@ function pickImages(app, onPick) {
   }).open();
 }
 
+// src/utils/exif.ts
+var TYPE_SIZES = {
+  1: 1,
+  2: 1,
+  3: 2,
+  4: 4,
+  5: 8,
+  6: 1,
+  7: 1,
+  8: 2,
+  9: 4,
+  10: 8,
+  11: 4,
+  12: 8
+};
+var TAG_DATETIME = 306;
+var TAG_EXIF_IFD = 34665;
+var TAG_GPS_IFD = 34853;
+var TAG_DATETIME_ORIGINAL = 36867;
+var TAG_DATETIME_DIGITIZED = 36868;
+var GPS_LAT_REF = 1;
+var GPS_LAT = 2;
+var GPS_LON_REF = 3;
+var GPS_LON = 4;
+var GPS_DATE_STAMP = 29;
+var TiffReader = class {
+  constructor(view, tiffStart) {
+    this.view = view;
+    this.tiffStart = tiffStart;
+    const bom = view.getUint16(tiffStart, false);
+    if (bom === 18761)
+      this.little = true;
+    else if (bom === 19789)
+      this.little = false;
+    else
+      throw new Error("Not a TIFF header");
+    if (view.getUint16(tiffStart + 2, this.little) !== 42)
+      throw new Error("Bad TIFF magic");
+  }
+  readIfd(relativeOffset) {
+    const map = /* @__PURE__ */ new Map();
+    const view = this.view;
+    const base = this.tiffStart + relativeOffset;
+    if (relativeOffset <= 0 || base + 2 > view.byteLength)
+      return map;
+    const count = view.getUint16(base, this.little);
+    for (let i = 0; i < count; i++) {
+      const entry = base + 2 + i * 12;
+      if (entry + 12 > view.byteLength)
+        break;
+      map.set(view.getUint16(entry, this.little), {
+        type: view.getUint16(entry + 2, this.little),
+        count: view.getUint32(entry + 4, this.little),
+        valueOffset: entry + 8
+      });
+    }
+    return map;
+  }
+  /** Absolute offset of the first byte for the given value index. */
+  dataStart(entry, index = 0) {
+    var _a2;
+    const size = (_a2 = TYPE_SIZES[entry.type]) != null ? _a2 : 1;
+    const total = size * entry.count;
+    if (total <= 4)
+      return entry.valueOffset + size * index;
+    const offset = this.view.getUint32(entry.valueOffset, this.little);
+    return this.tiffStart + offset + size * index;
+  }
+  ascii(entry) {
+    var _a2;
+    const view = this.view;
+    const size = (_a2 = TYPE_SIZES[entry.type]) != null ? _a2 : 1;
+    let start;
+    if (size * entry.count <= 4)
+      start = entry.valueOffset;
+    else
+      start = this.tiffStart + view.getUint32(entry.valueOffset, this.little);
+    let text = "";
+    for (let i = 0; i < entry.count && start + i < view.byteLength; i++) {
+      const code = view.getUint8(start + i);
+      if (code === 0)
+        break;
+      text += String.fromCharCode(code);
+    }
+    return text.trim();
+  }
+  uint(entry) {
+    if (!entry)
+      return NaN;
+    const start = this.dataStart(entry);
+    if (start < 0 || start + 4 > this.view.byteLength)
+      return NaN;
+    if (entry.type === 3)
+      return this.view.getUint16(start, this.little);
+    if (entry.type === 4)
+      return this.view.getUint32(start, this.little);
+    if (entry.type === 1)
+      return this.view.getUint8(start);
+    return NaN;
+  }
+  rational(entry, index) {
+    const start = this.dataStart(entry, index);
+    if (start < 0 || start + 8 > this.view.byteLength)
+      return NaN;
+    const numerator = this.view.getUint32(start, this.little);
+    const denominator = this.view.getUint32(start + 4, this.little);
+    return denominator === 0 ? NaN : numerator / denominator;
+  }
+};
+function parseExifDateTime(raw) {
+  const match = raw.match(/^(\d{4})[:\-](\d{2})[:\-](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (!match)
+    return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  if (year < 1800 || year > 3e3 || month < 1 || month > 12 || day < 1 || day > 31)
+    return null;
+  if (hour > 23 || minute > 59)
+    return null;
+  const check = new Date(year, month - 1, day);
+  if (check.getFullYear() !== year || check.getMonth() !== month - 1 || check.getDate() !== day)
+    return null;
+  return {
+    date: `${match[1]}-${match[2]}-${match[3]}`,
+    time: `${match[4]}:${match[5]}`
+  };
+}
+function parseTiff(view, tiffStart) {
+  var _a2, _b, _c, _d;
+  const result = {};
+  let reader;
+  try {
+    reader = new TiffReader(view, tiffStart);
+  } catch (e) {
+    return result;
+  }
+  let ifd0;
+  try {
+    ifd0 = reader.readIfd(view.getUint32(tiffStart + 4, reader.little));
+  } catch (e) {
+    return result;
+  }
+  let dateEntry;
+  let exifIfd = null;
+  try {
+    const exifPointer = reader.uint(ifd0.get(TAG_EXIF_IFD));
+    if (Number.isFinite(exifPointer) && exifPointer > 0)
+      exifIfd = reader.readIfd(exifPointer);
+  } catch (e) {
+    exifIfd = null;
+  }
+  dateEntry = (_b = (_a2 = exifIfd == null ? void 0 : exifIfd.get(TAG_DATETIME_ORIGINAL)) != null ? _a2 : exifIfd == null ? void 0 : exifIfd.get(TAG_DATETIME_DIGITIZED)) != null ? _b : ifd0.get(TAG_DATETIME);
+  if (dateEntry) {
+    const parsed = parseExifDateTime(reader.ascii(dateEntry));
+    if (parsed) {
+      result.date = parsed.date;
+      result.time = parsed.time;
+    }
+  }
+  try {
+    const gpsPointer = reader.uint(ifd0.get(TAG_GPS_IFD));
+    if (Number.isFinite(gpsPointer) && gpsPointer > 0) {
+      const gps = reader.readIfd(gpsPointer);
+      const latEntry = gps.get(GPS_LAT);
+      const lonEntry = gps.get(GPS_LON);
+      if (latEntry && lonEntry && latEntry.count >= 3 && lonEntry.count >= 3) {
+        const latRef = reader.ascii((_c = gps.get(GPS_LAT_REF)) != null ? _c : { type: 2, count: 0, valueOffset: 0 }) || "N";
+        const lonRef = reader.ascii((_d = gps.get(GPS_LON_REF)) != null ? _d : { type: 2, count: 0, valueOffset: 0 }) || "E";
+        const latDeg = reader.rational(latEntry, 0);
+        const latMin = reader.rational(latEntry, 1);
+        const latSec = reader.rational(latEntry, 2);
+        const lonDeg = reader.rational(lonEntry, 0);
+        const lonMin = reader.rational(lonEntry, 1);
+        const lonSec = reader.rational(lonEntry, 2);
+        let lat = latDeg + latMin / 60 + latSec / 3600;
+        let lon = lonDeg + lonMin / 60 + lonSec / 3600;
+        if (latRef.toUpperCase().startsWith("S"))
+          lat = -lat;
+        if (lonRef.toUpperCase().startsWith("W"))
+          lon = -lon;
+        const valid = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && !(lat === 0 && lon === 0);
+        if (valid) {
+          result.lat = lat;
+          result.lon = lon;
+        }
+      }
+      if (!result.date) {
+        const gpsDate = gps.get(GPS_DATE_STAMP);
+        if (gpsDate) {
+          const raw = reader.ascii(gpsDate);
+          const match = raw.match(/^(\d{4}):(\d{2}):(\d{2})/);
+          if (match) {
+            const parsed = parseExifDateTime(`${match[1]}:${match[2]}:${match[3]} 00:00:00`);
+            if (parsed)
+              result.date = parsed.date;
+          }
+        }
+      }
+    }
+  } catch (e) {
+  }
+  return result;
+}
+function fourCC(view, offset) {
+  if (offset < 0 || offset + 4 > view.byteLength)
+    return "";
+  return String.fromCharCode(
+    view.getUint8(offset),
+    view.getUint8(offset + 1),
+    view.getUint8(offset + 2),
+    view.getUint8(offset + 3)
+  );
+}
+function findJpegTiffStart(view) {
+  const length = view.byteLength;
+  let offset = 2;
+  while (offset + 4 <= length) {
+    if (view.getUint8(offset) !== 255) {
+      offset++;
+      continue;
+    }
+    const marker = view.getUint8(offset + 1);
+    if (marker === 255) {
+      offset++;
+      continue;
+    }
+    if (marker === 216 || marker === 1 || marker >= 208 && marker <= 215) {
+      offset += 2;
+      continue;
+    }
+    if (marker === 217 || marker === 218)
+      break;
+    if (offset + 4 > length)
+      break;
+    const segmentLength = view.getUint16(offset + 2, false);
+    if (segmentLength < 2 || offset + 2 + segmentLength > length)
+      break;
+    if (marker === 225) {
+      const payload = offset + 4;
+      if (payload + 6 <= length && fourCC(view, payload) === "Exif") {
+        return payload + 6;
+      }
+    }
+    offset += 2 + segmentLength;
+  }
+  return null;
+}
+function parsePng(view) {
+  const length = view.byteLength;
+  let offset = 8;
+  while (offset + 12 <= length) {
+    const size = view.getUint32(offset, false);
+    const type = fourCC(view, offset + 4);
+    if (type === "eXIf") {
+      const start = offset + 8;
+      if (start + 8 <= length)
+        return parseTiff(view, start);
+      break;
+    }
+    if (type === "IEND")
+      break;
+    if (size > length)
+      break;
+    offset += 12 + size;
+  }
+  return {};
+}
+function parseWebp(view) {
+  const length = view.byteLength;
+  let offset = 12;
+  while (offset + 8 <= length) {
+    const type = fourCC(view, offset);
+    const size = view.getUint32(offset + 4, true);
+    const dataStart = offset + 8;
+    if (type === "EXIF") {
+      let start = dataStart;
+      if (start + 6 <= length && fourCC(view, start) === "Exif")
+        start += 6;
+      if (start + 8 <= length)
+        return parseTiff(view, start);
+      break;
+    }
+    if (size <= 0)
+      break;
+    offset = dataStart + size + size % 2;
+  }
+  return {};
+}
+function readBox(view, offset, limit) {
+  if (offset + 8 > limit)
+    return null;
+  let size = view.getUint32(offset, false);
+  const type = fourCC(view, offset + 4);
+  let header = 8;
+  if (size === 1) {
+    if (offset + 16 > limit)
+      return null;
+    const high = view.getUint32(offset + 8, false);
+    const low = view.getUint32(offset + 12, false);
+    size = high * 4294967296 + low;
+    header = 16;
+  } else if (size === 0) {
+    size = limit - offset;
+  }
+  if (size < header || offset + size > limit)
+    return null;
+  return { type, dataStart: offset + header, end: offset + size };
+}
+function readVariable(view, offset, size) {
+  let value = 0;
+  for (let i = 0; i < size; i++)
+    value = value * 256 + view.getUint8(offset + i);
+  return value;
+}
+function parseHeifExif(view) {
+  const length = view.byteLength;
+  let meta = null;
+  let idat = null;
+  let offset = 0;
+  while (offset + 8 <= length) {
+    const box = readBox(view, offset, length);
+    if (!box)
+      break;
+    if (box.type === "meta")
+      meta = box;
+    else if (box.type === "idat")
+      idat = box;
+    offset = box.end;
+  }
+  if (!meta)
+    return {};
+  const childrenStart = meta.dataStart + 4;
+  let iinf = null;
+  let iloc = null;
+  let cursor = childrenStart;
+  while (cursor + 8 <= meta.end) {
+    const box = readBox(view, cursor, meta.end);
+    if (!box)
+      break;
+    if (box.type === "iinf")
+      iinf = box;
+    else if (box.type === "iloc")
+      iloc = box;
+    cursor = box.end;
+  }
+  if (!iinf || !iloc)
+    return {};
+  const exifIds = /* @__PURE__ */ new Set();
+  try {
+    const version = view.getUint8(iinf.dataStart);
+    let p = iinf.dataStart + 4;
+    const entryCount = version === 0 ? view.getUint16(p, false) : view.getUint32(p, false);
+    p += version === 0 ? 2 : 4;
+    for (let i = 0; i < entryCount && p + 8 <= iinf.end; i++) {
+      const box = readBox(view, p, iinf.end);
+      if (!box)
+        break;
+      if (box.type === "infe") {
+        const v = view.getUint8(box.dataStart);
+        const itemId = v === 3 ? view.getUint32(box.dataStart + 4, false) : view.getUint16(box.dataStart + 4, false);
+        const typeOffset = box.dataStart + (v === 3 ? 10 : 8);
+        if (fourCC(view, typeOffset) === "Exif")
+          exifIds.add(itemId);
+      }
+      p = box.end;
+    }
+  } catch (e) {
+    return {};
+  }
+  if (exifIds.size === 0)
+    return {};
+  const locations = /* @__PURE__ */ new Map();
+  try {
+    let p = iloc.dataStart;
+    const version = view.getUint8(p);
+    p += 4;
+    const sizes1 = view.getUint8(p++);
+    const sizes2 = view.getUint8(p++);
+    const offsetSize = sizes1 >> 4;
+    const lengthSize = sizes1 & 15;
+    const baseOffsetSize = sizes2 >> 4;
+    const indexSize = version === 1 || version === 2 ? sizes2 & 15 : 0;
+    const itemCount = version < 2 ? view.getUint16(p, false) : view.getUint32(p, false);
+    p += version < 2 ? 2 : 4;
+    for (let i = 0; i < itemCount && p < iloc.end; i++) {
+      const itemId = version < 2 ? view.getUint16(p, false) : view.getUint32(p, false);
+      p += version < 2 ? 2 : 4;
+      let method = 0;
+      if (version === 1 || version === 2) {
+        method = view.getUint16(p, false) & 15;
+        p += 2;
+      }
+      p += 2;
+      const baseOffset = readVariable(view, p, baseOffsetSize);
+      p += baseOffsetSize;
+      const extentCount = view.getUint16(p, false);
+      p += 2;
+      const extents = [];
+      for (let e = 0; e < extentCount; e++) {
+        if ((version === 1 || version === 2) && indexSize > 0)
+          p += indexSize;
+        const extentOffset = readVariable(view, p, offsetSize);
+        p += offsetSize;
+        const extentLength = readVariable(view, p, lengthSize);
+        p += lengthSize;
+        extents.push({ offset: extentOffset, length: extentLength });
+      }
+      locations.set(itemId, { method, baseOffset, extents });
+    }
+  } catch (e) {
+    return {};
+  }
+  for (const id of exifIds) {
+    const loc = locations.get(id);
+    if (!loc)
+      continue;
+    const parts = [];
+    let total = 0;
+    let valid = true;
+    for (const extent of loc.extents) {
+      let absolute;
+      if (loc.method === 0)
+        absolute = loc.baseOffset + extent.offset;
+      else if (loc.method === 1 && idat)
+        absolute = idat.dataStart + loc.baseOffset + extent.offset;
+      else {
+        valid = false;
+        break;
+      }
+      if (absolute < 0 || absolute + extent.length > length) {
+        valid = false;
+        break;
+      }
+      parts.push(new Uint8Array(view.buffer, view.byteOffset + absolute, extent.length));
+      total += extent.length;
+    }
+    if (!valid || total < 8)
+      continue;
+    const bytes = new Uint8Array(total);
+    let write = 0;
+    for (const part of parts) {
+      bytes.set(part, write);
+      write += part.length;
+    }
+    const scan = Math.min(bytes.length - 8, 32);
+    let tiffStart = -1;
+    for (let i = 0; i <= scan; i++) {
+      const a = bytes[i];
+      const b = bytes[i + 1];
+      const c = bytes[i + 2];
+      const d = bytes[i + 3];
+      if (a === 73 && b === 73 && c === 42 && d === 0 || a === 77 && b === 77 && c === 0 && d === 42) {
+        tiffStart = i;
+        break;
+      }
+    }
+    if (tiffStart < 0)
+      continue;
+    const sub = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const parsed = parseTiff(sub, tiffStart);
+    if (parsed.date || parsed.lat !== void 0)
+      return parsed;
+  }
+  return {};
+}
+function parsePhotoMetadata(buffer) {
+  try {
+    if (!buffer || buffer.byteLength < 12)
+      return {};
+    const view = new DataView(buffer);
+    const length = view.byteLength;
+    if (view.getUint8(0) === 255 && view.getUint8(1) === 216) {
+      const tiffStart = findJpegTiffStart(view);
+      return tiffStart !== null ? parseTiff(view, tiffStart) : {};
+    }
+    if (length >= 8 && view.getUint32(0, false) === 2303741511 && view.getUint32(4, false) === 218765834) {
+      return parsePng(view);
+    }
+    if (fourCC(view, 0) === "RIFF" && fourCC(view, 8) === "WEBP") {
+      return parseWebp(view);
+    }
+    if (fourCC(view, 4) === "ftyp") {
+      const brand = fourCC(view, 8);
+      const heifBrands = ["heic", "heix", "hevc", "hevx", "heim", "heis", "hevm", "hevs", "mif1", "msf1", "avif", "avis"];
+      if (heifBrands.includes(brand))
+        return parseHeifExif(view);
+    }
+  } catch (e) {
+  }
+  return {};
+}
+
+// src/utils/photoMetadataStore.ts
+var STORAGE_KEY = "apple-journal-photo-metadata-v1";
+var MAX_ENTRIES = 500;
+var memory = null;
+function hasLocalStorage() {
+  try {
+    return typeof localStorage !== "undefined";
+  } catch (e) {
+    return false;
+  }
+}
+function load() {
+  if (memory)
+    return memory;
+  memory = /* @__PURE__ */ new Map();
+  if (!hasLocalStorage())
+    return memory;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw)
+      return memory;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      for (const [key, value] of Object.entries(parsed)) {
+        if (value && typeof value === "object")
+          memory.set(key, value);
+      }
+    }
+  } catch (e) {
+  }
+  return memory;
+}
+function persist(map) {
+  if (!hasLocalStorage())
+    return;
+  try {
+    const entries = Array.from(map.entries());
+    const trimmed = entries.length > MAX_ENTRIES ? entries.slice(entries.length - MAX_ENTRIES) : entries;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.fromEntries(trimmed)));
+  } catch (e) {
+  }
+}
+function photoMetadataKey(path, mtime) {
+  return `${path}@${mtime}`;
+}
+function getCachedPhotoMetadata(path, mtime) {
+  return load().get(photoMetadataKey(path, mtime));
+}
+function savePhotoMetadata(path, mtime, metadata) {
+  const map = load();
+  const key = photoMetadataKey(path, mtime);
+  map.delete(key);
+  map.set(key, metadata);
+  persist(map);
+}
+
 // src/utils/deviceImageImport.ts
 var IMAGE_EXTENSIONS2 = /* @__PURE__ */ new Set([
   "png",
@@ -29148,7 +29762,7 @@ function sanitizeBaseName(name) {
   const cleaned = withoutExt.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim().slice(0, 80);
   return cleaned || `photo-${Date.now()}`;
 }
-async function readImageBytes(file, ext) {
+async function readImageBytes(file, original, ext) {
   const isHeic = ext === "heic" || ext === "heif" || file.type === "image/heic" || file.type === "image/heif";
   if (isHeic && typeof createImageBitmap === "function") {
     try {
@@ -29171,7 +29785,7 @@ async function readImageBytes(file, ext) {
     } catch (e) {
     }
   }
-  return { data: await file.arrayBuffer(), ext };
+  return { data: original, ext };
 }
 async function getAvailablePath(app, filename, sourcePath) {
   const fileManager = app.fileManager;
@@ -29205,10 +29819,13 @@ async function importDeviceImages(app, files, sourcePath, onProgress) {
   for (let index = 0; index < candidates.length; index++) {
     const file = candidates[index];
     try {
-      const { data, ext } = await readImageBytes(file, targetExtension(file));
+      const original = await file.arrayBuffer();
+      const metadata = parsePhotoMetadata(original);
+      const { data, ext } = await readImageBytes(file, original, targetExtension(file));
       const filename = `${sanitizeBaseName(file.name)}.${ext}`;
       const path = await getAvailablePath(app, filename, sourcePath);
       const created = await app.vault.createBinary(path, data);
+      savePhotoMetadata(created.path, created.stat.mtime, metadata);
       imported.push(created);
       links.push(makeImageLink(created.path));
     } catch (e) {
@@ -29477,6 +30094,57 @@ var MarkdownLiveEditor = (0, import_react15.forwardRef)(
 );
 MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
 
+// src/utils/photoMetadata.ts
+var import_obsidian13 = require("obsidian");
+function resolveImageFile(app, link, sourcePath) {
+  const target = imageLinkTarget(link);
+  if (!target || /^https?:\/\//i.test(target))
+    return null;
+  try {
+    const dest = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
+    if (dest instanceof import_obsidian13.TFile)
+      return dest;
+  } catch (e) {
+  }
+  const direct = app.vault.getAbstractFileByPath(target);
+  return direct instanceof import_obsidian13.TFile ? direct : null;
+}
+async function getPhotoMetadata(app, file) {
+  const cached = getCachedPhotoMetadata(file.path, file.stat.mtime);
+  if (cached)
+    return cached;
+  try {
+    const buffer = await app.vault.readBinary(file);
+    const metadata = parsePhotoMetadata(buffer);
+    savePhotoMetadata(file.path, file.stat.mtime, metadata);
+    return metadata;
+  } catch (e) {
+    return null;
+  }
+}
+async function loadPhotoMetadataCandidates(app, images, sourcePath) {
+  const candidates = [];
+  for (const link of images) {
+    const file = resolveImageFile(app, link, sourcePath);
+    if (!file)
+      continue;
+    const metadata = await getPhotoMetadata(app, file);
+    if (!metadata)
+      continue;
+    if (metadata.date || metadata.lat !== void 0 && metadata.lon !== void 0) {
+      candidates.push({
+        link,
+        name: file.basename || file.name,
+        date: metadata.date,
+        time: metadata.time,
+        lat: metadata.lat,
+        lon: metadata.lon
+      });
+    }
+  }
+  return candidates;
+}
+
 // src/components/JournalEntryEditor.tsx
 var FORMAT_BUTTONS = [
   { icon: "bold", title: strings.entryEditor.bold, before: "**", after: "**", placeholder: "bold text" },
@@ -29498,6 +30166,33 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
     applyLocation
   } = useJournalDraft(app, file, mapConfig);
   const editorRef = (0, import_react16.useRef)(null);
+  const [photoMeta, setPhotoMeta] = (0, import_react16.useState)([]);
+  (0, import_react16.useEffect)(() => {
+    let cancelled = false;
+    const images = draft.images;
+    if (images.length === 0) {
+      setPhotoMeta([]);
+      return;
+    }
+    void loadPhotoMetadataCandidates(app, images, file.path).then((list) => {
+      if (!cancelled)
+        setPhotoMeta(list);
+    }).catch(() => {
+      if (!cancelled)
+        setPhotoMeta([]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [app, file, draft.images]);
+  const photoTimes = (0, import_react16.useMemo)(
+    () => photoMeta.filter((item) => !!item.date).map((item) => ({ name: item.name, date: item.date, time: item.time })),
+    [photoMeta]
+  );
+  const photoLocations = (0, import_react16.useMemo)(
+    () => photoMeta.filter((item) => item.lat !== void 0 && item.lon !== void 0).map((item) => ({ name: item.name, lat: item.lat, lon: item.lon })),
+    [photoMeta]
+  );
   return /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-editor" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-topbar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: `aj-save-state is-${status}`, role: "status", "aria-live": "polite" }, status === "saving" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.saving), status === "saved" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "check", size: 14 }), strings.entryEditor.saved), status === "error" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "clock", size: 14 }), strings.entryEditor.saveFailed)), /* @__PURE__ */ import_react16.default.createElement(
     "button",
     {
@@ -29519,6 +30214,8 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
       location: draft.location,
       locationName: draft.locationName,
       resolvingLocation,
+      photoTimes,
+      photoLocations,
       onTitleChange: (value) => patch({ title: value }),
       onDateChange: (value) => patch({ date: value }),
       onWeatherChange: (value) => patch({ weather: value }),
@@ -29560,7 +30257,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
 
 // src/view/JournalEntryView.tsx
 var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
-var JournalEntryView = class extends import_obsidian13.ItemView {
+var JournalEntryView = class extends import_obsidian14.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -29611,7 +30308,7 @@ var JournalEntryView = class extends import_obsidian13.ItemView {
     if (!this.filePath)
       return null;
     const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
-    return file instanceof import_obsidian13.TFile ? file : null;
+    return file instanceof import_obsidian14.TFile ? file : null;
   }
   renderReact() {
     if (!this.root)
@@ -29707,7 +30404,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     let targetFolder = null;
     if (targetFolderPath) {
       const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-      if (folder instanceof import_obsidian14.TFolder)
+      if (folder instanceof import_obsidian15.TFolder)
         targetFolder = folder;
     }
     if (!targetFolder) {
@@ -29734,7 +30431,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
     if (templatePath) {
       const templateFile = app.vault.getAbstractFileByPath(templatePath);
-      if (templateFile instanceof import_obsidian14.TFile) {
+      if (templateFile instanceof import_obsidian15.TFile) {
         const raw = await app.vault.read(templateFile);
         content = fillTemplate(raw, tokens);
       } else {
@@ -32849,14 +33546,14 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 
 // src/components/JournalCard.tsx
 var import_react28 = __toESM(require_react());
-var import_obsidian18 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
 var import_react24 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
 var import_react23 = __toESM(require_react());
-var import_obsidian15 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -32876,7 +33573,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian15.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian16.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -32926,7 +33623,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian15.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian16.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -33066,8 +33763,8 @@ var JournalImageContainer = (0, import_react24.memo)(({
 var import_react25 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian16 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian16.Modal {
+var import_obsidian17 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian17.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
@@ -33147,7 +33844,7 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
 
 // src/components/MarkdownContent.tsx
 var import_react26 = __toESM(require_react());
-var import_obsidian17 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 var MarkdownContent = ({
   app,
   markdown,
@@ -33160,9 +33857,9 @@ var MarkdownContent = ({
     if (!el)
       return;
     el.empty();
-    const component = new import_obsidian17.Component();
+    const component = new import_obsidian18.Component();
     component.load();
-    void import_obsidian17.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    void import_obsidian18.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
     return () => {
       component.unload();
     };
@@ -33246,7 +33943,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian18.Notice(strings.card.deleteFailed);
+            new import_obsidian19.Notice(strings.card.deleteFailed);
           }
         })();
       }
@@ -33876,7 +34573,7 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
 // src/view/JournalView.tsx
 var JOURNAL_VIEW_TYPE = "apple-journal-view";
 var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
-var JournalView = class extends import_obsidian19.ItemView {
+var JournalView = class extends import_obsidian20.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -34009,19 +34706,19 @@ var DEFAULT_SETTINGS = {
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 
 // src/settings/vaultHelpers.ts
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 function getAllFolders(app) {
   return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
 }
 function getMarkdownFilesRecursive(folder) {
   const files = [];
   for (const child of folder.children) {
-    if (child instanceof import_obsidian20.TFile && child.extension === "md")
+    if (child instanceof import_obsidian21.TFile && child.extension === "md")
       files.push(child);
-    else if (child instanceof import_obsidian20.TFolder)
+    else if (child instanceof import_obsidian21.TFolder)
       files.push(...getMarkdownFilesRecursive(child));
   }
   return files;
@@ -34031,9 +34728,9 @@ function getMarkdownFilesInFolder(app, folderPath) {
   if (!folderPath)
     return [];
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian20.TFolder))
+  if (!(folder instanceof import_obsidian21.TFolder))
     return [];
-  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian20.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian21.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
 }
 function getFrontmatterFields(app, folderPath) {
   var _a2;
@@ -34041,7 +34738,7 @@ function getFrontmatterFields(app, folderPath) {
   if (!folderPath)
     return fields;
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian20.TFolder))
+  if (!(folder instanceof import_obsidian21.TFolder))
     return fields;
   for (const file of getMarkdownFilesRecursive(folder)) {
     const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
@@ -34074,7 +34771,7 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
-var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
+var JournalSettingTab = class extends import_obsidian22.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -34084,7 +34781,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("aj-settings");
     const container = containerEl.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian21.Setting(container).setName(strings.settings.title).setHeading();
+    new import_obsidian22.Setting(container).setName(strings.settings.title).setHeading();
     this.renderBasics(container);
     this.renderTemplate(container);
     this.renderEditor(container);
@@ -34094,7 +34791,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
   }
   createSection(parent, title) {
     const section = parent.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian21.Setting(section).setName(title).setHeading();
+    new import_obsidian22.Setting(section).setName(title).setHeading();
     return section;
   }
   get currentFolder() {
@@ -34106,7 +34803,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
   }
   renderBasics(container) {
     const section = this.createSection(container, strings.settings.sectionBasics);
-    new import_obsidian21.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian22.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
       dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
       for (const folder of getAllFolders(this.app))
@@ -34169,7 +34866,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
       });
       input.focus();
     };
-    const dateFieldSetting = new import_obsidian21.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
+    const dateFieldSetting = new import_obsidian22.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         if (value === SEPARATOR) {
           renderDateField();
@@ -34234,7 +34931,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
   }
   renderTemplate(container) {
     const section = this.createSection(container, strings.settings.sectionTemplate);
-    const templateFileSetting = new import_obsidian21.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
+    const templateFileSetting = new import_obsidian22.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -34254,7 +34951,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
       const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
       select.value = valid ? this.plugin.settings.templatePath : "";
     };
-    new import_obsidian21.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian22.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.templateNone);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
@@ -34272,7 +34969,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
     refreshTemplateFiles();
   }
   addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
-    new import_obsidian21.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+    new import_obsidian22.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
       toggle.setValue(getValue()).onChange((value) => {
         void (async () => {
           await setValue(value);
@@ -34312,7 +35009,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
       mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
       amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    new import_obsidian21.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+    new import_obsidian22.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
       dropdown.addOption("osm", strings.settings.mapProviderOsm);
       dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
       dropdown.addOption("amap", strings.settings.mapProviderAmap);
@@ -34326,7 +35023,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
         })();
       });
     });
-    mapboxSetting = new import_obsidian21.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+    mapboxSetting = new import_obsidian22.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
       text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.mapboxApiKey = value.trim();
@@ -34334,7 +35031,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
         })();
       });
     });
-    amapSetting = new import_obsidian21.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+    amapSetting = new import_obsidian22.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
       text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.amapApiKey = value.trim();
@@ -34343,12 +35040,12 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
       });
     });
     syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
-    new import_obsidian21.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+    new import_obsidian22.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
   }
   renderInteraction(container) {
     const section = this.createSection(container, strings.settings.sectionInteraction);
     let toggleRef = null;
-    new import_obsidian21.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    new import_obsidian22.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
       toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
@@ -34365,7 +35062,7 @@ var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
   renderMaintenance(container) {
     const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian21.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian22.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
     const renderStorageSize = () => {
@@ -34389,18 +35086,18 @@ ${quotaNote}`
 ${quotaNote}`));
     };
     renderStorageSize();
-    new import_obsidian21.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+    new import_obsidian22.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
           if (!storage) {
-            new import_obsidian21.Notice(strings.settings.cacheNotInitialized);
+            new import_obsidian22.Notice(strings.settings.cacheNotInitialized);
             return;
           }
           await storage.clear();
           thumbnailBlobCache.clear();
           await this.refreshView();
-          new import_obsidian21.Notice(strings.settings.cacheCleared);
+          new import_obsidian22.Notice(strings.settings.cacheCleared);
           renderStorageSize();
         })().catch(() => {
         });
@@ -34410,7 +35107,7 @@ ${quotaNote}`));
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -34500,7 +35197,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -34514,7 +35211,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -34553,7 +35250,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian22.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian23.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -34595,7 +35292,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -34866,7 +35563,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian22.TFile))
+      if (!(imageFile instanceof import_obsidian23.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -35007,7 +35704,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian23.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -35221,7 +35918,7 @@ async function decryptSecret(stored, salt) {
 }
 
 // src/main.ts
-var _AppleJournalPlugin = class extends import_obsidian23.Plugin {
+var _AppleJournalPlugin = class extends import_obsidian24.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
@@ -35301,7 +35998,7 @@ var _AppleJournalPlugin = class extends import_obsidian23.Plugin {
     var _a2, _b;
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian23.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian24.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -35326,12 +36023,12 @@ var _AppleJournalPlugin = class extends import_obsidian23.Plugin {
         targetPath = null;
       } else if (this.settings.defaultFolderPath) {
         const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian23.TFolder) {
+        if (defaultFolder instanceof import_obsidian24.TFolder) {
           targetPath = defaultFolder.path;
         }
       } else if (this.settings.folderPath) {
         const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian23.TFolder) {
+        if (folder instanceof import_obsidian24.TFolder) {
           targetPath = folder.path;
         }
       }

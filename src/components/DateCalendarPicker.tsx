@@ -8,10 +8,12 @@ import { Icon } from './ui/Icon';
 interface DateCalendarPickerProps {
 	value: string;
 	onChange: (value: string) => void;
+	/** Capture dates read from the entry's photos (EXIF). Optional shortcuts, never auto-applied. */
+	photoTimes?: Array<{ name: string; date: string; time?: string }>;
 }
 
 /** A free-text date field with a compact, keyboard-dismissible month picker. */
-export const DateCalendarPicker: React.FC<DateCalendarPickerProps> = ({ value, onChange }) => {
+export const DateCalendarPicker: React.FC<DateCalendarPickerProps> = ({ value, onChange, photoTimes = [] }) => {
 	const [open, setOpen] = useState(false);
 	const [cursor, setCursor] = useState<Date>(() => parseDate(value) ?? new Date());
 	const rootRef = useRef<HTMLDivElement>(null);
@@ -87,6 +89,26 @@ export const DateCalendarPicker: React.FC<DateCalendarPickerProps> = ({ value, o
 					>
 						{strings.calendar.goToToday}
 					</button>
+					{photoTimes.length > 0 && (
+						<div className="aj-calendar-photo-times">
+							{photoTimes.map((item, index) => (
+								<button
+									type="button"
+									key={`${item.name}-${index}`}
+									className="aj-photo-time-option"
+									title={item.time ? `${item.date} ${item.time}` : item.date}
+									onClick={() => {
+										onChange(item.date);
+										setOpen(false);
+									}}
+								>
+									<Icon name="clock" size={13} />
+									<span className="aj-photo-time-label">{strings.entryEditor.usePhotoTime(item.name)}</span>
+									<span className="aj-photo-time-date">{item.date}</span>
+								</button>
+							))}
+						</div>
+					)}
 				</div>
 			)}
 		</div>

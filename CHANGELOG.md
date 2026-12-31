@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.2 — Photo time & place as optional shortcuts
+
+- Photos imported into a journal entry are now scanned for **EXIF capture time and GPS coordinates** (pure TypeScript parser for JPEG, PNG `eXIf`, WebP `EXIF` and HEIC/HEIF/AVIF `Exif` items).
+- Detected metadata is **never filled in automatically**. Instead:
+  - the date picker lists **“Use <photo>'s time”** shortcuts with the detected date;
+  - the location picker lists **“Use <photo>'s location”** shortcuts that drop a pin at the photo's GPS position (stored as WGS-84 coordinates, place name reverse-geocoded in the background).
+- EXIF is extracted from the original file before HEIC → JPEG conversion, and cached locally keyed by `path@mtime`, so converted iPhone photos keep their metadata; replacing a photo invalidates its cache entry.
+- Coordinates from photos are treated as WGS-84 and converted for Amap tiles like any other location.
+- New strings for all 11 locales (167 keys).
+
 ## 0.1.1 — Import photos directly from the phone album
 
 - The entry editor's photo section now has **From album** (primary) and **From vault** (secondary) actions.

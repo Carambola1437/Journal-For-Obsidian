@@ -63,6 +63,8 @@ export const STRINGS_ZH_TW = {
 		addFromVault: '從 Vault 選擇',
 		importingPhotos: (n: number) => `正在匯入 ${n} 張照片…`,
 		importFailed: '部分照片匯入失敗',
+		usePhotoTime: (name: string) => `使用 ${name} 的時間`,
+		usePhotoLocation: (name: string) => `使用 ${name} 的地點`,
 		write: '編輯',
 		preview: '預覽',
 		split: '分欄',

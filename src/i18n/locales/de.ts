@@ -63,6 +63,8 @@ export const STRINGS_DE = {
 		addFromVault: 'Aus dem Vault',
 		importingPhotos: (n: number) => `${n} Foto${n === 1 ? '' : 's'} werden importiert…`,
 		importFailed: 'Einige Fotos konnten nicht importiert werden',
+		usePhotoTime: (name: string) => `Zeit von ${name} verwenden`,
+		usePhotoLocation: (name: string) => `Ort von ${name} verwenden`,
 		write: 'Schreiben',
 		preview: 'Vorschau',
 		split: 'Geteilt',
