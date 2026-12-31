@@ -1093,7 +1093,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState15(initialState) {
+        function useState16(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1101,7 +1101,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef18(initialValue) {
+        function useRef19(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
@@ -1895,8 +1895,8 @@ var require_react_development = __commonJS({
         exports.useLayoutEffect = useLayoutEffect2;
         exports.useMemo = useMemo6;
         exports.useReducer = useReducer2;
-        exports.useRef = useRef18;
-        exports.useState = useState15;
+        exports.useRef = useRef19;
+        exports.useState = useState16;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -23568,10 +23568,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian18 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23633,6 +23633,10 @@ var STRINGS_EN = {
     pickImages: "Choose photos",
     addSelected: "Add selected",
     noImages: "No photos yet",
+    importFromDevice: "From album",
+    addFromVault: "From vault",
+    importingPhotos: (n) => `Importing ${n} photo${n === 1 ? "" : "s"}\u2026`,
+    importFailed: "Some photos could not be imported",
     write: "Write",
     preview: "Preview",
     split: "Split",
@@ -23841,6 +23845,10 @@ var STRINGS_FR = {
     pickImages: "Choisir des photos",
     addSelected: "Ajouter la s\xE9lection",
     noImages: "Aucune photo",
+    importFromDevice: "Depuis l\u2019album",
+    addFromVault: "Depuis le coffre",
+    importingPhotos: (n) => `Importation de ${n} photo${n === 1 ? "" : "s"}\u2026`,
+    importFailed: "Certaines photos n\u2019ont pas pu \xEAtre import\xE9es",
     write: "\xC9crire",
     preview: "Aper\xE7u",
     split: "Fractionn\xE9",
@@ -24049,6 +24057,10 @@ var STRINGS_ZH_CN = {
     pickImages: "\u9009\u62E9\u7167\u7247",
     addSelected: "\u6DFB\u52A0\u6240\u9009",
     noImages: "\u8FD8\u6CA1\u6709\u7167\u7247",
+    importFromDevice: "\u4ECE\u76F8\u518C\u5BFC\u5165",
+    addFromVault: "\u4ECE Vault \u9009\u62E9",
+    importingPhotos: (n) => `\u6B63\u5728\u5BFC\u5165 ${n} \u5F20\u7167\u7247\u2026`,
+    importFailed: "\u90E8\u5206\u7167\u7247\u5BFC\u5165\u5931\u8D25",
     write: "\u7F16\u8F91",
     preview: "\u9884\u89C8",
     split: "\u5206\u680F",
@@ -24257,6 +24269,10 @@ var STRINGS_ZH_TW = {
     pickImages: "\u9078\u64C7\u7167\u7247",
     addSelected: "\u65B0\u589E\u6240\u9078",
     noImages: "\u9084\u6C92\u6709\u7167\u7247",
+    importFromDevice: "\u5F9E\u76F8\u7C3F\u532F\u5165",
+    addFromVault: "\u5F9E Vault \u9078\u64C7",
+    importingPhotos: (n) => `\u6B63\u5728\u532F\u5165 ${n} \u5F35\u7167\u7247\u2026`,
+    importFailed: "\u90E8\u5206\u7167\u7247\u532F\u5165\u5931\u6557",
     write: "\u7DE8\u8F2F",
     preview: "\u9810\u89BD",
     split: "\u5206\u6B04",
@@ -24465,6 +24481,10 @@ var STRINGS_JA = {
     pickImages: "\u5199\u771F\u3092\u9078\u629E",
     addSelected: "\u9078\u629E\u3057\u305F\u3082\u306E\u3092\u8FFD\u52A0",
     noImages: "\u5199\u771F\u306F\u307E\u3060\u3042\u308A\u307E\u305B\u3093",
+    importFromDevice: "\u30A2\u30EB\u30D0\u30E0\u304B\u3089\u8AAD\u307F\u8FBC\u3080",
+    addFromVault: "Vault \u304B\u3089\u9078\u629E",
+    importingPhotos: (n) => `${n} \u679A\u306E\u5199\u771F\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026`,
+    importFailed: "\u4E00\u90E8\u306E\u5199\u771F\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F",
     write: "\u7DE8\u96C6",
     preview: "\u30D7\u30EC\u30D3\u30E5\u30FC",
     split: "\u5206\u5272",
@@ -24673,6 +24693,10 @@ var STRINGS_DE = {
     pickImages: "Fotos ausw\xE4hlen",
     addSelected: "Auswahl hinzuf\xFCgen",
     noImages: "Noch keine Fotos",
+    importFromDevice: "Aus Album",
+    addFromVault: "Aus dem Vault",
+    importingPhotos: (n) => `${n} Foto${n === 1 ? "" : "s"} werden importiert\u2026`,
+    importFailed: "Einige Fotos konnten nicht importiert werden",
     write: "Schreiben",
     preview: "Vorschau",
     split: "Geteilt",
@@ -24881,6 +24905,10 @@ var STRINGS_ES = {
     pickImages: "Elegir fotos",
     addSelected: "A\xF1adir seleccionadas",
     noImages: "A\xFAn no hay fotos",
+    importFromDevice: "Desde el \xE1lbum",
+    addFromVault: "Desde el almac\xE9n",
+    importingPhotos: (n) => `Importando ${n} foto${n === 1 ? "" : "s"}\u2026`,
+    importFailed: "No se pudieron importar algunas fotos",
     write: "Escribir",
     preview: "Vista previa",
     split: "Dividida",
@@ -25089,6 +25117,10 @@ var STRINGS_KO = {
     pickImages: "\uC0AC\uC9C4 \uC120\uD0DD",
     addSelected: "\uC120\uD0DD\uD55C \uC0AC\uC9C4 \uCD94\uAC00",
     noImages: "\uC544\uC9C1 \uC0AC\uC9C4\uC774 \uC5C6\uC2B5\uB2C8\uB2E4",
+    importFromDevice: "\uC568\uBC94\uC5D0\uC11C \uAC00\uC838\uC624\uAE30",
+    addFromVault: "Vault\uC5D0\uC11C \uC120\uD0DD",
+    importingPhotos: (n) => `\uC0AC\uC9C4 ${n}\uC7A5\uC744 \uAC00\uC838\uC624\uB294 \uC911\u2026`,
+    importFailed: "\uC77C\uBD80 \uC0AC\uC9C4\uC744 \uAC00\uC838\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
     write: "\uD3B8\uC9D1",
     preview: "\uBBF8\uB9AC\uBCF4\uAE30",
     split: "\uBD84\uD560",
@@ -25297,6 +25329,10 @@ var STRINGS_PT = {
     pickImages: "Escolher fotos",
     addSelected: "Adicionar selecionadas",
     noImages: "Ainda n\xE3o h\xE1 fotos",
+    importFromDevice: "Do \xE1lbum",
+    addFromVault: "Do cofre",
+    importingPhotos: (n) => `Importando ${n} foto${n === 1 ? "" : "s"}\u2026`,
+    importFailed: "Algumas fotos n\xE3o puderam ser importadas",
     write: "Escrever",
     preview: "Pr\xE9-visualizar",
     split: "Dividir",
@@ -25505,6 +25541,10 @@ var STRINGS_RU = {
     pickImages: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
     addSelected: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435",
     noImages: "\u041F\u043E\u043A\u0430 \u043D\u0435\u0442 \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0439",
+    importFromDevice: "\u0418\u0437 \u0430\u043B\u044C\u0431\u043E\u043C\u0430",
+    addFromVault: "\u0418\u0437 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430",
+    importingPhotos: (n) => `\u0418\u043C\u043F\u043E\u0440\u0442 \u0444\u043E\u0442\u043E: ${n}\u2026`,
+    importFailed: "\u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C",
     write: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
     preview: "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440",
     split: "\u0420\u0430\u0437\u0434\u0435\u043B\u0451\u043D\u043D\u044B\u0439",
@@ -25716,6 +25756,10 @@ var STRINGS_IT = {
     pickImages: "Scegli foto",
     addSelected: "Aggiungi selezionate",
     noImages: "Nessuna foto",
+    importFromDevice: "Dall\u2019album",
+    addFromVault: "Dal vault",
+    importingPhotos: (n) => `Importazione di ${n} foto\u2026`,
+    importFailed: "Alcune foto non sono state importate",
     write: "Scrivi",
     preview: "Anteprima",
     split: "Diviso",
@@ -27552,10 +27596,10 @@ var JournalViewModeProvider = ({ children }) => {
 var import_react18 = __toESM(require_react());
 
 // src/utils/createEntry.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 
 // src/view/JournalEntryView.tsx
-var import_obsidian12 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 var import_react17 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
@@ -28962,6 +29006,7 @@ var EntryMetaFields = ({
 
 // src/components/entry/EntryGallery.tsx
 var import_react14 = __toESM(require_react());
+var import_obsidian12 = require("obsidian");
 
 // src/utils/imageLinks.ts
 var import_obsidian11 = require("obsidian");
@@ -29062,8 +29107,152 @@ function pickImages(app, onPick) {
   }).open();
 }
 
+// src/utils/deviceImageImport.ts
+var IMAGE_EXTENSIONS2 = /* @__PURE__ */ new Set([
+  "png",
+  "jpg",
+  "jpeg",
+  "gif",
+  "webp",
+  "svg",
+  "bmp",
+  "ico",
+  "avif",
+  "heic",
+  "heif"
+]);
+function fileExtension(file) {
+  var _a2, _b;
+  const fromName = (_b = (_a2 = file.name.match(/\.([a-zA-Z0-9]+)$/)) == null ? void 0 : _a2[1]) == null ? void 0 : _b.toLowerCase();
+  if (fromName && IMAGE_EXTENSIONS2.has(fromName))
+    return fromName;
+  return "";
+}
+function isImageFile(file) {
+  if (file.type.startsWith("image/"))
+    return true;
+  return fileExtension(file) !== "";
+}
+function targetExtension(file) {
+  var _a2;
+  const fromName = fileExtension(file);
+  if (fromName)
+    return fromName;
+  const fromType = ((_a2 = file.type.split("/")[1]) != null ? _a2 : "").toLowerCase().split("+")[0];
+  if (fromType === "jpeg")
+    return "jpg";
+  return IMAGE_EXTENSIONS2.has(fromType) ? fromType : "png";
+}
+function sanitizeBaseName(name) {
+  const withoutExt = name.replace(/\.[^.]+$/, "");
+  const cleaned = withoutExt.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim().slice(0, 80);
+  return cleaned || `photo-${Date.now()}`;
+}
+async function readImageBytes(file, ext) {
+  const isHeic = ext === "heic" || ext === "heif" || file.type === "image/heic" || file.type === "image/heif";
+  if (isHeic && typeof createImageBitmap === "function") {
+    try {
+      const bitmap = await createImageBitmap(file);
+      const maxDim = 4096;
+      const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));
+        if (blob)
+          return { data: await blob.arrayBuffer(), ext: "jpg" };
+      } else {
+        bitmap.close();
+      }
+    } catch (e) {
+    }
+  }
+  return { data: await file.arrayBuffer(), ext };
+}
+async function getAvailablePath(app, filename, sourcePath) {
+  const fileManager = app.fileManager;
+  if (typeof fileManager.getAvailablePathForAttachment === "function") {
+    return fileManager.getAvailablePathForAttachment(filename, sourcePath);
+  }
+  const noteDir = sourcePath.includes("/") ? sourcePath.slice(0, sourcePath.lastIndexOf("/")) : "";
+  const folder = noteDir ? `${noteDir}/attachments` : "attachments";
+  if (!app.vault.getAbstractFileByPath(folder)) {
+    try {
+      await app.vault.createFolder(folder);
+    } catch (e) {
+    }
+  }
+  const dot = filename.lastIndexOf(".");
+  const base = dot > 0 ? filename.slice(0, dot) : filename;
+  const ext = dot > 0 ? filename.slice(dot) : "";
+  let candidate = `${folder}/${filename}`;
+  let counter = 1;
+  while (app.vault.getAbstractFileByPath(candidate)) {
+    candidate = `${folder}/${base} ${counter}${ext}`;
+    counter++;
+  }
+  return candidate;
+}
+async function importDeviceImages(app, files, sourcePath, onProgress) {
+  const links = [];
+  const imported = [];
+  const candidates = files.filter(isImageFile);
+  let failed = files.length - candidates.length;
+  for (let index = 0; index < candidates.length; index++) {
+    const file = candidates[index];
+    try {
+      const { data, ext } = await readImageBytes(file, targetExtension(file));
+      const filename = `${sanitizeBaseName(file.name)}.${ext}`;
+      const path = await getAvailablePath(app, filename, sourcePath);
+      const created = await app.vault.createBinary(path, data);
+      imported.push(created);
+      links.push(makeImageLink(created.path));
+    } catch (e) {
+      failed++;
+    }
+    onProgress == null ? void 0 : onProgress(index + 1, candidates.length);
+  }
+  return { links, imported, failed };
+}
+
 // src/components/entry/EntryGallery.tsx
 var EntryGallery = ({ app, sourcePath, images, onChange }) => {
+  const [importing, setImporting] = (0, import_react14.useState)(null);
+  const imagesRef = (0, import_react14.useRef)(images);
+  imagesRef.current = images;
+  const busy = importing !== null;
+  const addVaultImages = () => {
+    if (busy)
+      return;
+    pickImages(app, (links) => onChange([...imagesRef.current, ...links]));
+  };
+  const handleDeviceFiles = async (event) => {
+    var _a2;
+    const files = Array.from((_a2 = event.target.files) != null ? _a2 : []);
+    event.target.value = "";
+    if (files.length === 0)
+      return;
+    setImporting({ done: 0, total: files.length });
+    try {
+      const result = await importDeviceImages(app, files, sourcePath, (done, total) => {
+        setImporting({ done, total });
+      });
+      if (result.links.length > 0) {
+        onChange([...imagesRef.current, ...result.links]);
+      }
+      if (result.failed > 0) {
+        new import_obsidian12.Notice(strings.entryEditor.importFailed);
+      }
+    } catch (e) {
+      new import_obsidian12.Notice(strings.entryEditor.importFailed);
+    } finally {
+      setImporting(null);
+    }
+  };
   const move = (index, direction) => {
     const target = index + direction;
     if (target < 0 || target >= images.length)
@@ -29072,26 +29261,28 @@ var EntryGallery = ({ app, sourcePath, images, onChange }) => {
     [next[index], next[target]] = [next[target], next[index]];
     onChange(next);
   };
-  return /* @__PURE__ */ import_react14.default.createElement("section", { className: "aj-photo-section" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-section-heading" }, /* @__PURE__ */ import_react14.default.createElement("h2", null, strings.entryEditor.photos, images.length > 0 && /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-count" }, images.length)), /* @__PURE__ */ import_react14.default.createElement(
+  const albumInput = /* @__PURE__ */ import_react14.default.createElement(
+    "input",
+    {
+      type: "file",
+      accept: "image/*",
+      multiple: true,
+      className: "aj-file-input",
+      disabled: busy,
+      onChange: (event) => void handleDeviceFiles(event)
+    }
+  );
+  return /* @__PURE__ */ import_react14.default.createElement("section", { className: "aj-photo-section" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-section-heading" }, /* @__PURE__ */ import_react14.default.createElement("h2", null, strings.entryEditor.photos, images.length > 0 && /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-count" }, images.length)), images.length > 0 && /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-actions" }, /* @__PURE__ */ import_react14.default.createElement("label", { className: `aj-add-photo-button aj-import-photo-button${busy ? " is-busy" : ""}`, title: strings.entryEditor.importFromDevice }, albumInput, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 15 }), strings.entryEditor.importFromDevice), /* @__PURE__ */ import_react14.default.createElement(
     "button",
     {
       type: "button",
-      className: "aj-add-photo-button",
-      onClick: () => pickImages(app, (links) => onChange([...images, ...links]))
+      className: "aj-add-photo-button aj-vault-photo-button",
+      onClick: addVaultImages,
+      disabled: busy
     },
     /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "plus", size: 15, strokeWidth: 2.2 }),
-    strings.entryEditor.addPhotos
-  )), images.length === 0 ? /* @__PURE__ */ import_react14.default.createElement(
-    "button",
-    {
-      type: "button",
-      className: "aj-photo-empty",
-      onClick: () => pickImages(app, (links) => onChange([...images, ...links]))
-    },
-    /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-photo-empty-icon" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 26 })),
-    /* @__PURE__ */ import_react14.default.createElement("span", null, strings.entryEditor.noImages),
-    /* @__PURE__ */ import_react14.default.createElement("small", null, strings.entryEditor.addPhotos)
-  ) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-grid" }, images.map((link, index) => {
+    strings.entryEditor.addFromVault
+  ))), busy && /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-importing", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.importingPhotos(importing.total), /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-photo-progress" }, importing.done, "/", importing.total)), images.length === 0 ? /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-empty" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-photo-empty-icon" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 26 })), /* @__PURE__ */ import_react14.default.createElement("span", null, strings.entryEditor.noImages), /* @__PURE__ */ import_react14.default.createElement("label", { className: `aj-photo-empty-primary${busy ? " is-busy" : ""}` }, albumInput, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 15 }), strings.entryEditor.importFromDevice), /* @__PURE__ */ import_react14.default.createElement("button", { type: "button", className: "aj-photo-empty-secondary", onClick: addVaultImages, disabled: busy }, strings.entryEditor.addFromVault)) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-grid" }, images.map((link, index) => {
     const url = resolveImageUrl(app, link, sourcePath);
     return /* @__PURE__ */ import_react14.default.createElement("figure", { className: "aj-photo-item", key: `${link}-${index}` }, url ? /* @__PURE__ */ import_react14.default.createElement("img", { src: url, alt: imageLinkTarget(link), loading: "lazy", draggable: false }) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-broken" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 22 })), /* @__PURE__ */ import_react14.default.createElement("figcaption", { className: "aj-photo-controls" }, /* @__PURE__ */ import_react14.default.createElement(
       "button",
@@ -29369,7 +29560,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
 
 // src/view/JournalEntryView.tsx
 var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
-var JournalEntryView = class extends import_obsidian12.ItemView {
+var JournalEntryView = class extends import_obsidian13.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -29420,7 +29611,7 @@ var JournalEntryView = class extends import_obsidian12.ItemView {
     if (!this.filePath)
       return null;
     const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
-    return file instanceof import_obsidian12.TFile ? file : null;
+    return file instanceof import_obsidian13.TFile ? file : null;
   }
   renderReact() {
     if (!this.root)
@@ -29516,7 +29707,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     let targetFolder = null;
     if (targetFolderPath) {
       const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-      if (folder instanceof import_obsidian13.TFolder)
+      if (folder instanceof import_obsidian14.TFolder)
         targetFolder = folder;
     }
     if (!targetFolder) {
@@ -29543,7 +29734,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
     if (templatePath) {
       const templateFile = app.vault.getAbstractFileByPath(templatePath);
-      if (templateFile instanceof import_obsidian13.TFile) {
+      if (templateFile instanceof import_obsidian14.TFile) {
         const raw = await app.vault.read(templateFile);
         content = fillTemplate(raw, tokens);
       } else {
@@ -32658,14 +32849,14 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 
 // src/components/JournalCard.tsx
 var import_react28 = __toESM(require_react());
-var import_obsidian17 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
 var import_react24 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
 var import_react23 = __toESM(require_react());
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -32685,7 +32876,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian14.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian15.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -32735,7 +32926,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian14.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian15.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -32875,8 +33066,8 @@ var JournalImageContainer = (0, import_react24.memo)(({
 var import_react25 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian15 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian15.Modal {
+var import_obsidian16 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian16.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
@@ -32956,7 +33147,7 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
 
 // src/components/MarkdownContent.tsx
 var import_react26 = __toESM(require_react());
-var import_obsidian16 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 var MarkdownContent = ({
   app,
   markdown,
@@ -32969,9 +33160,9 @@ var MarkdownContent = ({
     if (!el)
       return;
     el.empty();
-    const component = new import_obsidian16.Component();
+    const component = new import_obsidian17.Component();
     component.load();
-    void import_obsidian16.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    void import_obsidian17.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
     return () => {
       component.unload();
     };
@@ -33055,7 +33246,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian17.Notice(strings.card.deleteFailed);
+            new import_obsidian18.Notice(strings.card.deleteFailed);
           }
         })();
       }
@@ -33685,7 +33876,7 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
 // src/view/JournalView.tsx
 var JOURNAL_VIEW_TYPE = "apple-journal-view";
 var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
-var JournalView = class extends import_obsidian18.ItemView {
+var JournalView = class extends import_obsidian19.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -33818,19 +34009,19 @@ var DEFAULT_SETTINGS = {
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 
 // src/settings/vaultHelpers.ts
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 function getAllFolders(app) {
   return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
 }
 function getMarkdownFilesRecursive(folder) {
   const files = [];
   for (const child of folder.children) {
-    if (child instanceof import_obsidian19.TFile && child.extension === "md")
+    if (child instanceof import_obsidian20.TFile && child.extension === "md")
       files.push(child);
-    else if (child instanceof import_obsidian19.TFolder)
+    else if (child instanceof import_obsidian20.TFolder)
       files.push(...getMarkdownFilesRecursive(child));
   }
   return files;
@@ -33840,9 +34031,9 @@ function getMarkdownFilesInFolder(app, folderPath) {
   if (!folderPath)
     return [];
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian19.TFolder))
+  if (!(folder instanceof import_obsidian20.TFolder))
     return [];
-  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian19.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian20.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
 }
 function getFrontmatterFields(app, folderPath) {
   var _a2;
@@ -33850,7 +34041,7 @@ function getFrontmatterFields(app, folderPath) {
   if (!folderPath)
     return fields;
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian19.TFolder))
+  if (!(folder instanceof import_obsidian20.TFolder))
     return fields;
   for (const file of getMarkdownFilesRecursive(folder)) {
     const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
@@ -33883,7 +34074,7 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
-var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
+var JournalSettingTab = class extends import_obsidian21.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -33893,7 +34084,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("aj-settings");
     const container = containerEl.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian20.Setting(container).setName(strings.settings.title).setHeading();
+    new import_obsidian21.Setting(container).setName(strings.settings.title).setHeading();
     this.renderBasics(container);
     this.renderTemplate(container);
     this.renderEditor(container);
@@ -33903,7 +34094,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
   }
   createSection(parent, title) {
     const section = parent.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian20.Setting(section).setName(title).setHeading();
+    new import_obsidian21.Setting(section).setName(title).setHeading();
     return section;
   }
   get currentFolder() {
@@ -33915,7 +34106,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
   }
   renderBasics(container) {
     const section = this.createSection(container, strings.settings.sectionBasics);
-    new import_obsidian20.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian21.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
       dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
       for (const folder of getAllFolders(this.app))
@@ -33978,7 +34169,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
       });
       input.focus();
     };
-    const dateFieldSetting = new import_obsidian20.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
+    const dateFieldSetting = new import_obsidian21.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         if (value === SEPARATOR) {
           renderDateField();
@@ -34043,7 +34234,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
   }
   renderTemplate(container) {
     const section = this.createSection(container, strings.settings.sectionTemplate);
-    const templateFileSetting = new import_obsidian20.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
+    const templateFileSetting = new import_obsidian21.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -34063,7 +34254,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
       const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
       select.value = valid ? this.plugin.settings.templatePath : "";
     };
-    new import_obsidian20.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian21.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.templateNone);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
@@ -34081,7 +34272,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
     refreshTemplateFiles();
   }
   addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
-    new import_obsidian20.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+    new import_obsidian21.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
       toggle.setValue(getValue()).onChange((value) => {
         void (async () => {
           await setValue(value);
@@ -34121,7 +34312,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
       mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
       amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    new import_obsidian20.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+    new import_obsidian21.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
       dropdown.addOption("osm", strings.settings.mapProviderOsm);
       dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
       dropdown.addOption("amap", strings.settings.mapProviderAmap);
@@ -34135,7 +34326,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
         })();
       });
     });
-    mapboxSetting = new import_obsidian20.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+    mapboxSetting = new import_obsidian21.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
       text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.mapboxApiKey = value.trim();
@@ -34143,7 +34334,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
         })();
       });
     });
-    amapSetting = new import_obsidian20.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+    amapSetting = new import_obsidian21.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
       text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.amapApiKey = value.trim();
@@ -34152,12 +34343,12 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
       });
     });
     syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
-    new import_obsidian20.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+    new import_obsidian21.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
   }
   renderInteraction(container) {
     const section = this.createSection(container, strings.settings.sectionInteraction);
     let toggleRef = null;
-    new import_obsidian20.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    new import_obsidian21.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
       toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
@@ -34174,7 +34365,7 @@ var JournalSettingTab = class extends import_obsidian20.PluginSettingTab {
   renderMaintenance(container) {
     const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian20.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian21.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
     const renderStorageSize = () => {
@@ -34198,18 +34389,18 @@ ${quotaNote}`
 ${quotaNote}`));
     };
     renderStorageSize();
-    new import_obsidian20.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+    new import_obsidian21.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
           if (!storage) {
-            new import_obsidian20.Notice(strings.settings.cacheNotInitialized);
+            new import_obsidian21.Notice(strings.settings.cacheNotInitialized);
             return;
           }
           await storage.clear();
           thumbnailBlobCache.clear();
           await this.refreshView();
-          new import_obsidian20.Notice(strings.settings.cacheCleared);
+          new import_obsidian21.Notice(strings.settings.cacheCleared);
           renderStorageSize();
         })().catch(() => {
         });
@@ -34219,7 +34410,7 @@ ${quotaNote}`));
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -34309,7 +34500,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -34323,7 +34514,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -34362,7 +34553,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian21.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian22.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -34404,7 +34595,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -34675,7 +34866,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian21.TFile))
+      if (!(imageFile instanceof import_obsidian22.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -34816,7 +35007,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian21.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian22.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -35030,7 +35221,7 @@ async function decryptSecret(stored, salt) {
 }
 
 // src/main.ts
-var _AppleJournalPlugin = class extends import_obsidian22.Plugin {
+var _AppleJournalPlugin = class extends import_obsidian23.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
@@ -35110,7 +35301,7 @@ var _AppleJournalPlugin = class extends import_obsidian22.Plugin {
     var _a2, _b;
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian22.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian23.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -35135,12 +35326,12 @@ var _AppleJournalPlugin = class extends import_obsidian22.Plugin {
         targetPath = null;
       } else if (this.settings.defaultFolderPath) {
         const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian22.TFolder) {
+        if (defaultFolder instanceof import_obsidian23.TFolder) {
           targetPath = defaultFolder.path;
         }
       } else if (this.settings.folderPath) {
         const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian22.TFolder) {
+        if (folder instanceof import_obsidian23.TFolder) {
           targetPath = folder.path;
         }
       }

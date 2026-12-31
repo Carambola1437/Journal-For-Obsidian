@@ -4600,3 +4600,132 @@ body.on-this-day-modal-open {
 @media (max-width: 480px) {
 	.aj-map-popup { width: calc(100% - 20px); }
 }
+
+/* --------------------------------------------------------------------------
+   Device album import (mobile photo picker)
+   -------------------------------------------------------------------------- */
+
+.aj-photo-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: flex-end;
+}
+
+.aj-import-photo-button {
+	position: relative;
+	cursor: pointer;
+}
+
+.aj-vault-photo-button {
+	background: transparent !important;
+	border: 1px solid var(--aj-line) !important;
+	color: var(--aj-ink-soft) !important;
+}
+
+.aj-vault-photo-button:hover {
+	background: var(--aj-hover) !important;
+	border-color: var(--aj-line-strong) !important;
+	transform: translateY(-1px);
+}
+
+.aj-add-photo-button.is-busy,
+.aj-add-photo-button:disabled,
+.aj-photo-empty-secondary:disabled {
+	opacity: 0.5;
+	cursor: default;
+	pointer-events: none;
+}
+
+/* Visually hidden but still focusable/clickable through its wrapping label. */
+.aj-file-input {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none;
+}
+
+.aj-photo-empty {
+	cursor: default !important;
+}
+
+.aj-photo-empty:hover {
+	background: transparent !important;
+	border-color: var(--aj-line-strong) !important;
+}
+
+.aj-photo-empty-primary {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 36px;
+	padding: 0 16px;
+	margin-top: 6px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, var(--aj-accent), #c1531f);
+	color: #fff;
+	font-family: var(--aj-sans);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: 0 4px 12px rgba(217, 106, 54, 0.25);
+	transition: filter 0.15s ease, transform 0.15s ease;
+	position: relative;
+}
+
+.aj-photo-empty-primary:hover {
+	filter: brightness(1.05);
+	transform: translateY(-1px);
+}
+
+.aj-photo-empty-primary.is-busy {
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+.aj-photo-empty-secondary {
+	height: auto !important;
+	padding: 2px 8px !important;
+	border: none !important;
+	border-radius: 8px !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--aj-accent-deep) !important;
+	font-family: var(--aj-sans);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.aj-photo-empty-secondary:hover {
+	text-decoration: underline;
+}
+
+.aj-photo-importing {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: -4px 4px 10px;
+	font-family: var(--aj-sans);
+	font-size: 12px;
+	color: var(--aj-muted);
+}
+
+.aj-photo-progress {
+	font-variant-numeric: tabular-nums;
+	opacity: 0.75;
+}
+
+@media (hover: none) {
+	.aj-photo-controls button {
+		width: 28px;
+		height: 28px;
+	}
+}

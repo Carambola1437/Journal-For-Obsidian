@@ -1,9 +1,10 @@
-import React from 'react';
-import { App } from 'obsidian';
+import React, { useRef, useState } from 'react';
+import { App, Notice } from 'obsidian';
 import { strings } from '../../i18n';
 import { Icon } from '../ui/Icon';
 import { imageLinkTarget } from '../../utils/noteFormat';
 import { pickImages, resolveImageUrl } from '../../utils/imageLinks';
+import { importDeviceImages } from '../../utils/deviceImageImport';
 
 interface EntryGalleryProps {
 	app: App;
@@ -14,6 +15,40 @@ interface EntryGalleryProps {
 
 /** Photo section for the entry editor: photos are grouped here, above the prose. */
 export const EntryGallery: React.FC<EntryGalleryProps> = ({ app, sourcePath, images, onChange }) => {
+	const [importing, setImporting] = useState<{ done: number; total: number } | null>(null);
+	// Always append to the latest image list even if the user edits while an import runs.
+	const imagesRef = useRef(images);
+	imagesRef.current = images;
+	const busy = importing !== null;
+
+	const addVaultImages = () => {
+		if (busy) return;
+		pickImages(app, (links) => onChange([...imagesRef.current, ...links]));
+	};
+
+	const handleDeviceFiles = async (event: React.ChangeEvent<HTMLInputElement>) => {
+		const files = Array.from(event.target.files ?? []);
+		// Reset so the same photo can be chosen again later.
+		event.target.value = '';
+		if (files.length === 0) return;
+		setImporting({ done: 0, total: files.length });
+		try {
+			const result = await importDeviceImages(app, files, sourcePath, (done, total) => {
+				setImporting({ done, total });
+			});
+			if (result.links.length > 0) {
+				onChange([...imagesRef.current, ...result.links]);
+			}
+			if (result.failed > 0) {
+				new Notice(strings.entryEditor.importFailed);
+			}
+		} catch {
+			new Notice(strings.entryEditor.importFailed);
+		} finally {
+			setImporting(null);
+		}
+	};
+
 	const move = (index: number, direction: -1 | 1) => {
 		const target = index + direction;
 		if (target < 0 || target >= images.length) return;
@@ -22,6 +57,17 @@ export const EntryGallery: React.FC<EntryGalleryProps> = ({ app, sourcePath, ima
 		onChange(next);
 	};
 
+	const albumInput = (
+		<input
+			type="file"
+			accept="image/*"
+			multiple
+			className="aj-file-input"
+			disabled={busy}
+			onChange={(event) => void handleDeviceFiles(event)}
+		/>
+	);
+
 	return (
 		<section className="aj-photo-section">
 			<div className="aj-section-heading">
@@ -29,26 +75,47 @@ export const EntryGallery: React.FC<EntryGalleryProps> = ({ app, sourcePath, ima
 					{strings.entryEditor.photos}
 					{images.length > 0 && <span className="aj-count">{images.length}</span>}
 				</h2>
-				<button
-					type="button"
-					className="aj-add-photo-button"
-					onClick={() => pickImages(app, (links) => onChange([...images, ...links]))}
-				>
-					<Icon name="plus" size={15} strokeWidth={2.2} />
-					{strings.entryEditor.addPhotos}
-				</button>
+				{images.length > 0 && (
+					<div className="aj-photo-actions">
+						<label className={`aj-add-photo-button aj-import-photo-button${busy ? ' is-busy' : ''}`} title={strings.entryEditor.importFromDevice}>
+							{albumInput}
+							<Icon name="image" size={15} />
+							{strings.entryEditor.importFromDevice}
+						</label>
+						<button
+							type="button"
+							className="aj-add-photo-button aj-vault-photo-button"
+							onClick={addVaultImages}
+							disabled={busy}
+						>
+							<Icon name="plus" size={15} strokeWidth={2.2} />
+							{strings.entryEditor.addFromVault}
+						</button>
+					</div>
+				)}
 			</div>
 
+			{busy && (
+				<div className="aj-photo-importing" role="status" aria-live="polite">
+					<span className="aj-spinner" />
+					{strings.entryEditor.importingPhotos(importing.total)}
+					<span className="aj-photo-progress">{importing.done}/{importing.total}</span>
+				</div>
+			)}
+
 			{images.length === 0 ? (
-				<button
-					type="button"
-					className="aj-photo-empty"
-					onClick={() => pickImages(app, (links) => onChange([...images, ...links]))}
-				>
+				<div className="aj-photo-empty">
 					<span className="aj-photo-empty-icon"><Icon name="image" size={26} /></span>
 					<span>{strings.entryEditor.noImages}</span>
-					<small>{strings.entryEditor.addPhotos}</small>
-				</button>
+					<label className={`aj-photo-empty-primary${busy ? ' is-busy' : ''}`}>
+						{albumInput}
+						<Icon name="image" size={15} />
+						{strings.entryEditor.importFromDevice}
+					</label>
+					<button type="button" className="aj-photo-empty-secondary" onClick={addVaultImages} disabled={busy}>
+						{strings.entryEditor.addFromVault}
+					</button>
+				</div>
 			) : (
 				<div className="aj-photo-grid">
 					{images.map((link, index) => {

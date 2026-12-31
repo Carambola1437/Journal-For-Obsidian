@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 — Import photos directly from the phone album
+
+- The entry editor's photo section now has **From album** (primary) and **From vault** (secondary) actions.
+- “From album” opens the system photo picker on mobile (and the file picker on desktop) via `<input type="file" accept="image/*" multiple>`; selected photos are copied into the vault's attachment folder and embedded in the journal note.
+- Attachment location follows Obsidian's *Default location for new attachments* setting (`FileManager.getAvailablePathForAttachment`, Obsidian 1.5.7+); older versions fall back to an `attachments/` folder next to the note.
+- Safe filenames (illegal characters removed, length limited), automatic name de-duplication, sequential import with progress indicator, and a clear failure notice for unsupported files.
+- HEIC/HEIF photos from iPhones are converted to JPEG when the WebView can decode them (max 4096 px), so they also display on desktop; other formats keep their original bytes.
+- New strings in all 11 locales (165 keys).
+
 ## 2.1.0 — Map view
 
 - New **Map** mode alongside Timeline and Calendar: every entry with stored coordinates appears as a pin; entries sharing a place are grouped with a count badge.
