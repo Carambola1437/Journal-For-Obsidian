@@ -23568,10 +23568,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian25 = require("obsidian");
+var import_obsidian26 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23728,6 +23728,19 @@ This action cannot be undone.`,
     sectionTemplate: "Template",
     sectionDisplay: "View & display",
     sectionEditor: "Editor",
+    sectionPhotos: "Photos",
+    imageSaveLocation: "Default image save location",
+    imageSaveLocationDesc: "Where photos imported from the album are saved inside the vault. This overrides Obsidian\u2019s default attachment location for album imports; existing images are not moved.",
+    imageSaveLocationRoot: "Vault root",
+    imageSaveLocationMissing: "folder not found; will be created on import",
+    imageSaveLocationNew: "New folder",
+    imageSaveLocationNewDesc: "Create a folder inside the vault and use it as the default image save location.",
+    imageSaveLocationNewPlaceholder: "attachments/Photos",
+    imageSaveLocationCreate: "Create and use",
+    imageSaveLocationInvalid: "Invalid folder path. Enter a relative path inside the vault; hidden folders (starting with a dot) are not allowed.",
+    imageSaveLocationExistsAsFile: "A file with that name already exists; choose another folder name.",
+    imageSaveLocationCreated: "Default image save location updated",
+    imageSaveLocationCurrent: "Current: ",
     sectionInteraction: "Interaction",
     sectionMaintenance: "Maintenance",
     sectionMap: "Map & place search",
@@ -23946,6 +23959,19 @@ Cette action est irr\xE9versible.`,
     sectionTemplate: "Mod\xE8le",
     sectionDisplay: "Affichage",
     sectionEditor: "\xC9diteur",
+    sectionPhotos: "Photos",
+    imageSaveLocation: "Emplacement d\u2019enregistrement des images par d\xE9faut",
+    imageSaveLocationDesc: "Emplacement o\xF9 les photos import\xE9es depuis l\u2019album sont enregistr\xE9es dans le coffre. Ce r\xE9glage remplace l\u2019emplacement des pi\xE8ces jointes par d\xE9faut d\u2019Obsidian pour les imports depuis l\u2019album ; les images existantes ne sont pas d\xE9plac\xE9es.",
+    imageSaveLocationRoot: "Racine du coffre",
+    imageSaveLocationMissing: "dossier introuvable ; il sera cr\xE9\xE9 lors de l\u2019import",
+    imageSaveLocationNew: "Nouveau dossier",
+    imageSaveLocationNewDesc: "Cr\xE9ez un dossier dans le coffre et utilisez-le comme emplacement d\u2019enregistrement des images par d\xE9faut.",
+    imageSaveLocationNewPlaceholder: "attachments/Photos",
+    imageSaveLocationCreate: "Cr\xE9er et utiliser",
+    imageSaveLocationInvalid: "Chemin de dossier invalide. Saisissez un chemin relatif dans le coffre ; les dossiers masqu\xE9s (commen\xE7ant par un point) ne sont pas autoris\xE9s.",
+    imageSaveLocationExistsAsFile: "Un fichier portant ce nom existe d\xE9j\xE0 ; choisissez un autre nom de dossier.",
+    imageSaveLocationCreated: "Emplacement d\u2019enregistrement des images mis \xE0 jour",
+    imageSaveLocationCurrent: "Actuel : ",
     sectionInteraction: "Interaction",
     sectionMaintenance: "Maintenance",
     sectionMap: "Carte et recherche de lieux",
@@ -24164,6 +24190,19 @@ var STRINGS_ZH_CN = {
     sectionTemplate: "\u6A21\u677F",
     sectionDisplay: "\u89C6\u56FE\u4E0E\u663E\u793A",
     sectionEditor: "\u7F16\u8F91\u5668",
+    sectionPhotos: "\u7167\u7247",
+    imageSaveLocation: "\u9ED8\u8BA4\u56FE\u7247\u4FDD\u5B58\u4F4D\u7F6E",
+    imageSaveLocationDesc: "\u4ECE\u76F8\u518C\u5BFC\u5165\u7684\u7167\u7247\u4FDD\u5B58\u5728 Vault \u5185\u7684\u54EA\u4E2A\u4F4D\u7F6E\u3002\u6B64\u8BBE\u7F6E\u4EC5\u5F71\u54CD\u4ECE\u76F8\u518C\u5BFC\u5165\u7684\u7167\u7247\uFF0C\u5E76\u8986\u76D6 Obsidian \u7684\u9ED8\u8BA4\u9644\u4EF6\u4F4D\u7F6E\uFF1B\u5DF2\u5BFC\u5165\u7684\u56FE\u7247\u4E0D\u4F1A\u79FB\u52A8\u3002",
+    imageSaveLocationRoot: "Vault \u6839\u76EE\u5F55",
+    imageSaveLocationMissing: "\u6587\u4EF6\u5939\u4E0D\u5B58\u5728\uFF0C\u5BFC\u5165\u65F6\u4F1A\u81EA\u52A8\u521B\u5EFA",
+    imageSaveLocationNew: "\u65B0\u5EFA\u6587\u4EF6\u5939",
+    imageSaveLocationNewDesc: "\u5728 Vault \u5185\u65B0\u5EFA\u4E00\u4E2A\u6587\u4EF6\u5939\uFF0C\u5E76\u8BBE\u4E3A\u9ED8\u8BA4\u56FE\u7247\u4FDD\u5B58\u4F4D\u7F6E\u3002",
+    imageSaveLocationNewPlaceholder: "attachments/\u7167\u7247",
+    imageSaveLocationCreate: "\u521B\u5EFA\u5E76\u4F7F\u7528",
+    imageSaveLocationInvalid: "\u6587\u4EF6\u5939\u8DEF\u5F84\u65E0\u6548\u3002\u8BF7\u8F93\u5165 Vault \u5185\u7684\u76F8\u5BF9\u8DEF\u5F84\uFF0C\u4E0D\u80FD\u4F7F\u7528\u4EE5\u70B9\u5F00\u5934\u7684\u9690\u85CF\u6587\u4EF6\u5939\u3002",
+    imageSaveLocationExistsAsFile: "\u5DF2\u5B58\u5728\u540C\u540D\u6587\u4EF6\uFF0C\u65E0\u6CD5\u521B\u5EFA\u6587\u4EF6\u5939\uFF0C\u8BF7\u6362\u4E00\u4E2A\u540D\u79F0\u3002",
+    imageSaveLocationCreated: "\u9ED8\u8BA4\u56FE\u7247\u4FDD\u5B58\u4F4D\u7F6E\u5DF2\u66F4\u65B0",
+    imageSaveLocationCurrent: "\u5F53\u524D\uFF1A",
     sectionInteraction: "\u4EA4\u4E92",
     sectionMaintenance: "\u7EF4\u62A4",
     sectionMap: "\u5730\u56FE\u4E0E\u5730\u70B9\u641C\u7D22",
@@ -24382,6 +24421,19 @@ var STRINGS_ZH_TW = {
     sectionTemplate: "\u7BC4\u672C",
     sectionDisplay: "\u8996\u5716\u8207\u986F\u793A",
     sectionEditor: "\u7DE8\u8F2F\u5668",
+    sectionPhotos: "\u7167\u7247",
+    imageSaveLocation: "\u9810\u8A2D\u5716\u7247\u5132\u5B58\u4F4D\u7F6E",
+    imageSaveLocationDesc: "\u5F9E\u76F8\u7C3F\u532F\u5165\u7684\u7167\u7247\u5132\u5B58\u5728 Vault \u5167\u7684\u54EA\u500B\u4F4D\u7F6E\u3002\u6B64\u8A2D\u5B9A\u50C5\u5F71\u97FF\u5F9E\u76F8\u7C3F\u532F\u5165\u7684\u7167\u7247\uFF0C\u4E26\u8986\u84CB Obsidian \u7684\u9810\u8A2D\u9644\u4EF6\u4F4D\u7F6E\uFF1B\u5DF2\u532F\u5165\u7684\u5716\u7247\u4E0D\u6703\u79FB\u52D5\u3002",
+    imageSaveLocationRoot: "Vault \u6839\u76EE\u9304",
+    imageSaveLocationMissing: "\u8CC7\u6599\u593E\u4E0D\u5B58\u5728\uFF0C\u532F\u5165\u6642\u6703\u81EA\u52D5\u5EFA\u7ACB",
+    imageSaveLocationNew: "\u65B0\u589E\u8CC7\u6599\u593E",
+    imageSaveLocationNewDesc: "\u5728 Vault \u5167\u65B0\u589E\u4E00\u500B\u8CC7\u6599\u593E\uFF0C\u4E26\u8A2D\u70BA\u9810\u8A2D\u5716\u7247\u5132\u5B58\u4F4D\u7F6E\u3002",
+    imageSaveLocationNewPlaceholder: "attachments/\u7167\u7247",
+    imageSaveLocationCreate: "\u5EFA\u7ACB\u4E26\u4F7F\u7528",
+    imageSaveLocationInvalid: "\u8CC7\u6599\u593E\u8DEF\u5F91\u7121\u6548\u3002\u8ACB\u8F38\u5165 Vault \u5167\u7684\u76F8\u5C0D\u8DEF\u5F91\uFF0C\u4E0D\u80FD\u4F7F\u7528\u4EE5\u9EDE\u958B\u982D\u7684\u96B1\u85CF\u8CC7\u6599\u593E\u3002",
+    imageSaveLocationExistsAsFile: "\u5DF2\u5B58\u5728\u540C\u540D\u6A94\u6848\uFF0C\u7121\u6CD5\u5EFA\u7ACB\u8CC7\u6599\u593E\uFF0C\u8ACB\u63DB\u4E00\u500B\u540D\u7A31\u3002",
+    imageSaveLocationCreated: "\u9810\u8A2D\u5716\u7247\u5132\u5B58\u4F4D\u7F6E\u5DF2\u66F4\u65B0",
+    imageSaveLocationCurrent: "\u76EE\u524D\uFF1A",
     sectionInteraction: "\u4E92\u52D5",
     sectionMaintenance: "\u7DAD\u8B77",
     sectionMap: "\u5730\u5716\u8207\u5730\u9EDE\u641C\u5C0B",
@@ -24600,6 +24652,19 @@ var STRINGS_JA = {
     sectionTemplate: "\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8",
     sectionDisplay: "\u8868\u793A",
     sectionEditor: "\u30A8\u30C7\u30A3\u30BF",
+    sectionPhotos: "\u5199\u771F",
+    imageSaveLocation: "\u753B\u50CF\u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u4FDD\u5B58\u5148",
+    imageSaveLocationDesc: "\u30A2\u30EB\u30D0\u30E0\u304B\u3089\u8AAD\u307F\u8FBC\u3093\u3060\u5199\u771F\u3092 Vault \u5185\u306E\u3069\u3053\u306B\u4FDD\u5B58\u3059\u308B\u304B\u3092\u6307\u5B9A\u3057\u307E\u3059\u3002\u3053\u306E\u8A2D\u5B9A\u306F\u30A2\u30EB\u30D0\u30E0\u304B\u3089\u306E\u8AAD\u307F\u8FBC\u307F\u306B\u306E\u307F\u9069\u7528\u3055\u308C\u3001Obsidian \u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u306E\u6DFB\u4ED8\u30D5\u30A1\u30A4\u30EB\u4FDD\u5B58\u5148\u3092\u4E0A\u66F8\u304D\u3057\u307E\u3059\u3002\u65E2\u5B58\u306E\u753B\u50CF\u306F\u79FB\u52D5\u3055\u308C\u307E\u305B\u3093\u3002",
+    imageSaveLocationRoot: "Vault \u306E\u30EB\u30FC\u30C8",
+    imageSaveLocationMissing: "\u30D5\u30A9\u30EB\u30C0\u30FC\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3002\u8AAD\u307F\u8FBC\u307F\u6642\u306B\u4F5C\u6210\u3055\u308C\u307E\u3059",
+    imageSaveLocationNew: "\u65B0\u3057\u3044\u30D5\u30A9\u30EB\u30C0\u30FC",
+    imageSaveLocationNewDesc: "Vault \u5185\u306B\u30D5\u30A9\u30EB\u30C0\u30FC\u3092\u4F5C\u6210\u3057\u3001\u753B\u50CF\u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u4FDD\u5B58\u5148\u306B\u8A2D\u5B9A\u3057\u307E\u3059\u3002",
+    imageSaveLocationNewPlaceholder: "attachments/Photos",
+    imageSaveLocationCreate: "\u4F5C\u6210\u3057\u3066\u4F7F\u7528",
+    imageSaveLocationInvalid: "\u30D5\u30A9\u30EB\u30C0\u30FC\u30D1\u30B9\u304C\u7121\u52B9\u3067\u3059\u3002Vault \u5185\u306E\u76F8\u5BFE\u30D1\u30B9\u3092\u5165\u529B\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u30C9\u30C3\u30C8\u3067\u59CB\u307E\u308B\u96A0\u3057\u30D5\u30A9\u30EB\u30C0\u30FC\u306F\u4F7F\u7528\u3067\u304D\u307E\u305B\u3093\u3002",
+    imageSaveLocationExistsAsFile: "\u540C\u3058\u540D\u524D\u306E\u30D5\u30A1\u30A4\u30EB\u304C\u65E2\u306B\u5B58\u5728\u3059\u308B\u305F\u3081\u3001\u30D5\u30A9\u30EB\u30C0\u30FC\u3092\u4F5C\u6210\u3067\u304D\u307E\u305B\u3093\u3002\u5225\u306E\u540D\u524D\u3092\u6307\u5B9A\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    imageSaveLocationCreated: "\u753B\u50CF\u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u4FDD\u5B58\u5148\u3092\u66F4\u65B0\u3057\u307E\u3057\u305F",
+    imageSaveLocationCurrent: "\u73FE\u5728\uFF1A",
     sectionInteraction: "\u64CD\u4F5C",
     sectionMaintenance: "\u30E1\u30F3\u30C6\u30CA\u30F3\u30B9",
     sectionMap: "\u5730\u56F3\u3068\u5834\u6240\u691C\u7D22",
@@ -24818,6 +24883,19 @@ Diese Aktion kann nicht r\xFCckg\xE4ngig gemacht werden.`,
     sectionTemplate: "Vorlage",
     sectionDisplay: "Ansicht & Anzeige",
     sectionEditor: "Editor",
+    sectionPhotos: "Fotos",
+    imageSaveLocation: "Standard-Speicherort f\xFCr Bilder",
+    imageSaveLocationDesc: "Legt fest, wohin aus dem Album importierte Fotos im Vault gespeichert werden. Diese Einstellung \xFCberschreibt f\xFCr Album-Importe den Standard-Anhangsort von Obsidian; bereits vorhandene Bilder werden nicht verschoben.",
+    imageSaveLocationRoot: "Vault-Stammverzeichnis",
+    imageSaveLocationMissing: "Ordner nicht gefunden; wird beim Import erstellt",
+    imageSaveLocationNew: "Neuer Ordner",
+    imageSaveLocationNewDesc: "Erstelle einen Ordner im Vault und verwende ihn als Standard-Speicherort f\xFCr Bilder.",
+    imageSaveLocationNewPlaceholder: "attachments/Fotos",
+    imageSaveLocationCreate: "Erstellen und verwenden",
+    imageSaveLocationInvalid: "Ung\xFCltiger Ordnerpfad. Gib einen relativen Pfad innerhalb des Vaults ein; versteckte Ordner (beginnend mit einem Punkt) sind nicht erlaubt.",
+    imageSaveLocationExistsAsFile: "Eine Datei mit diesem Namen existiert bereits; w\xE4hle einen anderen Ordnernamen.",
+    imageSaveLocationCreated: "Standard-Speicherort f\xFCr Bilder aktualisiert",
+    imageSaveLocationCurrent: "Aktuell: ",
     sectionInteraction: "Interaktion",
     sectionMaintenance: "Wartung",
     sectionMap: "Karte & Ortsuche",
@@ -25036,6 +25114,19 @@ Esta acci\xF3n no se puede deshacer.`,
     sectionTemplate: "Plantilla",
     sectionDisplay: "Vista y pantalla",
     sectionEditor: "Editor",
+    sectionPhotos: "Fotos",
+    imageSaveLocation: "Ubicaci\xF3n de guardado de im\xE1genes predeterminada",
+    imageSaveLocationDesc: "D\xF3nde se guardan en la b\xF3veda las fotos importadas del \xE1lbum. Esta opci\xF3n anula la ubicaci\xF3n predeterminada de archivos adjuntos de Obsidian para las importaciones del \xE1lbum; las im\xE1genes existentes no se mueven.",
+    imageSaveLocationRoot: "Ra\xEDz de la b\xF3veda",
+    imageSaveLocationMissing: "carpeta no encontrada; se crear\xE1 al importar",
+    imageSaveLocationNew: "Nueva carpeta",
+    imageSaveLocationNewDesc: "Crea una carpeta dentro de la b\xF3veda y \xFAsala como ubicaci\xF3n de guardado de im\xE1genes predeterminada.",
+    imageSaveLocationNewPlaceholder: "attachments/Fotos",
+    imageSaveLocationCreate: "Crear y usar",
+    imageSaveLocationInvalid: "Ruta de carpeta no v\xE1lida. Introduce una ruta relativa dentro de la b\xF3veda; no se permiten carpetas ocultas (que empiezan por punto).",
+    imageSaveLocationExistsAsFile: "Ya existe un archivo con ese nombre; elige otro nombre de carpeta.",
+    imageSaveLocationCreated: "Ubicaci\xF3n de guardado de im\xE1genes actualizada",
+    imageSaveLocationCurrent: "Actual: ",
     sectionInteraction: "Interacci\xF3n",
     sectionMaintenance: "Mantenimiento",
     sectionMap: "Mapa y b\xFAsqueda de lugares",
@@ -25254,6 +25345,19 @@ var STRINGS_KO = {
     sectionTemplate: "\uD15C\uD50C\uB9BF",
     sectionDisplay: "\uBCF4\uAE30 \uBC0F \uD45C\uC2DC",
     sectionEditor: "\uD3B8\uC9D1\uAE30",
+    sectionPhotos: "\uC0AC\uC9C4",
+    imageSaveLocation: "\uAE30\uBCF8 \uC774\uBBF8\uC9C0 \uC800\uC7A5 \uC704\uCE58",
+    imageSaveLocationDesc: "\uC568\uBC94\uC5D0\uC11C \uAC00\uC838\uC628 \uC0AC\uC9C4\uC744 \uBCF4\uAD00\uD568(Vault) \uB0B4 \uC5B4\uB514\uC5D0 \uC800\uC7A5\uD560\uC9C0 \uC9C0\uC815\uD569\uB2C8\uB2E4. \uC774 \uC124\uC815\uC740 \uC568\uBC94 \uAC00\uC838\uC624\uAE30\uC5D0\uB9CC \uC801\uC6A9\uB418\uBA70 Obsidian\uC758 \uAE30\uBCF8 \uCCA8\uBD80 \uD30C\uC77C \uC704\uCE58\uB97C \uB36E\uC5B4\uC501\uB2C8\uB2E4. \uAE30\uC874 \uC774\uBBF8\uC9C0\uB294 \uC774\uB3D9\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+    imageSaveLocationRoot: "\uBCF4\uAD00\uD568 \uB8E8\uD2B8",
+    imageSaveLocationMissing: "\uD3F4\uB354\uB97C \uCC3E\uC744 \uC218 \uC5C6\uC74C; \uAC00\uC838\uC62C \uB54C \uC790\uB3D9 \uC0DD\uC131\uB428",
+    imageSaveLocationNew: "\uC0C8 \uD3F4\uB354",
+    imageSaveLocationNewDesc: "\uBCF4\uAD00\uD568 \uC548\uC5D0 \uD3F4\uB354\uB97C \uB9CC\uB4E4\uACE0 \uAE30\uBCF8 \uC774\uBBF8\uC9C0 \uC800\uC7A5 \uC704\uCE58\uB85C \uC0AC\uC6A9\uD569\uB2C8\uB2E4.",
+    imageSaveLocationNewPlaceholder: "attachments/Photos",
+    imageSaveLocationCreate: "\uB9CC\uB4E4\uACE0 \uC0AC\uC6A9",
+    imageSaveLocationInvalid: "\uD3F4\uB354 \uACBD\uB85C\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uBCF4\uAD00\uD568 \uC548\uC758 \uC0C1\uB300 \uACBD\uB85C\uB97C \uC785\uB825\uD558\uC138\uC694. \uC810\uC73C\uB85C \uC2DC\uC791\uD558\uB294 \uC228\uAE40 \uD3F4\uB354\uB294 \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+    imageSaveLocationExistsAsFile: "\uAC19\uC740 \uC774\uB984\uC758 \uD30C\uC77C\uC774 \uC774\uBBF8 \uC788\uC5B4 \uD3F4\uB354\uB97C \uB9CC\uB4E4 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uB2E4\uB978 \uC774\uB984\uC744 \uC120\uD0DD\uD558\uC138\uC694.",
+    imageSaveLocationCreated: "\uAE30\uBCF8 \uC774\uBBF8\uC9C0 \uC800\uC7A5 \uC704\uCE58\uAC00 \uC5C5\uB370\uC774\uD2B8\uB418\uC5C8\uC2B5\uB2C8\uB2E4",
+    imageSaveLocationCurrent: "\uD604\uC7AC: ",
     sectionInteraction: "\uC0C1\uD638\uC791\uC6A9",
     sectionMaintenance: "\uC720\uC9C0 \uAD00\uB9AC",
     sectionMap: "\uC9C0\uB3C4 \uBC0F \uC7A5\uC18C \uAC80\uC0C9",
@@ -25472,6 +25576,19 @@ Esta a\xE7\xE3o n\xE3o pode ser desfeita.`,
     sectionTemplate: "Modelo",
     sectionDisplay: "Visualiza\xE7\xE3o e exibi\xE7\xE3o",
     sectionEditor: "Editor",
+    sectionPhotos: "Fotos",
+    imageSaveLocation: "Local padr\xE3o para salvar imagens",
+    imageSaveLocationDesc: "Onde as fotos importadas do \xE1lbum s\xE3o salvas dentro do cofre. Esta configura\xE7\xE3o substitui o local padr\xE3o de anexos do Obsidian para importa\xE7\xF5es do \xE1lbum; as imagens existentes n\xE3o s\xE3o movidas.",
+    imageSaveLocationRoot: "Raiz do cofre",
+    imageSaveLocationMissing: "pasta n\xE3o encontrada; ser\xE1 criada ao importar",
+    imageSaveLocationNew: "Nova pasta",
+    imageSaveLocationNewDesc: "Crie uma pasta dentro do cofre e use-a como local padr\xE3o para salvar imagens.",
+    imageSaveLocationNewPlaceholder: "attachments/Fotos",
+    imageSaveLocationCreate: "Criar e usar",
+    imageSaveLocationInvalid: "Caminho de pasta inv\xE1lido. Informe um caminho relativo dentro do cofre; pastas ocultas (come\xE7ando com ponto) n\xE3o s\xE3o permitidas.",
+    imageSaveLocationExistsAsFile: "J\xE1 existe um arquivo com esse nome; escolha outro nome de pasta.",
+    imageSaveLocationCreated: "Local padr\xE3o para salvar imagens atualizado",
+    imageSaveLocationCurrent: "Atual: ",
     sectionInteraction: "Intera\xE7\xE3o",
     sectionMaintenance: "Manuten\xE7\xE3o",
     sectionMap: "Mapa e pesquisa de locais",
@@ -25693,6 +25810,19 @@ var STRINGS_RU = {
     sectionTemplate: "\u0428\u0430\u0431\u043B\u043E\u043D",
     sectionDisplay: "\u0412\u0438\u0434 \u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
     sectionEditor: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
+    sectionPhotos: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    imageSaveLocation: "\u041F\u0430\u043F\u043A\u0430 \u0434\u043B\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+    imageSaveLocationDesc: "\u041A\u0443\u0434\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438, \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0438\u0437 \u0430\u043B\u044C\u0431\u043E\u043C\u0430, \u0432\u043D\u0443\u0442\u0440\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430. \u042D\u0442\u043E\u0442 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 \u0437\u0430\u043C\u0435\u043D\u044F\u0435\u0442 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0435 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0432\u043B\u043E\u0436\u0435\u043D\u0438\u0439 Obsidian \u0434\u043B\u044F \u0438\u043C\u043F\u043E\u0440\u0442\u0430 \u0438\u0437 \u0430\u043B\u044C\u0431\u043E\u043C\u0430; \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u043D\u0435 \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0430\u044E\u0442\u0441\u044F.",
+    imageSaveLocationRoot: "\u041A\u043E\u0440\u0435\u043D\u044C \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430",
+    imageSaveLocationMissing: "\u043F\u0430\u043F\u043A\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430; \u0431\u0443\u0434\u0435\u0442 \u0441\u043E\u0437\u0434\u0430\u043D\u0430 \u043F\u0440\u0438 \u0438\u043C\u043F\u043E\u0440\u0442\u0435",
+    imageSaveLocationNew: "\u041D\u043E\u0432\u0430\u044F \u043F\u0430\u043F\u043A\u0430",
+    imageSaveLocationNewDesc: "\u0421\u043E\u0437\u0434\u0430\u0439\u0442\u0435 \u043F\u0430\u043F\u043A\u0443 \u0432\u043D\u0443\u0442\u0440\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430 \u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0435\u0451 \u043A\u0430\u043A \u043F\u0430\u043F\u043A\u0443 \u0434\u043B\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E.",
+    imageSaveLocationNewPlaceholder: "attachments/Photos",
+    imageSaveLocationCreate: "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u0438 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C",
+    imageSaveLocationInvalid: "\u041D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u044B\u0439 \u043F\u0443\u0442\u044C \u043A \u043F\u0430\u043F\u043A\u0435. \u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439 \u043F\u0443\u0442\u044C \u0432\u043D\u0443\u0442\u0440\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430; \u0441\u043A\u0440\u044B\u0442\u044B\u0435 \u043F\u0430\u043F\u043A\u0438 (\u043D\u0430\u0447\u0438\u043D\u0430\u044E\u0449\u0438\u0435\u0441\u044F \u0441 \u0442\u043E\u0447\u043A\u0438) \u043D\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u044B.",
+    imageSaveLocationExistsAsFile: "\u0424\u0430\u0439\u043B \u0441 \u0442\u0430\u043A\u0438\u043C \u0438\u043C\u0435\u043D\u0435\u043C \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442; \u0432\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0440\u0443\u0433\u043E\u0435 \u0438\u043C\u044F \u043F\u0430\u043F\u043A\u0438.",
+    imageSaveLocationCreated: "\u041F\u0430\u043F\u043A\u0430 \u0434\u043B\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0430",
+    imageSaveLocationCurrent: "\u0422\u0435\u043A\u0443\u0449\u0430\u044F: ",
     sectionInteraction: "\u0412\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435",
     sectionMaintenance: "\u041E\u0431\u0441\u043B\u0443\u0436\u0438\u0432\u0430\u043D\u0438\u0435",
     sectionMap: "\u041A\u0430\u0440\u0442\u0430 \u0438 \u043F\u043E\u0438\u0441\u043A \u043C\u0435\u0441\u0442",
@@ -25914,6 +26044,19 @@ Questa azione non pu\xF2 essere annullata.`,
     sectionTemplate: "Modello",
     sectionDisplay: "Vista e aspetto",
     sectionEditor: "Editor",
+    sectionPhotos: "Foto",
+    imageSaveLocation: "Posizione predefinita di salvataggio delle immagini",
+    imageSaveLocationDesc: "Dove vengono salvate nel vault le foto importate dall\u2019album. Questa impostazione sostituisce la posizione predefinita degli allegati di Obsidian per le importazioni dall\u2019album; le immagini esistenti non vengono spostate.",
+    imageSaveLocationRoot: "Radice del vault",
+    imageSaveLocationMissing: "cartella non trovata; verr\xE0 creata durante l\u2019importazione",
+    imageSaveLocationNew: "Nuova cartella",
+    imageSaveLocationNewDesc: "Crea una cartella nel vault e usala come posizione predefinita per il salvataggio delle immagini.",
+    imageSaveLocationNewPlaceholder: "attachments/Foto",
+    imageSaveLocationCreate: "Crea e usa",
+    imageSaveLocationInvalid: "Percorso della cartella non valido. Inserisci un percorso relativo nel vault; le cartelle nascoste (che iniziano con un punto) non sono consentite.",
+    imageSaveLocationExistsAsFile: "Esiste gi\xE0 un file con questo nome; scegli un altro nome per la cartella.",
+    imageSaveLocationCreated: "Posizione predefinita di salvataggio delle immagini aggiornata",
+    imageSaveLocationCurrent: "Attuale: ",
     sectionInteraction: "Interazione",
     sectionMaintenance: "Manutenzione",
     sectionMap: "Mappa e ricerca luoghi",
@@ -27662,10 +27805,10 @@ var JournalViewModeProvider = ({ children }) => {
 var import_react18 = __toESM(require_react());
 
 // src/utils/createEntry.ts
-var import_obsidian16 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 
 // src/view/JournalEntryView.tsx
-var import_obsidian15 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 var import_react17 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
@@ -29367,7 +29510,7 @@ var EntryMetaFields = ({
 
 // src/components/entry/EntryGallery.tsx
 var import_react14 = __toESM(require_react());
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 
 // src/utils/imageLinks.ts
 var import_obsidian12 = require("obsidian");
@@ -30019,6 +30162,59 @@ function savePhotoMetadata(path, mtime, metadata) {
   persist(map);
 }
 
+// src/utils/imageStorage.ts
+var import_obsidian13 = require("obsidian");
+function normalizeVaultFolderPath(raw) {
+  const replaced = raw.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  return replaced.split("/").map((segment) => segment.trim()).filter((segment) => segment.length > 0).join("/");
+}
+function isValidVaultFolderPath(path) {
+  if (!path)
+    return true;
+  return path.split("/").every(
+    (segment) => segment !== "" && segment !== "." && segment !== ".." && !segment.startsWith(".") && !/[<>:"|?*\u0000-\u001f]/.test(segment)
+  );
+}
+async function ensureVaultFolder(app, folderPath) {
+  const path = normalizeVaultFolderPath(folderPath);
+  if (!path)
+    return true;
+  if (!isValidVaultFolderPath(path))
+    return false;
+  let current = "";
+  for (const segment of path.split("/")) {
+    current = current ? `${current}/${segment}` : segment;
+    const existing = app.vault.getAbstractFileByPath(current);
+    if (existing) {
+      if (!(existing instanceof import_obsidian13.TFolder))
+        return false;
+      continue;
+    }
+    try {
+      await app.vault.createFolder(current);
+    } catch (e) {
+    }
+    if (!(app.vault.getAbstractFileByPath(current) instanceof import_obsidian13.TFolder))
+      return false;
+  }
+  return true;
+}
+function availableImagePath(app, folder, filename) {
+  const normalized = normalizeVaultFolderPath(folder);
+  const safeFolder = isValidVaultFolderPath(normalized) ? normalized : "";
+  const dot = filename.lastIndexOf(".");
+  const base = dot > 0 ? filename.slice(0, dot) : filename;
+  const ext = dot > 0 ? filename.slice(dot) : "";
+  const join = (name) => safeFolder ? `${safeFolder}/${name}` : name;
+  let candidate = join(filename);
+  let counter = 1;
+  while (app.vault.getAbstractFileByPath(candidate)) {
+    candidate = join(`${base} ${counter}${ext}`);
+    counter++;
+  }
+  return candidate;
+}
+
 // src/utils/deviceImageImport.ts
 var IMAGE_EXTENSIONS2 = /* @__PURE__ */ new Set([
   "png",
@@ -30085,35 +30281,19 @@ async function readImageBytes(file, original, ext) {
   }
   return { data: original, ext };
 }
-async function getAvailablePath(app, filename, sourcePath) {
-  const fileManager = app.fileManager;
-  if (typeof fileManager.getAvailablePathForAttachment === "function") {
-    return fileManager.getAvailablePathForAttachment(filename, sourcePath);
-  }
-  const noteDir = sourcePath.includes("/") ? sourcePath.slice(0, sourcePath.lastIndexOf("/")) : "";
-  const folder = noteDir ? `${noteDir}/attachments` : "attachments";
-  if (!app.vault.getAbstractFileByPath(folder)) {
-    try {
-      await app.vault.createFolder(folder);
-    } catch (e) {
-    }
-  }
-  const dot = filename.lastIndexOf(".");
-  const base = dot > 0 ? filename.slice(0, dot) : filename;
-  const ext = dot > 0 ? filename.slice(dot) : "";
-  let candidate = `${folder}/${filename}`;
-  let counter = 1;
-  while (app.vault.getAbstractFileByPath(candidate)) {
-    candidate = `${folder}/${base} ${counter}${ext}`;
-    counter++;
-  }
-  return candidate;
-}
-async function importDeviceImages(app, files, sourcePath, onProgress) {
+async function importDeviceImages(app, files, targetFolder, onProgress) {
   const links = [];
   const imported = [];
   const candidates = files.filter(isImageFile);
   let failed = files.length - candidates.length;
+  const normalized = normalizeVaultFolderPath(targetFolder || "");
+  const folder = isValidVaultFolderPath(normalized) ? normalized : "";
+  if (folder) {
+    const ready = await ensureVaultFolder(app, folder);
+    if (!ready) {
+      return { links, imported, failed: files.length };
+    }
+  }
   for (let index = 0; index < candidates.length; index++) {
     const file = candidates[index];
     try {
@@ -30121,7 +30301,7 @@ async function importDeviceImages(app, files, sourcePath, onProgress) {
       const metadata = parsePhotoMetadata(original);
       const { data, ext } = await readImageBytes(file, original, targetExtension(file));
       const filename = `${sanitizeBaseName(file.name)}.${ext}`;
-      const path = await getAvailablePath(app, filename, sourcePath);
+      const path = availableImagePath(app, folder, filename);
       const created = await app.vault.createBinary(path, data);
       savePhotoMetadata(created.path, created.stat.mtime, metadata);
       imported.push(created);
@@ -30135,7 +30315,7 @@ async function importDeviceImages(app, files, sourcePath, onProgress) {
 }
 
 // src/components/entry/EntryGallery.tsx
-var EntryGallery = ({ app, sourcePath, images, onChange }) => {
+var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => {
   const [importing, setImporting] = (0, import_react14.useState)(null);
   const imagesRef = (0, import_react14.useRef)(images);
   imagesRef.current = images;
@@ -30153,17 +30333,17 @@ var EntryGallery = ({ app, sourcePath, images, onChange }) => {
       return;
     setImporting({ done: 0, total: files.length });
     try {
-      const result = await importDeviceImages(app, files, sourcePath, (done, total) => {
+      const result = await importDeviceImages(app, files, imageFolder, (done, total) => {
         setImporting({ done, total });
       });
       if (result.links.length > 0) {
         onChange([...imagesRef.current, ...result.links]);
       }
       if (result.failed > 0) {
-        new import_obsidian13.Notice(strings.entryEditor.importFailed);
+        new import_obsidian14.Notice(strings.entryEditor.importFailed);
       }
     } catch (e) {
-      new import_obsidian13.Notice(strings.entryEditor.importFailed);
+      new import_obsidian14.Notice(strings.entryEditor.importFailed);
     } finally {
       setImporting(null);
     }
@@ -30393,19 +30573,19 @@ var MarkdownLiveEditor = (0, import_react15.forwardRef)(
 MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
 
 // src/utils/photoMetadata.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 function resolveImageFile(app, link, sourcePath) {
   const target = imageLinkTarget(link);
   if (!target || /^https?:\/\//i.test(target))
     return null;
   try {
     const dest = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-    if (dest instanceof import_obsidian14.TFile)
+    if (dest instanceof import_obsidian15.TFile)
       return dest;
   } catch (e) {
   }
   const direct = app.vault.getAbstractFileByPath(target);
-  return direct instanceof import_obsidian14.TFile ? direct : null;
+  return direct instanceof import_obsidian15.TFile ? direct : null;
 }
 async function getPhotoMetadata(app, file) {
   const cached = getCachedPhotoMetadata(file.path, file.stat.mtime);
@@ -30460,6 +30640,7 @@ var FORMAT_BUTTONS = [
   { icon: "code", title: strings.entryEditor.code, before: "`", after: "`", placeholder: "code" }
 ];
 var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
+  var _a2;
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
   const {
     draft,
@@ -30532,6 +30713,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
     {
       app,
       sourcePath: file.path,
+      imageFolder: ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.imageFolderPath) || "",
       images: draft.images,
       onChange: (images) => patch({ images })
     }
@@ -30543,8 +30725,8 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
       title: button.title,
       "aria-label": button.title,
       onClick: () => {
-        var _a2;
-        return (_a2 = editorRef.current) == null ? void 0 : _a2.insert(button.before, button.after, button.placeholder);
+        var _a3;
+        return (_a3 = editorRef.current) == null ? void 0 : _a3.insert(button.before, button.after, button.placeholder);
       }
     },
     /* @__PURE__ */ import_react16.default.createElement(Icon, { name: button.icon, size: 16 })
@@ -30561,7 +30743,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
 
 // src/view/JournalEntryView.tsx
 var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
-var JournalEntryView = class extends import_obsidian15.ItemView {
+var JournalEntryView = class extends import_obsidian16.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -30612,7 +30794,7 @@ var JournalEntryView = class extends import_obsidian15.ItemView {
     if (!this.filePath)
       return null;
     const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
-    return file instanceof import_obsidian15.TFile ? file : null;
+    return file instanceof import_obsidian16.TFile ? file : null;
   }
   renderReact() {
     if (!this.root)
@@ -30708,7 +30890,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     let targetFolder = null;
     if (targetFolderPath) {
       const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-      if (folder instanceof import_obsidian16.TFolder)
+      if (folder instanceof import_obsidian17.TFolder)
         targetFolder = folder;
     }
     if (!targetFolder) {
@@ -30735,7 +30917,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
     if (templatePath) {
       const templateFile = app.vault.getAbstractFileByPath(templatePath);
-      if (templateFile instanceof import_obsidian16.TFile) {
+      if (templateFile instanceof import_obsidian17.TFile) {
         const raw = await app.vault.read(templateFile);
         content = fillTemplate(raw, tokens);
       } else {
@@ -33850,14 +34032,14 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 
 // src/components/JournalCard.tsx
 var import_react28 = __toESM(require_react());
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
 var import_react24 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
 var import_react23 = __toESM(require_react());
-var import_obsidian17 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -33877,7 +34059,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian17.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian18.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -33927,7 +34109,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian17.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian18.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -34067,8 +34249,8 @@ var JournalImageContainer = (0, import_react24.memo)(({
 var import_react25 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian18 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian18.Modal {
+var import_obsidian19 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian19.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
@@ -34148,7 +34330,7 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
 
 // src/components/MarkdownContent.tsx
 var import_react26 = __toESM(require_react());
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 var MarkdownContent = ({
   app,
   markdown,
@@ -34161,9 +34343,9 @@ var MarkdownContent = ({
     if (!el)
       return;
     el.empty();
-    const component = new import_obsidian19.Component();
+    const component = new import_obsidian20.Component();
     component.load();
-    void import_obsidian19.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    void import_obsidian20.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
     return () => {
       component.unload();
     };
@@ -34253,7 +34435,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian20.Notice(strings.card.deleteFailed);
+            new import_obsidian21.Notice(strings.card.deleteFailed);
           }
         })();
       }
@@ -34883,7 +35065,7 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
 // src/view/JournalView.tsx
 var JOURNAL_VIEW_TYPE = "apple-journal-view";
 var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
-var JournalView = class extends import_obsidian21.ItemView {
+var JournalView = class extends import_obsidian22.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -35012,23 +35194,24 @@ var DEFAULT_SETTINGS = {
   showJournalStats: false,
   mapProvider: "osm",
   mapboxApiKey: "",
-  amapApiKey: ""
+  amapApiKey: "",
+  imageFolderPath: ""
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 
 // src/settings/vaultHelpers.ts
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 function getAllFolders(app) {
   return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
 }
 function getMarkdownFilesRecursive(folder) {
   const files = [];
   for (const child of folder.children) {
-    if (child instanceof import_obsidian22.TFile && child.extension === "md")
+    if (child instanceof import_obsidian23.TFile && child.extension === "md")
       files.push(child);
-    else if (child instanceof import_obsidian22.TFolder)
+    else if (child instanceof import_obsidian23.TFolder)
       files.push(...getMarkdownFilesRecursive(child));
   }
   return files;
@@ -35038,9 +35221,9 @@ function getMarkdownFilesInFolder(app, folderPath) {
   if (!folderPath)
     return [];
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian22.TFolder))
+  if (!(folder instanceof import_obsidian23.TFolder))
     return [];
-  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian22.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian23.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
 }
 function getFrontmatterFields(app, folderPath) {
   var _a2;
@@ -35048,7 +35231,7 @@ function getFrontmatterFields(app, folderPath) {
   if (!folderPath)
     return fields;
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian22.TFolder))
+  if (!(folder instanceof import_obsidian23.TFolder))
     return fields;
   for (const file of getMarkdownFilesRecursive(folder)) {
     const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
@@ -35081,7 +35264,7 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
-var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
+var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -35091,17 +35274,18 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("aj-settings");
     const container = containerEl.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian23.Setting(container).setName(strings.settings.title).setHeading();
+    new import_obsidian24.Setting(container).setName(strings.settings.title).setHeading();
     this.renderBasics(container);
     this.renderTemplate(container);
     this.renderEditor(container);
+    this.renderPhotos(container);
     this.renderMap(container);
     this.renderInteraction(container);
     this.renderMaintenance(container);
   }
   createSection(parent, title) {
     const section = parent.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian23.Setting(section).setName(title).setHeading();
+    new import_obsidian24.Setting(section).setName(title).setHeading();
     return section;
   }
   get currentFolder() {
@@ -35113,7 +35297,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
   }
   renderBasics(container) {
     const section = this.createSection(container, strings.settings.sectionBasics);
-    new import_obsidian23.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian24.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
       dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
       for (const folder of getAllFolders(this.app))
@@ -35176,7 +35360,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
       });
       input.focus();
     };
-    const dateFieldSetting = new import_obsidian23.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
+    const dateFieldSetting = new import_obsidian24.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         if (value === SEPARATOR) {
           renderDateField();
@@ -35241,7 +35425,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
   }
   renderTemplate(container) {
     const section = this.createSection(container, strings.settings.sectionTemplate);
-    const templateFileSetting = new import_obsidian23.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
+    const templateFileSetting = new import_obsidian24.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -35261,7 +35445,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
       const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
       select.value = valid ? this.plugin.settings.templatePath : "";
     };
-    new import_obsidian23.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian24.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.templateNone);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
@@ -35279,7 +35463,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
     refreshTemplateFiles();
   }
   addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
-    new import_obsidian23.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+    new import_obsidian24.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
       toggle.setValue(getValue()).onChange((value) => {
         void (async () => {
           await setValue(value);
@@ -35311,6 +35495,77 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
       }
     );
   }
+  renderPhotos(container) {
+    const section = this.createSection(container, strings.settings.sectionPhotos);
+    let locationSetting = null;
+    const currentFolder = () => {
+      const normalized = normalizeVaultFolderPath(this.plugin.settings.imageFolderPath || "");
+      return isValidVaultFolderPath(normalized) ? normalized : "";
+    };
+    const updateDescription = () => {
+      const current = currentFolder();
+      locationSetting == null ? void 0 : locationSetting.setDesc(
+        `${strings.settings.imageSaveLocationDesc}
+
+${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageSaveLocationRoot}`
+      );
+    };
+    locationSetting = new import_obsidian24.Setting(section).setName(strings.settings.imageSaveLocation).setDesc(strings.settings.imageSaveLocationDesc).addDropdown((dropdown) => {
+      const folders = getAllFolders(this.app).filter(
+        (folder) => !folder.path.split("/").some((segment) => segment.startsWith("."))
+      );
+      const current = currentFolder();
+      dropdown.addOption("", strings.settings.imageSaveLocationRoot);
+      for (const folder of folders)
+        dropdown.addOption(folder.path, folder.path);
+      if (current && !folders.some((folder) => folder.path === current)) {
+        dropdown.addOption(
+          current,
+          `${current} (${strings.settings.imageSaveLocationMissing})`
+        );
+      }
+      dropdown.setValue(current);
+      dropdown.onChange((value) => {
+        void (async () => {
+          this.plugin.settings.imageFolderPath = value;
+          await this.plugin.saveSettings();
+          updateDescription();
+        })();
+      });
+    });
+    updateDescription();
+    let newFolderInput = null;
+    new import_obsidian24.Setting(section).setName(strings.settings.imageSaveLocationNew).setDesc(strings.settings.imageSaveLocationNewDesc).addText((text) => {
+      newFolderInput = text;
+      text.setPlaceholder(strings.settings.imageSaveLocationNewPlaceholder);
+    }).addButton((button) => {
+      button.setButtonText(strings.settings.imageSaveLocationCreate).onClick(() => {
+        void (async () => {
+          var _a2;
+          const raw = (_a2 = newFolderInput == null ? void 0 : newFolderInput.getValue()) != null ? _a2 : "";
+          const folder = normalizeVaultFolderPath(raw);
+          if (!raw.trim() || !folder || !isValidVaultFolderPath(folder)) {
+            new import_obsidian24.Notice(strings.settings.imageSaveLocationInvalid);
+            return;
+          }
+          const existing = this.app.vault.getAbstractFileByPath(folder);
+          if (existing && !(existing instanceof import_obsidian24.TFolder)) {
+            new import_obsidian24.Notice(strings.settings.imageSaveLocationExistsAsFile);
+            return;
+          }
+          const ready = await ensureVaultFolder(this.app, folder);
+          if (!ready) {
+            new import_obsidian24.Notice(strings.settings.imageSaveLocationInvalid);
+            return;
+          }
+          this.plugin.settings.imageFolderPath = folder;
+          await this.plugin.saveSettings();
+          new import_obsidian24.Notice(strings.settings.imageSaveLocationCreated);
+          this.display();
+        })();
+      });
+    });
+  }
   renderMap(container) {
     const section = this.createSection(container, strings.settings.sectionMap);
     let mapboxSetting = null;
@@ -35319,7 +35574,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
       mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
       amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    new import_obsidian23.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+    new import_obsidian24.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
       dropdown.addOption("osm", strings.settings.mapProviderOsm);
       dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
       dropdown.addOption("amap", strings.settings.mapProviderAmap);
@@ -35333,7 +35588,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
         })();
       });
     });
-    mapboxSetting = new import_obsidian23.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+    mapboxSetting = new import_obsidian24.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
       text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.mapboxApiKey = value.trim();
@@ -35341,7 +35596,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
         })();
       });
     });
-    amapSetting = new import_obsidian23.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+    amapSetting = new import_obsidian24.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
       text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.amapApiKey = value.trim();
@@ -35350,12 +35605,12 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
       });
     });
     syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
-    new import_obsidian23.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+    new import_obsidian24.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
   }
   renderInteraction(container) {
     const section = this.createSection(container, strings.settings.sectionInteraction);
     let toggleRef = null;
-    new import_obsidian23.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    new import_obsidian24.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
       toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
@@ -35372,7 +35627,7 @@ var JournalSettingTab = class extends import_obsidian23.PluginSettingTab {
   renderMaintenance(container) {
     const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian23.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian24.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
     const renderStorageSize = () => {
@@ -35396,18 +35651,18 @@ ${quotaNote}`
 ${quotaNote}`));
     };
     renderStorageSize();
-    new import_obsidian23.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+    new import_obsidian24.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
           if (!storage) {
-            new import_obsidian23.Notice(strings.settings.cacheNotInitialized);
+            new import_obsidian24.Notice(strings.settings.cacheNotInitialized);
             return;
           }
           await storage.clear();
           thumbnailBlobCache.clear();
           await this.refreshView();
-          new import_obsidian23.Notice(strings.settings.cacheCleared);
+          new import_obsidian24.Notice(strings.settings.cacheCleared);
           renderStorageSize();
         })().catch(() => {
         });
@@ -35417,7 +35672,7 @@ ${quotaNote}`));
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian24 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -35507,7 +35762,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -35521,7 +35776,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -35560,7 +35815,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian24.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian25.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -35602,7 +35857,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -35873,7 +36128,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian24.TFile))
+      if (!(imageFile instanceof import_obsidian25.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -36014,7 +36269,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian24.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -36228,7 +36483,7 @@ async function decryptSecret(stored, salt) {
 }
 
 // src/main.ts
-var _AppleJournalPlugin = class extends import_obsidian25.Plugin {
+var _AppleJournalPlugin = class extends import_obsidian26.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
@@ -36308,7 +36563,7 @@ var _AppleJournalPlugin = class extends import_obsidian25.Plugin {
     var _a2, _b;
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian25.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian26.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -36333,12 +36588,12 @@ var _AppleJournalPlugin = class extends import_obsidian25.Plugin {
         targetPath = null;
       } else if (this.settings.defaultFolderPath) {
         const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian25.TFolder) {
+        if (defaultFolder instanceof import_obsidian26.TFolder) {
           targetPath = defaultFolder.path;
         }
       } else if (this.settings.folderPath) {
         const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian25.TFolder) {
+        if (folder instanceof import_obsidian26.TFolder) {
           targetPath = folder.path;
         }
       }

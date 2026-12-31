@@ -131,6 +131,7 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 			<EntryGallery
 				app={app}
 				sourcePath={file.path}
+				imageFolder={plugin?.settings?.imageFolderPath || ''}
 				images={draft.images}
 				onChange={(images) => patch({ images })}
 			/>

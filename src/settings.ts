@@ -22,6 +22,8 @@ export interface JournalPluginSettings {
 	mapboxApiKey?: string;
 	/** Amap Web Service API key (kept in memory; encrypted in data.json under `secrets`) */
 	amapApiKey?: string;
+	/** Vault-relative folder for photos imported from the album; empty = vault root */
+	imageFolderPath: string;
 }
 
 export const DEFAULT_SETTINGS: JournalPluginSettings = {
@@ -40,4 +42,5 @@ export const DEFAULT_SETTINGS: JournalPluginSettings = {
 	mapProvider: 'osm',
 	mapboxApiKey: '',
 	amapApiKey: '',
+	imageFolderPath: '',
 };

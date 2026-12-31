@@ -1,4 +1,4 @@
-import { PluginSettingTab, Setting, App, Notice } from 'obsidian';
+import { PluginSettingTab, Setting, App, Notice, TFolder } from 'obsidian';
 import { AppleJournalPlugin } from '../main';
 import { strings } from '../i18n';
 import { getStorage } from '../storage/storageLifecycle';
@@ -9,6 +9,11 @@ import {
 	getFrontmatterFields,
 	getMarkdownFilesInFolder,
 } from './vaultHelpers';
+import {
+	ensureVaultFolder,
+	isValidVaultFolderPath,
+	normalizeVaultFolderPath,
+} from '../utils/imageStorage';
 
 const ENTIRE_VAULT = '__entire_vault__';
 const SEPARATOR = '---separator---';
@@ -42,6 +47,7 @@ export class JournalSettingTab extends PluginSettingTab {
 		this.renderBasics(container);
 		this.renderTemplate(container);
 		this.renderEditor(container);
+		this.renderPhotos(container);
 		this.renderMap(container);
 		this.renderInteraction(container);
 		this.renderMaintenance(container);
@@ -296,6 +302,85 @@ export class JournalSettingTab extends PluginSettingTab {
 				await this.plugin.saveSettings();
 			}
 		);
+	}
+
+	private renderPhotos(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionPhotos);
+		let locationSetting: Setting | null = null;
+
+		const currentFolder = (): string => {
+			const normalized = normalizeVaultFolderPath(this.plugin.settings.imageFolderPath || '');
+			return isValidVaultFolderPath(normalized) ? normalized : '';
+		};
+		const updateDescription = (): void => {
+			const current = currentFolder();
+			locationSetting?.setDesc(
+				`${strings.settings.imageSaveLocationDesc}\n\n`
+				+ `${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageSaveLocationRoot}`
+			);
+		};
+
+		locationSetting = new Setting(section)
+			.setName(strings.settings.imageSaveLocation)
+			.setDesc(strings.settings.imageSaveLocationDesc)
+			.addDropdown((dropdown) => {
+				const folders = getAllFolders(this.app).filter(
+					(folder) => !folder.path.split('/').some((segment) => segment.startsWith('.'))
+				);
+				const current = currentFolder();
+				dropdown.addOption('', strings.settings.imageSaveLocationRoot);
+				for (const folder of folders) dropdown.addOption(folder.path, folder.path);
+				if (current && !folders.some((folder) => folder.path === current)) {
+					dropdown.addOption(
+						current,
+						`${current} (${strings.settings.imageSaveLocationMissing})`
+					);
+				}
+				dropdown.setValue(current);
+				dropdown.onChange((value) => {
+					void (async () => {
+						this.plugin.settings.imageFolderPath = value;
+						await this.plugin.saveSettings();
+						updateDescription();
+					})();
+				});
+			});
+		updateDescription();
+
+		let newFolderInput: { getValue(): string } | null = null;
+		new Setting(section)
+			.setName(strings.settings.imageSaveLocationNew)
+			.setDesc(strings.settings.imageSaveLocationNewDesc)
+			.addText((text) => {
+				newFolderInput = text;
+				text.setPlaceholder(strings.settings.imageSaveLocationNewPlaceholder);
+			})
+			.addButton((button) => {
+				button.setButtonText(strings.settings.imageSaveLocationCreate).onClick(() => {
+					void (async () => {
+						const raw = newFolderInput?.getValue() ?? '';
+						const folder = normalizeVaultFolderPath(raw);
+						if (!raw.trim() || !folder || !isValidVaultFolderPath(folder)) {
+							new Notice(strings.settings.imageSaveLocationInvalid);
+							return;
+						}
+						const existing = this.app.vault.getAbstractFileByPath(folder);
+						if (existing && !(existing instanceof TFolder)) {
+							new Notice(strings.settings.imageSaveLocationExistsAsFile);
+							return;
+						}
+						const ready = await ensureVaultFolder(this.app, folder);
+						if (!ready) {
+							new Notice(strings.settings.imageSaveLocationInvalid);
+							return;
+						}
+						this.plugin.settings.imageFolderPath = folder;
+						await this.plugin.saveSettings();
+						new Notice(strings.settings.imageSaveLocationCreated);
+						this.display();
+					})();
+				});
+			});
 	}
 
 	private renderMap(container: HTMLElement): void {

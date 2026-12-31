@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 — Choose where album photos are saved
+
+- New **Photos → Default image save location** setting: choose the vault root or any folder inside the vault (nested folders supported).
+- A **New folder** field creates a folder inside the vault (e.g. `attachments/Photos`) and sets it as the default in one step.
+- Album imports now save into the configured folder (created automatically if missing); duplicate filenames still get numeric suffixes, and existing images are not moved.
+- This setting applies to album imports and overrides Obsidian’s global attachment location for those imports. Paths are validated: relative paths only, no `..`, and no hidden folders.
+- 13 new localized strings for all 11 locales (184 keys).
+
 ## 0.1.4 — Photo places always resolve to a place name
 
 - Selecting a photo’s location now **resolves the map place name before applying it**. The editor never shows the raw coordinate pair as the place name: the field displays “Looking up place name…” while the lookup runs, then the resolved name.

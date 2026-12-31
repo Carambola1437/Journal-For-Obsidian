@@ -2,14 +2,14 @@ import type { App, TFile } from 'obsidian';
 import { makeImageLink } from './noteFormat';
 import { parsePhotoMetadata } from './exif';
 import { savePhotoMetadata } from './photoMetadataStore';
+import { availableImagePath, ensureVaultFolder, isValidVaultFolderPath, normalizeVaultFolderPath } from './imageStorage';
 
 /**
  * Import photos chosen from the device (phone album / camera roll / file
  * picker) into the vault, then return wiki embed links for the journal note.
  *
- * Uses Obsidian's "Default location for new attachments" setting via
- * FileManager.getAvailablePathForAttachment (Obsidian 1.5.7+), with a simple
- * note-adjacent `attachments/` fallback on older versions.
+ * The destination is the plugin's "Default image save location" setting:
+ * either the vault root or a folder inside the vault (created on demand).
  */
 
 const IMAGE_EXTENSIONS = new Set([
@@ -87,51 +87,30 @@ async function readImageBytes(
 	return { data: original, ext };
 }
 
-async function getAvailablePath(app: App, filename: string, sourcePath: string): Promise<string> {
-	const fileManager = app.fileManager as typeof app.fileManager & {
-		getAvailablePathForAttachment?: (filename: string, sourcePath?: string) => Promise<string>;
-	};
-	if (typeof fileManager.getAvailablePathForAttachment === 'function') {
-		return fileManager.getAvailablePathForAttachment(filename, sourcePath);
-	}
-
-	// Fallback for Obsidian versions before 1.5.7.
-	const noteDir = sourcePath.includes('/') ? sourcePath.slice(0, sourcePath.lastIndexOf('/')) : '';
-	const folder = noteDir ? `${noteDir}/attachments` : 'attachments';
-	if (!app.vault.getAbstractFileByPath(folder)) {
-		try {
-			await app.vault.createFolder(folder);
-		} catch {
-			// Folder may have been created concurrently.
-		}
-	}
-	const dot = filename.lastIndexOf('.');
-	const base = dot > 0 ? filename.slice(0, dot) : filename;
-	const ext = dot > 0 ? filename.slice(dot) : '';
-	let candidate = `${folder}/${filename}`;
-	let counter = 1;
-	while (app.vault.getAbstractFileByPath(candidate)) {
-		candidate = `${folder}/${base} ${counter}${ext}`;
-		counter++;
-	}
-	return candidate;
-}
-
 /**
  * Import a list of files selected on the device.
- * @param sourcePath path of the journal note (used to resolve attachment folder)
+ * @param targetFolder vault-relative folder from settings; empty = vault root
  * @param onProgress optional callback with number of processed photos
  */
 export async function importDeviceImages(
 	app: App,
 	files: File[],
-	sourcePath: string,
+	targetFolder: string,
 	onProgress?: (done: number, total: number) => void
 ): Promise<DeviceImportResult> {
 	const links: string[] = [];
 	const imported: TFile[] = [];
 	const candidates = files.filter(isImageFile);
 	let failed = files.length - candidates.length;
+
+	const normalized = normalizeVaultFolderPath(targetFolder || '');
+	const folder = isValidVaultFolderPath(normalized) ? normalized : '';
+	if (folder) {
+		const ready = await ensureVaultFolder(app, folder);
+		if (!ready) {
+			return { links, imported, failed: files.length };
+		}
+	}
 
 	for (let index = 0; index < candidates.length; index++) {
 		const file = candidates[index];
@@ -141,7 +120,7 @@ export async function importDeviceImages(
 			const metadata = parsePhotoMetadata(original);
 			const { data, ext } = await readImageBytes(file, original, targetExtension(file));
 			const filename = `${sanitizeBaseName(file.name)}.${ext}`;
-			const path = await getAvailablePath(app, filename, sourcePath);
+			const path = availableImagePath(app, folder, filename);
 			const created = await app.vault.createBinary(path, data);
 			savePhotoMetadata(created.path, created.stat.mtime, metadata);
 			imported.push(created);

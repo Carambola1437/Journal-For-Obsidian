@@ -9,12 +9,14 @@ import { importDeviceImages } from '../../utils/deviceImageImport';
 interface EntryGalleryProps {
 	app: App;
 	sourcePath: string;
+	/** Vault-relative folder for newly imported photos; empty = vault root. */
+	imageFolder?: string;
 	images: string[];
 	onChange: (next: string[]) => void;
 }
 
 /** Photo section for the entry editor: photos are grouped here, above the prose. */
-export const EntryGallery: React.FC<EntryGalleryProps> = ({ app, sourcePath, images, onChange }) => {
+export const EntryGallery: React.FC<EntryGalleryProps> = ({ app, sourcePath, imageFolder = '', images, onChange }) => {
 	const [importing, setImporting] = useState<{ done: number; total: number } | null>(null);
 	// Always append to the latest image list even if the user edits while an import runs.
 	const imagesRef = useRef(images);
@@ -33,7 +35,7 @@ export const EntryGallery: React.FC<EntryGalleryProps> = ({ app, sourcePath, ima
 		if (files.length === 0) return;
 		setImporting({ done: 0, total: files.length });
 		try {
-			const result = await importDeviceImages(app, files, sourcePath, (done, total) => {
+			const result = await importDeviceImages(app, files, imageFolder, (done, total) => {
 				setImporting({ done, total });
 			});
 			if (result.links.length > 0) {
