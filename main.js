@@ -27996,14 +27996,14 @@ function mapTileUrl(config, z, x, y) {
     const server = ((x + y) % 4 + 4) % 4 + 1;
     return `https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`;
   }
-  return `https://basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`;
+  return `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 }
 function mapAttribution(config) {
   if (config.provider === "mapbox" && config.apiKey.trim())
     return "\xA9 Mapbox \xB7 \xA9 OpenStreetMap";
   if (config.provider === "amap" && config.apiKey.trim())
     return "\xA9 \u9AD8\u5FB7\u5730\u56FE \xB7 AutoNavi";
-  return "\xA9 OpenStreetMap \xB7 \xA9 CARTO";
+  return "\xA9 OpenStreetMap contributors";
 }
 async function searchPlaces(config, query, signal) {
   var _a2, _b;

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 — Keyless OpenStreetMap tiles
+
+- Fixed the OpenStreetMap provider showing “API KEY REQUIRED” tiles: CARTO’s basemap service now requires an API key, so OSM mode now uses standard `tile.openstreetmap.org` tiles, which need no key.
+- Map attribution in OSM mode is now “© OpenStreetMap contributors”.
+- Mapbox and Amap providers are unchanged and still use their configured API keys.
+
 ## 0.1.5 — Choose where album photos are saved
 
 - New **Photos → Default image save location** setting: choose the vault root or any folder inside the vault (nested folders supported).

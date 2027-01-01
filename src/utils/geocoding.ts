@@ -1,7 +1,7 @@
 /**
  * Map tiles and worldwide place search.
  *
- * - `osm`: free OpenStreetMap / CartoDB tiles + Nominatim geocoding, no key needed.
+ * - `osm`: free OpenStreetMap tiles + Nominatim geocoding, no key needed.
  * - `mapbox`: Mapbox tiles + Mapbox Geocoding API, requires an access token.
  * - `amap`: Amap (高德地图) tiles + Amap Web Service API, requires a Web服务 key.
  *
@@ -187,13 +187,15 @@ export function mapTileUrl(config: MapConfig, z: number, x: number, y: number): 
 		const server = (((x + y) % 4) + 4) % 4 + 1;
 		return `https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`;
 	}
-	return `https://basemaps.cartocdn.com/light_all/${z}/${x}/${y}.png`;
+	// Standard OpenStreetMap tiles: free and keyless (CARTO's basemaps now
+	// require an API key, so they cannot be used without one).
+	return `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 }
 
 export function mapAttribution(config: MapConfig): string {
 	if (config.provider === 'mapbox' && config.apiKey.trim()) return '© Mapbox · © OpenStreetMap';
 	if (config.provider === 'amap' && config.apiKey.trim()) return '© 高德地图 · AutoNavi';
-	return '© OpenStreetMap · © CARTO';
+	return '© OpenStreetMap contributors';
 }
 
 /** Search places worldwide using the configured provider, in Obsidian's language. */

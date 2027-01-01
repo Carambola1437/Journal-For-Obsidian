@@ -1,6 +1,6 @@
 {
     "name": "obsidian-apple-journal",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "description": "Apple Journal–style diary view for Obsidian",
     "main": "main.js",
     "scripts": {
