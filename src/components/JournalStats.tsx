@@ -1,24 +1,11 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { useJournalData } from '../context/JournalDataContext';
 import { useJournalView } from '../context/JournalViewContext';
+import { useJournalViewMode } from '../context/JournalViewModeContext';
 import { StatisticsCalculator } from '../utils/StatisticsCalculator';
 import { resolveUiStyle } from '../utils/uiStyle';
 import { strings } from '../i18n';
-import { Icon, type IconName } from './ui/Icon';
-
-const formatNumber = (num: number): string => {
-	if (num >= 10000) {
-		const w = Math.floor(num / 10000);
-		const remainder = Math.floor((num % 10000) / 1000);
-		return remainder > 0 ? `${w}.${remainder}w` : `${w}w`;
-	}
-	if (num >= 1000) {
-		const k = Math.floor(num / 1000);
-		const remainder = Math.floor((num % 1000) / 100);
-		return remainder > 0 ? `${k}.${remainder}k` : `${k}k`;
-	}
-	return num.toString();
-};
+import { Icon } from './ui/Icon';
 
 /**
  * Lucian 426 — numbers roll up like an odometer when they first appear and
@@ -53,65 +40,58 @@ function useCountUp(target: number, duration = 900): number {
 	return value;
 }
 
-interface StatDef {
-	icon: IconName;
-	tone: string;
-	label: string;
-	value: number;
-}
-
-const StatCell: React.FC<{ stat: StatDef; animate: boolean }> = ({ stat, animate }) => {
-	const counted = useCountUp(animate ? stat.value : 0);
-	const value = animate ? counted : stat.value;
-	return (
-		<div
-			className="journal-stat-item"
-			role="group"
-			aria-label={`${stat.label}: ${formatNumber(stat.value)}`}
-		>
-			<div className={`journal-stat-icon journal-stat-icon-${stat.tone}`}>
-				<Icon name={stat.icon} size={13} />
-			</div>
-			<div className="journal-stat-text" aria-hidden="true">
-				<div className="journal-stat-value">{formatNumber(Math.round(value))}</div>
-				<div className="journal-stat-label">{stat.label}</div>
-			</div>
-		</div>
-	);
-};
-
+/**
+ * Home "Analysis" card — a single button that opens the analysis view.
+ * Every number is shown as an exact integer (no k / w abbreviation).
+ */
 export const JournalStats: React.FC = memo(() => {
 	const { entries } = useJournalData();
+	const { setViewMode } = useJournalViewMode();
 	const { plugin } = useJournalView();
 	const animate = resolveUiStyle(plugin?.settings) === 'lucian';
 
-	const stats = useMemo<StatDef[]>(() => [
-		{
-			icon: 'flame',
-			tone: 'flame',
-			label: strings.stats.consecutiveDays,
-			value: StatisticsCalculator.calculateConsecutiveDays(entries),
-		},
-		{
-			icon: 'words',
-			tone: 'words',
-			label: strings.stats.totalWords,
-			value: StatisticsCalculator.calculateTotalWords(entries),
-		},
-		{
-			icon: 'calendar',
-			tone: 'calendar',
-			label: strings.stats.totalDays,
-			value: StatisticsCalculator.calculateTotalDays(entries),
-		},
-	], [entries]);
+	const stats = useMemo(() => ({
+		totalWords: StatisticsCalculator.calculateTotalWords(entries),
+		entriesThisYear: StatisticsCalculator.calculateEntriesThisYear(entries),
+		totalDays: StatisticsCalculator.calculateTotalDays(entries),
+	}), [entries]);
+
+	// Lucian keeps the rolling odometer on the big total; classic shows it at once.
+	const countedTotal = useCountUp(animate ? stats.totalWords : 0);
+	const totalDisplay = animate ? Math.round(countedTotal) : stats.totalWords;
 
 	return (
-		<div className="journal-stats">
-			{stats.map((stat) => (
-				<StatCell key={stat.tone} stat={stat} animate={animate} />
-			))}
-		</div>
+		<button
+			type="button"
+			className="journal-analysis-card"
+			aria-label={strings.stats.viewDetails}
+			title={strings.stats.viewDetails}
+			onClick={() => setViewMode('analysis')}
+		>
+			<span className="journal-analysis-card-head">{strings.stats.analysis}</span>
+			<span className="journal-analysis-card-body">
+				<span className="journal-analysis-primary">
+					<span className="journal-analysis-total">{totalDisplay}</span>
+					<span className="journal-analysis-total-label">{strings.stats.totalWordsExact}</span>
+				</span>
+				<span className="journal-analysis-sides">
+					<span className="journal-analysis-side">
+						<span className="journal-analysis-side-top">
+							<Icon name="book" size={15} />
+							<span className="journal-analysis-side-value">{stats.entriesThisYear}</span>
+						</span>
+						<span className="journal-analysis-side-label">{strings.stats.entriesThisYear}</span>
+					</span>
+					<span className="journal-analysis-side">
+						<span className="journal-analysis-side-top">
+							<Icon name="calendar" size={15} />
+							<span className="journal-analysis-side-value">{stats.totalDays}</span>
+						</span>
+						<span className="journal-analysis-side-label">{strings.stats.totalDaysShort}</span>
+					</span>
+				</span>
+			</span>
+		</button>
 	);
 });
 

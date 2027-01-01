@@ -323,92 +323,6 @@
 	flex-shrink: 0;
 }
 
-/* Stats (journal app design) */
-.journal-stats {
-	display: flex;
-	gap: 24px;
-	margin-bottom: 0;
-	padding: 0;
-	background: transparent !important;
-	/* Fully transparent, no background */
-	border-radius: 0;
-	flex-wrap: nowrap;
-	align-items: flex-start;
-}
-
-/* Stat item: vertical layout, icon+value on top, label below */
-.journal-stat-item {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 4px;
-	flex: 0 0 auto;
-	min-width: auto;
-}
-
-/* Icon and value on same line */
-.journal-stat-content {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 6px;
-}
-
-.journal-stat-icon {
-	font-size: 20px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	margin-bottom: 0;
-	flex-shrink: 0;
-}
-
-.journal-stat-icon svg {
-	width: 20px;
-	height: 20px;
-	flex-shrink: 0;
-}
-
-.journal-stat-icon-flame svg {
-	color: #ef4444;
-	/* Red */
-}
-
-.journal-stat-icon-message svg {
-	color: #ef4444;
-	/* Red */
-}
-
-.journal-stat-icon-calendar svg {
-	color: #3b82f6;
-	/* Blue */
-}
-
-.journal-stat-value {
-	font-size: 20px;
-	font-weight: 600;
-	/* Journal app style: dark stat value */
-	color: #1a1a1a !important;
-	line-height: 1.2;
-	margin: 0;
-}
-
-.theme-dark .journal-stat-value {
-	color: #e0e0e0 !important;
-}
-
-.journal-stat-label {
-	font-size: 13px;
-	/* Journal app style: gray label */
-	color: #666666 !important;
-	line-height: 1.3;
-	margin: 0;
-}
-
-.theme-dark .journal-stat-label {
-	color: #999999 !important;
-}
-
 /* On this day cards */
 .journal-on-this-day-container {
 	margin-top: 24px;
@@ -1503,35 +1417,6 @@ body.on-this-day-modal-open {
 		padding: 12px 20px;
 	}
 
-	.journal-stats {
-		/* Keep horizontal layout for mobile */
-		flex-direction: row !important;
-		flex-wrap: wrap;
-		gap: 16px;
-		justify-content: space-between;
-	}
-
-	.journal-stat-item {
-		/* Let each item size adapt while staying horizontal */
-		flex: 1 1 auto;
-		min-width: 0;
-		max-width: none;
-	}
-
-	/* Mobile: adjust stat font size */
-	.journal-stat-value {
-		font-size: 18px;
-	}
-
-	.journal-stat-label {
-		font-size: 12px;
-	}
-
-	.journal-stat-icon svg {
-		width: 18px;
-		height: 18px;
-	}
-
 	/* Mobile: keep layout rules, ensure image width fills */
 	/* Note: do not override .journal-images-double and .journal-images-multiple layout */
 	.journal-images-single {
@@ -1564,22 +1449,6 @@ body.on-this-day-modal-open {
 		--journal-container-padding: 12px;
 	}
 
-	.journal-stats {
-		gap: 12px;
-	}
-
-	.journal-stat-value {
-		font-size: 16px;
-	}
-
-	.journal-stat-label {
-		font-size: 11px;
-	}
-
-	.journal-stat-icon svg {
-		width: 16px;
-		height: 16px;
-	}
 }
 
 /* ============================================
@@ -2553,90 +2422,269 @@ body.on-this-day-modal-open {
 }
 
 /* --------------------------------------------------------------------------
-   Stats
+   Analysis card (home)
    -------------------------------------------------------------------------- */
 
-.journal-stats {
-	display: grid !important;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 6px !important;
+.journal-analysis-card {
+	display: flex !important;
+	flex-direction: column;
+	/* Obsidian's global `button` rule centres its content; the card must keep
+	   its children full-width and left-aligned so the numbers sit on the two
+	   edges of the card. */
+	align-items: stretch !important;
+	justify-content: flex-start !important;
+	gap: 10px;
+	width: 100% !important;
+	height: auto !important;
+	min-width: 0;
 	margin: 0 0 8px !important;
-	padding: 0 !important;
+	padding: 18px 22px 20px !important;
+	border: none !important;
+	border-radius: 24px;
+	background: linear-gradient(135deg, #4e2338 0%, #6f3446 48%, #8a4744 100%) !important;
+	color: #fff !important;
+	text-align: left !important;
+	font-family: var(--aj-sans);
+	line-height: normal;
+	cursor: pointer;
+	box-shadow: 0 14px 30px -18px rgba(60, 20, 35, 0.55) !important;
+	transition: transform 0.3s var(--ux-ease, ease), box-shadow 0.3s ease, filter 0.2s ease;
+	-webkit-appearance: none;
+	appearance: none;
+	box-sizing: border-box;
 }
 
-.journal-stat-item {
-	display: flex !important;
-	flex-direction: row;
+.journal-analysis-card:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 20px 38px -18px rgba(60, 20, 35, 0.68) !important;
+}
+
+.journal-analysis-card:active {
+	transform: translateY(0);
+}
+
+.journal-analysis-card:focus-visible {
+	outline: 2px solid var(--aj-accent);
+	outline-offset: 2px;
+}
+
+.journal-analysis-card-head {
+	width: 100%;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #fff;
+	letter-spacing: 0.01em;
+}
+
+.journal-analysis-card-body {
+	display: flex;
+	align-items: stretch;
+	justify-content: space-between;
+	gap: 18px;
+	width: 100%;
+	min-width: 0;
+}
+
+.journal-analysis-primary {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	min-width: 0;
+}
+
+.journal-analysis-total {
+	font-family: var(--aj-serif);
+	font-size: clamp(46px, 7vw, 64px);
+	font-weight: 850;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
+	color: #fff;
+}
+
+.journal-analysis-total-label {
+	margin-top: 5px;
+	font-size: 13px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.86);
+	letter-spacing: 0.02em;
+}
+
+.journal-analysis-sides {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 8px;
+	flex: 0 0 auto;
+	padding: 2px 0;
+}
+
+.journal-analysis-side {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	align-items: flex-start;
+}
+
+.journal-analysis-side-top {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	color: #fff;
+}
+
+.journal-analysis-side-value {
+	font-family: var(--aj-serif);
+	font-size: 19px;
+	font-weight: 800;
+	line-height: 1.25;
+	font-variant-numeric: tabular-nums;
+	color: #fff;
+}
+
+.journal-analysis-side-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: rgba(255, 255, 255, 0.86);
+	white-space: nowrap;
+}
+
+.journal-analysis-side-top svg {
+	display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Analysis view
+   -------------------------------------------------------------------------- */
+
+.journal-analysis-view {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.journal-analysis-topbar {
+	display: flex;
 	align-items: center;
 	gap: 6px;
+	margin: 0 0 10px;
+}
+
+.journal-analysis-back {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
 	min-width: 0;
-	padding: 5px 8px !important;
-	border-radius: 10px;
+	min-height: 0;
+	padding: 0 !important;
+	border: none !important;
+	border-radius: 50% !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--aj-ink) !important;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.journal-analysis-back:hover {
+	background: var(--aj-hover) !important;
+}
+
+.journal-analysis-back:focus-visible {
+	outline: 2px solid var(--aj-accent);
+	outline-offset: 2px;
+}
+
+.journal-analysis-heading {
+	margin: 0;
+	font-family: var(--aj-serif);
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--aj-ink);
+	line-height: 1.2;
+}
+
+.journal-analysis-section-title {
+	margin: 0 0 8px;
+	font-family: var(--aj-sans);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--aj-ink-soft);
+}
+
+.journal-analysis-details {
+	margin: 0 0 14px;
+}
+
+.journal-analysis-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.journal-analysis-tile {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+	padding: 10px 12px;
+	border-radius: 14px;
 	background: var(--aj-card);
 	border: 1px solid var(--aj-line);
 	box-shadow: var(--aj-shadow-sm);
+	box-sizing: border-box;
 }
 
-.journal-stat-icon {
-	width: 22px;
-	height: 22px;
-	flex: 0 0 22px;
+.journal-analysis-tile-icon {
 	display: grid;
 	place-items: center;
-	border-radius: 7px;
+	width: 30px;
+	height: 30px;
+	flex: 0 0 30px;
+	border-radius: 9px;
 	background: var(--aj-accent-soft);
 	color: var(--aj-accent-deep);
 }
 
-.journal-stat-icon-words {
-	color: #6679b4;
-	background: rgba(102, 121, 180, 0.12);
+.journal-analysis-tile-icon svg {
+	display: block;
 }
 
-.journal-stat-icon-calendar {
-	color: #3f8f7a;
-	background: rgba(63, 143, 122, 0.12);
-}
-
-.theme-dark .journal-stat-icon-words {
-	color: #9fb0e8;
-	background: rgba(126, 146, 214, 0.16);
-}
-
-.theme-dark .journal-stat-icon-calendar {
-	color: #7bc7b0;
-	background: rgba(88, 170, 148, 0.16);
-}
-
-.journal-stat-icon svg {
-	width: 12px;
-	height: 12px;
-}
-
-.journal-stat-text {
+.journal-analysis-tile-text {
 	display: flex;
 	flex-direction: column;
 	gap: 1px;
 	min-width: 0;
 }
 
-.journal-stat-value {
+.journal-analysis-tile-value {
 	font-family: var(--aj-serif);
-	font-size: 16px;
-	font-weight: 700;
+	font-size: 19px;
+	font-weight: 800;
 	line-height: 1.1;
-	color: var(--aj-ink) !important;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+	color: var(--aj-ink);
 }
 
-.journal-stat-label {
+.journal-analysis-tile-label {
 	font-family: var(--aj-sans);
-	font-size: var(--aj-font-xs);
+	font-size: 12px;
 	font-weight: 500;
-	letter-spacing: 0.02em;
-	color: var(--aj-muted) !important;
+	line-height: 1.35;
+	color: var(--aj-ink-soft);
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
+}
+
+.journal-analysis-calendar {
+	margin: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -4264,10 +4312,13 @@ body.on-this-day-modal-open {
 @container ajview (max-width: 680px) {
 	.journal-content-wrapper { padding: 12px 14px 28px !important; }
 	.journal-title-header { font-size: 21px !important; }
-	.journal-stats { gap: 5px !important; }
-	.journal-stat-item { padding: 4px 7px !important; gap: 5px; }
-	.journal-stat-icon { width: 20px; height: 20px; flex-basis: 20px; border-radius: 7px; }
-	.journal-stat-value { font-size: 15px; }
+	.journal-analysis-card { padding: 16px 18px 18px !important; }
+	.journal-analysis-total { font-size: clamp(40px, 9vw, 54px); }
+	.journal-analysis-side-value { font-size: 16px; }
+	.journal-analysis-side-label { font-size: 12px; }
+	.journal-analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.journal-analysis-tile { padding: 9px 10px; }
+	.journal-analysis-tile-value { font-size: 16px; }
 	.journal-calendar-section { padding: 10px 10px 8px !important; }
 	.journal-calendar-section button.journal-calendar-day-cell,
 	.journal-calendar-day-cell { height: 44px !important; }
@@ -4283,15 +4334,27 @@ body.on-this-day-modal-open {
 	.journal-header-actions { width: 100%; justify-content: space-between; }
 	.journal-segmented-item { width: 26px; height: 24px; padding: 0; }
 	.journal-new-entry-button { width: 30px; height: 30px; padding: 0; }
-	.journal-stats { grid-template-columns: 1fr; gap: 4px !important; }
-	.journal-stat-item { padding: 4px 7px !important; }
-	.journal-stat-text { flex-direction: row; align-items: baseline; gap: 8px; }
-	.journal-stat-label { white-space: normal; }
+	.journal-analysis-card { padding: 14px 16px 16px !important; gap: 10px; }
+	.journal-analysis-total { font-size: clamp(36px, 12vw, 46px); }
+	.journal-analysis-sides { gap: 6px; }
+	.journal-analysis-side-label { font-size: 12px; }
+	.journal-analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.journal-analysis-tile { gap: 8px; }
+	.journal-analysis-tile-icon { width: 26px; height: 26px; flex-basis: 26px; }
+	.journal-analysis-tile-value { font-size: 16px; }
+	.journal-analysis-tile-label { font-size: 12px; }
 	.journal-card .journal-images { height: 160px; }
 }
 
 @media (max-width: 680px) {
 	.journal-content-wrapper { padding: 12px 14px 28px !important; }
+	.journal-analysis-card { padding: 16px 18px 18px !important; }
+	.journal-analysis-total { font-size: clamp(40px, 9vw, 54px); }
+	.journal-analysis-side-value { font-size: 16px; }
+	.journal-analysis-side-label { font-size: 12px; }
+	.journal-analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.journal-analysis-tile { padding: 9px 10px; }
+	.journal-analysis-tile-value { font-size: 16px; }
 	.journal-calendar-section { padding: 10px 10px 8px !important; }
 	.journal-calendar-section button.journal-calendar-day-cell,
 	.journal-calendar-day-cell { height: 44px !important; }
@@ -4305,7 +4368,15 @@ body.on-this-day-modal-open {
 @media (max-width: 480px) {
 	.journal-content-wrapper { padding: 10px 10px 24px !important; }
 	.journal-header-actions { width: 100%; justify-content: space-between; }
-	.journal-stats { grid-template-columns: 1fr; }
+	.journal-analysis-card { padding: 14px 16px 16px !important; gap: 10px; }
+	.journal-analysis-total { font-size: clamp(36px, 12vw, 46px); }
+	.journal-analysis-sides { gap: 6px; }
+	.journal-analysis-side-label { font-size: 12px; }
+	.journal-analysis-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.journal-analysis-tile { gap: 8px; }
+	.journal-analysis-tile-icon { width: 26px; height: 26px; flex-basis: 26px; }
+	.journal-analysis-tile-value { font-size: 16px; }
+	.journal-analysis-tile-label { font-size: 12px; }
 	.aj-entry-field-row { grid-template-columns: 1fr; }
 	.aj-entry-title { font-size: 28px; }
 	.aj-section-heading { flex-wrap: wrap; }
@@ -5625,7 +5696,7 @@ body.theme-light .aj-audio-recorder-stage[data-state='error'] .aj-audio-recorder
  *   047 sliding segmented control   → JournalHeader (mode switch)
  *   049 layered editorial card      → JournalCard hover lift / image zoom
  *   061 thumbnail-to-lightbox zoom  → imageLightbox.ts
- *   426 stats                       → JournalStats count-up + hairline card
+ *   426 stats                       → JournalStats count-up + analysis card
  *   025 notched floating label      → EntryMetaFields (date / weather / location)
  *   436 delete confirmation         → DeleteConfirmModal
  *
@@ -5797,99 +5868,31 @@ body.aj-ui-lucian .journal-new-entry-button:hover {
 }
 
 /* --------------------------------------------------------------------------
-   3. Stats (Lucian 426 — hairline card, rolling numbers)
+   3. Analysis card & view (Lucian 426 — rolling numbers, soft surfaces)
    -------------------------------------------------------------------------- */
 
-body.aj-ui-lucian .journal-stats {
-	display: grid !important;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0 !important;
-	margin: 0 0 8px !important;
-	padding: 6px 2px !important;
-	border-radius: 16px !important;
-	/* base.css forces a transparent background on the classic stats row. */
-	background: var(--aj-card) !important;
-	box-shadow: var(--aj-shadow-sm) !important;
+/* The burgundy card stays as designed; Lucian only softens the lift/shadow
+   and rounds the tiles to the system radius. */
+body.aj-ui-lucian .journal-analysis-card {
+	border-radius: 24px;
+	box-shadow: 0 18px 38px -22px rgba(40, 20, 30, 0.6) !important;
+	transition: transform 0.4s var(--ux-ease), box-shadow 0.4s var(--ux-ease), filter 0.2s ease;
 }
 
-body.aj-ui-lucian .journal-stat-item {
-	position: relative;
-	display: flex !important;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 2px;
-	min-width: 0;
-	padding: 4px 6px !important;
-	border-radius: 0;
-	background: transparent;
-	border: none;
-	box-shadow: none;
+body.aj-ui-lucian .journal-analysis-card:hover {
+	box-shadow: 0 24px 46px -22px rgba(40, 20, 30, 0.72) !important;
 }
 
-body.aj-ui-lucian .journal-stat-item + .journal-stat-item::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 6px;
-	bottom: 6px;
-	width: 1px;
-	background: var(--ux-line-2);
+body.aj-ui-lucian .journal-analysis-tile {
+	border-radius: 16px;
 }
 
-body.aj-ui-lucian .journal-stat-icon {
-	width: 20px;
-	height: 20px;
-	flex: 0 0 20px;
-	display: grid;
-	place-items: center;
-	border-radius: 7px;
-	background: var(--aj-accent-soft);
-	color: var(--aj-accent-deep);
+body.aj-ui-lucian .journal-analysis-tile-icon {
+	border-radius: 10px;
 }
 
-body.aj-ui-lucian .journal-stat-icon-words {
-	color: var(--ux-accent-2);
-	background: color-mix(in srgb, var(--ux-accent-2) 13%, transparent);
-}
-
-body.aj-ui-lucian .journal-stat-icon-calendar {
-	color: var(--ux-mint);
-	background: color-mix(in srgb, var(--ux-mint) 13%, transparent);
-}
-
-body.aj-ui-lucian .journal-stat-icon svg {
-	width: 11px;
-	height: 11px;
-}
-
-body.aj-ui-lucian .journal-stat-text {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1px;
-	min-width: 0;
-}
-
-body.aj-ui-lucian .journal-stat-value {
-	font-family: var(--aj-serif);
-	font-size: 19px;
-	font-weight: 850;
-	line-height: 1.15;
-	letter-spacing: -0.03em;
-	font-variant-numeric: tabular-nums;
-	color: var(--aj-ink) !important;
-}
-
-body.aj-ui-lucian .journal-stat-label {
-	font-family: var(--aj-sans);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0;
-	color: var(--aj-muted) !important;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+body.aj-ui-lucian .journal-analysis-back {
+	border-radius: 50% !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -6187,6 +6190,7 @@ body.aj-ui-lucian .aj-settings > .journal-settings-section {
 
 @media (prefers-reduced-motion: reduce) {
 	body.aj-ui-lucian .journal-seg-knob,
+	body.aj-ui-lucian .journal-analysis-card,
 	body.aj-ui-lucian .journal-card,
 	body.aj-ui-lucian .journal-image,
 	body.aj-ui-lucian .aj-lightbox,

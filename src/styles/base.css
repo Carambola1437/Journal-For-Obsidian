@@ -318,92 +318,6 @@
 	flex-shrink: 0;
 }
 
-/* Stats (journal app design) */
-.journal-stats {
-	display: flex;
-	gap: 24px;
-	margin-bottom: 0;
-	padding: 0;
-	background: transparent !important;
-	/* Fully transparent, no background */
-	border-radius: 0;
-	flex-wrap: nowrap;
-	align-items: flex-start;
-}
-
-/* Stat item: vertical layout, icon+value on top, label below */
-.journal-stat-item {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 4px;
-	flex: 0 0 auto;
-	min-width: auto;
-}
-
-/* Icon and value on same line */
-.journal-stat-content {
-	display: flex;
-	flex-direction: row;
-	align-items: center;
-	gap: 6px;
-}
-
-.journal-stat-icon {
-	font-size: 20px;
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	margin-bottom: 0;
-	flex-shrink: 0;
-}
-
-.journal-stat-icon svg {
-	width: 20px;
-	height: 20px;
-	flex-shrink: 0;
-}
-
-.journal-stat-icon-flame svg {
-	color: #ef4444;
-	/* Red */
-}
-
-.journal-stat-icon-message svg {
-	color: #ef4444;
-	/* Red */
-}
-
-.journal-stat-icon-calendar svg {
-	color: #3b82f6;
-	/* Blue */
-}
-
-.journal-stat-value {
-	font-size: 20px;
-	font-weight: 600;
-	/* Journal app style: dark stat value */
-	color: #1a1a1a !important;
-	line-height: 1.2;
-	margin: 0;
-}
-
-.theme-dark .journal-stat-value {
-	color: #e0e0e0 !important;
-}
-
-.journal-stat-label {
-	font-size: 13px;
-	/* Journal app style: gray label */
-	color: #666666 !important;
-	line-height: 1.3;
-	margin: 0;
-}
-
-.theme-dark .journal-stat-label {
-	color: #999999 !important;
-}
-
 /* On this day cards */
 .journal-on-this-day-container {
 	margin-top: 24px;
@@ -1498,35 +1412,6 @@ body.on-this-day-modal-open {
 		padding: 12px 20px;
 	}
 
-	.journal-stats {
-		/* Keep horizontal layout for mobile */
-		flex-direction: row !important;
-		flex-wrap: wrap;
-		gap: 16px;
-		justify-content: space-between;
-	}
-
-	.journal-stat-item {
-		/* Let each item size adapt while staying horizontal */
-		flex: 1 1 auto;
-		min-width: 0;
-		max-width: none;
-	}
-
-	/* Mobile: adjust stat font size */
-	.journal-stat-value {
-		font-size: 18px;
-	}
-
-	.journal-stat-label {
-		font-size: 12px;
-	}
-
-	.journal-stat-icon svg {
-		width: 18px;
-		height: 18px;
-	}
-
 	/* Mobile: keep layout rules, ensure image width fills */
 	/* Note: do not override .journal-images-double and .journal-images-multiple layout */
 	.journal-images-single {
@@ -1559,22 +1444,6 @@ body.on-this-day-modal-open {
 		--journal-container-padding: 12px;
 	}
 
-	.journal-stats {
-		gap: 12px;
-	}
-
-	.journal-stat-value {
-		font-size: 16px;
-	}
-
-	.journal-stat-label {
-		font-size: 11px;
-	}
-
-	.journal-stat-icon svg {
-		width: 16px;
-		height: 16px;
-	}
 }
 
 /* ============================================

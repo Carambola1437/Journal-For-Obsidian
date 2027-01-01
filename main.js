@@ -1101,11 +1101,11 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef23(initialValue) {
+        function useRef24(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect23(create, deps) {
+        function useEffect24(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1117,11 +1117,11 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useLayoutEffect(create, deps);
         }
-        function useCallback10(callback, deps) {
+        function useCallback11(callback, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useCallback(callback, deps);
         }
-        function useMemo8(create, deps) {
+        function useMemo9(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useMemo(create, deps);
         }
@@ -1884,18 +1884,18 @@ var require_react_development = __commonJS({
         exports.memo = memo7;
         exports.startTransition = startTransition;
         exports.unstable_act = act;
-        exports.useCallback = useCallback10;
+        exports.useCallback = useCallback11;
         exports.useContext = useContext5;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect23;
+        exports.useEffect = useEffect24;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle2;
         exports.useInsertionEffect = useInsertionEffect;
         exports.useLayoutEffect = useLayoutEffect3;
-        exports.useMemo = useMemo8;
+        exports.useMemo = useMemo9;
         exports.useReducer = useReducer2;
-        exports.useRef = useRef23;
+        exports.useRef = useRef24;
         exports.useState = useState21;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
@@ -2392,9 +2392,9 @@ var require_react_dom_development = __commonJS({
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
           __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
         }
-        var React31 = require_react();
+        var React32 = require_react();
         var Scheduler = require_scheduler();
-        var ReactSharedInternals = React31.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React32.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         var suppressWarning = false;
         function setSuppressWarning(newSuppressWarning) {
           {
@@ -3999,7 +3999,7 @@ var require_react_dom_development = __commonJS({
           {
             if (props.value == null) {
               if (typeof props.children === "object" && props.children !== null) {
-                React31.Children.forEach(props.children, function(child) {
+                React32.Children.forEach(props.children, function(child) {
                   if (child == null) {
                     return;
                   }
@@ -23590,8 +23590,20 @@ var STRINGS_EN = {
   },
   stats: {
     consecutiveDays: "Consecutive days",
-    totalWords: "Words",
-    totalDays: "Days with entries"
+    totalWords: "Total words",
+    totalDays: "Days with entries",
+    analysis: "Analysis",
+    totalWordsExact: "words - total",
+    entriesThisYear: "Entries this year",
+    totalDaysShort: "Total days",
+    viewDetails: "View detailed stats and calendar",
+    detailsTitle: "Detailed stats",
+    back: "Back to journal",
+    calendar: "Calendar",
+    yearWords: "Words this year",
+    longestStreak: "Longest streak",
+    photos: "Photos",
+    averageWords: "Avg. words per entry"
   },
   emptyState: {
     welcomeTitle: "Your Journal",
@@ -23848,8 +23860,20 @@ var STRINGS_FR = {
   },
   stats: {
     consecutiveDays: "Jours cons\xE9cutifs",
-    totalWords: "Mots",
-    totalDays: "Jours avec entr\xE9es"
+    totalWords: "Total des mots",
+    totalDays: "Jours avec entr\xE9es",
+    analysis: "Analyse",
+    totalWordsExact: "mots - total",
+    entriesThisYear: "Entr\xE9es cette ann\xE9e",
+    totalDaysShort: "Total des jours",
+    viewDetails: "Voir les statistiques d\xE9taill\xE9es et le calendrier",
+    detailsTitle: "Statistiques d\xE9taill\xE9es",
+    back: "Retour au journal",
+    calendar: "Calendrier",
+    yearWords: "Mots cette ann\xE9e",
+    longestStreak: "Plus longue s\xE9rie",
+    photos: "Photos",
+    averageWords: "Moyenne de mots par entr\xE9e"
   },
   emptyState: {
     welcomeTitle: "Votre journal",
@@ -24105,9 +24129,21 @@ var STRINGS_ZH_CN = {
     more: "\u66F4\u591A\u64CD\u4F5C"
   },
   stats: {
-    consecutiveDays: "\u8FDE\u7EED\u7EAA\u5F55\u5929\u6570",
-    totalWords: "\u5B57\u6570",
-    totalDays: "\u5199\u65E5\u8BB0\u5929\u6570"
+    consecutiveDays: "\u8FDE\u7EED\u8BB0\u5F55\u5929\u6570",
+    totalWords: "\u603B\u5B57\u6570",
+    totalDays: "\u5199\u65E5\u8BB0\u5929\u6570",
+    analysis: "\u5206\u6790",
+    totalWordsExact: "\u4E2A\u5B57 - \u603B\u6570",
+    entriesThisYear: "\u4ECA\u5E74\u624B\u8BB0\u6570\u91CF",
+    totalDaysShort: "\u603B\u5929\u6570",
+    viewDetails: "\u67E5\u770B\u8BE6\u7EC6\u7EDF\u8BA1\u4E0E\u65E5\u5386",
+    detailsTitle: "\u8BE6\u7EC6\u7EDF\u8BA1",
+    back: "\u8FD4\u56DE\u65E5\u8BB0",
+    calendar: "\u65E5\u5386",
+    yearWords: "\u4ECA\u5E74\u5B57\u6570",
+    longestStreak: "\u6700\u957F\u8FDE\u7EED\u8BB0\u5F55",
+    photos: "\u7167\u7247",
+    averageWords: "\u5E73\u5747\u6BCF\u7BC7\u5B57\u6570"
   },
   emptyState: {
     welcomeTitle: "\u4F60\u7684\u65E5\u8BB0",
@@ -24364,8 +24400,20 @@ var STRINGS_ZH_TW = {
   },
   stats: {
     consecutiveDays: "\u9023\u7E8C\u7D00\u9304\u5929\u6578",
-    totalWords: "\u5B57\u6578",
-    totalDays: "\u5BEB\u65E5\u8A18\u5929\u6578"
+    totalWords: "\u7E3D\u5B57\u6578",
+    totalDays: "\u5BEB\u65E5\u8A18\u5929\u6578",
+    analysis: "\u5206\u6790",
+    totalWordsExact: "\u500B\u5B57 - \u7E3D\u6578",
+    entriesThisYear: "\u4ECA\u5E74\u65E5\u8A18\u6578\u91CF",
+    totalDaysShort: "\u7E3D\u5929\u6578",
+    viewDetails: "\u67E5\u770B\u8A73\u7D30\u7D71\u8A08\u8207\u65E5\u66C6",
+    detailsTitle: "\u8A73\u7D30\u7D71\u8A08",
+    back: "\u8FD4\u56DE\u65E5\u8A18",
+    calendar: "\u65E5\u66C6",
+    yearWords: "\u4ECA\u5E74\u5B57\u6578",
+    longestStreak: "\u6700\u9577\u9023\u7E8C\u8A18\u9304",
+    photos: "\u7167\u7247",
+    averageWords: "\u5E73\u5747\u6BCF\u7BC7\u5B57\u6578"
   },
   emptyState: {
     welcomeTitle: "\u4F60\u7684\u65E5\u8A18",
@@ -24622,8 +24670,20 @@ var STRINGS_JA = {
   },
   stats: {
     consecutiveDays: "\u9023\u7D9A\u8A18\u9332\u65E5\u6570",
-    totalWords: "\u6587\u5B57\u6570",
-    totalDays: "\u8A18\u9332\u3057\u305F\u65E5\u6570"
+    totalWords: "\u7DCF\u6587\u5B57\u6570",
+    totalDays: "\u8A18\u9332\u3057\u305F\u65E5\u6570",
+    analysis: "\u5206\u6790",
+    totalWordsExact: "\u6587\u5B57 - \u5408\u8A08",
+    entriesThisYear: "\u4ECA\u5E74\u306E\u30A8\u30F3\u30C8\u30EA\u30FC\u6570",
+    totalDaysShort: "\u5408\u8A08\u65E5\u6570",
+    viewDetails: "\u8A73\u7D30\u7D71\u8A08\u3068\u30AB\u30EC\u30F3\u30C0\u30FC\u3092\u898B\u308B",
+    detailsTitle: "\u8A73\u7D30\u7D71\u8A08",
+    back: "\u30B8\u30E3\u30FC\u30CA\u30EB\u306B\u623B\u308B",
+    calendar: "\u30AB\u30EC\u30F3\u30C0\u30FC",
+    yearWords: "\u4ECA\u5E74\u306E\u6587\u5B57\u6570",
+    longestStreak: "\u6700\u9577\u9023\u7D9A\u8A18\u9332",
+    photos: "\u5199\u771F",
+    averageWords: "1\u4EF6\u3042\u305F\u308A\u306E\u5E73\u5747\u6587\u5B57\u6570"
   },
   emptyState: {
     welcomeTitle: "\u3042\u306A\u305F\u306E\u30B8\u30E3\u30FC\u30CA\u30EB",
@@ -24880,8 +24940,20 @@ var STRINGS_DE = {
   },
   stats: {
     consecutiveDays: "Zusammenh\xE4ngende Tage",
-    totalWords: "W\xF6rter",
-    totalDays: "Tage mit Eintr\xE4gen"
+    totalWords: "W\xF6rter gesamt",
+    totalDays: "Tage mit Eintr\xE4gen",
+    analysis: "Analyse",
+    totalWordsExact: "W\xF6rter - gesamt",
+    entriesThisYear: "Eintr\xE4ge dieses Jahr",
+    totalDaysShort: "Tage insgesamt",
+    viewDetails: "Detaillierte Statistiken und Kalender anzeigen",
+    detailsTitle: "Detaillierte Statistiken",
+    back: "Zur\xFCck zum Journal",
+    calendar: "Kalender",
+    yearWords: "W\xF6rter dieses Jahr",
+    longestStreak: "L\xE4ngste Serie",
+    photos: "Fotos",
+    averageWords: "\xD8 W\xF6rter pro Eintrag"
   },
   emptyState: {
     welcomeTitle: "Dein Journal",
@@ -25138,8 +25210,20 @@ var STRINGS_ES = {
   },
   stats: {
     consecutiveDays: "D\xEDas consecutivos",
-    totalWords: "Palabras",
-    totalDays: "D\xEDas con entradas"
+    totalWords: "Total de palabras",
+    totalDays: "D\xEDas con entradas",
+    analysis: "An\xE1lisis",
+    totalWordsExact: "palabras - total",
+    entriesThisYear: "Entradas este a\xF1o",
+    totalDaysShort: "Total de d\xEDas",
+    viewDetails: "Ver estad\xEDsticas detalladas y calendario",
+    detailsTitle: "Estad\xEDsticas detalladas",
+    back: "Volver al diario",
+    calendar: "Calendario",
+    yearWords: "Palabras este a\xF1o",
+    longestStreak: "Racha m\xE1s larga",
+    photos: "Fotos",
+    averageWords: "Media de palabras por entrada"
   },
   emptyState: {
     welcomeTitle: "Tu diario",
@@ -25396,8 +25480,20 @@ var STRINGS_KO = {
   },
   stats: {
     consecutiveDays: "\uC5F0\uC18D \uC791\uC131\uC77C",
-    totalWords: "\uB2E8\uC5B4 \uC218",
-    totalDays: "\uAE30\uB85D\uD55C \uC77C\uC218"
+    totalWords: "\uC804\uCCB4 \uB2E8\uC5B4 \uC218",
+    totalDays: "\uAE30\uB85D\uD55C \uC77C\uC218",
+    analysis: "\uBD84\uC11D",
+    totalWordsExact: "\uB2E8\uC5B4 - \uD569\uACC4",
+    entriesThisYear: "\uC62C\uD574 \uD56D\uBAA9 \uC218",
+    totalDaysShort: "\uCD1D \uC77C\uC218",
+    viewDetails: "\uC790\uC138\uD55C \uD1B5\uACC4\uC640 \uCE98\uB9B0\uB354 \uBCF4\uAE30",
+    detailsTitle: "\uC790\uC138\uD55C \uD1B5\uACC4",
+    back: "\uC800\uB110\uB85C \uB3CC\uC544\uAC00\uAE30",
+    calendar: "\uCE98\uB9B0\uB354",
+    yearWords: "\uC62C\uD574 \uB2E8\uC5B4 \uC218",
+    longestStreak: "\uCD5C\uC7A5 \uC5F0\uC18D \uAE30\uB85D",
+    photos: "\uC0AC\uC9C4",
+    averageWords: "\uD56D\uBAA9\uB2F9 \uD3C9\uADE0 \uB2E8\uC5B4 \uC218"
   },
   emptyState: {
     welcomeTitle: "\uB098\uC758 \uC800\uB110",
@@ -25654,8 +25750,20 @@ var STRINGS_PT = {
   },
   stats: {
     consecutiveDays: "Dias consecutivos",
-    totalWords: "Palavras",
-    totalDays: "Dias com entradas"
+    totalWords: "Total de palavras",
+    totalDays: "Dias com entradas",
+    analysis: "An\xE1lise",
+    totalWordsExact: "palavras - total",
+    entriesThisYear: "Entradas este ano",
+    totalDaysShort: "Total de dias",
+    viewDetails: "Ver estat\xEDsticas detalhadas e calend\xE1rio",
+    detailsTitle: "Estat\xEDsticas detalhadas",
+    back: "Voltar ao di\xE1rio",
+    calendar: "Calend\xE1rio",
+    yearWords: "Palavras este ano",
+    longestStreak: "Maior sequ\xEAncia",
+    photos: "Fotos",
+    averageWords: "M\xE9dia de palavras por entrada"
   },
   emptyState: {
     welcomeTitle: "Seu Di\xE1rio",
@@ -25912,8 +26020,20 @@ var STRINGS_RU = {
   },
   stats: {
     consecutiveDays: "\u0414\u043D\u0435\u0439 \u043F\u043E\u0434\u0440\u044F\u0434",
-    totalWords: "\u0421\u043B\u043E\u0432",
-    totalDays: "\u0414\u043D\u0435\u0439 \u0441 \u0437\u0430\u043F\u0438\u0441\u044F\u043C\u0438"
+    totalWords: "\u0412\u0441\u0435\u0433\u043E \u0441\u043B\u043E\u0432",
+    totalDays: "\u0414\u043D\u0435\u0439 \u0441 \u0437\u0430\u043F\u0438\u0441\u044F\u043C\u0438",
+    analysis: "\u0410\u043D\u0430\u043B\u0438\u0437",
+    totalWordsExact: "\u0441\u043B\u043E\u0432 - \u0432\u0441\u0435\u0433\u043E",
+    entriesThisYear: "\u0417\u0430\u043F\u0438\u0441\u0435\u0439 \u0432 \u044D\u0442\u043E\u043C \u0433\u043E\u0434\u0443",
+    totalDaysShort: "\u0412\u0441\u0435\u0433\u043E \u0434\u043D\u0435\u0439",
+    viewDetails: "\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0443 \u0438 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C",
+    detailsTitle: "\u041F\u043E\u0434\u0440\u043E\u0431\u043D\u0430\u044F \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430",
+    back: "\u041D\u0430\u0437\u0430\u0434 \u043A \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0443",
+    calendar: "\u041A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044C",
+    yearWords: "\u0421\u043B\u043E\u0432 \u0432 \u044D\u0442\u043E\u043C \u0433\u043E\u0434\u0443",
+    longestStreak: "\u0421\u0430\u043C\u0430\u044F \u0434\u043B\u0438\u043D\u043D\u0430\u044F \u0441\u0435\u0440\u0438\u044F",
+    photos: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    averageWords: "\u0421\u0440\u0435\u0434\u043D\u0435\u0435 \u0441\u043B\u043E\u0432 \u043D\u0430 \u0437\u0430\u043F\u0438\u0441\u044C"
   },
   emptyState: {
     welcomeTitle: "\u0412\u0430\u0448 \u0434\u043D\u0435\u0432\u043D\u0438\u043A",
@@ -26173,8 +26293,20 @@ var STRINGS_IT = {
   },
   stats: {
     consecutiveDays: "Giorni consecutivi",
-    totalWords: "Parole",
-    totalDays: "Giorni con voci"
+    totalWords: "Totale parole",
+    totalDays: "Giorni con voci",
+    analysis: "Analisi",
+    totalWordsExact: "parole - totale",
+    entriesThisYear: "Voci quest\u2019anno",
+    totalDaysShort: "Giorni totali",
+    viewDetails: "Vedi statistiche dettagliate e calendario",
+    detailsTitle: "Statistiche dettagliate",
+    back: "Torna al diario",
+    calendar: "Calendario",
+    yearWords: "Parole quest\u2019anno",
+    longestStreak: "Serie pi\xF9 lunga",
+    photos: "Foto",
+    averageWords: "Media parole per voce"
   },
   emptyState: {
     welcomeTitle: "Il tuo diario",
@@ -26463,7 +26595,7 @@ function getCurrentLanguage() {
 
 // src/view/JournalView.tsx
 var import_client2 = __toESM(require_client());
-var import_react39 = __toESM(require_react());
+var import_react40 = __toESM(require_react());
 
 // src/context/JournalViewContext.tsx
 var import_react = __toESM(require_react());
@@ -26498,7 +26630,7 @@ var JournalViewProvider = ({
 };
 
 // src/components/JournalViewContainer.tsx
-var import_react38 = __toESM(require_react());
+var import_react39 = __toESM(require_react());
 
 // src/context/JournalDataContext.tsx
 var import_react2 = __toESM(require_react());
@@ -32639,7 +32771,6 @@ async function createNewEntry(app, plugin, targetFolderPath) {
 // src/components/JournalHeader.tsx
 var MODES = [
   { mode: "list", icon: "timeline", classicIcon: "list", label: strings.view.listMode },
-  { mode: "calendar", icon: "calendar", classicIcon: "calendar", label: strings.view.calendarMode },
   { mode: "map", icon: "map", classicIcon: "map", label: strings.view.mapMode }
 ];
 var JournalHeader = () => {
@@ -32651,8 +32782,10 @@ var JournalHeader = () => {
   const itemRefs = (0, import_react19.useRef)([]);
   const [knob, setKnob] = (0, import_react19.useState)({ left: 3, right: 3 });
   const [direction, setDirection] = (0, import_react19.useState)("");
-  const activeIndex = Math.max(0, MODES.findIndex((item) => item.mode === viewMode));
+  const activeIndex = MODES.findIndex((item) => item.mode === viewMode);
   const measure = (0, import_react19.useCallback)(() => {
+    if (activeIndex < 0)
+      return;
     const seg = segRef.current;
     const item = itemRefs.current[activeIndex];
     if (!seg || !item)
@@ -32691,7 +32824,8 @@ var JournalHeader = () => {
       return;
     event.preventDefault();
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
-    selectMode((activeIndex + step + MODES.length) % MODES.length, true);
+    const nextIndex = activeIndex < 0 ? step > 0 ? 0 : MODES.length - 1 : (activeIndex + step + MODES.length) % MODES.length;
+    selectMode(nextIndex, true);
   };
   const handleCreateEntry = async () => {
     const file = await createNewEntry(app, plugin, targetFolderPath);
@@ -32707,7 +32841,7 @@ var JournalHeader = () => {
       "aria-label": strings.view.title,
       onKeyDown: handleTabKeyDown
     },
-    /* @__PURE__ */ import_react19.default.createElement(
+    activeIndex >= 0 && /* @__PURE__ */ import_react19.default.createElement(
       "span",
       {
         className: "journal-seg-knob",
@@ -32725,7 +32859,7 @@ var JournalHeader = () => {
         type: "button",
         role: "tab",
         "aria-selected": viewMode === mode,
-        tabIndex: viewMode === mode ? 0 : -1,
+        tabIndex: viewMode === mode || activeIndex < 0 && index === 0 ? 0 : -1,
         className: `journal-segmented-item ${viewMode === mode ? "is-active" : ""}`,
         onClick: () => selectMode(index),
         title: label,
@@ -32750,6 +32884,15 @@ var JournalHeader = () => {
 var import_react20 = __toESM(require_react());
 
 // src/utils/StatisticsCalculator.ts
+var DAY_MS = 24 * 60 * 60 * 1e3;
+function startOfLocalDay(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+function calendarDayDiff(from, to) {
+  return Math.round((to - from) / DAY_MS);
+}
 var StatisticsCalculator = class {
   /**
    * Calculate consecutive days with entries
@@ -32810,22 +32953,58 @@ var StatisticsCalculator = class {
   static calculateTotalImages(entries) {
     return entries.reduce((sum, e) => sum + e.images.length, 0);
   }
+  /**
+   * Count entries written in the given local calendar year
+   */
+  static calculateEntriesThisYear(entries, year = new Date().getFullYear()) {
+    return entries.reduce((count, e) => {
+      const d = new Date(e.date);
+      return d.getFullYear() === year ? count + 1 : count;
+    }, 0);
+  }
+  /**
+   * Sum the word count of entries written in the given local calendar year
+   */
+  static calculateWordsThisYear(entries, year = new Date().getFullYear()) {
+    return entries.reduce((sum, e) => {
+      const d = new Date(e.date);
+      return d.getFullYear() === year ? sum + e.wordCount : sum;
+    }, 0);
+  }
+  /**
+   * Longest run of consecutive calendar days that have at least one entry.
+   * Duplicate dates count once; day gaps are rounded to stay DST-safe.
+   */
+  static calculateLongestStreak(entries) {
+    if (entries.length === 0)
+      return 0;
+    const uniqueDays = Array.from(new Set(entries.map((e) => startOfLocalDay(e.date)))).sort((a, b) => a - b);
+    if (uniqueDays.length === 0)
+      return 0;
+    let longest = 1;
+    let current = 1;
+    for (let i = 1; i < uniqueDays.length; i++) {
+      if (calendarDayDiff(uniqueDays[i - 1], uniqueDays[i]) === 1) {
+        current++;
+        if (current > longest)
+          longest = current;
+      } else {
+        current = 1;
+      }
+    }
+    return longest;
+  }
+  /**
+   * Average words per entry (rounded); 0 when there are no entries
+   */
+  static calculateAverageWords(entries) {
+    if (entries.length === 0)
+      return 0;
+    return Math.round(StatisticsCalculator.calculateTotalWords(entries) / entries.length);
+  }
 };
 
 // src/components/JournalStats.tsx
-var formatNumber = (num) => {
-  if (num >= 1e4) {
-    const w = Math.floor(num / 1e4);
-    const remainder = Math.floor(num % 1e4 / 1e3);
-    return remainder > 0 ? `${w}.${remainder}w` : `${w}w`;
-  }
-  if (num >= 1e3) {
-    const k = Math.floor(num / 1e3);
-    const remainder = Math.floor(num % 1e3 / 100);
-    return remainder > 0 ? `${k}.${remainder}k` : `${k}k`;
-  }
-  return num.toString();
-};
 function useCountUp(target, duration = 900) {
   const [value, setValue] = (0, import_react20.useState)(0);
   const previousRef = (0, import_react20.useRef)(0);
@@ -32851,53 +33030,246 @@ function useCountUp(target, duration = 900) {
   }, [target, duration]);
   return value;
 }
-var StatCell = ({ stat, animate }) => {
-  const counted = useCountUp(animate ? stat.value : 0);
-  const value = animate ? counted : stat.value;
-  return /* @__PURE__ */ import_react20.default.createElement(
-    "div",
-    {
-      className: "journal-stat-item",
-      role: "group",
-      "aria-label": `${stat.label}: ${formatNumber(stat.value)}`
-    },
-    /* @__PURE__ */ import_react20.default.createElement("div", { className: `journal-stat-icon journal-stat-icon-${stat.tone}` }, /* @__PURE__ */ import_react20.default.createElement(Icon, { name: stat.icon, size: 13 })),
-    /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stat-text", "aria-hidden": "true" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stat-value" }, formatNumber(Math.round(value))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stat-label" }, stat.label))
-  );
-};
 var JournalStats = (0, import_react20.memo)(() => {
   const { entries } = useJournalData();
+  const { setViewMode } = useJournalViewMode();
   const { plugin } = useJournalView();
   const animate = resolveUiStyle(plugin == null ? void 0 : plugin.settings) === "lucian";
-  const stats = (0, import_react20.useMemo)(() => [
+  const stats = (0, import_react20.useMemo)(() => ({
+    totalWords: StatisticsCalculator.calculateTotalWords(entries),
+    entriesThisYear: StatisticsCalculator.calculateEntriesThisYear(entries),
+    totalDays: StatisticsCalculator.calculateTotalDays(entries)
+  }), [entries]);
+  const countedTotal = useCountUp(animate ? stats.totalWords : 0);
+  const totalDisplay = animate ? Math.round(countedTotal) : stats.totalWords;
+  return /* @__PURE__ */ import_react20.default.createElement(
+    "button",
     {
-      icon: "flame",
-      tone: "flame",
-      label: strings.stats.consecutiveDays,
-      value: StatisticsCalculator.calculateConsecutiveDays(entries)
+      type: "button",
+      className: "journal-analysis-card",
+      "aria-label": strings.stats.viewDetails,
+      title: strings.stats.viewDetails,
+      onClick: () => setViewMode("analysis")
     },
-    {
-      icon: "words",
-      tone: "words",
-      label: strings.stats.totalWords,
-      value: StatisticsCalculator.calculateTotalWords(entries)
-    },
-    {
-      icon: "calendar",
-      tone: "calendar",
-      label: strings.stats.totalDays,
-      value: StatisticsCalculator.calculateTotalDays(entries)
-    }
-  ], [entries]);
-  return /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stats" }, stats.map((stat) => /* @__PURE__ */ import_react20.default.createElement(StatCell, { key: stat.tone, stat, animate })));
+    /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-card-head" }, strings.stats.analysis),
+    /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-card-body" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-primary" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-total" }, totalDisplay), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-total-label" }, strings.stats.totalWordsExact)), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-sides" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side-top" }, /* @__PURE__ */ import_react20.default.createElement(Icon, { name: "book", size: 15 }), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side-value" }, stats.entriesThisYear)), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side-label" }, strings.stats.entriesThisYear)), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side" }, /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side-top" }, /* @__PURE__ */ import_react20.default.createElement(Icon, { name: "calendar", size: 15 }), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side-value" }, stats.totalDays)), /* @__PURE__ */ import_react20.default.createElement("span", { className: "journal-analysis-side-label" }, strings.stats.totalDaysShort))))
+  );
 });
 JournalStats.displayName = "JournalStats";
 
-// src/components/OnThisDaySection.tsx
+// src/components/JournalAnalysis.tsx
+var import_react36 = __toESM(require_react());
+
+// src/components/JournalCalendar.tsx
+var import_react25 = __toESM(require_react());
+
+// src/hooks/useCalendarMonth.ts
+var import_react21 = __toESM(require_react());
+function useCalendarMonth(entries) {
+  const [cursorMonth, setCursorMonth] = (0, import_react21.useState)(() => {
+    const d = new Date();
+    d.setDate(1);
+    return d;
+  });
+  const [selectedIso, setSelectedIso] = (0, import_react21.useState)(null);
+  const prevMonth = (0, import_react21.useCallback)(() => {
+    setCursorMonth((prev) => {
+      const d = new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
+      return d;
+    });
+  }, []);
+  const nextMonth = (0, import_react21.useCallback)(() => {
+    setCursorMonth((prev) => {
+      const d = new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
+      return d;
+    });
+  }, []);
+  const goToToday = (0, import_react21.useCallback)(() => {
+    const d = new Date();
+    d.setDate(1);
+    setCursorMonth(d);
+  }, []);
+  const { days, entriesByIso, firstImageUrlByIso } = (0, import_react21.useMemo)(() => {
+    const days2 = getMonthGrid(cursorMonth);
+    const entriesByIso2 = /* @__PURE__ */ new Map();
+    const firstImageUrlByIso2 = /* @__PURE__ */ new Map();
+    for (const entry of entries) {
+      const iso = dateToIso(entry.date);
+      if (!entriesByIso2.has(iso)) {
+        entriesByIso2.set(iso, entry);
+        if (entry.images.length > 0 && entry.images[0].url) {
+          firstImageUrlByIso2.set(iso, entry.images[0].url);
+        }
+      }
+    }
+    return { days: days2, entriesByIso: entriesByIso2, firstImageUrlByIso: firstImageUrlByIso2 };
+  }, [entries, cursorMonth]);
+  return {
+    cursorMonth,
+    setCursorMonth,
+    prevMonth,
+    nextMonth,
+    goToToday,
+    selectedIso,
+    setSelectedIso,
+    days,
+    entriesByIso,
+    firstImageUrlByIso
+  };
+}
+
+// src/components/CalendarHeader.tsx
 var import_react22 = __toESM(require_react());
+var ChevronLeftIcon = () => /* @__PURE__ */ import_react22.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react22.default.createElement("polyline", { points: "15 18 9 12 15 6" }));
+var ChevronRightIcon = () => /* @__PURE__ */ import_react22.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react22.default.createElement("polyline", { points: "9 18 15 12 9 6" }));
+var CalendarHeader = ({
+  cursorMonth,
+  onPrevMonth,
+  onNextMonth,
+  onGoToToday
+}) => {
+  const year = cursorMonth.getFullYear();
+  const month = cursorMonth.getMonth() + 1;
+  const monthLabel = `${year}.${String(month).padStart(2, "0")}`;
+  return /* @__PURE__ */ import_react22.default.createElement("div", { className: "journal-calendar-header" }, /* @__PURE__ */ import_react22.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "journal-calendar-nav journal-calendar-nav-arrow journal-calendar-nav-prev",
+      onClick: onPrevMonth,
+      title: strings.calendar.prevMonth,
+      "aria-label": strings.calendar.prevMonth
+    },
+    /* @__PURE__ */ import_react22.default.createElement(ChevronLeftIcon, null)
+  ), /* @__PURE__ */ import_react22.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "journal-calendar-nav journal-calendar-nav-title",
+      onClick: onGoToToday,
+      title: strings.calendar.goToToday
+    },
+    monthLabel
+  ), /* @__PURE__ */ import_react22.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "journal-calendar-nav journal-calendar-nav-arrow journal-calendar-nav-next",
+      onClick: onNextMonth,
+      title: strings.calendar.nextMonth,
+      "aria-label": strings.calendar.nextMonth
+    },
+    /* @__PURE__ */ import_react22.default.createElement(ChevronRightIcon, null)
+  ));
+};
+
+// src/components/CalendarGrid.tsx
+var import_react24 = __toESM(require_react());
+
+// src/components/CalendarDayCell.tsx
+var import_react23 = __toESM(require_react());
+var CalendarDayCell = (0, import_react23.memo)(function CalendarDayCell2({
+  day,
+  entry,
+  imageUrl,
+  isSelected,
+  onClick
+}) {
+  var _a2;
+  const hasEntry = !!entry;
+  const isEmpty = !hasEntry && day.type === "current";
+  const handleClick = () => {
+    onClick(entry, day.iso);
+  };
+  const dayNum = day.date.getDate();
+  return /* @__PURE__ */ import_react23.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: `journal-calendar-day-cell ${day.type} ${day.isToday ? "is-today" : ""} ${isSelected ? "is-selected" : ""} ${hasEntry ? "has-entry" : ""} ${imageUrl ? "has-image" : ""} ${isEmpty ? "is-empty" : ""}`,
+      onClick: handleClick,
+      title: hasEntry ? (_a2 = entry == null ? void 0 : entry.title) != null ? _a2 : day.iso : day.iso
+    },
+    /* @__PURE__ */ import_react23.default.createElement("span", { className: "journal-calendar-day-cell-inner" }, imageUrl ? /* @__PURE__ */ import_react23.default.createElement(
+      "img",
+      {
+        src: imageUrl,
+        alt: "",
+        className: "journal-calendar-day-image",
+        loading: "lazy"
+      }
+    ) : /* @__PURE__ */ import_react23.default.createElement("span", { className: "journal-calendar-day-placeholder" }), /* @__PURE__ */ import_react23.default.createElement("span", { className: "journal-calendar-day-number" }, dayNum))
+  );
+});
+
+// src/components/CalendarGrid.tsx
+var WEEKDAY_LABELS = strings.calendar.weekdayShort;
+var CalendarGrid = ({
+  days,
+  entriesByIso,
+  firstImageUrlByIso,
+  selectedIso,
+  onSelect
+}) => {
+  const { app, plugin } = useJournalView();
+  const handleDayClick = (entry, iso) => {
+    onSelect(iso);
+    if (entry) {
+      void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
+    }
+  };
+  return /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-calendar-grid" }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-calendar-weekdays" }, WEEKDAY_LABELS.map((label, index) => /* @__PURE__ */ import_react24.default.createElement("span", { key: `weekday-${index}`, className: "journal-calendar-weekday" }, label))), /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-calendar-days" }, days.map((day) => /* @__PURE__ */ import_react24.default.createElement(
+    CalendarDayCell,
+    {
+      key: day.iso + day.type,
+      day,
+      entry: entriesByIso.get(day.iso),
+      imageUrl: firstImageUrlByIso.get(day.iso),
+      isSelected: selectedIso === day.iso,
+      onClick: handleDayClick
+    }
+  ))));
+};
+
+// src/components/JournalCalendar.tsx
+var JournalCalendar = () => {
+  const { entries } = useJournalData();
+  const {
+    cursorMonth,
+    prevMonth,
+    nextMonth,
+    goToToday,
+    selectedIso,
+    setSelectedIso,
+    days,
+    entriesByIso,
+    firstImageUrlByIso
+  } = useCalendarMonth(entries);
+  return /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-calendar-section" }, /* @__PURE__ */ import_react25.default.createElement(
+    CalendarHeader,
+    {
+      cursorMonth,
+      onPrevMonth: prevMonth,
+      onNextMonth: nextMonth,
+      onGoToToday: goToToday
+    }
+  ), /* @__PURE__ */ import_react25.default.createElement(
+    CalendarGrid,
+    {
+      days,
+      entriesByIso,
+      firstImageUrlByIso,
+      selectedIso,
+      onSelect: setSelectedIso
+    }
+  ));
+};
+
+// src/components/OnThisDaySection.tsx
+var import_react27 = __toESM(require_react());
 
 // src/components/OnThisDayTile.tsx
-var import_react21 = __toESM(require_react());
+var import_react26 = __toESM(require_react());
 
 // src/utils/onThisDay.ts
 function isOnThisDay(entry) {
@@ -32924,7 +33296,7 @@ function truncateTitle(title, maxLen) {
     return stripped;
   return stripped.slice(0, maxLen) + "\u2026";
 }
-var OnThisDayTile = (0, import_react21.memo)(
+var OnThisDayTile = (0, import_react26.memo)(
   ({ entry, yearsAgo }) => {
     const { app, plugin } = useJournalView();
     const excerpt = generatePlainPreview(entry.content || entry.preview || "", EXCERPT_PREVIEW_LIMIT);
@@ -32936,21 +33308,21 @@ var OnThisDayTile = (0, import_react21.memo)(
       void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
     };
     const label = yearsAgo != null ? yearsAgo : formatYearsAgo(entry);
-    return /* @__PURE__ */ import_react21.default.createElement(
+    return /* @__PURE__ */ import_react26.default.createElement(
       "button",
       {
         type: "button",
         className: `on-this-day-tile ${hasImage ? "" : "on-this-day-tile-no-image"}`,
         onClick: handleClick
       },
-      /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-inner" }, hasImage && firstImage ? /* @__PURE__ */ import_react21.default.createElement(import_react21.default.Fragment, null, /* @__PURE__ */ import_react21.default.createElement(
+      /* @__PURE__ */ import_react26.default.createElement("div", { className: "on-this-day-tile-inner" }, hasImage && firstImage ? /* @__PURE__ */ import_react26.default.createElement(import_react26.default.Fragment, null, /* @__PURE__ */ import_react26.default.createElement(
         "div",
         {
           className: "on-this-day-tile-bg",
           style: { backgroundImage: `url(${firstImage.url})` },
           "aria-hidden": true
         }
-      ), /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-overlay", "aria-hidden": true })) : null, /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-content" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-title" }, title), /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-excerpt" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-excerpt-inner" }, excerpt)), /* @__PURE__ */ import_react21.default.createElement("span", { className: "on-this-day-tile-label" }, label)))
+      ), /* @__PURE__ */ import_react26.default.createElement("div", { className: "on-this-day-tile-overlay", "aria-hidden": true })) : null, /* @__PURE__ */ import_react26.default.createElement("div", { className: "on-this-day-tile-content" }, /* @__PURE__ */ import_react26.default.createElement("div", { className: "on-this-day-tile-title" }, title), /* @__PURE__ */ import_react26.default.createElement("div", { className: "on-this-day-tile-excerpt" }, /* @__PURE__ */ import_react26.default.createElement("div", { className: "on-this-day-tile-excerpt-inner" }, excerpt)), /* @__PURE__ */ import_react26.default.createElement("span", { className: "on-this-day-tile-label" }, label)))
     );
   },
   (prev, next) => prev.entry.file.path === next.entry.file.path
@@ -32962,17 +33334,17 @@ var OnThisDaySection = () => {
   const onThisDayEntries = getOnThisDayEntries(entries);
   if (onThisDayEntries.length === 0)
     return null;
-  return /* @__PURE__ */ import_react22.default.createElement("section", { className: "on-this-day-section on-this-day-section-v2" }, /* @__PURE__ */ import_react22.default.createElement("h2", { className: "aj-strip-title" }, /* @__PURE__ */ import_react22.default.createElement(Icon, { name: "sparkles", size: 15 }), strings.view.onThisDay), /* @__PURE__ */ import_react22.default.createElement("div", { className: "on-this-day-tiles" }, onThisDayEntries.map((entry) => /* @__PURE__ */ import_react22.default.createElement(OnThisDayTile, { key: entry.file.path, entry, yearsAgo: formatYearsAgo(entry) }))));
+  return /* @__PURE__ */ import_react27.default.createElement("section", { className: "on-this-day-section on-this-day-section-v2" }, /* @__PURE__ */ import_react27.default.createElement("h2", { className: "aj-strip-title" }, /* @__PURE__ */ import_react27.default.createElement(Icon, { name: "sparkles", size: 15 }), strings.view.onThisDay), /* @__PURE__ */ import_react27.default.createElement("div", { className: "on-this-day-tiles" }, onThisDayEntries.map((entry) => /* @__PURE__ */ import_react27.default.createElement(OnThisDayTile, { key: entry.file.path, entry, yearsAgo: formatYearsAgo(entry) }))));
 };
 
 // src/components/JournalList.tsx
-var import_react30 = __toESM(require_react());
+var import_react35 = __toESM(require_react());
 
 // src/hooks/useJournalScroll.ts
-var import_react23 = __toESM(require_react());
+var import_react28 = __toESM(require_react());
 
 // node_modules/.pnpm/@tanstack+react-virtual@3.1_8fbf72344da7391dd7103253e406c4ab/node_modules/@tanstack/react-virtual/dist/esm/index.js
-var React17 = __toESM(require_react(), 1);
+var React21 = __toESM(require_react(), 1);
 var import_react_dom = __toESM(require_react_dom(), 1);
 
 // node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/lazy-measurements.js
@@ -33013,7 +33385,7 @@ function createLazyMeasurementsView(cache, flat, built) {
 }
 
 // node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/utils.js
-function memo3(getDeps, fn, opts) {
+function memo4(getDeps, fn, opts) {
   var _a2;
   let deps = (_a2 = opts.initialDeps) != null ? _a2 : [];
   let result;
@@ -33834,7 +34206,7 @@ var Virtualizer = class {
       var _a2, _b;
       (_b = (_a2 = this.options).onChange) == null ? void 0 : _b.call(_a2, this, sync);
     };
-    this.maybeNotify = memo3(
+    this.maybeNotify = memo4(
       () => {
         this.calculateRange();
         return [
@@ -34216,7 +34588,7 @@ var Virtualizer = class {
       this.scrollOffset = (_a2 = this.scrollOffset) != null ? _a2 : typeof this.options.initialOffset === "function" ? this.options.initialOffset(this) : this.options.initialOffset;
       return this.scrollOffset;
     };
-    this.getMeasurementOptions = memo3(
+    this.getMeasurementOptions = memo4(
       () => [
         this.options.count,
         this.options.paddingStart,
@@ -34251,7 +34623,7 @@ var Virtualizer = class {
     );
     this.laneKey = (index, key) => this.options.laneAssignmentMode === "measured" ? key : index;
     this.isIndexInRange = (index) => index >= 0 && index < this.options.count;
-    this.getMeasurements = memo3(
+    this.getMeasurements = memo4(
       () => [this.getMeasurementOptions(), this.itemSizeCacheVersion],
       (measurementOptions, itemSizeCacheVersion) => {
         var _a3;
@@ -34457,7 +34829,7 @@ var Virtualizer = class {
         debug: () => this.options.debug
       }
     );
-    this.calculateRange = memo3(
+    this.calculateRange = memo4(
       () => [
         this.getMeasurements(),
         this.getSize(),
@@ -34491,7 +34863,7 @@ var Virtualizer = class {
         debug: () => this.options.debug
       }
     );
-    this.getVirtualIndexes = memo3(
+    this.getVirtualIndexes = memo4(
       () => {
         let startIndex = null;
         let endIndex = null;
@@ -34749,7 +35121,7 @@ var Virtualizer = class {
         }
       }
     };
-    this.getVirtualItems = memo3(
+    this.getVirtualItems = memo4(
       () => [this.getVirtualIndexes(), this.getMeasurements(), this._holdOffset],
       (indexes, measurements, hold) => {
         const virtualItems = [];
@@ -35516,16 +35888,16 @@ function calculateRangeImpl(measurements, outerSize, scrollOffset, lanes, flat, 
 }
 
 // node_modules/.pnpm/@tanstack+react-virtual@3.1_8fbf72344da7391dd7103253e406c4ab/node_modules/@tanstack/react-virtual/dist/esm/index.js
-var useIsomorphicLayoutEffect = typeof document !== "undefined" ? React17.useLayoutEffect : React17.useEffect;
+var useIsomorphicLayoutEffect = typeof document !== "undefined" ? React21.useLayoutEffect : React21.useEffect;
 function useVirtualizerBase({
   useFlushSync = true,
   directDomUpdates = false,
   directDomUpdatesMode = "transform",
   ...options
 }) {
-  const [, dispatch] = React17.useReducer((x) => x + 1, 0);
-  const rerender = React17.useRef(dispatch).current;
-  const directRef = React17.useRef({
+  const [, dispatch] = React21.useReducer((x) => x + 1, 0);
+  const rerender = React21.useRef(dispatch).current;
+  const directRef = React21.useRef({
     enabled: directDomUpdates,
     mode: directDomUpdatesMode,
     container: null,
@@ -35539,7 +35911,7 @@ function useVirtualizerBase({
   });
   directRef.current.enabled = directDomUpdates;
   directRef.current.mode = directDomUpdatesMode;
-  const measuringFromRef = React17.useRef(false);
+  const measuringFromRef = React21.useRef(false);
   const applyContainerSize = (instance2) => {
     const state = directRef.current;
     if (!state.enabled || !state.container)
@@ -35597,7 +35969,7 @@ function useVirtualizerBase({
       (_a2 = options.onChange) == null ? void 0 : _a2.call(options, instance2, sync);
     }
   };
-  const [instance] = React17.useState(() => {
+  const [instance] = React21.useState(() => {
     const v = new Virtualizer(
       resolvedOptions
     );
@@ -35660,9 +36032,9 @@ function useVirtualizer(options) {
 // src/hooks/useJournalScroll.ts
 var sizeCache = /* @__PURE__ */ new Map();
 var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
-  const parentRef = (0, import_react23.useRef)(null);
-  const [isContainerVisible, setIsContainerVisible] = (0, import_react23.useState)(true);
-  const listItems = (0, import_react23.useMemo)(() => {
+  const parentRef = (0, import_react28.useRef)(null);
+  const [isContainerVisible, setIsContainerVisible] = (0, import_react28.useState)(true);
+  const listItems = (0, import_react28.useMemo)(() => {
     const items = [];
     const grouped = groupByMonth(entries);
     const sortedGroups = Object.keys(grouped).sort((a, b) => {
@@ -35709,7 +36081,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     }
     return items;
   }, [entries]);
-  const filePathToIndex = (0, import_react23.useMemo)(() => {
+  const filePathToIndex = (0, import_react28.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const item of listItems) {
       if (item.type === "card" && item.entry)
@@ -35717,7 +36089,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     }
     return map;
   }, [listItems]);
-  const estimateSize = (0, import_react23.useCallback)((index) => {
+  const estimateSize = (0, import_react28.useCallback)((index) => {
     if (sizeCache.has(index)) {
       return sizeCache.get(index);
     }
@@ -35758,18 +36130,18 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
       return element.getBoundingClientRect().height;
     }
   });
-  const restoreScroll = (0, import_react23.useCallback)((saved) => {
+  const restoreScroll = (0, import_react28.useCallback)((saved) => {
     if (saved <= 0)
       return;
     virtualizer.scrollToOffset(saved, { behavior: "auto" });
   }, [virtualizer]);
-  const scrollToFile = (0, import_react23.useCallback)((filePath) => {
+  const scrollToFile = (0, import_react28.useCallback)((filePath) => {
     const index = filePathToIndex.get(filePath);
     if (index !== void 0) {
       virtualizer.scrollToIndex(index, { align: "auto", behavior: "auto" });
     }
   }, [virtualizer, filePathToIndex]);
-  (0, import_react23.useEffect)(() => {
+  (0, import_react28.useEffect)(() => {
     var _a2;
     const scrollEl = (_a2 = parentRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
     if (!scrollEl)
@@ -35802,7 +36174,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     ro.observe(scrollEl);
     return () => ro.disconnect();
   }, [virtualizer, scrollToFile, filePathToIndex]);
-  (0, import_react23.useEffect)(() => {
+  (0, import_react28.useEffect)(() => {
     var _a2;
     const scrollEl = (_a2 = parentRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
     if (!scrollEl || !scrollPositionRef)
@@ -35833,14 +36205,14 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 };
 
 // src/components/JournalCard.tsx
-var import_react29 = __toESM(require_react());
+var import_react34 = __toESM(require_react());
 var import_obsidian23 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
-var import_react25 = __toESM(require_react());
+var import_react30 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
-var import_react24 = __toESM(require_react());
+var import_react29 = __toESM(require_react());
 var import_obsidian20 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
@@ -35851,10 +36223,10 @@ function shouldThrottleRegen(key) {
   return Date.now() - last < REGEN_THROTTLE_MS;
 }
 function useThumbnailUrl(image, app) {
-  const [thumbUrl, setThumbUrl] = (0, import_react24.useState)(null);
-  const objectUrlRef = (0, import_react24.useRef)(null);
+  const [thumbUrl, setThumbUrl] = (0, import_react29.useState)(null);
+  const objectUrlRef = (0, import_react29.useRef)(null);
   const isExternal = image.path.startsWith("http://") || image.path.startsWith("https://");
-  (0, import_react24.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     var _a2;
     if (!app || !image.path || isExternal)
       return;
@@ -35902,7 +36274,7 @@ function useThumbnailUrl(image, app) {
     });
     return cleanup;
   }, [image.path, image.mtime, app, isExternal]);
-  (0, import_react24.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     var _a2;
     if (!app || !image.path || isExternal)
       return;
@@ -35943,11 +36315,11 @@ function useThumbnailUrl(image, app) {
 var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
   const { app } = useJournalView();
   const displayUrl = useThumbnailUrl(image, app);
-  const [isLoaded, setIsLoaded] = (0, import_react25.useState)(skipLazyLoad);
-  const [hasError, setHasError] = (0, import_react25.useState)(false);
-  const containerRef = (0, import_react25.useRef)(null);
-  const imgRef = (0, import_react25.useRef)(null);
-  (0, import_react25.useEffect)(() => {
+  const [isLoaded, setIsLoaded] = (0, import_react30.useState)(skipLazyLoad);
+  const [hasError, setHasError] = (0, import_react30.useState)(false);
+  const containerRef = (0, import_react30.useRef)(null);
+  const imgRef = (0, import_react30.useRef)(null);
+  (0, import_react30.useEffect)(() => {
     if (skipLazyLoad)
       return;
     if (!containerRef.current)
@@ -35998,9 +36370,9 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
   };
   const shouldShowImg = skipLazyLoad || isLoaded;
   if (hasError) {
-    return /* @__PURE__ */ import_react25.default.createElement("div", { className: `journal-image-container journal-image-container--error ${className || ""}` }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-image-placeholder" }));
+    return /* @__PURE__ */ import_react30.default.createElement("div", { className: `journal-image-container journal-image-container--error ${className || ""}` }, /* @__PURE__ */ import_react30.default.createElement("div", { className: "journal-image-placeholder" }));
   }
-  return /* @__PURE__ */ import_react25.default.createElement(
+  return /* @__PURE__ */ import_react30.default.createElement(
     "div",
     {
       ref: containerRef,
@@ -36011,7 +36383,7 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
       tabIndex: 0,
       "aria-label": `${strings.entryEditor.viewImage}: ${image.altText || image.name}`
     },
-    shouldShowImg ? /* @__PURE__ */ import_react25.default.createElement(
+    shouldShowImg ? /* @__PURE__ */ import_react30.default.createElement(
       "img",
       {
         ref: imgRef,
@@ -36025,11 +36397,11 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
         draggable: false,
         onDragStart: (e) => e.preventDefault()
       }
-    ) : /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-image-placeholder" }),
-    showMoreCount !== void 0 && showMoreCount > 0 && /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-image-more" }, "+", showMoreCount)
+    ) : /* @__PURE__ */ import_react30.default.createElement("div", { className: "journal-image-placeholder" }),
+    showMoreCount !== void 0 && showMoreCount > 0 && /* @__PURE__ */ import_react30.default.createElement("div", { className: "journal-image-more" }, "+", showMoreCount)
   );
 };
-var JournalImageContainer = (0, import_react25.memo)(({
+var JournalImageContainer = (0, import_react30.memo)(({
   images,
   totalImages,
   allImages,
@@ -36039,18 +36411,18 @@ var JournalImageContainer = (0, import_react25.memo)(({
   const containerClass = `journal-images journal-images-${imageCount === 1 ? "single" : imageCount === 2 ? "double" : imageCount === 3 ? "triple" : imageCount === 4 ? "quad" : "multiple"}`;
   const moreCount = totalImages > images.length ? totalImages - images.length : void 0;
   if (imageCount === 1) {
-    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react30.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[0], index: 0, showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 2) {
-    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[1], index: 1, showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react30.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[0], index: 0, skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[1], index: 1, showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 3) {
-    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-small", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-small", showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react30.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-small", skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-small", showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 4) {
-    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-quad-left", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-quad-right-top", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-images-quad-right-bottom" }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-quad-right-bottom-left", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[3], index: 3, className: "journal-image-container-quad-right-bottom-right", showMoreCount: moreCount, skipLazyLoad })));
+    return /* @__PURE__ */ import_react30.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-quad-left", skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-quad-right-top", skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement("div", { className: "journal-images-quad-right-bottom" }, /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-quad-right-bottom-left", skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[3], index: 3, className: "journal-image-container-quad-right-bottom-right", showMoreCount: moreCount, skipLazyLoad })));
   }
-  return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-images-multiple-right-grid" }, images.slice(1, 5).map((image, index) => /* @__PURE__ */ import_react25.default.createElement(
+  return /* @__PURE__ */ import_react30.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react30.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react30.default.createElement("div", { className: "journal-images-multiple-right-grid" }, images.slice(1, 5).map((image, index) => /* @__PURE__ */ import_react30.default.createElement(
     ImageItem,
     {
       key: index + 1,
@@ -36069,7 +36441,7 @@ var JournalImageContainer = (0, import_react25.memo)(({
 });
 
 // src/components/JournalCardMenu.tsx
-var import_react26 = __toESM(require_react());
+var import_react31 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
 var import_obsidian21 = require("obsidian");
@@ -36101,13 +36473,13 @@ var DeleteConfirmModal = class extends import_obsidian21.Modal {
 };
 
 // src/components/JournalCardMenu.tsx
-var MenuContext = (0, import_react26.createContext)(null);
+var MenuContext = (0, import_react31.createContext)(null);
 var MenuProvider = ({ children }) => {
-  const [openMenuId, setOpenMenuId] = (0, import_react26.useState)(null);
-  return /* @__PURE__ */ import_react26.default.createElement(MenuContext.Provider, { value: { openMenuId, setOpenMenuId } }, children);
+  const [openMenuId, setOpenMenuId] = (0, import_react31.useState)(null);
+  return /* @__PURE__ */ import_react31.default.createElement(MenuContext.Provider, { value: { openMenuId, setOpenMenuId } }, children);
 };
 var useMenuContext = () => {
-  const context = (0, import_react26.useContext)(MenuContext);
+  const context = (0, import_react31.useContext)(MenuContext);
   if (!context)
     throw new Error("useMenuContext must be used within MenuProvider");
   return context;
@@ -36116,10 +36488,10 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
   const { openMenuId, setOpenMenuId } = useMenuContext();
   const menuId = entry.file.path;
   const isOpen = openMenuId === menuId;
-  const rootRef = (0, import_react26.useRef)(null);
-  const close = (0, import_react26.useCallback)(() => setOpenMenuId(null), [setOpenMenuId]);
+  const rootRef = (0, import_react31.useRef)(null);
+  const close = (0, import_react31.useCallback)(() => setOpenMenuId(null), [setOpenMenuId]);
   useClickOutside(rootRef, isOpen, close);
-  return /* @__PURE__ */ import_react26.default.createElement("div", { className: "journal-card-menu-wrap", ref: rootRef, onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ import_react26.default.createElement(
+  return /* @__PURE__ */ import_react31.default.createElement("div", { className: "journal-card-menu-wrap", ref: rootRef, onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ import_react31.default.createElement(
     "button",
     {
       type: "button",
@@ -36130,8 +36502,8 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
       title: strings.common.more,
       onClick: () => setOpenMenuId(isOpen ? null : menuId)
     },
-    /* @__PURE__ */ import_react26.default.createElement(Icon, { name: "menu", size: 18 })
-  ), isOpen && /* @__PURE__ */ import_react26.default.createElement("div", { className: "journal-card-menu", role: "menu" }, /* @__PURE__ */ import_react26.default.createElement(
+    /* @__PURE__ */ import_react31.default.createElement(Icon, { name: "menu", size: 18 })
+  ), isOpen && /* @__PURE__ */ import_react31.default.createElement("div", { className: "journal-card-menu", role: "menu" }, /* @__PURE__ */ import_react31.default.createElement(
     "button",
     {
       type: "button",
@@ -36147,13 +36519,13 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
         }).open();
       }
     },
-    /* @__PURE__ */ import_react26.default.createElement(Icon, { name: "trash", size: 15 }),
-    /* @__PURE__ */ import_react26.default.createElement("span", null, strings.common.delete)
+    /* @__PURE__ */ import_react31.default.createElement(Icon, { name: "trash", size: 15 }),
+    /* @__PURE__ */ import_react31.default.createElement("span", null, strings.common.delete)
   )));
 };
 
 // src/components/MarkdownContent.tsx
-var import_react27 = __toESM(require_react());
+var import_react32 = __toESM(require_react());
 var import_obsidian22 = require("obsidian");
 var MarkdownContent = ({
   app,
@@ -36161,8 +36533,8 @@ var MarkdownContent = ({
   sourcePath,
   className
 }) => {
-  const containerRef = (0, import_react27.useRef)(null);
-  (0, import_react27.useEffect)(() => {
+  const containerRef = (0, import_react32.useRef)(null);
+  (0, import_react32.useEffect)(() => {
     const el = containerRef.current;
     if (!el)
       return;
@@ -36174,7 +36546,7 @@ var MarkdownContent = ({
       component.unload();
     };
   }, [app, markdown, sourcePath]);
-  (0, import_react27.useEffect)(() => {
+  (0, import_react32.useEffect)(() => {
     const el = containerRef.current;
     if (!el)
       return;
@@ -36195,20 +36567,20 @@ var MarkdownContent = ({
     el.addEventListener("click", handleImageClick, true);
     return () => el.removeEventListener("click", handleImageClick, true);
   }, []);
-  return /* @__PURE__ */ import_react27.default.createElement("div", { ref: containerRef, className });
+  return /* @__PURE__ */ import_react32.default.createElement("div", { ref: containerRef, className });
 };
 
 // src/hooks/usePlaceNameDisplay.ts
-var import_react28 = __toESM(require_react());
+var import_react33 = __toESM(require_react());
 function usePlaceNameDisplay(location, config) {
-  const [display, setDisplay] = (0, import_react28.useState)(() => {
+  const [display, setDisplay] = (0, import_react33.useState)(() => {
     const coords = parseCoordinateLocation(location);
     if (!coords)
       return location;
     return getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || "";
   });
-  const [failed, setFailed] = (0, import_react28.useState)(false);
-  (0, import_react28.useEffect)(() => {
+  const [failed, setFailed] = (0, import_react33.useState)(false);
+  (0, import_react33.useEffect)(() => {
     let cancelled = false;
     setFailed(false);
     const coords = parseCoordinateLocation(location);
@@ -36239,9 +36611,9 @@ function usePlaceNameDisplay(location, config) {
 }
 
 // src/components/JournalCard.tsx
-var JournalCard = (0, import_react29.memo)(({ entry, skipLazyLoad = false }) => {
+var JournalCard = (0, import_react34.memo)(({ entry, skipLazyLoad = false }) => {
   const { app, plugin } = useJournalView();
-  const cardRef = (0, import_react29.useRef)(null);
+  const cardRef = (0, import_react34.useRef)(null);
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
   const locationDisplay = usePlaceNameDisplay(entry.location || "", mapConfig);
   const handleCardClick = async (e) => {
@@ -36254,7 +36626,7 @@ var JournalCard = (0, import_react29.memo)(({ entry, skipLazyLoad = false }) => 
     } catch (e2) {
     }
   };
-  return /* @__PURE__ */ import_react29.default.createElement("div", { ref: cardRef, className: "journal-card", onClick: (e) => void handleCardClick(e) }, entry.images.length > 0 && /* @__PURE__ */ import_react29.default.createElement(
+  return /* @__PURE__ */ import_react34.default.createElement("div", { ref: cardRef, className: "journal-card", onClick: (e) => void handleCardClick(e) }, entry.images.length > 0 && /* @__PURE__ */ import_react34.default.createElement(
     JournalImageContainer,
     {
       images: entry.images.slice(0, CONTENT.MAX_IMAGES_PER_CARD),
@@ -36262,7 +36634,7 @@ var JournalCard = (0, import_react29.memo)(({ entry, skipLazyLoad = false }) => 
       allImages: entry.images,
       skipLazyLoad
     }
-  ), entry.title && /* @__PURE__ */ import_react29.default.createElement("h3", { className: "journal-title" }, entry.title), (entry.weather || entry.location) && /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-entry-meta" }, entry.weather && /* @__PURE__ */ import_react29.default.createElement("span", { className: "journal-meta-item", title: strings.entry.weather }, /* @__PURE__ */ import_react29.default.createElement(Icon, { name: "sun", size: 13 }), entry.weather), locationDisplay && /* @__PURE__ */ import_react29.default.createElement("span", { className: "journal-meta-item", title: strings.entry.location }, /* @__PURE__ */ import_react29.default.createElement(Icon, { name: "pin", size: 13 }), locationDisplay)), /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-content" }, /* @__PURE__ */ import_react29.default.createElement(
+  ), entry.title && /* @__PURE__ */ import_react34.default.createElement("h3", { className: "journal-title" }, entry.title), (entry.weather || entry.location) && /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-entry-meta" }, entry.weather && /* @__PURE__ */ import_react34.default.createElement("span", { className: "journal-meta-item", title: strings.entry.weather }, /* @__PURE__ */ import_react34.default.createElement(Icon, { name: "sun", size: 13 }), entry.weather), locationDisplay && /* @__PURE__ */ import_react34.default.createElement("span", { className: "journal-meta-item", title: strings.entry.location }, /* @__PURE__ */ import_react34.default.createElement(Icon, { name: "pin", size: 13 }), locationDisplay)), /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-content" }, /* @__PURE__ */ import_react34.default.createElement(
     MarkdownContent,
     {
       app,
@@ -36270,7 +36642,7 @@ var JournalCard = (0, import_react29.memo)(({ entry, skipLazyLoad = false }) => 
       sourcePath: entry.file.path,
       className: "journal-preview"
     }
-  )), /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-date-container" }, /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-date" }, formatDate(entry.date)), /* @__PURE__ */ import_react29.default.createElement(
+  )), /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-date-container" }, /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-date" }, formatDate(entry.date)), /* @__PURE__ */ import_react34.default.createElement(
     JournalCardMenu,
     {
       app,
@@ -36299,10 +36671,10 @@ function getScrollContainer(parent) {
 }
 var JournalList = () => {
   const { entries } = useJournalData();
-  const scrollPositionRef = (0, import_react30.useRef)(0);
+  const scrollPositionRef = (0, import_react35.useRef)(0);
   const { parentRef, virtualizer, listItems, restoreScroll, scrollToFile, filePathToIndex } = useJournalScroll(entries, scrollPositionRef, lastOpenedFilePathRef);
-  const itemRefs = (0, import_react30.useRef)(/* @__PURE__ */ new Map());
-  (0, import_react30.useEffect)(() => {
+  const itemRefs = (0, import_react35.useRef)(/* @__PURE__ */ new Map());
+  (0, import_react35.useEffect)(() => {
     const path = lastOpenedFilePathRef.current;
     const saved = scrollPositionRef.current;
     if (!path && saved <= 0)
@@ -36315,7 +36687,7 @@ var JournalList = () => {
       }
     });
   }, [entries.length, restoreScroll, scrollToFile, filePathToIndex]);
-  (0, import_react30.useEffect)(() => {
+  (0, import_react35.useEffect)(() => {
     const scrollEl = getScrollContainer(parentRef.current);
     if (scrollEl) {
       const rect = scrollEl.getBoundingClientRect();
@@ -36324,7 +36696,7 @@ var JournalList = () => {
       }
     }
   }, [entries.length, virtualizer]);
-  (0, import_react30.useEffect)(() => {
+  (0, import_react35.useEffect)(() => {
     const handler = () => {
       const path = lastOpenedFilePathRef.current;
       const saved = scrollPositionRef.current;
@@ -36346,13 +36718,13 @@ var JournalList = () => {
     document.addEventListener(JOURNAL_VIEW_ACTIVE_EVENT, handler);
     return () => document.removeEventListener(JOURNAL_VIEW_ACTIVE_EVENT, handler);
   }, [virtualizer, restoreScroll, scrollToFile, filePathToIndex]);
-  return /* @__PURE__ */ import_react30.default.createElement(
+  return /* @__PURE__ */ import_react35.default.createElement(
     "div",
     {
       ref: parentRef,
       className: "journal-list-container"
     },
-    /* @__PURE__ */ import_react30.default.createElement(
+    /* @__PURE__ */ import_react35.default.createElement(
       "div",
       {
         style: {
@@ -36375,7 +36747,7 @@ var JournalList = () => {
           }
         };
         if (item.type === "month-header") {
-          return /* @__PURE__ */ import_react30.default.createElement(
+          return /* @__PURE__ */ import_react35.default.createElement(
             "div",
             {
               key: `month-${item.monthKey}`,
@@ -36390,11 +36762,11 @@ var JournalList = () => {
                 transform: `translateY(${virtualItem.start}px)`
               }
             },
-            /* @__PURE__ */ import_react30.default.createElement("h2", { className: "journal-month-title" }, item.monthKey)
+            /* @__PURE__ */ import_react35.default.createElement("h2", { className: "journal-month-title" }, item.monthKey)
           );
         }
         if (item.type === "card" && item.entry) {
-          return /* @__PURE__ */ import_react30.default.createElement(
+          return /* @__PURE__ */ import_react35.default.createElement(
             "div",
             {
               key: item.entry.file.path,
@@ -36409,7 +36781,7 @@ var JournalList = () => {
                 transform: `translateY(${virtualItem.start}px)`
               }
             },
-            /* @__PURE__ */ import_react30.default.createElement(JournalCard, { entry: item.entry, skipLazyLoad: true })
+            /* @__PURE__ */ import_react35.default.createElement(JournalCard, { entry: item.entry, skipLazyLoad: true })
           );
         }
         return null;
@@ -36418,213 +36790,96 @@ var JournalList = () => {
   );
 };
 
-// src/components/JournalCalendar.tsx
-var import_react35 = __toESM(require_react());
-
-// src/hooks/useCalendarMonth.ts
-var import_react31 = __toESM(require_react());
-function useCalendarMonth(entries) {
-  const [cursorMonth, setCursorMonth] = (0, import_react31.useState)(() => {
-    const d = new Date();
-    d.setDate(1);
-    return d;
-  });
-  const [selectedIso, setSelectedIso] = (0, import_react31.useState)(null);
-  const prevMonth = (0, import_react31.useCallback)(() => {
-    setCursorMonth((prev) => {
-      const d = new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
-      return d;
-    });
-  }, []);
-  const nextMonth = (0, import_react31.useCallback)(() => {
-    setCursorMonth((prev) => {
-      const d = new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
-      return d;
-    });
-  }, []);
-  const goToToday = (0, import_react31.useCallback)(() => {
-    const d = new Date();
-    d.setDate(1);
-    setCursorMonth(d);
-  }, []);
-  const { days, entriesByIso, firstImageUrlByIso } = (0, import_react31.useMemo)(() => {
-    const days2 = getMonthGrid(cursorMonth);
-    const entriesByIso2 = /* @__PURE__ */ new Map();
-    const firstImageUrlByIso2 = /* @__PURE__ */ new Map();
-    for (const entry of entries) {
-      const iso = dateToIso(entry.date);
-      if (!entriesByIso2.has(iso)) {
-        entriesByIso2.set(iso, entry);
-        if (entry.images.length > 0 && entry.images[0].url) {
-          firstImageUrlByIso2.set(iso, entry.images[0].url);
-        }
-      }
-    }
-    return { days: days2, entriesByIso: entriesByIso2, firstImageUrlByIso: firstImageUrlByIso2 };
-  }, [entries, cursorMonth]);
-  return {
-    cursorMonth,
-    setCursorMonth,
-    prevMonth,
-    nextMonth,
-    goToToday,
-    selectedIso,
-    setSelectedIso,
-    days,
-    entriesByIso,
-    firstImageUrlByIso
-  };
-}
-
-// src/components/CalendarHeader.tsx
-var import_react32 = __toESM(require_react());
-var ChevronLeftIcon = () => /* @__PURE__ */ import_react32.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react32.default.createElement("polyline", { points: "15 18 9 12 15 6" }));
-var ChevronRightIcon = () => /* @__PURE__ */ import_react32.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react32.default.createElement("polyline", { points: "9 18 15 12 9 6" }));
-var CalendarHeader = ({
-  cursorMonth,
-  onPrevMonth,
-  onNextMonth,
-  onGoToToday
-}) => {
-  const year = cursorMonth.getFullYear();
-  const month = cursorMonth.getMonth() + 1;
-  const monthLabel = `${year}.${String(month).padStart(2, "0")}`;
-  return /* @__PURE__ */ import_react32.default.createElement("div", { className: "journal-calendar-header" }, /* @__PURE__ */ import_react32.default.createElement(
-    "button",
-    {
-      type: "button",
-      className: "journal-calendar-nav journal-calendar-nav-arrow journal-calendar-nav-prev",
-      onClick: onPrevMonth,
-      title: strings.calendar.prevMonth,
-      "aria-label": strings.calendar.prevMonth
-    },
-    /* @__PURE__ */ import_react32.default.createElement(ChevronLeftIcon, null)
-  ), /* @__PURE__ */ import_react32.default.createElement(
-    "button",
-    {
-      type: "button",
-      className: "journal-calendar-nav journal-calendar-nav-title",
-      onClick: onGoToToday,
-      title: strings.calendar.goToToday
-    },
-    monthLabel
-  ), /* @__PURE__ */ import_react32.default.createElement(
-    "button",
-    {
-      type: "button",
-      className: "journal-calendar-nav journal-calendar-nav-arrow journal-calendar-nav-next",
-      onClick: onNextMonth,
-      title: strings.calendar.nextMonth,
-      "aria-label": strings.calendar.nextMonth
-    },
-    /* @__PURE__ */ import_react32.default.createElement(ChevronRightIcon, null)
-  ));
-};
-
-// src/components/CalendarGrid.tsx
-var import_react34 = __toESM(require_react());
-
-// src/components/CalendarDayCell.tsx
-var import_react33 = __toESM(require_react());
-var CalendarDayCell = (0, import_react33.memo)(function CalendarDayCell2({
-  day,
-  entry,
-  imageUrl,
-  isSelected,
-  onClick
-}) {
-  var _a2;
-  const hasEntry = !!entry;
-  const isEmpty = !hasEntry && day.type === "current";
-  const handleClick = () => {
-    onClick(entry, day.iso);
-  };
-  const dayNum = day.date.getDate();
-  return /* @__PURE__ */ import_react33.default.createElement(
-    "button",
-    {
-      type: "button",
-      className: `journal-calendar-day-cell ${day.type} ${day.isToday ? "is-today" : ""} ${isSelected ? "is-selected" : ""} ${hasEntry ? "has-entry" : ""} ${imageUrl ? "has-image" : ""} ${isEmpty ? "is-empty" : ""}`,
-      onClick: handleClick,
-      title: hasEntry ? (_a2 = entry == null ? void 0 : entry.title) != null ? _a2 : day.iso : day.iso
-    },
-    /* @__PURE__ */ import_react33.default.createElement("span", { className: "journal-calendar-day-cell-inner" }, imageUrl ? /* @__PURE__ */ import_react33.default.createElement(
-      "img",
-      {
-        src: imageUrl,
-        alt: "",
-        className: "journal-calendar-day-image",
-        loading: "lazy"
-      }
-    ) : /* @__PURE__ */ import_react33.default.createElement("span", { className: "journal-calendar-day-placeholder" }), /* @__PURE__ */ import_react33.default.createElement("span", { className: "journal-calendar-day-number" }, dayNum))
-  );
-});
-
-// src/components/CalendarGrid.tsx
-var WEEKDAY_LABELS = strings.calendar.weekdayShort;
-var CalendarGrid = ({
-  days,
-  entriesByIso,
-  firstImageUrlByIso,
-  selectedIso,
-  onSelect
-}) => {
-  const { app, plugin } = useJournalView();
-  const handleDayClick = (entry, iso) => {
-    onSelect(iso);
-    if (entry) {
-      void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
-    }
-  };
-  return /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-grid" }, /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-weekdays" }, WEEKDAY_LABELS.map((label, index) => /* @__PURE__ */ import_react34.default.createElement("span", { key: `weekday-${index}`, className: "journal-calendar-weekday" }, label))), /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-days" }, days.map((day) => /* @__PURE__ */ import_react34.default.createElement(
-    CalendarDayCell,
-    {
-      key: day.iso + day.type,
-      day,
-      entry: entriesByIso.get(day.iso),
-      imageUrl: firstImageUrlByIso.get(day.iso),
-      isSelected: selectedIso === day.iso,
-      onClick: handleDayClick
-    }
-  ))));
-};
-
-// src/components/JournalCalendar.tsx
-var JournalCalendar = () => {
+// src/components/JournalAnalysis.tsx
+var JournalAnalysis = () => {
   const { entries } = useJournalData();
-  const {
-    cursorMonth,
-    prevMonth,
-    nextMonth,
-    goToToday,
-    selectedIso,
-    setSelectedIso,
-    days,
-    entriesByIso,
-    firstImageUrlByIso
-  } = useCalendarMonth(entries);
-  return /* @__PURE__ */ import_react35.default.createElement("div", { className: "journal-calendar-section" }, /* @__PURE__ */ import_react35.default.createElement(
-    CalendarHeader,
-    {
-      cursorMonth,
-      onPrevMonth: prevMonth,
-      onNextMonth: nextMonth,
-      onGoToToday: goToToday
+  const { setViewMode } = useJournalViewMode();
+  const rootRef = (0, import_react36.useRef)(null);
+  const scrollToTop = (0, import_react36.useCallback)(() => {
+    var _a2;
+    try {
+      const container = (_a2 = rootRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
+      if (container && typeof container.scrollTo === "function") {
+        container.scrollTo({ top: 0 });
+      }
+    } catch (e) {
     }
-  ), /* @__PURE__ */ import_react35.default.createElement(
-    CalendarGrid,
+  }, []);
+  (0, import_react36.useEffect)(() => {
+    scrollToTop();
+  }, [scrollToTop]);
+  const back = (0, import_react36.useCallback)(() => {
+    setViewMode("list");
+    scrollToTop();
+  }, [setViewMode, scrollToTop]);
+  const tiles = (0, import_react36.useMemo)(() => [
     {
-      days,
-      entriesByIso,
-      firstImageUrlByIso,
-      selectedIso,
-      onSelect: setSelectedIso
+      icon: "words",
+      label: strings.stats.totalWords,
+      value: StatisticsCalculator.calculateTotalWords(entries)
+    },
+    {
+      icon: "words",
+      label: strings.stats.yearWords,
+      value: StatisticsCalculator.calculateWordsThisYear(entries)
+    },
+    {
+      icon: "book",
+      label: strings.stats.entriesThisYear,
+      value: StatisticsCalculator.calculateEntriesThisYear(entries)
+    },
+    {
+      icon: "calendar",
+      label: strings.stats.totalDaysShort,
+      value: StatisticsCalculator.calculateTotalDays(entries)
+    },
+    {
+      icon: "flame",
+      label: strings.stats.consecutiveDays,
+      value: StatisticsCalculator.calculateConsecutiveDays(entries)
+    },
+    {
+      icon: "flame",
+      label: strings.stats.longestStreak,
+      value: StatisticsCalculator.calculateLongestStreak(entries)
+    },
+    {
+      icon: "image",
+      label: strings.stats.photos,
+      value: StatisticsCalculator.calculateTotalImages(entries)
+    },
+    {
+      icon: "words",
+      label: strings.stats.averageWords,
+      value: StatisticsCalculator.calculateAverageWords(entries)
     }
-  ));
+  ], [entries]);
+  return /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-analysis-view", ref: rootRef }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-analysis-topbar" }, /* @__PURE__ */ import_react36.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "journal-analysis-back",
+      "aria-label": strings.stats.back,
+      title: strings.stats.back,
+      onClick: back
+    },
+    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "chevron-left", size: 18 })
+  ), /* @__PURE__ */ import_react36.default.createElement("h2", { className: "journal-analysis-heading" }, strings.stats.analysis)), /* @__PURE__ */ import_react36.default.createElement("section", { className: "journal-analysis-details", "aria-label": strings.stats.detailsTitle }, /* @__PURE__ */ import_react36.default.createElement("h3", { className: "journal-analysis-section-title" }, strings.stats.detailsTitle), /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-analysis-grid" }, tiles.map((tile) => /* @__PURE__ */ import_react36.default.createElement(
+    "div",
+    {
+      key: tile.label,
+      className: "journal-analysis-tile",
+      role: "group",
+      "aria-label": `${tile.label}: ${tile.value}`
+    },
+    /* @__PURE__ */ import_react36.default.createElement("span", { className: "journal-analysis-tile-icon" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: tile.icon, size: 14 })),
+    /* @__PURE__ */ import_react36.default.createElement("span", { className: "journal-analysis-tile-text" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "journal-analysis-tile-value" }, tile.value), /* @__PURE__ */ import_react36.default.createElement("span", { className: "journal-analysis-tile-label" }, tile.label))
+  )))), /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-calendar-with-list" }, /* @__PURE__ */ import_react36.default.createElement("section", { className: "journal-analysis-calendar", "aria-label": strings.stats.calendar }, /* @__PURE__ */ import_react36.default.createElement("h3", { className: "journal-analysis-section-title" }, strings.stats.calendar), /* @__PURE__ */ import_react36.default.createElement(JournalCalendar, null)), /* @__PURE__ */ import_react36.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react36.default.createElement(JournalList, null)));
 };
+JournalAnalysis.displayName = "JournalAnalysis";
 
 // src/components/JournalMap.tsx
-var import_react36 = __toESM(require_react());
+var import_react37 = __toESM(require_react());
 function buildClusters(entries) {
   const clusters = /* @__PURE__ */ new Map();
   for (const entry of entries) {
@@ -36649,7 +36904,7 @@ var MapPopupItem = ({ entry, onOpen }) => {
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
   const placeName = usePlaceNameDisplay(entry.location || "", mapConfig);
   const thumb = (_a2 = entry.images[0]) == null ? void 0 : _a2.url;
-  return /* @__PURE__ */ import_react36.default.createElement("button", { type: "button", className: "aj-map-popup-item", onClick: onOpen }, thumb ? /* @__PURE__ */ import_react36.default.createElement(
+  return /* @__PURE__ */ import_react37.default.createElement("button", { type: "button", className: "aj-map-popup-item", onClick: onOpen }, thumb ? /* @__PURE__ */ import_react37.default.createElement(
     "img",
     {
       className: "aj-map-popup-thumb",
@@ -36663,24 +36918,24 @@ var MapPopupItem = ({ entry, onOpen }) => {
         openImageLightbox(thumb, ((_a3 = entry.images[0]) == null ? void 0 : _a3.altText) || ((_b = entry.images[0]) == null ? void 0 : _b.name) || entry.title, event.currentTarget);
       }
     }
-  ) : /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-thumb aj-map-popup-thumb-empty" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "book", size: 17 })), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-text" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-title" }, entry.title || entry.file.basename), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-meta" }, strings.formatDate(entry.date), placeName ? ` \xB7 ${placeName}` : "")), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-open" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "chevron-right", size: 16 })));
+  ) : /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-popup-thumb aj-map-popup-thumb-empty" }, /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "book", size: 17 })), /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-popup-text" }, /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-popup-title" }, entry.title || entry.file.basename), /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-popup-meta" }, strings.formatDate(entry.date), placeName ? ` \xB7 ${placeName}` : "")), /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-popup-open" }, /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "chevron-right", size: 16 })));
 };
 var JournalMap = () => {
   var _a2;
   const { app, plugin } = useJournalView();
   const { entries } = useJournalData();
-  const [selectedKey, setSelectedKey] = (0, import_react36.useState)(null);
-  const hostRef = (0, import_react36.useRef)(null);
-  const surfaceRef = (0, import_react36.useRef)(null);
-  const fittedRef = (0, import_react36.useRef)(false);
+  const [selectedKey, setSelectedKey] = (0, import_react37.useState)(null);
+  const hostRef = (0, import_react37.useRef)(null);
+  const surfaceRef = (0, import_react37.useRef)(null);
+  const fittedRef = (0, import_react37.useRef)(false);
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
-  const clusters = (0, import_react36.useMemo)(() => buildClusters(entries), [entries]);
-  const locatedEntries = (0, import_react36.useMemo)(
+  const clusters = (0, import_react37.useMemo)(() => buildClusters(entries), [entries]);
+  const locatedEntries = (0, import_react37.useMemo)(
     () => clusters.reduce((sum, cluster) => sum + cluster.entries.length, 0),
     [clusters]
   );
   const missingCount = entries.length - locatedEntries;
-  (0, import_react36.useEffect)(() => {
+  (0, import_react37.useEffect)(() => {
     const host = hostRef.current;
     if (!host)
       return;
@@ -36697,7 +36952,7 @@ var JournalMap = () => {
       surfaceRef.current = null;
     };
   }, [mapConfig.provider, mapConfig.apiKey]);
-  (0, import_react36.useEffect)(() => {
+  (0, import_react37.useEffect)(() => {
     const surface = surfaceRef.current;
     if (!surface)
       return;
@@ -36751,7 +37006,7 @@ var JournalMap = () => {
     var _a3;
     (_a3 = surfaceRef.current) == null ? void 0 : _a3.fitBounds(clusters.map((cluster) => ({ lat: cluster.lat, lon: cluster.lon })));
   };
-  return /* @__PURE__ */ import_react36.default.createElement("section", { className: "aj-journal-map" }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-shell" }, /* @__PURE__ */ import_react36.default.createElement("div", { ref: hostRef, className: "aj-map-surface", "aria-label": strings.view.mapMode, role: "application" }), clusters.length > 0 && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-topline" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-badge" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "pin", size: 13 }), strings.mapView.locatedCount(clusters.length)), missingCount > 0 && /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-badge is-muted" }, strings.mapView.missingCount(missingCount))), clusters.length > 0 && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-controls" }, /* @__PURE__ */ import_react36.default.createElement(
+  return /* @__PURE__ */ import_react37.default.createElement("section", { className: "aj-journal-map" }, /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-shell" }, /* @__PURE__ */ import_react37.default.createElement("div", { ref: hostRef, className: "aj-map-surface", "aria-label": strings.view.mapMode, role: "application" }), clusters.length > 0 && /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-topline" }, /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-badge" }, /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "pin", size: 13 }), strings.mapView.locatedCount(clusters.length)), missingCount > 0 && /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-badge is-muted" }, strings.mapView.missingCount(missingCount))), clusters.length > 0 && /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-controls" }, /* @__PURE__ */ import_react37.default.createElement(
     "button",
     {
       type: "button",
@@ -36762,8 +37017,8 @@ var JournalMap = () => {
         return (_a3 = surfaceRef.current) == null ? void 0 : _a3.zoomBy(1);
       }
     },
-    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "plus", size: 17 })
-  ), /* @__PURE__ */ import_react36.default.createElement(
+    /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "plus", size: 17 })
+  ), /* @__PURE__ */ import_react37.default.createElement(
     "button",
     {
       type: "button",
@@ -36774,8 +37029,8 @@ var JournalMap = () => {
         return (_a3 = surfaceRef.current) == null ? void 0 : _a3.zoomBy(-1);
       }
     },
-    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "minus", size: 17 })
-  ), /* @__PURE__ */ import_react36.default.createElement(
+    /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "minus", size: 17 })
+  ), /* @__PURE__ */ import_react37.default.createElement(
     "button",
     {
       type: "button",
@@ -36783,8 +37038,8 @@ var JournalMap = () => {
       "aria-label": strings.mapView.recenter,
       onClick: fitAll
     },
-    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "crosshair", size: 17 })
-  )), clusters.length === 0 && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-empty" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-empty-icon" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "map", size: 26 })), /* @__PURE__ */ import_react36.default.createElement("h2", null, strings.mapView.emptyTitle), /* @__PURE__ */ import_react36.default.createElement("p", null, strings.mapView.emptyHint)), selectedCluster && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-popup", role: "dialog", "aria-label": strings.mapView.entriesHere(selectedCluster.entries.length) }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-popup-head" }, /* @__PURE__ */ import_react36.default.createElement("span", null, strings.mapView.entriesHere(selectedCluster.entries.length)), /* @__PURE__ */ import_react36.default.createElement(
+    /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "crosshair", size: 17 })
+  )), clusters.length === 0 && /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-empty" }, /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-empty-icon" }, /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "map", size: 26 })), /* @__PURE__ */ import_react37.default.createElement("h2", null, strings.mapView.emptyTitle), /* @__PURE__ */ import_react37.default.createElement("p", null, strings.mapView.emptyHint)), selectedCluster && /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-popup", role: "dialog", "aria-label": strings.mapView.entriesHere(selectedCluster.entries.length) }, /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-popup-head" }, /* @__PURE__ */ import_react37.default.createElement("span", null, strings.mapView.entriesHere(selectedCluster.entries.length)), /* @__PURE__ */ import_react37.default.createElement(
     "button",
     {
       type: "button",
@@ -36793,19 +37048,19 @@ var JournalMap = () => {
       title: strings.common.close,
       onClick: () => setSelectedKey(null)
     },
-    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "x", size: 15 })
-  )), /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-popup-list" }, selectedCluster.entries.map((entry) => /* @__PURE__ */ import_react36.default.createElement(
+    /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "x", size: 15 })
+  )), /* @__PURE__ */ import_react37.default.createElement("div", { className: "aj-map-popup-list" }, selectedCluster.entries.map((entry) => /* @__PURE__ */ import_react37.default.createElement(
     MapPopupItem,
     {
       key: entry.file.path,
       entry,
       onOpen: () => handleOpen(entry)
     }
-  )))), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-credit" }, mapAttribution(mapConfig))), clusters.length > 0 && /* @__PURE__ */ import_react36.default.createElement("p", { className: "aj-map-help" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "map", size: 14 }), strings.mapView.hint));
+  )))), /* @__PURE__ */ import_react37.default.createElement("span", { className: "aj-map-credit" }, mapAttribution(mapConfig))), clusters.length > 0 && /* @__PURE__ */ import_react37.default.createElement("p", { className: "aj-map-help" }, /* @__PURE__ */ import_react37.default.createElement(Icon, { name: "map", size: 14 }), strings.mapView.hint));
 };
 
 // src/components/JournalEmptyState.tsx
-var import_react37 = __toESM(require_react());
+var import_react38 = __toESM(require_react());
 var JournalEmptyState = ({ refresh }) => {
   const { app, plugin, targetFolderPath } = useJournalView();
   const handleStart = async () => {
@@ -36814,33 +37069,30 @@ var JournalEmptyState = ({ refresh }) => {
       setTimeout(() => void (refresh == null ? void 0 : refresh()), 500);
     }
   };
-  return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-welcome" }, /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-welcome-card" }, /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-welcome-mark", "aria-hidden": "true" }, "J"), /* @__PURE__ */ import_react37.default.createElement("h2", null, strings.emptyState.welcomeTitle), /* @__PURE__ */ import_react37.default.createElement("p", null, strings.emptyState.noEntries), /* @__PURE__ */ import_react37.default.createElement("button", { className: "journal-welcome-button", onClick: () => void handleStart() }, strings.emptyState.startScan)));
+  return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-welcome" }, /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-welcome-card" }, /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-welcome-mark", "aria-hidden": "true" }, "J"), /* @__PURE__ */ import_react38.default.createElement("h2", null, strings.emptyState.welcomeTitle), /* @__PURE__ */ import_react38.default.createElement("p", null, strings.emptyState.noEntries), /* @__PURE__ */ import_react38.default.createElement("button", { className: "journal-welcome-button", onClick: () => void handleStart() }, strings.emptyState.startScan)));
 };
 
 // src/components/JournalViewContainer.tsx
 var JournalViewWithWatchers = () => {
-  var _a2;
   useFileSystemWatchers();
-  const { plugin } = useJournalView();
-  const showStats = ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.showJournalStats) === true;
-  return /* @__PURE__ */ import_react38.default.createElement(JournalViewModeProvider, null, /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-content-wrapper" }, /* @__PURE__ */ import_react38.default.createElement(JournalHeader, null), showStats && /* @__PURE__ */ import_react38.default.createElement(JournalStats, null), /* @__PURE__ */ import_react38.default.createElement(JournalViewContentArea, null)));
+  return /* @__PURE__ */ import_react39.default.createElement(JournalViewModeProvider, null, /* @__PURE__ */ import_react39.default.createElement("div", { className: "journal-content-wrapper" }, /* @__PURE__ */ import_react39.default.createElement(JournalHeader, null), /* @__PURE__ */ import_react39.default.createElement(JournalViewContentArea, null)));
 };
 var JournalViewContentArea = () => {
   const { viewMode } = useJournalViewMode();
   if (viewMode === "map") {
-    return /* @__PURE__ */ import_react38.default.createElement(JournalMap, null);
+    return /* @__PURE__ */ import_react39.default.createElement(JournalMap, null);
   }
-  if (viewMode === "calendar") {
-    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-calendar-with-list" }, /* @__PURE__ */ import_react38.default.createElement(JournalCalendar, null), /* @__PURE__ */ import_react38.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react38.default.createElement(JournalList, null));
+  if (viewMode === "analysis") {
+    return /* @__PURE__ */ import_react39.default.createElement(JournalAnalysis, null);
   }
-  return /* @__PURE__ */ import_react38.default.createElement(import_react38.default.Fragment, null, /* @__PURE__ */ import_react38.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react38.default.createElement(JournalList, null));
+  return /* @__PURE__ */ import_react39.default.createElement(import_react39.default.Fragment, null, /* @__PURE__ */ import_react39.default.createElement(JournalStats, null), /* @__PURE__ */ import_react39.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react39.default.createElement(JournalList, null));
 };
 var LOADING_DELAY_MS = 200;
 var JournalViewContent = ({ refreshKey }) => {
   const { entries, isLoading, error, refresh, updateSingleEntry, updateEntryAfterRename } = useJournalEntries(refreshKey);
-  const [showLoadingUI, setShowLoadingUI] = import_react38.default.useState(false);
+  const [showLoadingUI, setShowLoadingUI] = import_react39.default.useState(false);
   useThumbnailPrewarm(entries);
-  import_react38.default.useEffect(() => {
+  import_react39.default.useEffect(() => {
     if (!isLoading) {
       setShowLoadingUI(false);
       return;
@@ -36849,7 +37101,7 @@ var JournalViewContent = ({ refreshKey }) => {
     return () => clearTimeout(t);
   }, [isLoading]);
   if (isLoading && entries.length > 0) {
-    return /* @__PURE__ */ import_react38.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react38.default.createElement(
+    return /* @__PURE__ */ import_react39.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react39.default.createElement(
       JournalDataProvider,
       {
         entries,
@@ -36859,23 +37111,23 @@ var JournalViewContent = ({ refreshKey }) => {
         updateSingleEntry,
         updateEntryAfterRename
       },
-      /* @__PURE__ */ import_react38.default.createElement(JournalViewWithWatchers, null)
+      /* @__PURE__ */ import_react39.default.createElement(JournalViewWithWatchers, null)
     ));
   }
   if (isLoading) {
     if (showLoadingUI) {
-      return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-loading" }, strings.common.loading);
+      return /* @__PURE__ */ import_react39.default.createElement("div", { className: "journal-loading" }, strings.common.loading);
     }
-    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-loading journal-empty", style: { minHeight: 120 } });
+    return /* @__PURE__ */ import_react39.default.createElement("div", { className: "journal-loading journal-empty", style: { minHeight: 120 } });
   }
   if (error !== null && error !== void 0) {
     const errorMessage = error.message || String(error);
-    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react38.default.createElement("div", null, strings.common.error, ": ", errorMessage));
+    return /* @__PURE__ */ import_react39.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react39.default.createElement("div", null, strings.common.error, ": ", errorMessage));
   }
   if (entries.length === 0) {
-    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react38.default.createElement(JournalEmptyState, { refresh }));
+    return /* @__PURE__ */ import_react39.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react39.default.createElement(JournalEmptyState, { refresh }));
   }
-  return /* @__PURE__ */ import_react38.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react38.default.createElement(
+  return /* @__PURE__ */ import_react39.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react39.default.createElement(
     JournalDataProvider,
     {
       entries,
@@ -36885,14 +37137,14 @@ var JournalViewContent = ({ refreshKey }) => {
       updateSingleEntry,
       updateEntryAfterRename
     },
-    /* @__PURE__ */ import_react38.default.createElement(JournalViewWithWatchers, null)
+    /* @__PURE__ */ import_react39.default.createElement(JournalViewWithWatchers, null)
   ));
 };
 var JournalViewContainer = ({ refreshKey = 0 }) => {
-  const containerRef = (0, import_react38.useRef)(null);
+  const containerRef = (0, import_react39.useRef)(null);
   const scrollbarWidth = useScrollbarWidth();
-  const [hasOverflow, setHasOverflow] = import_react38.default.useState(false);
-  (0, import_react38.useEffect)(() => {
+  const [hasOverflow, setHasOverflow] = import_react39.default.useState(false);
+  (0, import_react39.useEffect)(() => {
     const el = containerRef.current;
     if (!el)
       return;
@@ -36912,13 +37164,13 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
       mutationObserver.disconnect();
     };
   }, []);
-  (0, import_react38.useEffect)(() => {
+  (0, import_react39.useEffect)(() => {
     if (!containerRef.current)
       return;
     const compensation = hasOverflow ? scrollbarWidth : 0;
     containerRef.current.style.setProperty("--scrollbar-width", `${compensation}px`);
   }, [scrollbarWidth, hasOverflow]);
-  return /* @__PURE__ */ import_react38.default.createElement("div", { ref: containerRef, className: "journal-view-container" }, /* @__PURE__ */ import_react38.default.createElement(JournalViewContent, { refreshKey }));
+  return /* @__PURE__ */ import_react39.default.createElement("div", { ref: containerRef, className: "journal-view-container" }, /* @__PURE__ */ import_react39.default.createElement(JournalViewContent, { refreshKey }));
 };
 
 // src/view/JournalView.tsx
@@ -37020,7 +37272,7 @@ var JournalView = class extends import_obsidian24.ItemView {
       document.documentElement.style.setProperty("--journal-image-gap", `${this.plugin.settings.imageGap}px`);
     }
     this.root.render(
-      /* @__PURE__ */ import_react39.default.createElement(import_react39.default.StrictMode, null, /* @__PURE__ */ import_react39.default.createElement(
+      /* @__PURE__ */ import_react40.default.createElement(import_react40.default.StrictMode, null, /* @__PURE__ */ import_react40.default.createElement(
         JournalViewProvider,
         {
           app: this.app,
@@ -37031,7 +37283,7 @@ var JournalView = class extends import_obsidian24.ItemView {
             this.renderReact();
           }
         },
-        /* @__PURE__ */ import_react39.default.createElement(JournalViewContainer, { refreshKey: this.refreshRevision })
+        /* @__PURE__ */ import_react40.default.createElement(JournalViewContainer, { refreshKey: this.refreshRevision })
       ))
     );
   }

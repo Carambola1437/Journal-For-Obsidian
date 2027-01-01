@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — Analysis card: detailed stats & calendar
+
+- Home stats are now a single **Analysis** card styled like a burgundy gradient banner: the title “分析” sits top-left, the exact total word count is the large number on the left with the “个字 - 总数” label, and two compact rows on the right show **entries this year** (book icon) and **total days** (calendar icon). Numbers are exact integers (no k / w abbreviation); the big total keeps the Lucian rolling count-up.
+- Clicking the card opens a new **Analysis** view: a back button + “分析” heading, a **Detailed stats** grid of eight tiles (total words, words this year, entries this year, total days, current streak, longest streak, photos, average words per entry), then the **month calendar** with the entry list below it (plus On This Day).
+- The standalone **Calendar** tab was removed from the header — the calendar now lives inside the Analysis view, reachable from the card. The header keeps Timeline and Map; no tab is highlighted while the Analysis view is open, and the back button (or the Timeline tab) returns to the feed. The Analysis card is always shown on the timeline (the old `showJournalStats` gate is no longer used) and is hidden in Map mode.
+- The Analysis card explicitly stretches its content and keeps it left-aligned, so Obsidian's global `button` rule (`align-items: center; justify-content: center`) no longer collapses it into a centred block: the total words stay on the left edge and the entries-this-year / total-days rows sit on the right edge.
+- `StatisticsCalculator` gains year-scoped entry / word counts, longest streak (DST-safe) and average words per entry.
+- Localization: 12 new stats strings across all 11 locales (223 keys each); the Chinese typo “连续纪录天数” is corrected.
+
 ## 0.2.0 — UI refactor: compact feed, Lucian & classic themes, voice recordings & audio import
 
 - Clicking a photo in the entry editor, a photo on a timeline card, an image in a card’s Markdown preview, a map popup thumbnail, or an image in the Live Preview / reading-mode journal layout now opens a **full-screen preview**.

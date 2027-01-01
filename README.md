@@ -25,12 +25,13 @@ An **Apple Journal–style diary** for Obsidian. It turns a folder of Markdown n
 - Each entry card shows its title, a text preview, a date, optional **weather** and **location**, and an Apple-style photo grid.
 - Click a card to open the note; use the card menu to move it to trash.
 
-### Calendar
-- Toggle between the feed and a **month calendar** with entry dots and cover thumbnails.
-- Click a day to open that day's entry.
+### Analysis & calendar
+- The feed opens with an **Analysis** card: the exact total word count on the left, entries written this year and total days with entries on the right. Click the card to open the **Analysis** view.
+- The Analysis view shows eight detailed statistics — total words, words this year, entries this year, total days, current streak, longest streak, photos and average words per entry — followed by the **month calendar** with entry dots and cover thumbnails (moved out of the header tabs) and the entry list below it.
+- Click a day in the calendar to open that day's entry; the back button at the top-left (or the Timeline tab) returns to the feed.
 
 ### Map view
-- A third **Map** mode shows every entry that has coordinates as a pin; entries at the same place are grouped with a count badge.
+- The **Map** tab shows every entry that has coordinates as a pin; entries at the same place are grouped with a count badge.
 - Pins show the first entry's photo (or an accent dot); click a pin to preview the entries there and open one.
 - Drag to pan, scroll or use the buttons to zoom, and use the fit-all button to frame every place. Badges count located places and entries without a location.
 - Uses the configured map provider (OpenStreetMap / Mapbox / Amap) and the shared `MapSurface` renderer.
@@ -56,8 +57,8 @@ An **Apple Journal–style diary** for Obsidian. It turns a folder of Markdown n
 - Photos with EXIF metadata are scanned for capture time and GPS. Nothing is auto-filled: open the date picker to pick a **photo thumbnail** from “Use a photo’s time”, or open the location picker to pick a **thumbnail** from “Use a photo’s location” (a pin badge marks it as a place). The location field always shows a reverse-geocoded place name — never the raw coordinate pair; if the lookup fails you get a notice asking you to check the map provider or API key.
 - **Default image save location**: in Settings → Photos you can choose the vault root or any folder inside the vault (or create a new folder such as `attachments/Photos`). Photos imported from the album are saved there; missing folders are created automatically. Existing images are not moved.
 - **Full-screen image preview**: click any photo or image (editor photos, timeline cards, Markdown preview images, map popup thumbnails) to view it full screen; click anywhere or press Escape to close. No extra buttons are shown.
-- **Compact home feed**: tight header, stats and card spacing, with home photo galleries capped at 220px and shown as equal-width tiles (1 / 2 / 3 / 4 / 5+ photos) so more entries fit on screen.
-- **Two interface styles**: Settings → Appearance → **Interface style** lets you switch between **Lucian (new)** — built on the Lucian UX/UI tokens and ported elements (sliding segmented control, hairline stats card, floating-label fields, thumbnail-to-lightbox zoom) — and **Classic (original)**, the warm-paper Apple Journal design. Both are bundled; switching is instant.
+- **Compact home feed**: tight header, analysis card and card spacing, with home photo galleries capped at 220px and shown as equal-width tiles (1 / 2 / 3 / 4 / 5+ photos) so more entries fit on screen.
+- **Two interface styles**: Settings → Appearance → **Interface style** lets you switch between **Lucian (new)** — built on the Lucian UX/UI tokens and ported elements (sliding segmented control, gradient analysis card with rolling numbers, floating-label fields, thumbnail-to-lightbox zoom) — and **Classic (original)**, the warm-paper Apple Journal design. Both are bundled; switching is instant.
 - The title and a compact **three-dot** button share one row. Clicking the dots opens a **floating panel** with the editable date / weather / location fields (date picker with photo-time shortcuts, weather options, place name + map picker). The panel overlays the content below rather than pushing it down; the note is saved automatically.
 - The writing area is a single-area **Markdown Live Preview editor** with a formatting toolbar: markers are hidden in place while you type, so there is no split pane. Home-page cards render their excerpts as Markdown using Obsidian's own renderer.
 - The underlying Markdown file keeps the same order (frontmatter → image links → text), so the layout also holds when opened in Obsidian's Markdown editor.

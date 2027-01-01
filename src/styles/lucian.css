@@ -8,7 +8,7 @@
  *   047 sliding segmented control   → JournalHeader (mode switch)
  *   049 layered editorial card      → JournalCard hover lift / image zoom
  *   061 thumbnail-to-lightbox zoom  → imageLightbox.ts
- *   426 stats                       → JournalStats count-up + hairline card
+ *   426 stats                       → JournalStats count-up + analysis card
  *   025 notched floating label      → EntryMetaFields (date / weather / location)
  *   436 delete confirmation         → DeleteConfirmModal
  *
@@ -180,99 +180,31 @@ body.aj-ui-lucian .journal-new-entry-button:hover {
 }
 
 /* --------------------------------------------------------------------------
-   3. Stats (Lucian 426 — hairline card, rolling numbers)
+   3. Analysis card & view (Lucian 426 — rolling numbers, soft surfaces)
    -------------------------------------------------------------------------- */
 
-body.aj-ui-lucian .journal-stats {
-	display: grid !important;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0 !important;
-	margin: 0 0 8px !important;
-	padding: 6px 2px !important;
-	border-radius: 16px !important;
-	/* base.css forces a transparent background on the classic stats row. */
-	background: var(--aj-card) !important;
-	box-shadow: var(--aj-shadow-sm) !important;
+/* The burgundy card stays as designed; Lucian only softens the lift/shadow
+   and rounds the tiles to the system radius. */
+body.aj-ui-lucian .journal-analysis-card {
+	border-radius: 24px;
+	box-shadow: 0 18px 38px -22px rgba(40, 20, 30, 0.6) !important;
+	transition: transform 0.4s var(--ux-ease), box-shadow 0.4s var(--ux-ease), filter 0.2s ease;
 }
 
-body.aj-ui-lucian .journal-stat-item {
-	position: relative;
-	display: flex !important;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 2px;
-	min-width: 0;
-	padding: 4px 6px !important;
-	border-radius: 0;
-	background: transparent;
-	border: none;
-	box-shadow: none;
+body.aj-ui-lucian .journal-analysis-card:hover {
+	box-shadow: 0 24px 46px -22px rgba(40, 20, 30, 0.72) !important;
 }
 
-body.aj-ui-lucian .journal-stat-item + .journal-stat-item::before {
-	content: "";
-	position: absolute;
-	left: 0;
-	top: 6px;
-	bottom: 6px;
-	width: 1px;
-	background: var(--ux-line-2);
+body.aj-ui-lucian .journal-analysis-tile {
+	border-radius: 16px;
 }
 
-body.aj-ui-lucian .journal-stat-icon {
-	width: 20px;
-	height: 20px;
-	flex: 0 0 20px;
-	display: grid;
-	place-items: center;
-	border-radius: 7px;
-	background: var(--aj-accent-soft);
-	color: var(--aj-accent-deep);
+body.aj-ui-lucian .journal-analysis-tile-icon {
+	border-radius: 10px;
 }
 
-body.aj-ui-lucian .journal-stat-icon-words {
-	color: var(--ux-accent-2);
-	background: color-mix(in srgb, var(--ux-accent-2) 13%, transparent);
-}
-
-body.aj-ui-lucian .journal-stat-icon-calendar {
-	color: var(--ux-mint);
-	background: color-mix(in srgb, var(--ux-mint) 13%, transparent);
-}
-
-body.aj-ui-lucian .journal-stat-icon svg {
-	width: 11px;
-	height: 11px;
-}
-
-body.aj-ui-lucian .journal-stat-text {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 1px;
-	min-width: 0;
-}
-
-body.aj-ui-lucian .journal-stat-value {
-	font-family: var(--aj-serif);
-	font-size: 19px;
-	font-weight: 850;
-	line-height: 1.15;
-	letter-spacing: -0.03em;
-	font-variant-numeric: tabular-nums;
-	color: var(--aj-ink) !important;
-}
-
-body.aj-ui-lucian .journal-stat-label {
-	font-family: var(--aj-sans);
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0;
-	color: var(--aj-muted) !important;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+body.aj-ui-lucian .journal-analysis-back {
+	border-radius: 50% !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -570,6 +502,7 @@ body.aj-ui-lucian .aj-settings > .journal-settings-section {
 
 @media (prefers-reduced-motion: reduce) {
 	body.aj-ui-lucian .journal-seg-knob,
+	body.aj-ui-lucian .journal-analysis-card,
 	body.aj-ui-lucian .journal-card,
 	body.aj-ui-lucian .journal-image,
 	body.aj-ui-lucian .aj-lightbox,

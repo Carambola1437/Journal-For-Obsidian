@@ -9,12 +9,11 @@ import { Icon } from './ui/Icon';
 
 const MODES: Array<{
 	mode: JournalViewMode;
-	icon: 'timeline' | 'calendar' | 'map';
-	classicIcon: 'list' | 'calendar' | 'map';
+	icon: 'timeline' | 'map';
+	classicIcon: 'list' | 'map';
 	label: string;
 }> = [
 	{ mode: 'list', icon: 'timeline', classicIcon: 'list', label: strings.view.listMode },
-	{ mode: 'calendar', icon: 'calendar', classicIcon: 'calendar', label: strings.view.calendarMode },
 	{ mode: 'map', icon: 'map', classicIcon: 'map', label: strings.view.mapMode },
 ];
 
@@ -35,9 +34,11 @@ export const JournalHeader: React.FC = () => {
 	const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
 	const [knob, setKnob] = useState<KnobPosition>({ left: 3, right: 3 });
 	const [direction, setDirection] = useState<'go-l' | 'go-r' | ''>('');
-	const activeIndex = Math.max(0, MODES.findIndex((item) => item.mode === viewMode));
+	// The analysis view lives outside the tab set, so no tab is active there.
+	const activeIndex = MODES.findIndex((item) => item.mode === viewMode);
 
 	const measure = useCallback(() => {
+		if (activeIndex < 0) return;
 		const seg = segRef.current;
 		const item = itemRefs.current[activeIndex];
 		if (!seg || !item) return;
@@ -74,7 +75,11 @@ export const JournalHeader: React.FC = () => {
 		if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
 		event.preventDefault();
 		const step = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
-		selectMode((activeIndex + step + MODES.length) % MODES.length, true);
+		// From the analysis view (no active tab) jump to the first/last tab.
+		const nextIndex = activeIndex < 0
+			? (step > 0 ? 0 : MODES.length - 1)
+			: (activeIndex + step + MODES.length) % MODES.length;
+		selectMode(nextIndex, true);
 	};
 
 	const handleCreateEntry = async () => {
@@ -96,11 +101,13 @@ export const JournalHeader: React.FC = () => {
 					aria-label={strings.view.title}
 					onKeyDown={handleTabKeyDown}
 				>
-					<span
-						className="journal-seg-knob"
-						aria-hidden="true"
-						style={{ ['--l' as string]: `${knob.left}px`, ['--r' as string]: `${knob.right}px` }}
-					/>
+					{activeIndex >= 0 && (
+						<span
+							className="journal-seg-knob"
+							aria-hidden="true"
+							style={{ ['--l' as string]: `${knob.left}px`, ['--r' as string]: `${knob.right}px` }}
+						/>
+					)}
 					{MODES.map(({ mode, icon, classicIcon, label }, index) => (
 						<button
 							key={mode}
@@ -110,7 +117,7 @@ export const JournalHeader: React.FC = () => {
 							type="button"
 							role="tab"
 							aria-selected={viewMode === mode}
-							tabIndex={viewMode === mode ? 0 : -1}
+							tabIndex={viewMode === mode || (activeIndex < 0 && index === 0) ? 0 : -1}
 							className={`journal-segmented-item ${viewMode === mode ? 'is-active' : ''}`}
 							onClick={() => selectMode(index)}
 							title={label}

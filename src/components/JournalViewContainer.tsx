@@ -8,25 +8,21 @@ import { useScrollbarWidth } from '../hooks/useScrollbarWidth';
 import { JournalViewModeProvider, useJournalViewMode } from '../context/JournalViewModeContext';
 import { JournalHeader } from './JournalHeader';
 import { JournalStats } from './JournalStats';
+import { JournalAnalysis } from './JournalAnalysis';
 import { OnThisDaySection } from './OnThisDaySection';
 import { JournalList } from './JournalList';
-import { JournalCalendar } from './JournalCalendar';
 import { JournalMap } from './JournalMap';
 import { JournalEmptyState } from './JournalEmptyState';
 import { MenuProvider } from './JournalCardMenu';
-import { useJournalView } from '../context/JournalViewContext';
 
 // Internal component: uses file system watchers inside JournalDataProvider
 const JournalViewWithWatchers: React.FC = () => {
 	useFileSystemWatchers();
-	const { plugin } = useJournalView();
-	const showStats = plugin?.settings?.showJournalStats === true;
 
 	return (
 		<JournalViewModeProvider>
 			<div className="journal-content-wrapper">
 				<JournalHeader />
-				{showStats && <JournalStats />}
 				<JournalViewContentArea />
 			</div>
 		</JournalViewModeProvider>
@@ -38,17 +34,12 @@ const JournalViewContentArea: React.FC = () => {
 	if (viewMode === 'map') {
 		return <JournalMap />;
 	}
-	if (viewMode === 'calendar') {
-		return (
-			<div className="journal-calendar-with-list">
-				<JournalCalendar />
-				<OnThisDaySection />
-				<JournalList />
-			</div>
-		);
+	if (viewMode === 'analysis') {
+		return <JournalAnalysis />;
 	}
 	return (
 		<>
+			<JournalStats />
 			<OnThisDaySection />
 			<JournalList />
 		</>

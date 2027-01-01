@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
-export type JournalViewMode = 'list' | 'calendar' | 'map';
+export type JournalViewMode = 'list' | 'map' | 'analysis';
 
 interface JournalViewModeContextValue {
 	viewMode: JournalViewMode;
