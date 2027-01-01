@@ -1,0 +1,581 @@
+/*
+ * Lucian UI layer (optional — enabled by the "Interface style" setting).
+ *
+ * Ported from Lucian UX/UI Prompt — https://github.com/Seokwoooo/lucian-uxui-prompt
+ * Copyright (c) 2026 Seokwoooo, MIT License. Simplified Chinese edition: luo1989/lucian-uxui-zh.
+ *
+ * Elements referenced in this refactor:
+ *   047 sliding segmented control   → JournalHeader (mode switch)
+ *   049 layered editorial card      → JournalCard hover lift / image zoom
+ *   061 thumbnail-to-lightbox zoom  → imageLightbox.ts
+ *   426 stats                       → JournalStats count-up + hairline card
+ *   025 notched floating label      → EntryMetaFields (date / weather / location)
+ *   436 delete confirmation         → DeleteConfirmModal
+ *
+ * Everything here is scoped to `body.aj-ui-lucian` so the classic interface in
+ * app.css stays untouched when the user selects the classic style.
+ */
+
+/* --------------------------------------------------------------------------
+   1. Lucian design tokens (--ux-*)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian {
+	color-scheme: light;
+	--ux-page: #f4f2ee;
+	--ux-surface: #ffffff;
+	--ux-surface-2: #f5f3ef;
+	--ux-surface-3: #eae7e1;
+	--ux-ink: #16151b;
+	--ux-ink-2: #57535f;
+	/* Muted ink is dark enough to clear 4.5:1 on both page and card surfaces. */
+	--ux-ink-3: #6e6a78;
+	--ux-line: rgba(22, 21, 27, 0.09);
+	--ux-line-2: rgba(22, 21, 27, 0.17);
+	--ux-accent: #6a57f2;
+	--ux-accent-2: #2f8fe0;
+	--ux-accent-soft: rgba(106, 87, 242, 0.12);
+	--ux-accent-ink: #ffffff;
+	--ux-mint: #119c72;
+	--ux-warn: #d6731e;
+	--ux-danger: #d93a55;
+	--ux-glass: rgba(255, 255, 255, 0.58);
+	--ux-glass-line: rgba(255, 255, 255, 0.85);
+	--ux-shadow: rgba(40, 30, 80, 0.14);
+	--ux-shadow-strong: rgba(40, 30, 80, 0.3);
+	--ux-grad: linear-gradient(120deg, #7b61ff, #3d8bff 55%, #1fb89a);
+	--ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+	--ux-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+body.aj-ui-lucian.theme-dark {
+	color-scheme: dark;
+	--ux-page: #07080d;
+	--ux-surface: #13141c;
+	--ux-surface-2: #1a1b25;
+	--ux-surface-3: #252632;
+	--ux-ink: #f4f0e8;
+	--ux-ink-2: rgba(244, 240, 232, 0.68);
+	--ux-ink-3: rgba(244, 240, 232, 0.64);
+	--ux-line: rgba(255, 255, 255, 0.08);
+	--ux-line-2: rgba(255, 255, 255, 0.16);
+	--ux-accent: #b7a4ff;
+	--ux-accent-2: #7db4ff;
+	--ux-accent-soft: rgba(183, 164, 255, 0.15);
+	--ux-accent-ink: #0b0c12;
+	--ux-mint: #7ee8c0;
+	--ux-warn: #ffb26b;
+	--ux-danger: #ff7d8c;
+	--ux-glass: rgba(255, 255, 255, 0.07);
+	--ux-glass-line: rgba(255, 255, 255, 0.18);
+	--ux-shadow: rgba(0, 0, 0, 0.45);
+	--ux-shadow-strong: rgba(0, 0, 0, 0.72);
+	--ux-grad: linear-gradient(120deg, #b7a4ff, #7db4ff 55%, #a5f2d3);
+}
+
+/* Map the plugin's --aj-* design tokens onto the Lucian palette. */
+body.aj-ui-lucian .journal-view-container,
+body.aj-ui-lucian .aj-entry-editor,
+body.aj-ui-lucian .aj-map-modal,
+body.aj-ui-lucian .aj-image-picker,
+body.aj-ui-lucian .aj-lightbox,
+body.aj-ui-lucian .aj-settings,
+body.aj-ui-lucian .aj-confirm-modal,
+body.aj-ui-lucian .aj-audio-recorder-modal {
+	--aj-paper: var(--ux-page);
+	--aj-paper-soft: var(--ux-surface-2);
+	--aj-card: var(--ux-surface);
+	--aj-ink: var(--ux-ink);
+	--aj-ink-soft: var(--ux-ink-2);
+	--aj-muted: var(--ux-ink-3);
+	--aj-line: var(--ux-line);
+	--aj-line-strong: var(--ux-line-2);
+	--aj-accent: var(--ux-accent);
+	--aj-accent-deep: var(--ux-accent);
+	--aj-accent-soft: var(--ux-accent-soft);
+	--aj-hover: color-mix(in srgb, var(--ux-ink) 6%, transparent);
+	--aj-shadow-sm: 0 0 0 1px var(--ux-line), 0 1px 2px var(--ux-shadow), 0 18px 40px -28px var(--ux-shadow-strong);
+	--aj-shadow-md: 0 0 0 1px var(--ux-line-2), 0 2px 6px var(--ux-shadow), 0 28px 56px -24px var(--ux-shadow-strong);
+	--aj-radius: 22px;
+	--aj-serif: var(--ux-font);
+	--aj-sans: var(--ux-font);
+	--aj-good: var(--ux-mint);
+	--aj-danger: var(--ux-danger);
+}
+
+/* Classic mode keeps the original segmented control (no sliding knob). */
+body:not(.aj-ui-lucian) .journal-seg-knob {
+	display: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Home — header (Lucian 047 sliding segmented control)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .journal-title-header {
+	font-weight: 800 !important;
+	letter-spacing: -0.04em;
+}
+
+body.aj-ui-lucian .journal-header-date {
+	font-size: 12px;
+	letter-spacing: 0.06em;
+}
+
+body.aj-ui-lucian .journal-segmented {
+	position: relative;
+	padding: 3px;
+	gap: 2px;
+}
+
+body.aj-ui-lucian .journal-seg-knob {
+	position: absolute;
+	top: 3px;
+	bottom: 3px;
+	left: var(--l, 3px);
+	right: var(--r, 3px);
+	border-radius: 999px;
+	background: var(--aj-card);
+	box-shadow: 0 4px 12px -6px var(--ux-shadow-strong), 0 0 0 1px var(--aj-line);
+	pointer-events: none;
+	z-index: 0;
+}
+
+body.aj-ui-lucian .journal-segmented.go-r .journal-seg-knob {
+	transition: right 0.3s var(--ux-ease), left 0.5s var(--ux-spring) 0.07s;
+}
+
+body.aj-ui-lucian .journal-segmented.go-l .journal-seg-knob {
+	transition: left 0.3s var(--ux-ease), right 0.5s var(--ux-spring) 0.07s;
+}
+
+body.aj-ui-lucian .journal-segmented-item {
+	position: relative;
+	z-index: 1;
+	transition: color 0.3s ease, transform 0.3s var(--ux-spring);
+}
+
+body.aj-ui-lucian .journal-segmented-item:active {
+	transform: scale(0.94);
+}
+
+body.aj-ui-lucian .journal-segmented-item.is-active {
+	background: transparent !important;
+	color: var(--aj-ink) !important;
+	box-shadow: none !important;
+}
+
+body.aj-ui-lucian .journal-new-entry-button {
+	background: var(--ux-grad) !important;
+	box-shadow: 0 8px 18px -8px var(--ux-shadow-strong) !important;
+	transition: transform 0.3s var(--ux-spring), box-shadow 0.3s ease, filter 0.15s ease;
+}
+
+body.aj-ui-lucian .journal-new-entry-button:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.05);
+	box-shadow: 0 12px 24px -10px var(--ux-shadow-strong) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Stats (Lucian 426 — hairline card, rolling numbers)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .journal-stats {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0 !important;
+	margin: 0 0 8px !important;
+	padding: 6px 2px !important;
+	border-radius: 16px !important;
+	/* base.css forces a transparent background on the classic stats row. */
+	background: var(--aj-card) !important;
+	box-shadow: var(--aj-shadow-sm) !important;
+}
+
+body.aj-ui-lucian .journal-stat-item {
+	position: relative;
+	display: flex !important;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	min-width: 0;
+	padding: 4px 6px !important;
+	border-radius: 0;
+	background: transparent;
+	border: none;
+	box-shadow: none;
+}
+
+body.aj-ui-lucian .journal-stat-item + .journal-stat-item::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 6px;
+	bottom: 6px;
+	width: 1px;
+	background: var(--ux-line-2);
+}
+
+body.aj-ui-lucian .journal-stat-icon {
+	width: 20px;
+	height: 20px;
+	flex: 0 0 20px;
+	display: grid;
+	place-items: center;
+	border-radius: 7px;
+	background: var(--aj-accent-soft);
+	color: var(--aj-accent-deep);
+}
+
+body.aj-ui-lucian .journal-stat-icon-words {
+	color: var(--ux-accent-2);
+	background: color-mix(in srgb, var(--ux-accent-2) 13%, transparent);
+}
+
+body.aj-ui-lucian .journal-stat-icon-calendar {
+	color: var(--ux-mint);
+	background: color-mix(in srgb, var(--ux-mint) 13%, transparent);
+}
+
+body.aj-ui-lucian .journal-stat-icon svg {
+	width: 11px;
+	height: 11px;
+}
+
+body.aj-ui-lucian .journal-stat-text {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	min-width: 0;
+}
+
+body.aj-ui-lucian .journal-stat-value {
+	font-family: var(--aj-serif);
+	font-size: 19px;
+	font-weight: 850;
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+	font-variant-numeric: tabular-nums;
+	color: var(--aj-ink) !important;
+}
+
+body.aj-ui-lucian .journal-stat-label {
+	font-family: var(--aj-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0;
+	color: var(--aj-muted) !important;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   4. Timeline cards (Lucian 049 — layered editorial card)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .journal-month-title {
+	font-weight: 800 !important;
+	letter-spacing: -0.03em;
+}
+
+body.aj-ui-lucian .journal-card {
+	border-radius: 16px !important;
+	padding: 10px !important;
+	margin-bottom: 8px !important;
+	background: var(--aj-card) !important;
+	border: 1px solid var(--aj-line) !important;
+	box-shadow: var(--aj-shadow-sm) !important;
+	transition: transform 0.5s var(--ux-ease), box-shadow 0.5s var(--ux-ease), border-color 0.3s ease !important;
+}
+
+body.aj-ui-lucian .journal-card:hover {
+	background: var(--aj-card) !important;
+	transform: translateY(-2px);
+	border-color: var(--aj-line-strong) !important;
+	box-shadow: var(--aj-shadow-md) !important;
+}
+
+body.aj-ui-lucian .journal-images {
+	border-radius: 12px;
+}
+
+body.aj-ui-lucian .journal-images .journal-image-container {
+	border-radius: 9px !important;
+}
+
+body.aj-ui-lucian .journal-image {
+	transition: transform 0.9s var(--ux-ease);
+}
+
+body.aj-ui-lucian .journal-card:hover .journal-image {
+	transform: scale(1.035);
+}
+
+/* Secondary text in the feed stays legible at 12px. */
+body.aj-ui-lucian .journal-meta-item {
+	font-size: 12px;
+}
+
+body.aj-ui-lucian .journal-meta-item svg {
+	width: 12px;
+	height: 12px;
+}
+
+body.aj-ui-lucian .journal-date {
+	font-size: 12px !important;
+	letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Entry editor (Lucian 025 — notched floating-label fields)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .aj-entry-title {
+	font-weight: 800;
+	letter-spacing: -0.035em;
+}
+
+body.aj-ui-lucian .aj-meta-field {
+	position: relative;
+	gap: 0;
+	padding: 2px 10px 1px;
+	border: 1.5px solid var(--aj-line-strong);
+	border-radius: 14px;
+	background: var(--aj-card);
+	cursor: text;
+	transition: border-color 0.3s var(--ux-ease), box-shadow 0.3s var(--ux-ease), background 0.3s ease;
+}
+
+body.aj-ui-lucian .aj-meta-field:focus-within {
+	border-color: var(--aj-accent);
+	box-shadow: 0 0 0 3px var(--aj-accent-soft);
+}
+
+body.aj-ui-lucian .aj-meta-field > span {
+	gap: 4px;
+	padding-left: 0;
+	margin-bottom: 0;
+	font-size: 12px;
+	line-height: 1.1;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	color: var(--aj-muted);
+	transition: color 0.3s var(--ux-ease);
+}
+
+body.aj-ui-lucian .aj-meta-field:focus-within > span {
+	color: var(--aj-accent);
+}
+
+body.aj-ui-lucian .aj-meta-field .aj-field-control input {
+	/* Flatter field; 24px keeps the click target at the minimum size. */
+	height: 24px;
+	padding: 0 30px 0 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	font-weight: 500;
+}
+
+body.aj-ui-lucian .aj-meta-field .aj-field-control input:focus {
+	border: none !important;
+	box-shadow: none !important;
+}
+
+body.aj-ui-lucian .aj-field-action {
+	right: -6px;
+	width: 26px;
+	height: 26px;
+	border-radius: 8px !important;
+}
+
+body.aj-ui-lucian .aj-writing-section {
+	border-radius: 20px;
+}
+
+body.aj-ui-lucian .aj-format-buttons button {
+	border-radius: 10px !important;
+}
+
+body.aj-ui-lucian .aj-photo-item {
+	border-radius: 14px;
+}
+
+body.aj-ui-lucian .aj-writing-label {
+	font-size: 12px;
+	letter-spacing: 0.06em;
+}
+
+/* --------------------------------------------------------------------------
+   6. Welcome, photo actions and calendar surfaces
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .journal-welcome-mark {
+	background: var(--ux-grad);
+	box-shadow: 0 12px 28px -10px var(--ux-shadow-strong);
+}
+
+body.aj-ui-lucian .journal-welcome-button {
+	background: var(--ux-grad) !important;
+	box-shadow: 0 8px 18px -8px var(--ux-shadow-strong) !important;
+	transition: transform 0.3s var(--ux-spring), filter 0.15s ease;
+}
+
+body.aj-ui-lucian .aj-add-photo-button {
+	border: 1px solid var(--aj-line-strong) !important;
+}
+
+body.aj-ui-lucian .aj-add-photo-button:hover {
+	background: color-mix(in srgb, var(--aj-accent) 18%, transparent) !important;
+	transform: translateY(-1px);
+}
+
+body.aj-ui-lucian .aj-photo-empty-primary {
+	background: var(--ux-grad);
+	box-shadow: 0 8px 18px -8px var(--ux-shadow-strong);
+}
+
+body.aj-ui-lucian .journal-calendar-section {
+	padding: 12px 14px 10px !important;
+	border-radius: 16px;
+}
+
+body.aj-ui-lucian .journal-calendar-nav-title {
+	font-size: 20px !important;
+	font-weight: 800 !important;
+	letter-spacing: -0.03em !important;
+}
+
+body.aj-ui-lucian .journal-calendar-day-cell.is-today .journal-calendar-day-number {
+	color: var(--ux-accent-ink, #fff) !important;
+}
+
+/* Selected day in the date picker: in dark Lucian the accent is a light
+   violet, so the label uses the accent ink token instead of hard-coded white. */
+body.aj-ui-lucian .aj-calendar-popover-days button.is-selected {
+	color: var(--ux-accent-ink) !important;
+}
+
+body.aj-ui-lucian .journal-calendar-day-cell.has-entry.current:not(.is-today):not(.is-selected):hover {
+	background: color-mix(in srgb, var(--aj-accent) 18%, transparent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Map view
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .aj-map-shell {
+	border-radius: 20px;
+}
+
+body.aj-ui-lucian .aj-map-surface {
+	border-radius: 20px !important;
+}
+
+body.aj-ui-lucian .aj-map-surface button.aj-map-marker {
+	background: var(--ux-grad);
+	box-shadow: 0 4px 12px -4px var(--ux-shadow-strong);
+}
+
+body.aj-ui-lucian .aj-map-empty {
+	border-radius: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Lightbox (Lucian 061 — thumbnail-to-lightbox zoom)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .aj-lightbox {
+	background: rgba(7, 8, 13, 0.94);
+	transition: opacity 0.28s var(--ux-ease, ease);
+}
+
+body.aj-ui-lucian .aj-lightbox-image {
+	border-radius: 14px;
+	transform-origin: center center;
+	transition: transform 0.45s var(--ux-ease, ease), border-radius 0.45s var(--ux-ease, ease), opacity 0.3s ease;
+}
+
+body.aj-ui-lucian .aj-lightbox.is-open .aj-lightbox-image {
+	transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   9. Modals & settings (Lucian 436 — confirm modal)
+   -------------------------------------------------------------------------- */
+
+body.aj-ui-lucian .aj-map-modal .modal-button-container .mod-cta,
+body.aj-ui-lucian .aj-image-picker .modal-button-container .mod-cta,
+body.aj-ui-lucian .aj-confirm-modal .modal-button-container .mod-cta {
+	border: none !important;
+	border-radius: 12px !important;
+	background: var(--ux-grad) !important;
+	color: #fff !important;
+	font-weight: 700;
+	box-shadow: 0 8px 18px -8px var(--ux-shadow-strong) !important;
+	transition: transform 0.3s var(--ux-spring, ease), filter 0.15s ease;
+}
+
+body.aj-ui-lucian .aj-map-modal .modal-button-container .mod-cta:hover,
+body.aj-ui-lucian .aj-image-picker .modal-button-container .mod-cta:hover,
+body.aj-ui-lucian .aj-confirm-modal .modal-button-container .mod-cta:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.05);
+}
+
+body.aj-ui-lucian .aj-map-modal .modal-button-container button,
+body.aj-ui-lucian .aj-image-picker .modal-button-container button,
+body.aj-ui-lucian .aj-confirm-modal .modal-button-container button {
+	border-radius: 12px !important;
+}
+
+body.aj-ui-lucian .aj-confirm-modal .modal-content p {
+	margin: 4px 0 18px;
+	font-family: var(--ux-font);
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--ux-ink-2);
+}
+
+body.aj-ui-lucian .aj-confirm-modal .modal-button-container .mod-warning {
+	border: none !important;
+	background: var(--ux-danger) !important;
+	color: #fff !important;
+	font-weight: 700;
+	box-shadow: 0 8px 18px -10px var(--ux-shadow-strong) !important;
+}
+
+body.aj-ui-lucian .aj-confirm-modal .modal-content,
+body.aj-ui-lucian .aj-confirm-modal .modal-title {
+	font-family: var(--ux-font);
+}
+
+body.aj-ui-lucian .aj-settings > .journal-settings-section {
+	border: 1px solid var(--ux-line);
+	border-radius: 20px;
+	background: var(--ux-surface);
+	box-shadow: 0 1px 2px var(--ux-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   10. Reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+	body.aj-ui-lucian .journal-seg-knob,
+	body.aj-ui-lucian .journal-card,
+	body.aj-ui-lucian .journal-image,
+	body.aj-ui-lucian .aj-lightbox,
+	body.aj-ui-lucian .aj-lightbox-image,
+	body.aj-ui-lucian .aj-confirm-modal .modal {
+		transition-duration: 0.001ms !important;
+		animation-duration: 0.001ms !important;
+	}
+}

@@ -14,6 +14,7 @@ import {
 	isValidVaultFolderPath,
 	normalizeVaultFolderPath,
 } from '../utils/imageStorage';
+import { applyUiStyle, resolveUiStyle, type UiStyle } from '../utils/uiStyle';
 
 const ENTIRE_VAULT = '__entire_vault__';
 const SEPARATOR = '---separator---';
@@ -45,6 +46,7 @@ export class JournalSettingTab extends PluginSettingTab {
 		new Setting(container).setName(strings.settings.title).setHeading();
 
 		this.renderBasics(container);
+		this.renderAppearance(container);
 		this.renderTemplate(container);
 		this.renderEditor(container);
 		this.renderPhotos(container);
@@ -206,6 +208,27 @@ export class JournalSettingTab extends PluginSettingTab {
 		};
 
 		renderDateField();
+	}
+
+	private renderAppearance(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionAppearance);
+
+		new Setting(section)
+			.setName(strings.settings.uiStyle)
+			.setDesc(strings.settings.uiStyleDesc)
+			.addDropdown((dropdown) => {
+				dropdown.addOption('lucian', strings.settings.uiStyleLucian);
+				dropdown.addOption('classic', strings.settings.uiStyleClassic);
+				dropdown.setValue(resolveUiStyle(this.plugin.settings));
+				dropdown.onChange((value) => {
+					void (async () => {
+						this.plugin.settings.uiStyle = value === 'classic' ? 'classic' : 'lucian';
+						await this.plugin.saveSettings();
+						applyUiStyle(this.plugin.settings.uiStyle as UiStyle);
+						await this.refreshView();
+					})();
+				});
+			});
 	}
 
 	private renderTemplate(container: HTMLElement): void {

@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef, memo } from 'react';
+import { strings } from '../i18n';
 import { ImageInfo } from '../utils/utils';
 import { useThumbnailUrl } from '../hooks/useThumbnailUrl';
 import { useJournalView } from '../context/JournalViewContext';
+import { openImageLightbox } from '../utils/imageLightbox';
 
 interface JournalImageContainerProps {
 	images: ImageInfo[];
@@ -55,8 +57,20 @@ const ImageItem: React.FC<ImageItemProps> = ({ image, index, className, showMore
 	}, [isLoaded, skipLazyLoad]);
 
 	const handleClick = (e: React.MouseEvent) => {
+		e.preventDefault();
 		e.stopPropagation();
-		// TODO: Implement image viewer
+		const url = image.url || displayUrl;
+		const origin = imgRef.current ?? (e.currentTarget as HTMLElement);
+		if (url) openImageLightbox(url, image.altText || image.name, origin);
+	};
+
+	const handleKeyDown = (e: React.KeyboardEvent) => {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		e.preventDefault();
+		e.stopPropagation();
+		const url = image.url || displayUrl;
+		const origin = imgRef.current ?? (e.currentTarget as HTMLElement);
+		if (url) openImageLightbox(url, image.altText || image.name, origin);
 	};
 
 	const handleImageError = () => {
@@ -81,6 +95,10 @@ const ImageItem: React.FC<ImageItemProps> = ({ image, index, className, showMore
 			ref={containerRef}
 			className={`journal-image-container ${className || ''}`}
 			onClick={handleClick}
+			onKeyDown={handleKeyDown}
+			role="button"
+			tabIndex={0}
+			aria-label={`${strings.entryEditor.viewImage}: ${image.altText || image.name}`}
 		>
 			{shouldShowImg ? (
 				<img

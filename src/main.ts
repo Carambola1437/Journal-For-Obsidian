@@ -8,6 +8,7 @@ import { EditorImageLayout } from './editor/EditorImageLayout';
 import { initializeStorage, shutdownStorage } from './storage/storageLifecycle';
 import { openJournalEntry } from './utils/openEntry';
 import { decryptSecret, encryptSecret, generateSalt } from './utils/secretStorage';
+import { applyUiStyle, LUCIAN_STYLE_CLASS, resolveUiStyle } from './utils/uiStyle';
 
 export class AppleJournalPlugin extends Plugin {
 	settings: JournalPluginSettings;
@@ -17,6 +18,8 @@ export class AppleJournalPlugin extends Plugin {
 
 	async onload() {
 		await this.loadSettings();
+		// Apply the chosen interface style (Lucian or classic) before any view opens.
+		applyUiStyle(resolveUiStyle(this.settings));
 
 		// Apply image gap globally (editor image layout needs it)
 		document.documentElement.style.setProperty('--journal-image-gap', `${this.settings.imageGap}px`);
@@ -105,6 +108,7 @@ export class AppleJournalPlugin extends Plugin {
 	onunload() {
 		this.editorImageLayout?.destroy();
 		shutdownStorage();
+		document.body.classList.remove(LUCIAN_STYLE_CLASS);
 	}
 
 	private static readonly ENTIRE_VAULT = '__entire_vault__';

@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Apple Journal for Obsidian — Audio recordings
+   Loaded between app.css and lucian.css (see scripts/build-css.mjs).
+   Covers: the icon-only record trigger and its audio menu, the audio picker
+   modal, the recorder dialog and the list of attached recordings in the entry
+   editor. Colors come from the --aj-* tokens defined on .aj-entry-editor /
+   .aj-image-picker / .aj-audio-recorder-modal, so classic, Lucian and dark
+   themes adapt automatically.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Photo actions — record trigger (left of the import trigger)
+   -------------------------------------------------------------------------- */
+
+.aj-add-photo-button.aj-record-trigger {
+	width: 32px;
+	padding: 0;
+	justify-content: center;
+}
+
+/* Audio menu (record / import audio / from vault) — a little wider than the
+   photo menu so the three labels never wrap. */
+.aj-record-menu {
+	min-width: 176px;
+}
+
+/* Keep the actions right-aligned in the heading row (which has no count badge). */
+.aj-photo-section .aj-section-heading > .aj-photo-actions {
+	margin-left: auto;
+}
+
+/* Waveform placeholder used instead of a thumbnail in the audio picker. */
+.aj-image-picker-thumb.aj-audio-picker-icon {
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--aj-accent-soft);
+	color: var(--aj-accent-deep);
+	line-height: 0;
+}
+
+.aj-image-picker-thumb.aj-audio-picker-icon svg {
+	display: block;
+}
+
+/* --------------------------------------------------------------------------
+   2. Recording list (entry editor)
+   -------------------------------------------------------------------------- */
+
+.aj-audio-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.aj-audio-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 52px;
+	padding: 8px 10px;
+	border: 1px solid var(--aj-line);
+	border-radius: 16px;
+	background: var(--aj-card);
+	box-shadow: var(--aj-shadow-sm);
+	color: var(--aj-ink);
+	font-family: var(--aj-sans);
+	box-sizing: border-box;
+	transition: border-color 0.15s ease;
+}
+
+.aj-audio-item.is-playing {
+	border-color: var(--aj-accent);
+}
+
+.aj-audio-item > audio {
+	display: none !important;
+}
+
+.aj-audio-play,
+.aj-audio-remove {
+	flex: 0 0 auto;
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	min-width: 32px;
+	min-height: 32px;
+	padding: 0;
+	margin: 0;
+	border: none !important;
+	border-radius: 50% !important;
+	box-shadow: none !important;
+	cursor: pointer;
+	line-height: 1;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aj-audio-play {
+	background: var(--aj-accent-soft) !important;
+	color: var(--aj-accent-deep) !important;
+}
+
+.aj-audio-play:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--aj-accent) 24%, transparent) !important;
+}
+
+.aj-audio-remove {
+	background: transparent !important;
+	color: var(--aj-muted) !important;
+}
+
+.aj-audio-remove:hover:not(:disabled) {
+	background: var(--aj-hover) !important;
+	color: var(--aj-danger) !important;
+}
+
+.aj-audio-play:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.aj-audio-main {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.aj-audio-name {
+	overflow: hidden;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.3;
+	color: var(--aj-ink);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.aj-audio-progress {
+	position: relative;
+	height: 4px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--aj-line);
+}
+
+.aj-audio-progress-bar {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--aj-accent);
+	transition: width 0.12s linear;
+}
+
+.aj-audio-time {
+	flex: 0 0 auto;
+	min-width: 58px;
+	padding-left: 2px;
+	font-family: var(--aj-sans);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+	color: var(--aj-ink-soft);
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   3. Recorder dialog
+   The dialog box (.modal.aj-audio-recorder-modal) is positioned by Obsidian's
+   modal container; in the design preview the wrapper plays that role. Only the
+   surface and inner layout are styled here.
+   -------------------------------------------------------------------------- */
+
+.aj-audio-recorder-modal {
+	width: min(400px, calc(100vw - 32px));
+	max-width: calc(100vw - 32px);
+	padding: 20px 22px 22px !important;
+	border: 1px solid var(--aj-line) !important;
+	border-radius: 18px !important;
+	background: var(--aj-card) !important;
+	box-shadow: var(--aj-shadow-md) !important;
+	color: var(--aj-ink) !important;
+	font-family: var(--aj-sans);
+	box-sizing: border-box;
+}
+
+/* The dialog draws its own close button in the header. */
+.aj-audio-recorder-modal .modal-close-button {
+	display: none !important;
+}
+
+.aj-audio-recorder-modal .modal-content.aj-audio-recorder {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 0 !important;
+	margin: 0;
+	background: transparent;
+	color: var(--aj-ink);
+	font-family: var(--aj-sans);
+}
+
+.aj-audio-recorder-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 32px;
+}
+
+.aj-audio-recorder-title {
+	font-family: var(--aj-sans);
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: var(--aj-ink);
+}
+
+.aj-audio-recorder-close {
+	flex: 0 0 auto;
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	min-width: 32px;
+	min-height: 32px;
+	padding: 0;
+	margin: 0;
+	border: none !important;
+	border-radius: 50% !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--aj-muted) !important;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.aj-audio-recorder-close:hover {
+	background: var(--aj-hover) !important;
+	color: var(--aj-ink) !important;
+}
+
+.aj-audio-recorder-stage {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 0 2px;
+	text-align: center;
+}
+
+.aj-audio-recorder-button {
+	position: relative;
+	display: inline-grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	min-width: 64px;
+	min-height: 64px;
+	padding: 0;
+	margin: 4px 0 2px;
+	border: 1px solid color-mix(in srgb, var(--aj-accent) 34%, transparent) !important;
+	border-radius: 50% !important;
+	background: var(--aj-accent-soft) !important;
+	box-shadow: none !important;
+	color: var(--aj-accent-deep) !important;
+	cursor: pointer;
+	transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.aj-audio-recorder-button:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--aj-accent) 22%, transparent) !important;
+	transform: translateY(-1px);
+}
+
+.aj-audio-recorder-button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.aj-audio-recorder-icon {
+	display: inline-grid;
+	place-items: center;
+	line-height: 0;
+	pointer-events: none;
+}
+
+.aj-audio-recorder-icon svg {
+	display: block;
+}
+
+.aj-audio-recorder-stage[data-state='requesting'] .aj-audio-recorder-button {
+	background: color-mix(in srgb, var(--aj-accent) 20%, transparent) !important;
+	animation: aj-audio-recorder-wait 1.2s ease-out infinite;
+}
+
+.aj-audio-recorder-stage[data-state='recording'] .aj-audio-recorder-button {
+	border-color: transparent !important;
+	background: var(--aj-danger) !important;
+	color: var(--aj-card) !important;
+	animation: aj-audio-recorder-pulse 1.5s ease-out infinite;
+}
+
+.aj-audio-recorder-timer {
+	font-family: var(--aj-sans);
+	font-size: 30px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+	letter-spacing: 0.02em;
+	color: var(--aj-ink);
+}
+
+.aj-audio-recorder-hint {
+	min-height: 18px;
+	font-family: var(--aj-sans);
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--aj-ink-soft);
+}
+
+.aj-audio-recorder-stage[data-state='error'] .aj-audio-recorder-hint {
+	color: var(--aj-danger);
+}
+
+/* Light themes need a slightly deeper red for 13px error text (4.5:1). */
+body.theme-light .aj-audio-recorder-stage[data-state='error'] .aj-audio-recorder-hint {
+	color: #c22742;
+}
+
+.aj-audio-recorder-preview {
+	display: block;
+	width: 100%;
+	height: 40px;
+	margin-top: 2px;
+}
+
+.aj-audio-recorder-preview[hidden] {
+	display: none !important;
+}
+
+.aj-audio-recorder-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 2px;
+}
+
+.aj-audio-recorder-actions button {
+	display: inline-grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	min-width: 42px;
+	min-height: 42px;
+	padding: 0;
+	margin: 0;
+	border-radius: 50% !important;
+	cursor: pointer;
+	box-shadow: none !important;
+	transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.aj-audio-recorder-retry,
+.aj-audio-recorder-cancel {
+	border: 1px solid var(--aj-line) !important;
+	background: transparent !important;
+	color: var(--aj-ink-soft) !important;
+}
+
+.aj-audio-recorder-retry:hover:not(:disabled),
+.aj-audio-recorder-cancel:hover:not(:disabled) {
+	background: var(--aj-hover) !important;
+	color: var(--aj-ink) !important;
+}
+
+.aj-audio-recorder-confirm {
+	border: none !important;
+	background: var(--aj-accent) !important;
+	color: var(--aj-card) !important;
+}
+
+.aj-audio-recorder-confirm:hover:not(:disabled) {
+	transform: translateY(-1px);
+	filter: brightness(1.05);
+}
+
+.aj-audio-recorder-actions button:disabled {
+	opacity: 0.4;
+	cursor: default;
+	transform: none;
+}
+
+.aj-audio-recorder-button:focus-visible,
+.aj-audio-recorder-close:focus-visible,
+.aj-audio-recorder-actions button:focus-visible,
+.aj-audio-play:focus-visible,
+.aj-audio-remove:focus-visible {
+	outline: 2px solid var(--aj-accent);
+	outline-offset: 2px;
+}
+
+@keyframes aj-audio-recorder-pulse {
+	0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aj-danger) 36%, transparent); }
+	70% { box-shadow: 0 0 0 12px transparent; }
+	100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@keyframes aj-audio-recorder-wait {
+	0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--aj-accent) 34%, transparent); }
+	70% { box-shadow: 0 0 0 10px transparent; }
+	100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (max-width: 420px) {
+	.aj-audio-recorder-modal {
+		padding: 18px 18px 20px !important;
+	}
+
+	.aj-audio-recorder-timer {
+		font-size: 26px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.aj-audio-recorder-stage[data-state='recording'] .aj-audio-recorder-button,
+	.aj-audio-recorder-stage[data-state='requesting'] .aj-audio-recorder-button {
+		animation: none !important;
+	}
+
+	.aj-audio-item,
+	.aj-audio-progress-bar,
+	.aj-audio-play,
+	.aj-audio-remove,
+	.aj-audio-recorder-button,
+	.aj-audio-recorder-close,
+	.aj-audio-recorder-actions button {
+		transition: none !important;
+	}
+}

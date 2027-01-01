@@ -337,9 +337,9 @@ var require_react_development = __commonJS({
           }
         }
         function getWrappedName(outerType, innerType, wrapperName) {
-          var displayName = outerType.displayName;
-          if (displayName) {
-            return displayName;
+          var displayName2 = outerType.displayName;
+          if (displayName2) {
+            return displayName2;
           }
           var functionName = innerType.displayName || innerType.name || "";
           return functionName !== "" ? wrapperName + "(" + functionName + ")" : wrapperName;
@@ -439,12 +439,12 @@ var require_react_development = __commonJS({
           }
           return config.key !== void 0;
         }
-        function defineKeyPropWarningGetter(props, displayName) {
+        function defineKeyPropWarningGetter(props, displayName2) {
           var warnAboutAccessingKey = function() {
             {
               if (!specialPropKeyWarningShown) {
                 specialPropKeyWarningShown = true;
-                error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", displayName);
+                error("%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", displayName2);
               }
             }
           };
@@ -454,12 +454,12 @@ var require_react_development = __commonJS({
             configurable: true
           });
         }
-        function defineRefPropWarningGetter(props, displayName) {
+        function defineRefPropWarningGetter(props, displayName2) {
           var warnAboutAccessingRef = function() {
             {
               if (!specialPropRefWarningShown) {
                 specialPropRefWarningShown = true;
-                error("%s: `ref` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", displayName);
+                error("%s: `ref` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://reactjs.org/link/special-props)", displayName2);
               }
             }
           };
@@ -572,12 +572,12 @@ var require_react_development = __commonJS({
           }
           {
             if (key || ref) {
-              var displayName = typeof type === "function" ? type.displayName || type.name || "Unknown" : type;
+              var displayName2 = typeof type === "function" ? type.displayName || type.name || "Unknown" : type;
               if (key) {
-                defineKeyPropWarningGetter(props, displayName);
+                defineKeyPropWarningGetter(props, displayName2);
               }
               if (ref) {
-                defineRefPropWarningGetter(props, displayName);
+                defineRefPropWarningGetter(props, displayName2);
               }
             }
           }
@@ -875,9 +875,9 @@ var require_react_development = __commonJS({
                 get: function() {
                   return context.displayName;
                 },
-                set: function(displayName) {
+                set: function(displayName2) {
                   if (!hasWarnedAboutDisplayNameOnConsumer) {
-                    warn("Setting `displayName` on Context.Consumer has no effect. You should set it directly on the context with Context.displayName = '%s'.", displayName);
+                    warn("Setting `displayName` on Context.Consumer has no effect. You should set it directly on the context with Context.displayName = '%s'.", displayName2);
                     hasWarnedAboutDisplayNameOnConsumer = true;
                   }
                 }
@@ -1093,7 +1093,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context);
         }
-        function useState17(initialState) {
+        function useState21(initialState) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState);
         }
@@ -1101,11 +1101,11 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useReducer(reducer, initialArg, init);
         }
-        function useRef19(initialValue) {
+        function useRef23(initialValue) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect18(create, deps) {
+        function useEffect23(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1113,15 +1113,15 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useInsertionEffect(create, deps);
         }
-        function useLayoutEffect2(create, deps) {
+        function useLayoutEffect3(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useLayoutEffect(create, deps);
         }
-        function useCallback9(callback, deps) {
+        function useCallback10(callback, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useCallback(callback, deps);
         }
-        function useMemo7(create, deps) {
+        function useMemo8(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useMemo(create, deps);
         }
@@ -1884,19 +1884,19 @@ var require_react_development = __commonJS({
         exports.memo = memo7;
         exports.startTransition = startTransition;
         exports.unstable_act = act;
-        exports.useCallback = useCallback9;
+        exports.useCallback = useCallback10;
         exports.useContext = useContext5;
         exports.useDebugValue = useDebugValue;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect18;
+        exports.useEffect = useEffect23;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle2;
         exports.useInsertionEffect = useInsertionEffect;
-        exports.useLayoutEffect = useLayoutEffect2;
-        exports.useMemo = useMemo7;
+        exports.useLayoutEffect = useLayoutEffect3;
+        exports.useMemo = useMemo8;
         exports.useReducer = useReducer2;
-        exports.useRef = useRef19;
-        exports.useState = useState17;
+        exports.useRef = useRef23;
+        exports.useState = useState21;
         exports.useSyncExternalStore = useSyncExternalStore;
         exports.useTransition = useTransition;
         exports.version = ReactVersion;
@@ -2392,9 +2392,9 @@ var require_react_dom_development = __commonJS({
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
           __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
         }
-        var React30 = require_react();
+        var React31 = require_react();
         var Scheduler = require_scheduler();
-        var ReactSharedInternals = React30.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React31.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         var suppressWarning = false;
         function setSuppressWarning(newSuppressWarning) {
           {
@@ -3508,9 +3508,9 @@ var require_react_dom_development = __commonJS({
           }
         }
         function getWrappedName(outerType, innerType, wrapperName) {
-          var displayName = outerType.displayName;
-          if (displayName) {
-            return displayName;
+          var displayName2 = outerType.displayName;
+          if (displayName2) {
+            return displayName2;
           }
           var functionName = innerType.displayName || innerType.name || "";
           return functionName !== "" ? wrapperName + "(" + functionName + ")" : wrapperName;
@@ -3999,7 +3999,7 @@ var require_react_dom_development = __commonJS({
           {
             if (props.value == null) {
               if (typeof props.children === "object" && props.children !== null) {
-                React30.Children.forEach(props.children, function(child) {
+                React31.Children.forEach(props.children, function(child) {
                   if (child == null) {
                     return;
                   }
@@ -23568,10 +23568,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian26 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian22 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23620,9 +23620,31 @@ var STRINGS_EN = {
     viewName: "Journal Entry",
     title: "Title",
     date: "Date",
+    metaEditor: "Date, weather & location",
     photos: "Photos",
+    viewImage: "View image full screen",
     addPhotos: "Add photos",
     removePhoto: "Remove photo",
+    recordAudio: "Record audio",
+    recording: "Recording\u2026",
+    recordingHint: "Tap to start recording",
+    recordingRequesting: "Requesting microphone\u2026",
+    recordingDone: "Recording complete",
+    recordingUnsupported: "Recording is not supported in this environment",
+    recordingFailed: "Recording failed. Check microphone permission.",
+    recordingSaveFailed: "Could not save the recording",
+    recordingAdded: "Recording added",
+    retakeRecording: "Record again",
+    playRecording: "Play recording",
+    pauseRecording: "Pause playback",
+    removeRecording: "Remove recording",
+    audioRecordings: "Recordings",
+    addAudio: "Add audio",
+    importAudio: "Import audio",
+    importingAudio: (n) => `Importing ${n} audio file${n === 1 ? "" : "s"}\u2026`,
+    importAudioFailed: "Some audio files could not be imported",
+    pickAudioTitle: "Choose audio",
+    noAudioFiles: "No audio files found",
     moveLeft: "Move left",
     moveRight: "Move right",
     writePlaceholder: "Write about your day\u2026",
@@ -23729,6 +23751,11 @@ This action cannot be undone.`,
     sectionDisplay: "View & display",
     sectionEditor: "Editor",
     sectionPhotos: "Photos",
+    sectionAppearance: "Appearance",
+    uiStyle: "Interface style",
+    uiStyleDesc: "Choose between the Lucian interface (new design) and the classic Apple Journal interface. You can switch at any time.",
+    uiStyleLucian: "Lucian (new)",
+    uiStyleClassic: "Classic (original)",
     imageSaveLocation: "Default image save location",
     imageSaveLocationDesc: "Where photos imported from the album are saved inside the vault. This overrides Obsidian\u2019s default attachment location for album imports; existing images are not moved.",
     imageSaveLocationRoot: "Vault root",
@@ -23851,9 +23878,31 @@ var STRINGS_FR = {
     viewName: "Entr\xE9e du journal",
     title: "Titre",
     date: "Date",
+    metaEditor: "Date, m\xE9t\xE9o et lieu",
     photos: "Photos",
+    viewImage: "Afficher l\u2019image en plein \xE9cran",
     addPhotos: "Ajouter des photos",
     removePhoto: "Supprimer la photo",
+    recordAudio: "Enregistrer un audio",
+    recording: "Enregistrement en cours\u2026",
+    recordingHint: "Appuyez pour commencer l\u2019enregistrement",
+    recordingRequesting: "Demande d\u2019acc\xE8s au micro\u2026",
+    recordingDone: "Enregistrement termin\xE9",
+    recordingUnsupported: "L\u2019enregistrement n\u2019est pas pris en charge dans cet environnement",
+    recordingFailed: "\xC9chec de l\u2019enregistrement. V\xE9rifiez l\u2019autorisation du micro.",
+    recordingSaveFailed: "Impossible d\u2019enregistrer l\u2019audio",
+    recordingAdded: "Enregistrement ajout\xE9",
+    retakeRecording: "R\xE9enregistrer",
+    playRecording: "Lire l\u2019enregistrement",
+    pauseRecording: "Mettre la lecture en pause",
+    removeRecording: "Supprimer l\u2019enregistrement",
+    audioRecordings: "Enregistrements audio",
+    addAudio: "Ajouter un fichier audio",
+    importAudio: "Importer un fichier audio",
+    importingAudio: (n) => `Importation de ${n} fichier${n === 1 ? "" : "s"} audio\u2026`,
+    importAudioFailed: "Certains fichiers audio n\u2019ont pas pu \xEAtre import\xE9s",
+    pickAudioTitle: "Choisir un fichier audio",
+    noAudioFiles: "Aucun fichier audio trouv\xE9",
     moveLeft: "D\xE9placer \xE0 gauche",
     moveRight: "D\xE9placer \xE0 droite",
     writePlaceholder: "\xC9crivez sur votre journ\xE9e\u2026",
@@ -23960,6 +24009,11 @@ Cette action est irr\xE9versible.`,
     sectionDisplay: "Affichage",
     sectionEditor: "\xC9diteur",
     sectionPhotos: "Photos",
+    sectionAppearance: "Apparence",
+    uiStyle: "Style de l\u2019interface",
+    uiStyleDesc: "Choisissez entre l\u2019interface Lucian (nouvelle conception) et l\u2019interface classique d\u2019Apple Journal. Vous pouvez changer \xE0 tout moment.",
+    uiStyleLucian: "Lucian (nouveau)",
+    uiStyleClassic: "Classique (original)",
     imageSaveLocation: "Emplacement d\u2019enregistrement des images par d\xE9faut",
     imageSaveLocationDesc: "Emplacement o\xF9 les photos import\xE9es depuis l\u2019album sont enregistr\xE9es dans le coffre. Ce r\xE9glage remplace l\u2019emplacement des pi\xE8ces jointes par d\xE9faut d\u2019Obsidian pour les imports depuis l\u2019album ; les images existantes ne sont pas d\xE9plac\xE9es.",
     imageSaveLocationRoot: "Racine du coffre",
@@ -24082,9 +24136,31 @@ var STRINGS_ZH_CN = {
     viewName: "\u65E5\u8BB0\u7F16\u8F91",
     title: "\u6807\u9898",
     date: "\u65E5\u671F",
+    metaEditor: "\u65E5\u671F\u3001\u5929\u6C14\u4E0E\u5730\u70B9",
     photos: "\u7167\u7247",
+    viewImage: "\u5168\u5C4F\u67E5\u770B\u56FE\u7247",
     addPhotos: "\u6DFB\u52A0\u7167\u7247",
     removePhoto: "\u79FB\u9664\u7167\u7247",
+    recordAudio: "\u6DFB\u52A0\u5F55\u97F3",
+    recording: "\u6B63\u5728\u5F55\u97F3\u2026",
+    recordingHint: "\u70B9\u51FB\u5F00\u59CB\u5F55\u97F3",
+    recordingRequesting: "\u6B63\u5728\u8BF7\u6C42\u9EA6\u514B\u98CE\u2026",
+    recordingDone: "\u5F55\u97F3\u5B8C\u6210",
+    recordingUnsupported: "\u5F53\u524D\u73AF\u5883\u4E0D\u652F\u6301\u5F55\u97F3",
+    recordingFailed: "\u5F55\u97F3\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u9EA6\u514B\u98CE\u6743\u9650",
+    recordingSaveFailed: "\u4FDD\u5B58\u5F55\u97F3\u5931\u8D25",
+    recordingAdded: "\u5F55\u97F3\u5DF2\u6DFB\u52A0",
+    retakeRecording: "\u91CD\u65B0\u5F55\u5236",
+    playRecording: "\u64AD\u653E\u5F55\u97F3",
+    pauseRecording: "\u6682\u505C\u64AD\u653E",
+    removeRecording: "\u79FB\u9664\u5F55\u97F3",
+    audioRecordings: "\u5F55\u97F3",
+    addAudio: "\u6DFB\u52A0\u97F3\u9891",
+    importAudio: "\u5BFC\u5165\u97F3\u9891",
+    importingAudio: (n) => `\u6B63\u5728\u5BFC\u5165 ${n} \u4E2A\u97F3\u9891\u2026`,
+    importAudioFailed: "\u90E8\u5206\u97F3\u9891\u5BFC\u5165\u5931\u8D25",
+    pickAudioTitle: "\u9009\u62E9\u97F3\u9891",
+    noAudioFiles: "\u6CA1\u6709\u627E\u5230\u97F3\u9891\u6587\u4EF6",
     moveLeft: "\u5411\u524D\u79FB\u52A8",
     moveRight: "\u5411\u540E\u79FB\u52A8",
     writePlaceholder: "\u5199\u4E0B\u4ECA\u5929\u7684\u6545\u4E8B\u2026",
@@ -24191,6 +24267,11 @@ var STRINGS_ZH_CN = {
     sectionDisplay: "\u89C6\u56FE\u4E0E\u663E\u793A",
     sectionEditor: "\u7F16\u8F91\u5668",
     sectionPhotos: "\u7167\u7247",
+    sectionAppearance: "\u5916\u89C2",
+    uiStyle: "\u754C\u9762\u98CE\u683C",
+    uiStyleDesc: "\u5728 Lucian \u754C\u9762\uFF08\u65B0\u8BBE\u8BA1\uFF09\u4E0E\u7ECF\u5178 Apple Journal \u754C\u9762\u4E4B\u95F4\u5207\u6362\uFF0C\u53EF\u968F\u65F6\u66F4\u6539\u3002",
+    uiStyleLucian: "Lucian\uFF08\u65B0\uFF09",
+    uiStyleClassic: "\u7ECF\u5178\uFF08\u539F\u7248\uFF09",
     imageSaveLocation: "\u9ED8\u8BA4\u56FE\u7247\u4FDD\u5B58\u4F4D\u7F6E",
     imageSaveLocationDesc: "\u4ECE\u76F8\u518C\u5BFC\u5165\u7684\u7167\u7247\u4FDD\u5B58\u5728 Vault \u5185\u7684\u54EA\u4E2A\u4F4D\u7F6E\u3002\u6B64\u8BBE\u7F6E\u4EC5\u5F71\u54CD\u4ECE\u76F8\u518C\u5BFC\u5165\u7684\u7167\u7247\uFF0C\u5E76\u8986\u76D6 Obsidian \u7684\u9ED8\u8BA4\u9644\u4EF6\u4F4D\u7F6E\uFF1B\u5DF2\u5BFC\u5165\u7684\u56FE\u7247\u4E0D\u4F1A\u79FB\u52A8\u3002",
     imageSaveLocationRoot: "Vault \u6839\u76EE\u5F55",
@@ -24313,9 +24394,31 @@ var STRINGS_ZH_TW = {
     viewName: "\u65E5\u8A18\u7DE8\u8F2F",
     title: "\u6A19\u984C",
     date: "\u65E5\u671F",
+    metaEditor: "\u65E5\u671F\u3001\u5929\u6C23\u8207\u5730\u9EDE",
     photos: "\u7167\u7247",
+    viewImage: "\u5168\u87A2\u5E55\u6AA2\u8996\u5716\u7247",
     addPhotos: "\u65B0\u589E\u7167\u7247",
     removePhoto: "\u79FB\u9664\u7167\u7247",
+    recordAudio: "\u65B0\u589E\u9304\u97F3",
+    recording: "\u6B63\u5728\u9304\u97F3\u2026",
+    recordingHint: "\u9EDE\u64CA\u958B\u59CB\u9304\u97F3",
+    recordingRequesting: "\u6B63\u5728\u8ACB\u6C42\u9EA5\u514B\u98A8\u2026",
+    recordingDone: "\u9304\u97F3\u5B8C\u6210",
+    recordingUnsupported: "\u76EE\u524D\u74B0\u5883\u4E0D\u652F\u63F4\u9304\u97F3",
+    recordingFailed: "\u9304\u97F3\u5931\u6557\uFF0C\u8ACB\u6AA2\u67E5\u9EA5\u514B\u98A8\u6B0A\u9650",
+    recordingSaveFailed: "\u5132\u5B58\u9304\u97F3\u5931\u6557",
+    recordingAdded: "\u5DF2\u65B0\u589E\u9304\u97F3",
+    retakeRecording: "\u91CD\u65B0\u9304\u97F3",
+    playRecording: "\u64AD\u653E\u9304\u97F3",
+    pauseRecording: "\u66AB\u505C\u64AD\u653E",
+    removeRecording: "\u79FB\u9664\u9304\u97F3",
+    audioRecordings: "\u9304\u97F3",
+    addAudio: "\u65B0\u589E\u97F3\u8A0A",
+    importAudio: "\u532F\u5165\u97F3\u8A0A",
+    importingAudio: (n) => `\u6B63\u5728\u532F\u5165 ${n} \u500B\u97F3\u8A0A\u2026`,
+    importAudioFailed: "\u90E8\u5206\u97F3\u8A0A\u532F\u5165\u5931\u6557",
+    pickAudioTitle: "\u9078\u64C7\u97F3\u8A0A",
+    noAudioFiles: "\u6C92\u6709\u627E\u5230\u97F3\u8A0A\u6A94\u6848",
     moveLeft: "\u5411\u524D\u79FB\u52D5",
     moveRight: "\u5411\u5F8C\u79FB\u52D5",
     writePlaceholder: "\u5BEB\u4E0B\u4ECA\u5929\u7684\u6545\u4E8B\u2026",
@@ -24422,6 +24525,11 @@ var STRINGS_ZH_TW = {
     sectionDisplay: "\u8996\u5716\u8207\u986F\u793A",
     sectionEditor: "\u7DE8\u8F2F\u5668",
     sectionPhotos: "\u7167\u7247",
+    sectionAppearance: "\u5916\u89C0",
+    uiStyle: "\u4ECB\u9762\u98A8\u683C",
+    uiStyleDesc: "\u5728 Lucian \u4ECB\u9762\uFF08\u65B0\u8A2D\u8A08\uFF09\u8207\u7D93\u5178 Apple Journal \u4ECB\u9762\u4E4B\u9593\u5207\u63DB\uFF0C\u53EF\u96A8\u6642\u66F4\u6539\u3002",
+    uiStyleLucian: "Lucian\uFF08\u65B0\uFF09",
+    uiStyleClassic: "\u7D93\u5178\uFF08\u539F\u7248\uFF09",
     imageSaveLocation: "\u9810\u8A2D\u5716\u7247\u5132\u5B58\u4F4D\u7F6E",
     imageSaveLocationDesc: "\u5F9E\u76F8\u7C3F\u532F\u5165\u7684\u7167\u7247\u5132\u5B58\u5728 Vault \u5167\u7684\u54EA\u500B\u4F4D\u7F6E\u3002\u6B64\u8A2D\u5B9A\u50C5\u5F71\u97FF\u5F9E\u76F8\u7C3F\u532F\u5165\u7684\u7167\u7247\uFF0C\u4E26\u8986\u84CB Obsidian \u7684\u9810\u8A2D\u9644\u4EF6\u4F4D\u7F6E\uFF1B\u5DF2\u532F\u5165\u7684\u5716\u7247\u4E0D\u6703\u79FB\u52D5\u3002",
     imageSaveLocationRoot: "Vault \u6839\u76EE\u9304",
@@ -24544,9 +24652,31 @@ var STRINGS_JA = {
     viewName: "\u30B8\u30E3\u30FC\u30CA\u30EB\u7DE8\u96C6",
     title: "\u30BF\u30A4\u30C8\u30EB",
     date: "\u65E5\u4ED8",
+    metaEditor: "\u65E5\u4ED8\u30FB\u5929\u6C17\u30FB\u5834\u6240",
     photos: "\u5199\u771F",
+    viewImage: "\u753B\u50CF\u3092\u5168\u753B\u9762\u3067\u8868\u793A",
     addPhotos: "\u5199\u771F\u3092\u8FFD\u52A0",
     removePhoto: "\u5199\u771F\u3092\u524A\u9664",
+    recordAudio: "\u97F3\u58F0\u3092\u9332\u97F3",
+    recording: "\u9332\u97F3\u4E2D\u2026",
+    recordingHint: "\u30BF\u30C3\u30D7\u3057\u3066\u9332\u97F3\u3092\u958B\u59CB",
+    recordingRequesting: "\u30DE\u30A4\u30AF\u3078\u306E\u30A2\u30AF\u30BB\u30B9\u3092\u8981\u6C42\u4E2D\u2026",
+    recordingDone: "\u9332\u97F3\u5B8C\u4E86",
+    recordingUnsupported: "\u3053\u306E\u74B0\u5883\u3067\u306F\u9332\u97F3\u306F\u30B5\u30DD\u30FC\u30C8\u3055\u308C\u3066\u3044\u307E\u305B\u3093",
+    recordingFailed: "\u9332\u97F3\u306B\u5931\u6557\u3057\u307E\u3057\u305F\u3002\u30DE\u30A4\u30AF\u306E\u6A29\u9650\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002",
+    recordingSaveFailed: "\u9332\u97F3\u3092\u4FDD\u5B58\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F",
+    recordingAdded: "\u9332\u97F3\u3092\u8FFD\u52A0\u3057\u307E\u3057\u305F",
+    retakeRecording: "\u9332\u308A\u76F4\u3059",
+    playRecording: "\u9332\u97F3\u3092\u518D\u751F",
+    pauseRecording: "\u518D\u751F\u3092\u4E00\u6642\u505C\u6B62",
+    removeRecording: "\u9332\u97F3\u3092\u524A\u9664",
+    audioRecordings: "\u9332\u97F3",
+    addAudio: "\u97F3\u58F0\u3092\u8FFD\u52A0",
+    importAudio: "\u97F3\u58F0\u3092\u8AAD\u307F\u8FBC\u3080",
+    importingAudio: (n) => `${n} \u4EF6\u306E\u97F3\u58F0\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026`,
+    importAudioFailed: "\u4E00\u90E8\u306E\u97F3\u58F0\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F",
+    pickAudioTitle: "\u97F3\u58F0\u3092\u9078\u629E",
+    noAudioFiles: "\u97F3\u58F0\u30D5\u30A1\u30A4\u30EB\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093",
     moveLeft: "\u524D\u306B\u79FB\u52D5",
     moveRight: "\u5F8C\u308D\u306B\u79FB\u52D5",
     writePlaceholder: "\u4ECA\u65E5\u306E\u3053\u3068\u3092\u66F8\u3053\u3046\u2026",
@@ -24653,6 +24783,11 @@ var STRINGS_JA = {
     sectionDisplay: "\u8868\u793A",
     sectionEditor: "\u30A8\u30C7\u30A3\u30BF",
     sectionPhotos: "\u5199\u771F",
+    sectionAppearance: "\u5916\u89B3",
+    uiStyle: "\u30A4\u30F3\u30BF\u30FC\u30D5\u30A7\u30FC\u30B9\u306E\u30B9\u30BF\u30A4\u30EB",
+    uiStyleDesc: "Lucian \u30A4\u30F3\u30BF\u30FC\u30D5\u30A7\u30FC\u30B9\uFF08\u65B0\u30C7\u30B6\u30A4\u30F3\uFF09\u3068\u30AF\u30E9\u30B7\u30C3\u30AF\u306A Apple Journal \u30A4\u30F3\u30BF\u30FC\u30D5\u30A7\u30FC\u30B9\u3092\u5207\u308A\u66FF\u3048\u3089\u308C\u307E\u3059\u3002\u3044\u3064\u3067\u3082\u5909\u66F4\u3067\u304D\u307E\u3059\u3002",
+    uiStyleLucian: "Lucian\uFF08\u65B0\uFF09",
+    uiStyleClassic: "\u30AF\u30E9\u30B7\u30C3\u30AF\uFF08\u30AA\u30EA\u30B8\u30CA\u30EB\uFF09",
     imageSaveLocation: "\u753B\u50CF\u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u4FDD\u5B58\u5148",
     imageSaveLocationDesc: "\u30A2\u30EB\u30D0\u30E0\u304B\u3089\u8AAD\u307F\u8FBC\u3093\u3060\u5199\u771F\u3092 Vault \u5185\u306E\u3069\u3053\u306B\u4FDD\u5B58\u3059\u308B\u304B\u3092\u6307\u5B9A\u3057\u307E\u3059\u3002\u3053\u306E\u8A2D\u5B9A\u306F\u30A2\u30EB\u30D0\u30E0\u304B\u3089\u306E\u8AAD\u307F\u8FBC\u307F\u306B\u306E\u307F\u9069\u7528\u3055\u308C\u3001Obsidian \u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u306E\u6DFB\u4ED8\u30D5\u30A1\u30A4\u30EB\u4FDD\u5B58\u5148\u3092\u4E0A\u66F8\u304D\u3057\u307E\u3059\u3002\u65E2\u5B58\u306E\u753B\u50CF\u306F\u79FB\u52D5\u3055\u308C\u307E\u305B\u3093\u3002",
     imageSaveLocationRoot: "Vault \u306E\u30EB\u30FC\u30C8",
@@ -24775,9 +24910,31 @@ var STRINGS_DE = {
     viewName: "Journal-Eintrag",
     title: "Titel",
     date: "Datum",
+    metaEditor: "Datum, Wetter & Ort",
     photos: "Fotos",
+    viewImage: "Bild im Vollbild anzeigen",
     addPhotos: "Fotos hinzuf\xFCgen",
     removePhoto: "Foto entfernen",
+    recordAudio: "Audio aufnehmen",
+    recording: "Aufnahme l\xE4uft\u2026",
+    recordingHint: "Tippen, um die Aufnahme zu starten",
+    recordingRequesting: "Mikrofon wird angefordert\u2026",
+    recordingDone: "Aufnahme abgeschlossen",
+    recordingUnsupported: "Aufnahmen werden in dieser Umgebung nicht unterst\xFCtzt",
+    recordingFailed: "Aufnahme fehlgeschlagen. Bitte Mikrofonberechtigung pr\xFCfen.",
+    recordingSaveFailed: "Aufnahme konnte nicht gespeichert werden",
+    recordingAdded: "Aufnahme hinzugef\xFCgt",
+    retakeRecording: "Neu aufnehmen",
+    playRecording: "Aufnahme abspielen",
+    pauseRecording: "Wiedergabe pausieren",
+    removeRecording: "Aufnahme entfernen",
+    audioRecordings: "Aufnahmen",
+    addAudio: "Audio hinzuf\xFCgen",
+    importAudio: "Audio importieren",
+    importingAudio: (n) => `${n} Audiodatei${n === 1 ? "" : "en"} werden importiert\u2026`,
+    importAudioFailed: "Einige Audiodateien konnten nicht importiert werden",
+    pickAudioTitle: "Audio ausw\xE4hlen",
+    noAudioFiles: "Keine Audiodateien gefunden",
     moveLeft: "Nach links verschieben",
     moveRight: "Nach rechts verschieben",
     writePlaceholder: "Schreibe \xFCber deinen Tag\u2026",
@@ -24884,6 +25041,11 @@ Diese Aktion kann nicht r\xFCckg\xE4ngig gemacht werden.`,
     sectionDisplay: "Ansicht & Anzeige",
     sectionEditor: "Editor",
     sectionPhotos: "Fotos",
+    sectionAppearance: "Darstellung",
+    uiStyle: "Oberfl\xE4chenstil",
+    uiStyleDesc: "W\xE4hle zwischen der Lucian-Oberfl\xE4che (neues Design) und der klassischen Apple-Journal-Oberfl\xE4che. Du kannst jederzeit wechseln.",
+    uiStyleLucian: "Lucian (neu)",
+    uiStyleClassic: "Klassisch (Original)",
     imageSaveLocation: "Standard-Speicherort f\xFCr Bilder",
     imageSaveLocationDesc: "Legt fest, wohin aus dem Album importierte Fotos im Vault gespeichert werden. Diese Einstellung \xFCberschreibt f\xFCr Album-Importe den Standard-Anhangsort von Obsidian; bereits vorhandene Bilder werden nicht verschoben.",
     imageSaveLocationRoot: "Vault-Stammverzeichnis",
@@ -25006,9 +25168,31 @@ var STRINGS_ES = {
     viewName: "Entrada del diario",
     title: "T\xEDtulo",
     date: "Fecha",
+    metaEditor: "Fecha, clima y lugar",
     photos: "Fotos",
+    viewImage: "Ver imagen a pantalla completa",
     addPhotos: "A\xF1adir fotos",
     removePhoto: "Quitar foto",
+    recordAudio: "Grabar audio",
+    recording: "Grabando\u2026",
+    recordingHint: "Toca para empezar a grabar",
+    recordingRequesting: "Solicitando micr\xF3fono\u2026",
+    recordingDone: "Grabaci\xF3n completada",
+    recordingUnsupported: "La grabaci\xF3n no es compatible con este entorno",
+    recordingFailed: "Error al grabar. Comprueba el permiso del micr\xF3fono.",
+    recordingSaveFailed: "No se pudo guardar la grabaci\xF3n",
+    recordingAdded: "Grabaci\xF3n a\xF1adida",
+    retakeRecording: "Grabar de nuevo",
+    playRecording: "Reproducir grabaci\xF3n",
+    pauseRecording: "Pausar reproducci\xF3n",
+    removeRecording: "Quitar grabaci\xF3n",
+    audioRecordings: "Grabaciones",
+    addAudio: "A\xF1adir audio",
+    importAudio: "Importar audio",
+    importingAudio: (n) => `Importando ${n} archivo${n === 1 ? "" : "s"} de audio\u2026`,
+    importAudioFailed: "No se pudieron importar algunos archivos de audio",
+    pickAudioTitle: "Elegir audio",
+    noAudioFiles: "No se encontraron archivos de audio",
     moveLeft: "Mover a la izquierda",
     moveRight: "Mover a la derecha",
     writePlaceholder: "Escribe sobre tu d\xEDa\u2026",
@@ -25115,6 +25299,11 @@ Esta acci\xF3n no se puede deshacer.`,
     sectionDisplay: "Vista y pantalla",
     sectionEditor: "Editor",
     sectionPhotos: "Fotos",
+    sectionAppearance: "Apariencia",
+    uiStyle: "Estilo de la interfaz",
+    uiStyleDesc: "Elige entre la interfaz Lucian (nuevo dise\xF1o) y la interfaz cl\xE1sica de Apple Journal. Puedes cambiar en cualquier momento.",
+    uiStyleLucian: "Lucian (nuevo)",
+    uiStyleClassic: "Cl\xE1sica (original)",
     imageSaveLocation: "Ubicaci\xF3n de guardado de im\xE1genes predeterminada",
     imageSaveLocationDesc: "D\xF3nde se guardan en la b\xF3veda las fotos importadas del \xE1lbum. Esta opci\xF3n anula la ubicaci\xF3n predeterminada de archivos adjuntos de Obsidian para las importaciones del \xE1lbum; las im\xE1genes existentes no se mueven.",
     imageSaveLocationRoot: "Ra\xEDz de la b\xF3veda",
@@ -25237,9 +25426,31 @@ var STRINGS_KO = {
     viewName: "\uC800\uB110 \uD56D\uBAA9",
     title: "\uC81C\uBAA9",
     date: "\uB0A0\uC9DC",
+    metaEditor: "\uB0A0\uC9DC, \uB0A0\uC528, \uC7A5\uC18C",
     photos: "\uC0AC\uC9C4",
+    viewImage: "\uC774\uBBF8\uC9C0 \uC804\uCCB4 \uD654\uBA74\uC73C\uB85C \uBCF4\uAE30",
     addPhotos: "\uC0AC\uC9C4 \uCD94\uAC00",
     removePhoto: "\uC0AC\uC9C4 \uC0AD\uC81C",
+    recordAudio: "\uC624\uB514\uC624 \uB179\uC74C",
+    recording: "\uB179\uC74C \uC911\u2026",
+    recordingHint: "\uD0ED\uD558\uC5EC \uB179\uC74C \uC2DC\uC791",
+    recordingRequesting: "\uB9C8\uC774\uD06C \uAD8C\uD55C \uC694\uCCAD \uC911\u2026",
+    recordingDone: "\uB179\uC74C \uC644\uB8CC",
+    recordingUnsupported: "\uC774 \uD658\uACBD\uC5D0\uC11C\uB294 \uB179\uC74C\uC744 \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4",
+    recordingFailed: "\uB179\uC74C\uC5D0 \uC2E4\uD328\uD588\uC2B5\uB2C8\uB2E4. \uB9C8\uC774\uD06C \uAD8C\uD55C\uC744 \uD655\uC778\uD558\uC138\uC694.",
+    recordingSaveFailed: "\uB179\uC74C\uC744 \uC800\uC7A5\uD558\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
+    recordingAdded: "\uB179\uC74C\uC774 \uCD94\uAC00\uB418\uC5C8\uC2B5\uB2C8\uB2E4",
+    retakeRecording: "\uB2E4\uC2DC \uB179\uC74C",
+    playRecording: "\uB179\uC74C \uC7AC\uC0DD",
+    pauseRecording: "\uC7AC\uC0DD \uC77C\uC2DC\uC815\uC9C0",
+    removeRecording: "\uB179\uC74C \uC0AD\uC81C",
+    audioRecordings: "\uB179\uC74C",
+    addAudio: "\uC624\uB514\uC624 \uCD94\uAC00",
+    importAudio: "\uC624\uB514\uC624 \uAC00\uC838\uC624\uAE30",
+    importingAudio: (n) => `\uC624\uB514\uC624 ${n}\uAC1C\uB97C \uAC00\uC838\uC624\uB294 \uC911\u2026`,
+    importAudioFailed: "\uC77C\uBD80 \uC624\uB514\uC624 \uD30C\uC77C\uC744 \uAC00\uC838\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
+    pickAudioTitle: "\uC624\uB514\uC624 \uC120\uD0DD",
+    noAudioFiles: "\uC624\uB514\uC624 \uD30C\uC77C\uC744 \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4",
     moveLeft: "\uC67C\uCABD\uC73C\uB85C \uC774\uB3D9",
     moveRight: "\uC624\uB978\uCABD\uC73C\uB85C \uC774\uB3D9",
     writePlaceholder: "\uC624\uB298 \uD558\uB8E8\uC5D0 \uB300\uD574 \uC801\uC5B4 \uBCF4\uC138\uC694\u2026",
@@ -25346,6 +25557,11 @@ var STRINGS_KO = {
     sectionDisplay: "\uBCF4\uAE30 \uBC0F \uD45C\uC2DC",
     sectionEditor: "\uD3B8\uC9D1\uAE30",
     sectionPhotos: "\uC0AC\uC9C4",
+    sectionAppearance: "\uBAA8\uC591",
+    uiStyle: "\uC778\uD130\uD398\uC774\uC2A4 \uC2A4\uD0C0\uC77C",
+    uiStyleDesc: "Lucian \uC778\uD130\uD398\uC774\uC2A4(\uC0C8 \uB514\uC790\uC778)\uC640 \uD074\uB798\uC2DD Apple Journal \uC778\uD130\uD398\uC774\uC2A4 \uC911\uC5D0\uC11C \uC120\uD0DD\uD558\uC138\uC694. \uC5B8\uC81C\uB4E0\uC9C0 \uBCC0\uACBD\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+    uiStyleLucian: "Lucian(\uC2E0\uADDC)",
+    uiStyleClassic: "\uD074\uB798\uC2DD(\uC6D0\uBCF8)",
     imageSaveLocation: "\uAE30\uBCF8 \uC774\uBBF8\uC9C0 \uC800\uC7A5 \uC704\uCE58",
     imageSaveLocationDesc: "\uC568\uBC94\uC5D0\uC11C \uAC00\uC838\uC628 \uC0AC\uC9C4\uC744 \uBCF4\uAD00\uD568(Vault) \uB0B4 \uC5B4\uB514\uC5D0 \uC800\uC7A5\uD560\uC9C0 \uC9C0\uC815\uD569\uB2C8\uB2E4. \uC774 \uC124\uC815\uC740 \uC568\uBC94 \uAC00\uC838\uC624\uAE30\uC5D0\uB9CC \uC801\uC6A9\uB418\uBA70 Obsidian\uC758 \uAE30\uBCF8 \uCCA8\uBD80 \uD30C\uC77C \uC704\uCE58\uB97C \uB36E\uC5B4\uC501\uB2C8\uB2E4. \uAE30\uC874 \uC774\uBBF8\uC9C0\uB294 \uC774\uB3D9\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
     imageSaveLocationRoot: "\uBCF4\uAD00\uD568 \uB8E8\uD2B8",
@@ -25468,9 +25684,31 @@ var STRINGS_PT = {
     viewName: "Entrada do Di\xE1rio",
     title: "T\xEDtulo",
     date: "Data",
+    metaEditor: "Data, clima e local",
     photos: "Fotos",
+    viewImage: "Ver imagem em tela cheia",
     addPhotos: "Adicionar fotos",
     removePhoto: "Remover foto",
+    recordAudio: "Gravar \xE1udio",
+    recording: "Gravando\u2026",
+    recordingHint: "Toque para come\xE7ar a gravar",
+    recordingRequesting: "Solicitando microfone\u2026",
+    recordingDone: "Grava\xE7\xE3o conclu\xEDda",
+    recordingUnsupported: "A grava\xE7\xE3o n\xE3o \xE9 compat\xEDvel com este ambiente",
+    recordingFailed: "Falha ao gravar. Verifique a permiss\xE3o do microfone.",
+    recordingSaveFailed: "N\xE3o foi poss\xEDvel salvar a grava\xE7\xE3o",
+    recordingAdded: "Grava\xE7\xE3o adicionada",
+    retakeRecording: "Gravar novamente",
+    playRecording: "Reproduzir grava\xE7\xE3o",
+    pauseRecording: "Pausar reprodu\xE7\xE3o",
+    removeRecording: "Remover grava\xE7\xE3o",
+    audioRecordings: "Grava\xE7\xF5es",
+    addAudio: "Adicionar \xE1udio",
+    importAudio: "Importar \xE1udio",
+    importingAudio: (n) => `Importando ${n} arquivo${n === 1 ? "" : "s"} de \xE1udio\u2026`,
+    importAudioFailed: "Alguns arquivos de \xE1udio n\xE3o puderam ser importados",
+    pickAudioTitle: "Escolher \xE1udio",
+    noAudioFiles: "Nenhum arquivo de \xE1udio encontrado",
     moveLeft: "Mover para a esquerda",
     moveRight: "Mover para a direita",
     writePlaceholder: "Escreva sobre o seu dia\u2026",
@@ -25577,6 +25815,11 @@ Esta a\xE7\xE3o n\xE3o pode ser desfeita.`,
     sectionDisplay: "Visualiza\xE7\xE3o e exibi\xE7\xE3o",
     sectionEditor: "Editor",
     sectionPhotos: "Fotos",
+    sectionAppearance: "Apar\xEAncia",
+    uiStyle: "Estilo da interface",
+    uiStyleDesc: "Escolha entre a interface Lucian (novo design) e a interface cl\xE1ssica do Apple Journal. Voc\xEA pode trocar a qualquer momento.",
+    uiStyleLucian: "Lucian (novo)",
+    uiStyleClassic: "Cl\xE1ssica (original)",
     imageSaveLocation: "Local padr\xE3o para salvar imagens",
     imageSaveLocationDesc: "Onde as fotos importadas do \xE1lbum s\xE3o salvas dentro do cofre. Esta configura\xE7\xE3o substitui o local padr\xE3o de anexos do Obsidian para importa\xE7\xF5es do \xE1lbum; as imagens existentes n\xE3o s\xE3o movidas.",
     imageSaveLocationRoot: "Raiz do cofre",
@@ -25699,9 +25942,31 @@ var STRINGS_RU = {
     viewName: "\u0417\u0430\u043F\u0438\u0441\u044C \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
     title: "\u0417\u0430\u0433\u043E\u043B\u043E\u0432\u043E\u043A",
     date: "\u0414\u0430\u0442\u0430",
+    metaEditor: "\u0414\u0430\u0442\u0430, \u043F\u043E\u0433\u043E\u0434\u0430 \u0438 \u043C\u0435\u0441\u0442\u043E",
     photos: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    viewImage: "\u041F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u043D\u0430 \u0432\u0435\u0441\u044C \u044D\u043A\u0440\u0430\u043D",
     addPhotos: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
     removePhoto: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u044E",
+    recordAudio: "\u0417\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0430\u0443\u0434\u0438\u043E",
+    recording: "\u0418\u0434\u0451\u0442 \u0437\u0430\u043F\u0438\u0441\u044C\u2026",
+    recordingHint: "\u041D\u0430\u0436\u043C\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u043D\u0430\u0447\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C",
+    recordingRequesting: "\u0417\u0430\u043F\u0440\u043E\u0441 \u0434\u043E\u0441\u0442\u0443\u043F\u0430 \u043A \u043C\u0438\u043A\u0440\u043E\u0444\u043E\u043D\u0443\u2026",
+    recordingDone: "\u0417\u0430\u043F\u0438\u0441\u044C \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0430",
+    recordingUnsupported: "\u0417\u0430\u043F\u0438\u0441\u044C \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u0432 \u044D\u0442\u043E\u0439 \u0441\u0440\u0435\u0434\u0435",
+    recordingFailed: "\u041E\u0448\u0438\u0431\u043A\u0430 \u0437\u0430\u043F\u0438\u0441\u0438. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0440\u0430\u0437\u0440\u0435\u0448\u0435\u043D\u0438\u0435 \u043D\u0430 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435 \u043C\u0438\u043A\u0440\u043E\u0444\u043E\u043D\u0430.",
+    recordingSaveFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C",
+    recordingAdded: "\u0417\u0430\u043F\u0438\u0441\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u0435\u043D\u0430",
+    retakeRecording: "\u0417\u0430\u043F\u0438\u0441\u0430\u0442\u044C \u0437\u0430\u043D\u043E\u0432\u043E",
+    playRecording: "\u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0430\u043F\u0438\u0441\u044C",
+    pauseRecording: "\u041F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u0435",
+    removeRecording: "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u044C",
+    audioRecordings: "\u0410\u0443\u0434\u0438\u043E\u0437\u0430\u043F\u0438\u0441\u0438",
+    addAudio: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0430\u0443\u0434\u0438\u043E",
+    importAudio: "\u0418\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0430\u0443\u0434\u0438\u043E",
+    importingAudio: (n) => `\u0418\u043C\u043F\u043E\u0440\u0442 \u0430\u0443\u0434\u0438\u043E: ${n}\u2026`,
+    importAudioFailed: "\u041D\u0435\u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u0430\u0443\u0434\u0438\u043E\u0444\u0430\u0439\u043B\u044B \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u0442\u044C",
+    pickAudioTitle: "\u0412\u044B\u0431\u0440\u0430\u0442\u044C \u0430\u0443\u0434\u0438\u043E",
+    noAudioFiles: "\u0410\u0443\u0434\u0438\u043E\u0444\u0430\u0439\u043B\u044B \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u044B",
     moveLeft: "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432\u043B\u0435\u0432\u043E",
     moveRight: "\u041F\u0435\u0440\u0435\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0432\u043F\u0440\u0430\u0432\u043E",
     writePlaceholder: "\u041D\u0430\u043F\u0438\u0448\u0438\u0442\u0435 \u043E \u0441\u0432\u043E\u0451\u043C \u0434\u043D\u0435\u2026",
@@ -25811,6 +26076,11 @@ var STRINGS_RU = {
     sectionDisplay: "\u0412\u0438\u0434 \u0438 \u043E\u0442\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
     sectionEditor: "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440",
     sectionPhotos: "\u0424\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438",
+    sectionAppearance: "\u0412\u043D\u0435\u0448\u043D\u0438\u0439 \u0432\u0438\u0434",
+    uiStyle: "\u0421\u0442\u0438\u043B\u044C \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430",
+    uiStyleDesc: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 Lucian (\u043D\u043E\u0432\u044B\u0439 \u0434\u0438\u0437\u0430\u0439\u043D) \u0438\u043B\u0438 \u043A\u043B\u0430\u0441\u0441\u0438\u0447\u0435\u0441\u043A\u0438\u0439 \u0438\u043D\u0442\u0435\u0440\u0444\u0435\u0439\u0441 Apple Journal. \u041C\u043E\u0436\u043D\u043E \u043F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0430\u0442\u044C \u0432 \u043B\u044E\u0431\u043E\u0435 \u0432\u0440\u0435\u043C\u044F.",
+    uiStyleLucian: "Lucian (\u043D\u043E\u0432\u044B\u0439)",
+    uiStyleClassic: "\u041A\u043B\u0430\u0441\u0441\u0438\u0447\u0435\u0441\u043A\u0438\u0439 (\u0438\u0441\u0445\u043E\u0434\u043D\u044B\u0439)",
     imageSaveLocation: "\u041F\u0430\u043F\u043A\u0430 \u0434\u043B\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u044F \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
     imageSaveLocationDesc: "\u041A\u0443\u0434\u0430 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0442\u044C \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438, \u0438\u043C\u043F\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0435 \u0438\u0437 \u0430\u043B\u044C\u0431\u043E\u043C\u0430, \u0432\u043D\u0443\u0442\u0440\u0438 \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430. \u042D\u0442\u043E\u0442 \u043F\u0430\u0440\u0430\u043C\u0435\u0442\u0440 \u0437\u0430\u043C\u0435\u043D\u044F\u0435\u0442 \u0441\u0442\u0430\u043D\u0434\u0430\u0440\u0442\u043D\u043E\u0435 \u0440\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0432\u043B\u043E\u0436\u0435\u043D\u0438\u0439 Obsidian \u0434\u043B\u044F \u0438\u043C\u043F\u043E\u0440\u0442\u0430 \u0438\u0437 \u0430\u043B\u044C\u0431\u043E\u043C\u0430; \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F \u043D\u0435 \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0430\u044E\u0442\u0441\u044F.",
     imageSaveLocationRoot: "\u041A\u043E\u0440\u0435\u043D\u044C \u0445\u0440\u0430\u043D\u0438\u043B\u0438\u0449\u0430",
@@ -25933,9 +26203,31 @@ var STRINGS_IT = {
     viewName: "Voce del diario",
     title: "Titolo",
     date: "Data",
+    metaEditor: "Data, meteo e luogo",
     photos: "Foto",
+    viewImage: "Visualizza immagine a schermo intero",
     addPhotos: "Aggiungi foto",
     removePhoto: "Rimuovi foto",
+    recordAudio: "Registra audio",
+    recording: "Registrazione in corso\u2026",
+    recordingHint: "Tocca per iniziare a registrare",
+    recordingRequesting: "Richiesta del microfono\u2026",
+    recordingDone: "Registrazione completata",
+    recordingUnsupported: "La registrazione non \xE8 supportata in questo ambiente",
+    recordingFailed: "Registrazione non riuscita. Controlla l\u2019autorizzazione al microfono.",
+    recordingSaveFailed: "Impossibile salvare la registrazione",
+    recordingAdded: "Registrazione aggiunta",
+    retakeRecording: "Registra di nuovo",
+    playRecording: "Riproduci registrazione",
+    pauseRecording: "Metti in pausa la riproduzione",
+    removeRecording: "Rimuovi registrazione",
+    audioRecordings: "Registrazioni",
+    addAudio: "Aggiungi audio",
+    importAudio: "Importa audio",
+    importingAudio: (n) => `Importazione di ${n} file audio\u2026`,
+    importAudioFailed: "Alcuni file audio non sono stati importati",
+    pickAudioTitle: "Scegli audio",
+    noAudioFiles: "Nessun file audio trovato",
     moveLeft: "Sposta a sinistra",
     moveRight: "Sposta a destra",
     writePlaceholder: "Scrivi della tua giornata\u2026",
@@ -26045,6 +26337,11 @@ Questa azione non pu\xF2 essere annullata.`,
     sectionDisplay: "Vista e aspetto",
     sectionEditor: "Editor",
     sectionPhotos: "Foto",
+    sectionAppearance: "Aspetto",
+    uiStyle: "Stile dell\u2019interfaccia",
+    uiStyleDesc: "Scegli tra l\u2019interfaccia Lucian (nuovo design) e l\u2019interfaccia classica di Apple Journal. Puoi cambiare in qualsiasi momento.",
+    uiStyleLucian: "Lucian (nuovo)",
+    uiStyleClassic: "Classica (originale)",
     imageSaveLocation: "Posizione predefinita di salvataggio delle immagini",
     imageSaveLocationDesc: "Dove vengono salvate nel vault le foto importate dall\u2019album. Questa impostazione sostituisce la posizione predefinita degli allegati di Obsidian per le importazioni dall\u2019album; le immagini esistenti non vengono spostate.",
     imageSaveLocationRoot: "Radice del vault",
@@ -26166,7 +26463,7 @@ function getCurrentLanguage() {
 
 // src/view/JournalView.tsx
 var import_client2 = __toESM(require_client());
-var import_react38 = __toESM(require_react());
+var import_react39 = __toESM(require_react());
 
 // src/context/JournalViewContext.tsx
 var import_react = __toESM(require_react());
@@ -26201,7 +26498,7 @@ var JournalViewProvider = ({
 };
 
 // src/components/JournalViewContainer.tsx
-var import_react37 = __toESM(require_react());
+var import_react38 = __toESM(require_react());
 
 // src/context/JournalDataContext.tsx
 var import_react2 = __toESM(require_react());
@@ -27802,18 +28099,18 @@ var JournalViewModeProvider = ({ children }) => {
 };
 
 // src/components/JournalHeader.tsx
-var import_react18 = __toESM(require_react());
+var import_react19 = __toESM(require_react());
 
 // src/utils/createEntry.ts
-var import_obsidian17 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 
 // src/view/JournalEntryView.tsx
-var import_obsidian16 = require("obsidian");
-var import_react17 = __toESM(require_react());
+var import_obsidian18 = require("obsidian");
+var import_react18 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
 // src/components/JournalEntryEditor.tsx
-var import_react16 = __toESM(require_react());
+var import_react17 = __toESM(require_react());
 
 // src/utils/coordinates.ts
 var PI = Math.PI;
@@ -28276,6 +28573,23 @@ var import_obsidian9 = require("obsidian");
 // src/utils/noteFormat.ts
 var IMAGE_LINK_REGEX = /!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\)/g;
 var FRONTMATTER_REGEX = /^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)/;
+var AUDIO_EXTENSIONS = /* @__PURE__ */ new Set([
+  "webm",
+  "mp3",
+  "m4a",
+  "aac",
+  "wav",
+  "ogg",
+  "oga",
+  "opus",
+  "flac",
+  "aiff",
+  "aif",
+  "amr",
+  "wma",
+  "mka",
+  "caf"
+]);
 function formatValue(value) {
   const trimmed = value.trim();
   if (!trimmed)
@@ -28305,12 +28619,16 @@ function parseJournalNote(content) {
     rest = rest.slice(fmMatch[0].length);
   }
   const images = [];
+  const audio = [];
   rest = rest.replace(IMAGE_LINK_REGEX, (link) => {
-    images.push(link);
+    if (isAudioLink(link))
+      audio.push(link);
+    else
+      images.push(link);
     return "";
   });
   const text = rest.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
-  return { frontmatter, images, text };
+  return { frontmatter, images, audio, text };
 }
 function serializeJournalNote(note) {
   const entries = Object.entries(note.frontmatter).filter(([key]) => key.trim().length > 0).map(([key, value]) => `${key}: ${formatValue(value)}`);
@@ -28322,7 +28640,11 @@ ${entries.join("\n")}
   const photos = note.images.length > 0 ? `${note.images.join("\n")}
 
 ` : "";
-  return `${frontmatter}${photos}${note.text}`;
+  const audioLinks = Array.isArray(note.audio) ? note.audio : [];
+  const recordings = audioLinks.length > 0 ? `${audioLinks.join("\n")}
+
+` : "";
+  return `${frontmatter}${photos}${recordings}${note.text}`;
 }
 function imageLinkTarget(link) {
   const wiki = link.match(/^!\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$/);
@@ -28336,6 +28658,24 @@ function imageLinkTarget(link) {
 function makeImageLink(path) {
   return `![[${path}]]`;
 }
+function makeAudioLink(path) {
+  return `![[${path}]]`;
+}
+function linkTargetExtension(link) {
+  var _a2;
+  const target = imageLinkTarget(link);
+  if (!target)
+    return "";
+  const clean = target.split(/[?#]/)[0];
+  const name = (_a2 = clean.split("/").pop()) != null ? _a2 : "";
+  const dot = name.lastIndexOf(".");
+  if (dot <= 0)
+    return "";
+  return name.slice(dot + 1).toLowerCase();
+}
+function isAudioLink(link) {
+  return AUDIO_EXTENSIONS.has(linkTargetExtension(link));
+}
 
 // src/hooks/useJournalDraft.ts
 var EMPTY_DRAFT = {
@@ -28346,6 +28686,7 @@ var EMPTY_DRAFT = {
   location: "",
   locationName: "",
   images: [],
+  audio: [],
   text: ""
 };
 var AUTOSAVE_DELAY_MS = 600;
@@ -28360,6 +28701,7 @@ function buildContent(draft) {
       title: draft.title
     },
     images: draft.images,
+    audio: draft.audio,
     text: draft.text
   });
 }
@@ -28376,6 +28718,7 @@ function buildDraft(content) {
     location: storedLocation,
     locationName: coords ? getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || "" : storedLocation,
     images: note.images,
+    audio: note.audio,
     text: note.text
   };
 }
@@ -28658,35 +29001,44 @@ function useClickOutside(ref, active, onOutside) {
 
 // src/components/ui/Icon.tsx
 var import_react10 = __toESM(require_react());
-var PATHS = {
-  book: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" })),
-  calendar: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("rect", { x: "3", y: "4", width: "18", height: "18", rx: "3" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M16 2v4M8 2v4M3 10h18" })),
-  list: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M8 6h13M8 12h13M8 18h13" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "3.5", cy: "6", r: ".7", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "3.5", cy: "12", r: ".7", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "3.5", cy: "18", r: ".7", fill: "currentColor" })),
-  plus: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 5v14M5 12h14" }),
-  "chevron-left": /* @__PURE__ */ import_react10.default.createElement("path", { d: "m15 18-6-6 6-6" }),
-  "chevron-right": /* @__PURE__ */ import_react10.default.createElement("path", { d: "m9 18 6-6-6-6" }),
-  trash: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" })),
-  image: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("rect", { x: "3", y: "3", width: "18", height: "18", rx: "3" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "8.5", cy: "8.5", r: "1.5" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "m21 15-5-5L5 21" })),
-  pen: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 20h9" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" })),
-  external: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M15 3h6v6M10 14 21 3" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" })),
-  flame: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z" }),
-  words: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M4 5h16M4 10h10M4 15h16M4 20h10" })),
-  sparkles: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5ZM5 16l-.8 2.2L2 19l2.2.8L5 22l.8-2.2L8 19l-2.2-.8ZM19 14l-.8 2.2-2.2.8 2.2.8L19 20l.8-2.2L22 17l-2.2-.8Z" })),
-  bold: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z" })),
-  italic: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M19 4h-9M14 20H5M15 4 9 20" })),
-  heading: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M6 4v16M18 4v16M6 12h12" })),
-  link: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" })),
-  quote: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M3 21c3 0 7-1 7-8V5H3v8h4c0 4-2 5-4 5ZM14 21c3 0 7-1 7-8V5h-7v8h4c0 4-2 5-4 5Z" })),
-  code: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" })),
-  map: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M9 3v15M15 6v15" })),
-  pin: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("path", { d: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "10", r: "2.5" })),
-  sun: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "4" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" })),
-  check: /* @__PURE__ */ import_react10.default.createElement("path", { d: "m5 12 4 4L19 6" }),
-  menu: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "5", cy: "12", r: "1", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "1", fill: "currentColor" }), /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "19", cy: "12", r: "1", fill: "currentColor" })),
-  clock: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "9" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 7v5l3 2" })),
-  minus: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M5 12h14" }),
-  crosshair: /* @__PURE__ */ import_react10.default.createElement(import_react10.default.Fragment, null, /* @__PURE__ */ import_react10.default.createElement("circle", { cx: "12", cy: "12", r: "7" }), /* @__PURE__ */ import_react10.default.createElement("path", { d: "M12 2v4M12 18v4M2 12h4M18 12h4" })),
-  x: /* @__PURE__ */ import_react10.default.createElement("path", { d: "M18 6 6 18M6 6l12 12" })
+var ICON_PATHS = {
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".7" fill="currentColor"/><circle cx="3.5" cy="12" r=".7" fill="currentColor"/><circle cx="3.5" cy="18" r=".7" fill="currentColor"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  "chevron-left": '<path d="m15 18-6-6 6-6"/>',
+  "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  "image-plus": '<path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>',
+  external: '<path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/>',
+  words: '<path d="M4 5h16M4 10h10M4 15h16M4 20h10"/>',
+  sparkles: '<path d="m12 3-1.5 4.5L6 9l4.5 1.5L12 15l1.5-4.5L18 9l-4.5-1.5ZM5 16l-.8 2.2L2 19l2.2.8L5 22l.8-2.2L8 19l-2.2-.8ZM19 14l-.8 2.2-2.2.8 2.2.8L19 20l.8-2.2L22 17l-2.2-.8Z"/>',
+  bold: '<path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/>',
+  italic: '<path d="M19 4h-9M14 20H5M15 4 9 20"/>',
+  heading: '<path d="M6 4v16M18 4v16M6 12h12"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+  quote: '<path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 4-2 5-4 5ZM14 21c3 0 7-1 7-8V5h-7v8h4c0 4-2 5-4 5Z"/>',
+  code: '<path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14"/>',
+  map: '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  menu: '<circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  minus: '<path d="M5 12h14"/>',
+  crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  timeline: '<path d="M5 4v16"/><circle cx="5" cy="7" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="17" r="1.6"/><path d="M10 7h9M10 12h7M10 17h9"/>',
+  "book-plus": '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M12 7.5v6M9 10.5h6"/>',
+  mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/>',
+  play: '<path d="M8 5.5v13a.8.8 0 0 0 1.2.7l10.2-6.5a.8.8 0 0 0 0-1.4L9.2 4.8A.8.8 0 0 0 8 5.5Z" fill="currentColor" stroke="none"/>',
+  pause: '<rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
+  "rotate-ccw": '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  "audio-lines": '<path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/>'
 };
 var Icon = ({ name, size = 20, className, strokeWidth = 1.8 }) => /* @__PURE__ */ import_react10.default.createElement(
   "svg",
@@ -28701,10 +29053,13 @@ var Icon = ({ name, size = 20, className, strokeWidth = 1.8 }) => /* @__PURE__ *
     strokeLinecap: "round",
     strokeLinejoin: "round",
     className,
-    "aria-hidden": "true"
-  },
-  PATHS[name]
+    "aria-hidden": "true",
+    dangerouslySetInnerHTML: { __html: ICON_PATHS[name] }
+  }
 );
+function iconSvgMarkup(name, size = 20, strokeWidth = 1.8) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
+}
 
 // src/components/DateCalendarPicker.tsx
 var DateCalendarPicker = ({ value, onChange, photoTimes = [] }) => {
@@ -29501,44 +29856,104 @@ var EntryMetaFields = ({
   onLocationNameChange,
   onLocationBlur,
   onLocationPick
-}) => /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-fields" }, /* @__PURE__ */ import_react13.default.createElement(
-  "input",
-  {
-    className: "aj-entry-title",
-    value: title,
-    placeholder: strings.entryEditor.title,
-    "aria-label": strings.entryEditor.title,
-    onChange: (event) => onTitleChange(event.target.value)
-  }
-), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-field-row" }, /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "calendar", size: 12 }), strings.entryEditor.date), /* @__PURE__ */ import_react13.default.createElement(DateCalendarPicker, { value: date, onChange: onDateChange, photoTimes })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "sun", size: 12 }), strings.entry.weather), /* @__PURE__ */ import_react13.default.createElement(WeatherPicker, { value: weather, onChange: onWeatherChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field aj-meta-field-location" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "pin", size: 12 }), strings.entry.location), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-field-control" }, /* @__PURE__ */ import_react13.default.createElement(
-  "input",
-  {
-    type: "text",
-    value: locationName,
-    placeholder: resolvingLocation ? strings.entryEditor.resolveLocation : "\u2014",
-    "aria-label": strings.entry.location,
-    onChange: (event) => onLocationNameChange(event.target.value),
-    onBlur: onLocationBlur,
-    onKeyDown: (event) => {
-      if (event.key === "Enter")
-        event.target.blur();
+}) => {
+  const [metaOpen, setMetaOpen] = (0, import_react13.useState)(false);
+  const fieldsRef = (0, import_react13.useRef)(null);
+  const triggerRef = (0, import_react13.useRef)(null);
+  (0, import_react13.useEffect)(() => {
+    if (!metaOpen)
+      return;
+    const onPointerDown = (event) => {
+      const target = event.target;
+      if (fieldsRef.current && target && !fieldsRef.current.contains(target)) {
+        setMetaOpen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      var _a2, _b;
+      if (event.key !== "Escape")
+        return;
+      if ((_a2 = fieldsRef.current) == null ? void 0 : _a2.querySelector(".aj-calendar-popover, .aj-weather-popover"))
+        return;
+      setMetaOpen(false);
+      (_b = triggerRef.current) == null ? void 0 : _b.focus();
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [metaOpen]);
+  const closeMeta = () => {
+    var _a2;
+    setMetaOpen(false);
+    (_a2 = triggerRef.current) == null ? void 0 : _a2.focus();
+  };
+  return /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-fields", ref: fieldsRef }, /* @__PURE__ */ import_react13.default.createElement(
+    "input",
+    {
+      className: "aj-entry-title",
+      value: title,
+      placeholder: strings.entryEditor.title,
+      "aria-label": strings.entryEditor.title,
+      onChange: (event) => onTitleChange(event.target.value)
     }
-  }
-), /* @__PURE__ */ import_react13.default.createElement(
-  "button",
-  {
-    type: "button",
-    className: "aj-field-action",
-    title: strings.entryEditor.pickLocation,
-    "aria-label": strings.entryEditor.pickLocation,
-    onClick: () => new LocationMapModal(app, mapConfig, location, onLocationPick, photoLocations).open()
-  },
-  /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "map", size: 16 })
-)))));
+  ), /* @__PURE__ */ import_react13.default.createElement(
+    "button",
+    {
+      ref: triggerRef,
+      type: "button",
+      className: `aj-meta-trigger${metaOpen ? " is-open" : ""}`,
+      onClick: () => setMetaOpen((open) => !open),
+      "aria-haspopup": "dialog",
+      "aria-expanded": metaOpen,
+      title: strings.entryEditor.metaEditor,
+      "aria-label": strings.entryEditor.metaEditor
+    },
+    /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "menu", size: 18 })
+  ), metaOpen && /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-meta-popover", role: "dialog", "aria-label": strings.entryEditor.metaEditor }, /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-meta-popover-head" }, /* @__PURE__ */ import_react13.default.createElement("span", { className: "aj-meta-popover-title" }, strings.entryEditor.metaEditor), /* @__PURE__ */ import_react13.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-meta-popover-close",
+      onClick: closeMeta,
+      "aria-label": strings.common.close,
+      title: strings.common.close
+    },
+    /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "x", size: 15 })
+  )), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-entry-field-row" }, /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "calendar", size: 12 }), strings.entryEditor.date), /* @__PURE__ */ import_react13.default.createElement(DateCalendarPicker, { value: date, onChange: onDateChange, photoTimes })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "sun", size: 12 }), strings.entry.weather), /* @__PURE__ */ import_react13.default.createElement(WeatherPicker, { value: weather, onChange: onWeatherChange })), /* @__PURE__ */ import_react13.default.createElement("label", { className: "aj-meta-field aj-meta-field-location" }, /* @__PURE__ */ import_react13.default.createElement("span", null, /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "pin", size: 12 }), strings.entry.location), /* @__PURE__ */ import_react13.default.createElement("div", { className: "aj-field-control" }, /* @__PURE__ */ import_react13.default.createElement(
+    "input",
+    {
+      type: "text",
+      value: locationName,
+      placeholder: resolvingLocation ? strings.entryEditor.resolveLocation : "\u2014",
+      "aria-label": strings.entry.location,
+      onChange: (event) => onLocationNameChange(event.target.value),
+      onBlur: onLocationBlur,
+      onKeyDown: (event) => {
+        if (event.key === "Enter")
+          event.target.blur();
+      }
+    }
+  ), /* @__PURE__ */ import_react13.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-field-action",
+      title: strings.entryEditor.pickLocation,
+      "aria-label": strings.entryEditor.pickLocation,
+      onClick: () => new LocationMapModal(app, mapConfig, location, onLocationPick, photoLocations).open()
+    },
+    /* @__PURE__ */ import_react13.default.createElement(Icon, { name: "map", size: 16 })
+  ))))));
+};
 
 // src/components/entry/EntryGallery.tsx
-var import_react14 = __toESM(require_react());
-var import_obsidian14 = require("obsidian");
+var import_react15 = __toESM(require_react());
+var import_obsidian16 = require("obsidian");
 
 // src/utils/imageLinks.ts
 var import_obsidian12 = require("obsidian");
@@ -30342,21 +30757,1092 @@ async function importDeviceImages(app, files, targetFolder, onProgress) {
   return { links, imported, failed };
 }
 
+// src/utils/audioRecording.ts
+var MIME_CANDIDATES = [
+  "audio/webm;codecs=opus",
+  "audio/webm",
+  "audio/ogg;codecs=opus",
+  "audio/mp4",
+  "audio/mpeg"
+];
+function isRecordingSupported() {
+  if (typeof navigator === "undefined" || typeof window === "undefined")
+    return false;
+  const mediaDevices = navigator.mediaDevices;
+  const Recorder = window.MediaRecorder;
+  return !!mediaDevices && typeof mediaDevices.getUserMedia === "function" && typeof Recorder === "function";
+}
+function pickRecordingMimeType() {
+  if (typeof window === "undefined")
+    return "";
+  const Recorder = window.MediaRecorder;
+  if (!Recorder || typeof Recorder.isTypeSupported !== "function")
+    return "";
+  for (const type of MIME_CANDIDATES) {
+    try {
+      if (Recorder.isTypeSupported(type))
+        return type;
+    } catch (e) {
+    }
+  }
+  return "";
+}
+function extensionForMimeType(type) {
+  const normalized = (type || "").toLowerCase().split(";")[0].trim();
+  switch (normalized) {
+    case "audio/webm":
+      return "webm";
+    case "audio/ogg":
+      return "ogg";
+    case "audio/mp4":
+    case "audio/x-m4a":
+    case "audio/m4a":
+      return "m4a";
+    case "audio/mpeg":
+    case "audio/mp3":
+      return "mp3";
+    case "audio/wav":
+    case "audio/x-wav":
+    case "audio/wave":
+      return "wav";
+    case "audio/aac":
+      return "aac";
+    case "audio/opus":
+      return "opus";
+    case "audio/flac":
+    case "audio/x-flac":
+      return "flac";
+    case "audio/aiff":
+    case "audio/x-aiff":
+      return "aiff";
+    case "audio/amr":
+      return "amr";
+    case "audio/wma":
+    case "audio/x-ms-wma":
+      return "wma";
+    case "audio/mka":
+    case "audio/x-matroska":
+      return "mka";
+    case "audio/caf":
+    case "audio/x-caf":
+      return "caf";
+    default:
+      return "webm";
+  }
+}
+function pad2(value) {
+  return value < 10 ? `0${value}` : `${value}`;
+}
+function recordingFileName(date, extension) {
+  const stamp = `${date.getFullYear()}${pad2(date.getMonth() + 1)}${pad2(date.getDate())}-${pad2(date.getHours())}${pad2(date.getMinutes())}${pad2(date.getSeconds())}`;
+  return `recording-${stamp}.${extension}`;
+}
+async function saveAudioRecording(app, blob, folder, now = new Date(Date.now())) {
+  const normalized = normalizeVaultFolderPath(folder || "");
+  const targetFolder = isValidVaultFolderPath(normalized) ? normalized : "";
+  if (targetFolder) {
+    const ready = await ensureVaultFolder(app, targetFolder);
+    if (!ready)
+      throw new Error(`Could not create the recording folder: ${targetFolder}`);
+  }
+  const extension = extensionForMimeType(blob.type || "");
+  const filename = recordingFileName(now, extension);
+  const path = availableImagePath(app, targetFolder, filename);
+  const data = await blob.arrayBuffer();
+  const created = await app.vault.createBinary(path, data);
+  const savedPath = created && created.path || path;
+  return { path: savedPath, link: makeAudioLink(savedPath) };
+}
+
+// src/utils/audioFileImport.ts
+function fileExtension2(file) {
+  var _a2, _b;
+  const clean = file.name.trim().replace(/[. ]+$/g, "");
+  const fromName = (_b = (_a2 = clean.match(/\.([a-zA-Z0-9]+)$/)) == null ? void 0 : _a2[1]) == null ? void 0 : _b.toLowerCase();
+  return fromName && AUDIO_EXTENSIONS.has(fromName) ? fromName : "";
+}
+function isAudioFile(file) {
+  if ((file.type || "").startsWith("audio/"))
+    return true;
+  return fileExtension2(file) !== "";
+}
+function targetExtension2(file) {
+  const fromName = fileExtension2(file);
+  if (fromName)
+    return fromName;
+  const fromType = extensionForMimeType(file.type || "");
+  return AUDIO_EXTENSIONS.has(fromType) ? fromType : "webm";
+}
+function sanitizeBaseName2(name) {
+  const withoutExt = name.trim().replace(/[. ]+$/g, "").replace(/\.[^.]+$/, "");
+  const cleaned = withoutExt.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/\s+/g, " ").trim().slice(0, 80).replace(/[. ]+$/g, "");
+  return cleaned || `audio-${Date.now()}`;
+}
+async function importAudioFiles(app, files, targetFolder, onProgress) {
+  const links = [];
+  const imported = [];
+  const candidates = files.filter(isAudioFile);
+  let failed = files.length - candidates.length;
+  const normalized = normalizeVaultFolderPath(targetFolder || "");
+  const folder = isValidVaultFolderPath(normalized) ? normalized : "";
+  if (folder) {
+    const ready = await ensureVaultFolder(app, folder);
+    if (!ready) {
+      return { links, imported, failed: files.length };
+    }
+  }
+  for (let index = 0; index < candidates.length; index++) {
+    const file = candidates[index];
+    try {
+      const data = await file.arrayBuffer();
+      const filename = `${sanitizeBaseName2(file.name)}.${targetExtension2(file)}`;
+      const path = availableImagePath(app, folder, filename);
+      const created = await app.vault.createBinary(path, data);
+      const savedPath = created && created.path || path;
+      if (created)
+        imported.push(created);
+      links.push(makeAudioLink(savedPath));
+    } catch (e) {
+      failed++;
+    }
+    onProgress == null ? void 0 : onProgress(index + 1, candidates.length);
+  }
+  return { links, imported, failed };
+}
+
+// src/utils/uiStyle.ts
+var LUCIAN_STYLE_CLASS = "aj-ui-lucian";
+function resolveUiStyle(settings) {
+  return (settings == null ? void 0 : settings.uiStyle) === "classic" ? "classic" : "lucian";
+}
+function applyUiStyle(style) {
+  if (typeof document === "undefined" || !document.body)
+    return;
+  document.body.classList.toggle(LUCIAN_STYLE_CLASS, style === "lucian");
+}
+function isLucianUi() {
+  return typeof document !== "undefined" && !!document.body && document.body.classList.contains(LUCIAN_STYLE_CLASS);
+}
+
+// src/utils/imageLightbox.ts
+var activeLightbox = null;
+function closeImageLightbox() {
+  if (!activeLightbox)
+    return;
+  const { overlay, keyHandler, previousFocus, previousOverflow } = activeLightbox;
+  activeLightbox = null;
+  document.removeEventListener("keydown", keyHandler, true);
+  document.body.style.overflow = previousOverflow;
+  overlay.remove();
+  if (previousFocus && document.contains(previousFocus)) {
+    try {
+      previousFocus.focus({ preventScroll: true });
+    } catch (e) {
+    }
+  }
+}
+function resolveOriginRect(origin) {
+  if (!origin)
+    return null;
+  try {
+    if (typeof origin.getBoundingClientRect === "function") {
+      const rect2 = origin.getBoundingClientRect();
+      return rect2.width > 0 && rect2.height > 0 ? rect2 : null;
+    }
+    const rect = origin;
+    if (typeof rect.width === "number" && typeof rect.height === "number" && rect.width > 0 && rect.height > 0) {
+      return rect;
+    }
+  } catch (e) {
+  }
+  return null;
+}
+function openImageLightbox(url, alt = "", origin) {
+  if (!url)
+    return;
+  closeImageLightbox();
+  const originRect = isLucianUi() ? resolveOriginRect(origin) : null;
+  const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const previousOverflow = document.body.style.overflow;
+  const overlay = document.createElement("div");
+  overlay.className = "aj-lightbox";
+  overlay.tabIndex = -1;
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", alt || strings.entryEditor.viewImage);
+  const image = document.createElement("img");
+  image.className = "aj-lightbox-image";
+  image.alt = alt;
+  image.draggable = false;
+  image.decoding = "async";
+  const keyHandler = (event) => {
+    if (event.key !== "Escape")
+      return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeImageLightbox();
+  };
+  overlay.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    closeImageLightbox();
+  });
+  image.addEventListener("error", () => closeImageLightbox());
+  overlay.appendChild(image);
+  document.body.appendChild(overlay);
+  document.body.style.overflow = "hidden";
+  document.addEventListener("keydown", keyHandler, true);
+  activeLightbox = { overlay, keyHandler, previousFocus, previousOverflow };
+  image.src = url;
+  overlay.focus({ preventScroll: true });
+  void overlay.offsetWidth;
+  overlay.classList.add("is-open");
+  const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reveal = () => {
+    if (!activeLightbox || activeLightbox.overlay !== overlay)
+      return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const naturalWidth = image.naturalWidth || 0;
+    const naturalHeight = image.naturalHeight || 0;
+    if (originRect && !reduceMotion && naturalWidth > 0 && naturalHeight > 0) {
+      const padding = 12;
+      const fit = Math.min((vw - padding * 2) / naturalWidth, (vh - padding * 2) / naturalHeight);
+      const fitWidth = naturalWidth * fit;
+      const fitHeight = naturalHeight * fit;
+      if (fitWidth > 0 && fitHeight > 0) {
+        const dx = originRect.left + originRect.width / 2 - vw / 2;
+        const dy = originRect.top + originRect.height / 2 - vh / 2;
+        const scale = Math.max(0.05, Math.min(originRect.width / fitWidth, originRect.height / fitHeight));
+        image.style.transition = "none";
+        image.style.opacity = "0";
+        image.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+        void image.offsetWidth;
+        image.style.transition = "";
+        image.style.transform = "";
+        image.style.opacity = "";
+        return;
+      }
+    }
+  };
+  if (image.complete && image.naturalWidth > 0) {
+    reveal();
+  } else {
+    image.addEventListener("load", reveal, { once: true });
+  }
+}
+
+// src/utils/AudioRecorderModal.ts
+var import_obsidian14 = require("obsidian");
+function formatClock(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1e3));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+}
+var AudioRecorderModal = class extends import_obsidian14.Modal {
+  constructor(app, options) {
+    super(app);
+    this.state = "idle";
+    this.errorKind = null;
+    this.recorder = null;
+    this.stream = null;
+    this.chunks = [];
+    this.startedAt = 0;
+    this.elapsedMs = 0;
+    this.tickId = null;
+    this.stopping = false;
+    this.blob = null;
+    this.previewUrl = null;
+    this.previewEl = null;
+    this.saving = false;
+    this.saved = false;
+    this.closed = false;
+    this.options = options;
+  }
+  onOpen() {
+    this.modalEl.addClass("aj-audio-recorder-modal");
+    this.contentEl.addClass("aj-audio-recorder");
+    this.setTitle("");
+    this.closed = false;
+    this.resetSession();
+    this.buildUi();
+    if (isRecordingSupported()) {
+      this.render();
+      this.buttonEl.focus();
+    } else {
+      this.fail("unsupported");
+    }
+  }
+  onClose() {
+    this.teardown();
+    this.contentEl.empty();
+  }
+  // ------------------------------------------------------------------ DOM
+  buildUi() {
+    this.contentEl.empty();
+    const head = this.contentEl.createDiv({ cls: "aj-audio-recorder-head" });
+    head.createSpan({ cls: "aj-audio-recorder-title", text: strings.entryEditor.recordAudio });
+    const closeEl = head.createEl("button", {
+      cls: "aj-audio-recorder-close",
+      attr: {
+        type: "button",
+        title: strings.common.close,
+        "aria-label": strings.common.close
+      }
+    });
+    closeEl.innerHTML = iconSvgMarkup("x", 16);
+    closeEl.addEventListener("click", () => this.close());
+    this.stageEl = this.contentEl.createDiv({ cls: "aj-audio-recorder-stage" });
+    this.buttonEl = this.stageEl.createEl("button", { cls: "aj-audio-recorder-button" });
+    this.buttonEl.type = "button";
+    this.buttonIconEl = this.buttonEl.createSpan({ cls: "aj-audio-recorder-icon" });
+    this.buttonEl.addEventListener("click", () => this.onMainButton());
+    this.timerEl = this.stageEl.createDiv({ cls: "aj-audio-recorder-timer" });
+    this.timerEl.setAttribute("role", "timer");
+    this.timerEl.textContent = "00:00";
+    this.hintEl = this.stageEl.createDiv({ cls: "aj-audio-recorder-hint" });
+    this.hintEl.setAttribute("role", "status");
+    this.hintEl.setAttribute("aria-live", "polite");
+    const actions = this.contentEl.createDiv({ cls: "aj-audio-recorder-actions" });
+    this.retryEl = actions.createEl("button", {
+      cls: "aj-audio-recorder-retry",
+      attr: {
+        type: "button",
+        title: strings.entryEditor.retakeRecording,
+        "aria-label": strings.entryEditor.retakeRecording
+      }
+    });
+    this.retryEl.innerHTML = iconSvgMarkup("rotate-ccw", 18);
+    this.retryEl.addEventListener("click", () => this.retry());
+    this.cancelEl = actions.createEl("button", {
+      cls: "aj-audio-recorder-cancel",
+      attr: {
+        type: "button",
+        title: strings.common.cancel,
+        "aria-label": strings.common.cancel
+      }
+    });
+    this.cancelEl.innerHTML = iconSvgMarkup("x", 18);
+    this.cancelEl.addEventListener("click", () => this.close());
+    this.confirmEl = actions.createEl("button", {
+      cls: "aj-audio-recorder-confirm",
+      attr: {
+        type: "button",
+        title: strings.entryEditor.recordAudio,
+        "aria-label": strings.entryEditor.recordAudio
+      }
+    });
+    this.confirmEl.innerHTML = iconSvgMarkup("check", 18);
+    this.confirmEl.addEventListener("click", () => void this.confirm());
+  }
+  /** Sync the DOM with the current state. */
+  render() {
+    if (!this.stageEl)
+      return;
+    const state = this.state;
+    this.stageEl.dataset.state = state;
+    const unsupported = state === "error" && this.errorKind === "unsupported";
+    const active = state === "recording" || state === "requesting";
+    this.buttonIconEl.innerHTML = iconSvgMarkup(active ? "stop" : "mic", active ? 24 : 28);
+    const buttonLabel = active ? strings.entryEditor.recording : strings.entryEditor.recordAudio;
+    this.buttonEl.title = buttonLabel;
+    this.buttonEl.setAttribute("aria-label", buttonLabel);
+    this.buttonEl.disabled = unsupported || this.saving || state === "requesting" || state === "done";
+    this.timerEl.textContent = formatClock(
+      state === "recording" ? this.liveElapsed() : state === "done" ? this.elapsedMs : 0
+    );
+    this.hintEl.textContent = this.hintText();
+    this.retryEl.disabled = !(state === "done" || state === "error" && this.errorKind !== "unsupported") || this.saving;
+    this.cancelEl.disabled = this.saving;
+    this.confirmEl.disabled = !(state === "done" && !!this.blob && !this.saving && !this.saved);
+  }
+  hintText() {
+    switch (this.state) {
+      case "requesting":
+        return strings.entryEditor.recordingRequesting;
+      case "recording":
+        return strings.entryEditor.recording;
+      case "done":
+        return strings.entryEditor.recordingDone;
+      case "error":
+        return this.errorKind === "unsupported" ? strings.entryEditor.recordingUnsupported : strings.entryEditor.recordingFailed;
+      default:
+        return strings.entryEditor.recordingHint;
+    }
+  }
+  // ------------------------------------------------------------ lifecycle
+  resetSession() {
+    this.clearTick();
+    this.recorder = null;
+    this.stream = null;
+    this.chunks = [];
+    this.startedAt = 0;
+    this.elapsedMs = 0;
+    this.stopping = false;
+    this.blob = null;
+    this.previewUrl = null;
+    this.previewEl = null;
+    this.saving = false;
+    this.saved = false;
+    this.errorKind = null;
+    this.state = "idle";
+  }
+  liveElapsed() {
+    return this.startedAt > 0 ? Math.max(0, Date.now() - this.startedAt) : 0;
+  }
+  clearTick() {
+    if (this.tickId !== null) {
+      window.clearInterval(this.tickId);
+      this.tickId = null;
+    }
+  }
+  stopStream(stream) {
+    if (!stream || typeof stream.getTracks !== "function")
+      return;
+    try {
+      for (const track of stream.getTracks()) {
+        try {
+          track.stop();
+        } catch (e) {
+        }
+      }
+    } catch (e) {
+    }
+  }
+  stopTracks() {
+    if (this.stream) {
+      this.stopStream(this.stream);
+      this.stream = null;
+    }
+  }
+  discardPreview() {
+    if (this.previewEl) {
+      try {
+        this.previewEl.pause();
+      } catch (e) {
+      }
+      const parent = this.previewEl.parentNode;
+      if (parent)
+        parent.removeChild(this.previewEl);
+      this.previewEl = null;
+    }
+    if (this.previewUrl) {
+      try {
+        URL.revokeObjectURL(this.previewUrl);
+      } catch (e) {
+      }
+      this.previewUrl = null;
+    }
+  }
+  discardRecording() {
+    this.blob = null;
+    this.elapsedMs = 0;
+    this.discardPreview();
+  }
+  /** Stop the recorder, release the microphone and drop preview URLs. */
+  teardown() {
+    this.closed = true;
+    this.clearTick();
+    const recorder = this.recorder;
+    this.recorder = null;
+    if (recorder) {
+      recorder.ondataavailable = null;
+      recorder.onstop = null;
+      recorder.onerror = null;
+      try {
+        if (recorder.state !== "inactive")
+          recorder.stop();
+      } catch (e) {
+      }
+    }
+    this.stopTracks();
+    this.chunks = [];
+    this.stopping = false;
+    this.saving = false;
+    this.blob = null;
+    this.discardPreview();
+  }
+  fail(kind) {
+    this.clearTick();
+    this.stopTracks();
+    this.recorder = null;
+    this.stopping = false;
+    this.errorKind = kind;
+    this.discardRecording();
+    if (!this.stageEl)
+      return;
+    this.state = "error";
+    this.render();
+  }
+  // ---------------------------------------------------------- state machine
+  onMainButton() {
+    if (this.saving || this.closed)
+      return;
+    if (this.state === "requesting")
+      return;
+    if (this.state === "recording") {
+      this.stopRecording();
+      return;
+    }
+    void this.startRecording();
+  }
+  async startRecording() {
+    if (this.saving || this.closed)
+      return;
+    if (!isRecordingSupported()) {
+      this.fail("unsupported");
+      return;
+    }
+    this.discardRecording();
+    this.clearTick();
+    this.startedAt = 0;
+    this.stopping = false;
+    this.errorKind = null;
+    this.state = "requesting";
+    this.render();
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) {
+      if (this.closed)
+        return;
+      this.fail("failed");
+      return;
+    }
+    if (this.closed || this.state !== "requesting") {
+      this.stopStream(stream);
+      return;
+    }
+    this.stream = stream;
+    if (!this.startRecorder(stream)) {
+      this.stopTracks();
+      this.fail("failed");
+      return;
+    }
+    this.startedAt = Date.now();
+    this.state = "recording";
+    this.render();
+    this.clearTick();
+    this.tickId = window.setInterval(() => {
+      if (this.closed || this.state !== "recording")
+        return;
+      this.timerEl.textContent = formatClock(this.liveElapsed());
+    }, 250);
+  }
+  startRecorder(stream) {
+    const Recorder = window.MediaRecorder;
+    if (typeof Recorder !== "function")
+      return false;
+    const preferred = pickRecordingMimeType();
+    let recorder = null;
+    try {
+      recorder = preferred ? new Recorder(stream, { mimeType: preferred }) : new Recorder(stream);
+    } catch (e) {
+      try {
+        recorder = new Recorder(stream);
+      } catch (e2) {
+        return false;
+      }
+    }
+    this.recorder = recorder;
+    this.chunks = [];
+    recorder.ondataavailable = (event) => {
+      const data = event && event.data;
+      if (data && (typeof data.size !== "number" || data.size > 0))
+        this.chunks.push(data);
+    };
+    recorder.onerror = () => {
+      if (this.closed)
+        return;
+      this.stopTracks();
+      this.recorder = null;
+      this.fail("failed");
+    };
+    recorder.onstop = () => this.finalizeRecording();
+    try {
+      recorder.start();
+    } catch (e) {
+      this.recorder = null;
+      return false;
+    }
+    return true;
+  }
+  stopRecording() {
+    if (this.state !== "recording" || this.stopping)
+      return;
+    this.stopping = true;
+    this.elapsedMs = this.liveElapsed();
+    this.clearTick();
+    this.timerEl.textContent = formatClock(this.elapsedMs);
+    const recorder = this.recorder;
+    if (!recorder) {
+      this.fail("failed");
+      return;
+    }
+    try {
+      recorder.stop();
+    } catch (e) {
+      this.recorder = null;
+      this.fail("failed");
+    }
+  }
+  finalizeRecording() {
+    const recorder = this.recorder;
+    const chunks = this.chunks;
+    this.chunks = [];
+    this.recorder = null;
+    this.stopping = false;
+    this.clearTick();
+    this.stopTracks();
+    if (this.closed || this.state !== "recording")
+      return;
+    const mimeType = recorder && recorder.mimeType || pickRecordingMimeType() || "";
+    let blob;
+    try {
+      blob = new Blob(chunks, mimeType ? { type: mimeType } : void 0);
+    } catch (e) {
+      this.fail("failed");
+      return;
+    }
+    if (blob.size === 0) {
+      this.fail("failed");
+      return;
+    }
+    this.discardPreview();
+    this.blob = blob;
+    if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+      try {
+        this.previewUrl = URL.createObjectURL(blob);
+      } catch (e) {
+        this.previewUrl = null;
+      }
+    }
+    this.previewEl = this.stageEl.createEl("audio", {
+      cls: "aj-audio-recorder-preview",
+      attr: { controls: "", preload: "metadata" }
+    });
+    this.previewEl.controls = true;
+    if (this.previewUrl)
+      this.previewEl.src = this.previewUrl;
+    if (this.elapsedMs <= 0)
+      this.elapsedMs = this.liveElapsed();
+    this.state = "done";
+    this.render();
+  }
+  retry() {
+    if (this.saving || this.closed)
+      return;
+    if (this.state !== "done" && this.state !== "error")
+      return;
+    this.clearTick();
+    this.stopTracks();
+    this.chunks = [];
+    this.stopping = false;
+    this.errorKind = null;
+    this.discardRecording();
+    if (!isRecordingSupported()) {
+      this.fail("unsupported");
+      return;
+    }
+    this.state = "idle";
+    this.render();
+    this.buttonEl.focus();
+  }
+  async confirm() {
+    const blob = this.blob;
+    if (this.state !== "done" || !blob || this.saving || this.saved || this.closed)
+      return;
+    this.saving = true;
+    this.render();
+    try {
+      const result = await saveAudioRecording(this.app, blob, this.options.folder);
+      this.saving = false;
+      this.saved = true;
+      if (!this.closed)
+        this.render();
+      this.options.onSaved(result.link);
+      new import_obsidian14.Notice(strings.entryEditor.recordingAdded);
+      if (!this.closed)
+        this.close();
+    } catch (e) {
+      this.saving = false;
+      if (this.closed)
+        return;
+      this.render();
+      new import_obsidian14.Notice(strings.entryEditor.recordingSaveFailed);
+    }
+  }
+};
+
+// src/utils/AudioPickerModal.ts
+var import_obsidian15 = require("obsidian");
+var AudioPickerModal = class extends import_obsidian15.Modal {
+  constructor(app, onPick) {
+    super(app);
+    this.selected = /* @__PURE__ */ new Set();
+    this.query = "";
+    this.onPick = onPick;
+  }
+  onOpen() {
+    this.selected.clear();
+    this.query = "";
+    this.setTitle(strings.entryEditor.pickAudioTitle);
+    this.contentEl.empty();
+    this.contentEl.addClass("aj-image-picker");
+    this.contentEl.addClass("aj-audio-picker");
+    const search = this.contentEl.createEl("input", {
+      type: "text",
+      placeholder: strings.entryEditor.pickAudioTitle,
+      cls: "aj-image-picker-search"
+    });
+    search.addEventListener("input", () => {
+      this.query = search.value.toLowerCase().trim();
+      this.renderList();
+    });
+    const list = this.contentEl.createDiv({ cls: "aj-image-picker-list" });
+    list.dataset.role = "list";
+    const buttons = this.contentEl.createDiv({ cls: "modal-button-container" });
+    buttons.createEl("button", { text: strings.common.cancel }).addEventListener("click", () => this.close());
+    buttons.createEl("button", { text: strings.entryEditor.addSelected, cls: "mod-cta" }).addEventListener("click", () => {
+      this.onPick(Array.from(this.selected));
+      this.close();
+    });
+    this.renderList();
+    search.focus();
+  }
+  renderList() {
+    const list = this.contentEl.querySelector('[data-role="list"]');
+    if (!list)
+      return;
+    list.empty();
+    const files = this.app.vault.getFiles().filter((file) => AUDIO_EXTENSIONS.has(file.extension.toLowerCase())).filter((file) => !this.query || file.path.toLowerCase().includes(this.query)).sort((a, b) => a.path.localeCompare(b.path));
+    if (files.length === 0) {
+      list.createEl("p", { text: strings.entryEditor.noAudioFiles, cls: "aj-image-picker-empty" });
+      return;
+    }
+    for (const file of files) {
+      const item = list.createDiv({ cls: "aj-image-picker-item" });
+      const label = item.createEl("label", { cls: "aj-image-picker-label" });
+      const checkbox = label.createEl("input", { type: "checkbox" });
+      checkbox.checked = this.selected.has(file.path);
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked)
+          this.selected.add(file.path);
+        else
+          this.selected.delete(file.path);
+      });
+      const icon = label.createSpan({ cls: "aj-image-picker-thumb aj-audio-picker-icon" });
+      icon.innerHTML = iconSvgMarkup("audio-lines", 18);
+      label.createSpan({ text: file.path, cls: "aj-image-picker-name" });
+    }
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
+// src/components/entry/EntryAudioList.tsx
+var import_react14 = __toESM(require_react());
+function formatTime(seconds) {
+  const safe = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+  const minutes = Math.floor(safe / 60);
+  const rest = safe % 60;
+  return `${minutes}:${rest < 10 ? "0" : ""}${rest}`;
+}
+function displayName(link) {
+  var _a2;
+  const target = imageLinkTarget(link);
+  const clean = target.split(/[?#]/)[0];
+  const name = (_a2 = clean.split("/").pop()) != null ? _a2 : "";
+  return name || target || link;
+}
+var EntryAudioList = ({ app, sourcePath, audio, onChange }) => {
+  const audioRefs = (0, import_react14.useRef)([]);
+  const [activeIndex, setActiveIndex] = (0, import_react14.useState)(null);
+  const [playing, setPlaying] = (0, import_react14.useState)(false);
+  const [currentTime, setCurrentTime] = (0, import_react14.useState)(0);
+  const [durations, setDurations] = (0, import_react14.useState)([]);
+  const activeIndexRef = (0, import_react14.useRef)(null);
+  activeIndexRef.current = activeIndex;
+  const urls = (0, import_react14.useMemo)(
+    () => audio.map((link) => resolveImageUrl(app, link, sourcePath)),
+    [app, sourcePath, audio]
+  );
+  const pauseElements = (except) => {
+    audioRefs.current.forEach((el, index) => {
+      if (!el || index === except)
+        return;
+      try {
+        el.pause();
+      } catch (e) {
+      }
+    });
+  };
+  (0, import_react14.useEffect)(() => {
+    pauseElements();
+    setActiveIndex(null);
+    activeIndexRef.current = null;
+    setPlaying(false);
+    setCurrentTime(0);
+    setDurations([]);
+  }, [audio]);
+  (0, import_react14.useEffect)(() => () => {
+    audioRefs.current.forEach((el) => {
+      if (!el)
+        return;
+      try {
+        el.pause();
+      } catch (e) {
+      }
+    });
+  }, []);
+  if (audio.length === 0)
+    return null;
+  const togglePlay = (index) => {
+    const el = audioRefs.current[index];
+    if (!el || !urls[index])
+      return;
+    if (activeIndexRef.current === index && playing) {
+      try {
+        el.pause();
+      } catch (e) {
+      }
+      setPlaying(false);
+      return;
+    }
+    pauseElements(index);
+    if (activeIndexRef.current !== index)
+      setCurrentTime(0);
+    activeIndexRef.current = index;
+    setActiveIndex(index);
+    try {
+      const result = el.play();
+      if (result && typeof result.then === "function") {
+        result.then(() => {
+          if (activeIndexRef.current === index)
+            setPlaying(true);
+        }).catch(() => {
+          if (activeIndexRef.current === index)
+            setPlaying(false);
+        });
+      } else {
+        setPlaying(true);
+      }
+    } catch (e) {
+      setPlaying(false);
+    }
+  };
+  const remove = (index) => {
+    const el = audioRefs.current[index];
+    if (el) {
+      try {
+        el.pause();
+      } catch (e) {
+      }
+    }
+    onChange(audio.filter((_, i) => i !== index));
+  };
+  const rememberDuration = (index, el) => {
+    const raw = el.duration;
+    const value = Number.isFinite(raw) && raw > 0 ? raw : void 0;
+    setDurations((prev) => {
+      if (prev[index] === value)
+        return prev;
+      const next = prev.slice();
+      next[index] = value;
+      return next;
+    });
+  };
+  return /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-audio-list", role: "list", "aria-label": strings.entryEditor.audioRecordings }, audio.map((link, index) => {
+    const url = urls[index] || "";
+    const isActive = activeIndex === index;
+    const isPlaying = isActive && playing;
+    const duration = durations[index] || 0;
+    const position = isActive ? currentTime : 0;
+    const progress = duration > 0 ? Math.min(100, Math.max(0, position / duration * 100)) : 0;
+    const total = duration > 0 ? formatTime(duration) : "";
+    const timeLabel = total ? `${formatTime(position)} / ${total}` : formatTime(position);
+    const playLabel = isPlaying ? strings.entryEditor.pauseRecording : strings.entryEditor.playRecording;
+    return /* @__PURE__ */ import_react14.default.createElement(
+      "div",
+      {
+        className: `aj-audio-item${isPlaying ? " is-playing" : ""}`,
+        role: "listitem",
+        key: `${link}-${index}`
+      },
+      /* @__PURE__ */ import_react14.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "aj-audio-play",
+          title: playLabel,
+          "aria-label": playLabel,
+          onClick: () => togglePlay(index),
+          disabled: !url
+        },
+        /* @__PURE__ */ import_react14.default.createElement(Icon, { name: isPlaying ? "pause" : "play", size: 14 })
+      ),
+      /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-audio-main" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-audio-name" }, displayName(link)), /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-audio-progress", "aria-hidden": "true" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-audio-progress-bar", style: { width: `${progress}%` } }))),
+      /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-audio-time" }, timeLabel),
+      /* @__PURE__ */ import_react14.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "aj-audio-remove",
+          title: strings.entryEditor.removeRecording,
+          "aria-label": strings.entryEditor.removeRecording,
+          onClick: () => remove(index)
+        },
+        /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "trash", size: 14 })
+      ),
+      /* @__PURE__ */ import_react14.default.createElement(
+        "audio",
+        {
+          ref: (el) => {
+            if (el)
+              audioRefs.current[index] = el;
+          },
+          src: url || void 0,
+          preload: "metadata",
+          onLoadedMetadata: (event) => rememberDuration(index, event.currentTarget),
+          onDurationChange: (event) => rememberDuration(index, event.currentTarget),
+          onPlay: () => {
+            if (activeIndexRef.current === index)
+              setPlaying(true);
+          },
+          onPause: () => {
+            if (activeIndexRef.current === index)
+              setPlaying(false);
+          },
+          onTimeUpdate: (event) => {
+            if (activeIndexRef.current !== index)
+              return;
+            setCurrentTime(event.currentTarget.currentTime);
+          },
+          onEnded: (event) => {
+            const el = event.currentTarget;
+            try {
+              el.currentTime = 0;
+            } catch (e) {
+            }
+            if (activeIndexRef.current === index) {
+              setPlaying(false);
+              setCurrentTime(0);
+            }
+          }
+        }
+      )
+    );
+  }));
+};
+
 // src/components/entry/EntryGallery.tsx
-var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => {
-  const [importing, setImporting] = (0, import_react14.useState)(null);
-  const imagesRef = (0, import_react14.useRef)(images);
+var EMPTY_AUDIO = [];
+var NOOP_AUDIO_CHANGE = (_next) => {
+};
+var EntryGallery = ({
+  app,
+  sourcePath,
+  imageFolder = "",
+  images,
+  onChange,
+  audio = EMPTY_AUDIO,
+  onAudioChange = NOOP_AUDIO_CHANGE
+}) => {
+  const [importing, setImporting] = (0, import_react15.useState)(null);
+  const [audioImporting, setAudioImporting] = (0, import_react15.useState)(null);
+  const [importMenuOpen, setImportMenuOpen] = (0, import_react15.useState)(false);
+  const [recordMenuOpen, setRecordMenuOpen] = (0, import_react15.useState)(false);
+  const importMenuRef = (0, import_react15.useRef)(null);
+  const recordMenuRef = (0, import_react15.useRef)(null);
+  const albumInputRef = (0, import_react15.useRef)(null);
+  const audioInputRef = (0, import_react15.useRef)(null);
+  const imagesRef = (0, import_react15.useRef)(images);
   imagesRef.current = images;
-  const busy = importing !== null;
+  const audioRef = (0, import_react15.useRef)(audio);
+  audioRef.current = audio;
+  const onAudioChangeRef = (0, import_react15.useRef)(onAudioChange);
+  onAudioChangeRef.current = onAudioChange;
+  const busy = importing !== null || audioImporting !== null;
+  (0, import_react15.useEffect)(() => {
+    if (!importMenuOpen)
+      return;
+    const onPointerDown = (event) => {
+      if (importMenuRef.current && !importMenuRef.current.contains(event.target)) {
+        setImportMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape")
+        setImportMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [importMenuOpen]);
+  (0, import_react15.useEffect)(() => {
+    if (!recordMenuOpen)
+      return;
+    const onPointerDown = (event) => {
+      if (recordMenuRef.current && !recordMenuRef.current.contains(event.target)) {
+        setRecordMenuOpen(false);
+      }
+    };
+    const onKeyDown = (event) => {
+      if (event.key === "Escape")
+        setRecordMenuOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [recordMenuOpen]);
+  (0, import_react15.useEffect)(() => {
+    if (busy) {
+      setImportMenuOpen(false);
+      setRecordMenuOpen(false);
+    }
+  }, [busy]);
   const addVaultImages = () => {
     if (busy)
       return;
+    setImportMenuOpen(false);
     pickImages(app, (links) => onChange([...imagesRef.current, ...links]));
+  };
+  const openRecorder = () => {
+    setImportMenuOpen(false);
+    setRecordMenuOpen(false);
+    new AudioRecorderModal(app, {
+      folder: imageFolder,
+      onSaved: (link) => onAudioChangeRef.current([...audioRef.current, link])
+    }).open();
+  };
+  const pickVaultAudio = () => {
+    if (busy)
+      return;
+    setImportMenuOpen(false);
+    setRecordMenuOpen(false);
+    new AudioPickerModal(app, (paths) => {
+      if (paths.length) {
+        onAudioChangeRef.current([...audioRef.current, ...paths.map(makeAudioLink)]);
+      }
+    }).open();
   };
   const handleDeviceFiles = async (event) => {
     var _a2;
     const files = Array.from((_a2 = event.target.files) != null ? _a2 : []);
     event.target.value = "";
+    setImportMenuOpen(false);
     if (files.length === 0)
       return;
     setImporting({ done: 0, total: files.length });
@@ -30368,12 +31854,36 @@ var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => 
         onChange([...imagesRef.current, ...result.links]);
       }
       if (result.failed > 0) {
-        new import_obsidian14.Notice(strings.entryEditor.importFailed);
+        new import_obsidian16.Notice(strings.entryEditor.importFailed);
       }
     } catch (e) {
-      new import_obsidian14.Notice(strings.entryEditor.importFailed);
+      new import_obsidian16.Notice(strings.entryEditor.importFailed);
     } finally {
       setImporting(null);
+    }
+  };
+  const handleAudioFiles = async (event) => {
+    var _a2;
+    const files = Array.from((_a2 = event.target.files) != null ? _a2 : []);
+    event.target.value = "";
+    setRecordMenuOpen(false);
+    if (files.length === 0)
+      return;
+    setAudioImporting({ done: 0, total: files.length });
+    try {
+      const result = await importAudioFiles(app, files, imageFolder, (done, total) => {
+        setAudioImporting({ done, total });
+      });
+      if (result.links.length > 0) {
+        onAudioChangeRef.current([...audioRef.current, ...result.links]);
+      }
+      if (result.failed > 0) {
+        new import_obsidian16.Notice(strings.entryEditor.importAudioFailed);
+      }
+    } catch (e) {
+      new import_obsidian16.Notice(strings.entryEditor.importAudioFailed);
+    } finally {
+      setAudioImporting(null);
     }
   };
   const move = (index, direction) => {
@@ -30384,7 +31894,7 @@ var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => 
     [next[index], next[target]] = [next[target], next[index]];
     onChange(next);
   };
-  const albumInput = /* @__PURE__ */ import_react14.default.createElement(
+  const albumInput = /* @__PURE__ */ import_react15.default.createElement(
     "input",
     {
       type: "file",
@@ -30395,19 +31905,164 @@ var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => 
       onChange: (event) => void handleDeviceFiles(event)
     }
   );
-  return /* @__PURE__ */ import_react14.default.createElement("section", { className: "aj-photo-section" }, /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-section-heading" }, /* @__PURE__ */ import_react14.default.createElement("h2", null, strings.entryEditor.photos, images.length > 0 && /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-count" }, images.length)), images.length > 0 && /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-actions" }, /* @__PURE__ */ import_react14.default.createElement("label", { className: `aj-add-photo-button aj-import-photo-button${busy ? " is-busy" : ""}`, title: strings.entryEditor.importFromDevice }, albumInput, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 15 }), strings.entryEditor.importFromDevice), /* @__PURE__ */ import_react14.default.createElement(
+  const menuAlbumInput = /* @__PURE__ */ import_react15.default.createElement(
+    "input",
+    {
+      ref: albumInputRef,
+      type: "file",
+      accept: "image/*",
+      multiple: true,
+      className: "aj-file-input",
+      disabled: busy,
+      onChange: (event) => void handleDeviceFiles(event)
+    }
+  );
+  const audioInput = /* @__PURE__ */ import_react15.default.createElement(
+    "input",
+    {
+      ref: audioInputRef,
+      type: "file",
+      accept: "audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.webm,.aiff,.aif,.amr,.wma,.mka,.caf",
+      multiple: true,
+      className: "aj-file-input",
+      disabled: busy,
+      onChange: (event) => void handleAudioFiles(event)
+    }
+  );
+  return /* @__PURE__ */ import_react15.default.createElement("section", { className: "aj-photo-section" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-section-heading" }, /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-photo-actions" }, audioInput, images.length > 0 && menuAlbumInput, /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-import-menu-wrap", ref: recordMenuRef }, /* @__PURE__ */ import_react15.default.createElement(
     "button",
     {
       type: "button",
-      className: "aj-add-photo-button aj-vault-photo-button",
+      className: "aj-add-photo-button aj-record-trigger",
+      title: strings.entryEditor.addAudio,
+      "aria-label": strings.entryEditor.addAudio,
+      "aria-haspopup": "menu",
+      "aria-expanded": recordMenuOpen,
+      onClick: () => {
+        setImportMenuOpen(false);
+        setRecordMenuOpen((open) => !open);
+      },
+      disabled: busy
+    },
+    /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "mic", size: 16 })
+  ), recordMenuOpen && /* @__PURE__ */ import_react15.default.createElement(
+    "div",
+    {
+      className: "aj-import-menu aj-record-menu",
+      role: "menu",
+      "aria-label": strings.entryEditor.addAudio
+    },
+    /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        role: "menuitem",
+        className: "aj-import-menu-item",
+        onClick: openRecorder,
+        disabled: busy
+      },
+      /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "mic", size: 15 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, strings.entryEditor.recordAudio)
+    ),
+    /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        role: "menuitem",
+        className: "aj-import-menu-item",
+        onClick: () => {
+          var _a2;
+          setRecordMenuOpen(false);
+          (_a2 = audioInputRef.current) == null ? void 0 : _a2.click();
+        },
+        disabled: busy
+      },
+      /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "audio-lines", size: 15 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, strings.entryEditor.importAudio)
+    ),
+    /* @__PURE__ */ import_react15.default.createElement(
+      "button",
+      {
+        type: "button",
+        role: "menuitem",
+        className: "aj-import-menu-item",
+        onClick: pickVaultAudio,
+        disabled: busy
+      },
+      /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "book", size: 15 }),
+      /* @__PURE__ */ import_react15.default.createElement("span", null, strings.entryEditor.addFromVault)
+    )
+  )), images.length > 0 && /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-import-menu-wrap", ref: importMenuRef }, /* @__PURE__ */ import_react15.default.createElement(
+    "button",
+    {
+      type: "button",
+      className: "aj-add-photo-button aj-import-trigger",
+      title: strings.entryEditor.addPhotos,
+      "aria-label": strings.entryEditor.addPhotos,
+      "aria-haspopup": "menu",
+      "aria-expanded": importMenuOpen,
+      onClick: () => {
+        setRecordMenuOpen(false);
+        setImportMenuOpen((open) => !open);
+      },
+      disabled: busy
+    },
+    /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "image-plus", size: 16 })
+  ), importMenuOpen && /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-import-menu", role: "menu", "aria-label": strings.entryEditor.addPhotos }, /* @__PURE__ */ import_react15.default.createElement(
+    "button",
+    {
+      type: "button",
+      role: "menuitem",
+      className: "aj-import-menu-item",
+      onClick: () => {
+        var _a2;
+        setImportMenuOpen(false);
+        (_a2 = albumInputRef.current) == null ? void 0 : _a2.click();
+      }
+    },
+    /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "image", size: 15 }),
+    /* @__PURE__ */ import_react15.default.createElement("span", null, strings.entryEditor.importFromDevice)
+  ), /* @__PURE__ */ import_react15.default.createElement(
+    "button",
+    {
+      type: "button",
+      role: "menuitem",
+      className: "aj-import-menu-item",
       onClick: addVaultImages,
       disabled: busy
     },
-    /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "plus", size: 15, strokeWidth: 2.2 }),
-    strings.entryEditor.addFromVault
-  ))), busy && /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-importing", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.importingPhotos(importing.total), /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-photo-progress" }, importing.done, "/", importing.total)), images.length === 0 ? /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-empty" }, /* @__PURE__ */ import_react14.default.createElement("span", { className: "aj-photo-empty-icon" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 26 })), /* @__PURE__ */ import_react14.default.createElement("span", null, strings.entryEditor.noImages), /* @__PURE__ */ import_react14.default.createElement("label", { className: `aj-photo-empty-primary${busy ? " is-busy" : ""}` }, albumInput, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 15 }), strings.entryEditor.importFromDevice), /* @__PURE__ */ import_react14.default.createElement("button", { type: "button", className: "aj-photo-empty-secondary", onClick: addVaultImages, disabled: busy }, strings.entryEditor.addFromVault)) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-grid" }, images.map((link, index) => {
+    /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "plus", size: 15, strokeWidth: 2.2 }),
+    /* @__PURE__ */ import_react15.default.createElement("span", null, strings.entryEditor.addFromVault)
+  ))))), importing !== null && /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-photo-importing", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.importingPhotos(importing.total), /* @__PURE__ */ import_react15.default.createElement("span", { className: "aj-photo-progress" }, importing.done, "/", importing.total)), audioImporting !== null && /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-photo-importing", role: "status", "aria-live": "polite" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.importingAudio(audioImporting.total), /* @__PURE__ */ import_react15.default.createElement("span", { className: "aj-photo-progress" }, audioImporting.done, "/", audioImporting.total)), images.length === 0 ? /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-photo-empty" }, /* @__PURE__ */ import_react15.default.createElement("span", { className: "aj-photo-empty-icon" }, /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "image", size: 26 })), /* @__PURE__ */ import_react15.default.createElement("span", null, strings.entryEditor.noImages), /* @__PURE__ */ import_react15.default.createElement("label", { className: `aj-photo-empty-primary${busy ? " is-busy" : ""}` }, albumInput, /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "image", size: 15 }), strings.entryEditor.importFromDevice), /* @__PURE__ */ import_react15.default.createElement("button", { type: "button", className: "aj-photo-empty-secondary", onClick: addVaultImages, disabled: busy }, strings.entryEditor.addFromVault)) : /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-photo-grid" }, images.map((link, index) => {
     const url = resolveImageUrl(app, link, sourcePath);
-    return /* @__PURE__ */ import_react14.default.createElement("figure", { className: "aj-photo-item", key: `${link}-${index}` }, url ? /* @__PURE__ */ import_react14.default.createElement("img", { src: url, alt: imageLinkTarget(link), loading: "lazy", draggable: false }) : /* @__PURE__ */ import_react14.default.createElement("div", { className: "aj-photo-broken" }, /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "image", size: 22 })), /* @__PURE__ */ import_react14.default.createElement("figcaption", { className: "aj-photo-controls" }, /* @__PURE__ */ import_react14.default.createElement(
+    const alt = imageLinkTarget(link);
+    const openPreview = (origin) => {
+      if (url)
+        openImageLightbox(url, alt, origin);
+    };
+    return /* @__PURE__ */ import_react15.default.createElement("figure", { className: "aj-photo-item", key: `${link}-${index}` }, url ? /* @__PURE__ */ import_react15.default.createElement(
+      "img",
+      {
+        src: url,
+        alt,
+        loading: "lazy",
+        draggable: false,
+        role: "button",
+        tabIndex: 0,
+        "aria-label": `${strings.entryEditor.viewImage}: ${alt}`,
+        onClick: (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          openPreview(event.currentTarget);
+        },
+        onKeyDown: (event) => {
+          if (event.key !== "Enter" && event.key !== " ")
+            return;
+          event.preventDefault();
+          openPreview(event.currentTarget);
+        }
+      }
+    ) : /* @__PURE__ */ import_react15.default.createElement("div", { className: "aj-photo-broken" }, /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "image", size: 22 })), /* @__PURE__ */ import_react15.default.createElement("figcaption", { className: "aj-photo-controls" }, /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
@@ -30416,8 +32071,8 @@ var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => 
         onClick: () => move(index, -1),
         disabled: index === 0
       },
-      /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "chevron-left", size: 14 })
-    ), /* @__PURE__ */ import_react14.default.createElement(
+      /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "chevron-left", size: 14 })
+    ), /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
@@ -30426,8 +32081,8 @@ var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => 
         "aria-label": strings.entryEditor.removePhoto,
         onClick: () => onChange(images.filter((_, i) => i !== index))
       },
-      /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "trash", size: 13 })
-    ), /* @__PURE__ */ import_react14.default.createElement(
+      /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "trash", size: 13 })
+    ), /* @__PURE__ */ import_react15.default.createElement(
       "button",
       {
         type: "button",
@@ -30436,13 +32091,21 @@ var EntryGallery = ({ app, sourcePath, imageFolder = "", images, onChange }) => 
         onClick: () => move(index, 1),
         disabled: index === images.length - 1
       },
-      /* @__PURE__ */ import_react14.default.createElement(Icon, { name: "chevron-right", size: 14 })
+      /* @__PURE__ */ import_react15.default.createElement(Icon, { name: "chevron-right", size: 14 })
     )));
-  })));
+  })), /* @__PURE__ */ import_react15.default.createElement(
+    EntryAudioList,
+    {
+      app,
+      sourcePath,
+      audio,
+      onChange: onAudioChange
+    }
+  ));
 };
 
 // src/components/MarkdownLiveEditor.tsx
-var import_react15 = __toESM(require_react());
+var import_react16 = __toESM(require_react());
 var import_state = require("@codemirror/state");
 var import_view = require("@codemirror/view");
 var import_commands = require("@codemirror/commands");
@@ -30533,13 +32196,13 @@ var editorTheme = import_view.EditorView.theme({
   ".cm-line": { padding: "0" },
   ".cm-placeholder": { color: "var(--aj-muted)", fontStyle: "italic" }
 });
-var MarkdownLiveEditor = (0, import_react15.forwardRef)(
+var MarkdownLiveEditor = (0, import_react16.forwardRef)(
   ({ value, onChange, placeholderText }, ref) => {
-    const hostRef = (0, import_react15.useRef)(null);
-    const viewRef = (0, import_react15.useRef)(null);
-    const onChangeRef = (0, import_react15.useRef)(onChange);
+    const hostRef = (0, import_react16.useRef)(null);
+    const viewRef = (0, import_react16.useRef)(null);
+    const onChangeRef = (0, import_react16.useRef)(onChange);
     onChangeRef.current = onChange;
-    (0, import_react15.useEffect)(() => {
+    (0, import_react16.useEffect)(() => {
       const host = hostRef.current;
       if (!host)
         return;
@@ -30565,7 +32228,7 @@ var MarkdownLiveEditor = (0, import_react15.forwardRef)(
         viewRef.current = null;
       };
     }, []);
-    (0, import_react15.useEffect)(() => {
+    (0, import_react16.useEffect)(() => {
       const view = viewRef.current;
       if (!view)
         return;
@@ -30574,7 +32237,7 @@ var MarkdownLiveEditor = (0, import_react15.forwardRef)(
         return;
       view.dispatch({ changes: { from: 0, to: current.length, insert: value } });
     }, [value]);
-    (0, import_react15.useImperativeHandle)(ref, () => ({
+    (0, import_react16.useImperativeHandle)(ref, () => ({
       insert(before, after, placeholderValue) {
         const view = viewRef.current;
         if (!view)
@@ -30595,25 +32258,25 @@ var MarkdownLiveEditor = (0, import_react15.forwardRef)(
         (_a2 = viewRef.current) == null ? void 0 : _a2.focus();
       }
     }));
-    return /* @__PURE__ */ import_react15.default.createElement("div", { ref: hostRef, className: "aj-live-editor" });
+    return /* @__PURE__ */ import_react16.default.createElement("div", { ref: hostRef, className: "aj-live-editor" });
   }
 );
 MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
 
 // src/utils/photoMetadata.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 function resolveImageFile(app, link, sourcePath) {
   const target = imageLinkTarget(link);
   if (!target || /^https?:\/\//i.test(target))
     return null;
   try {
     const dest = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-    if (dest instanceof import_obsidian15.TFile)
+    if (dest instanceof import_obsidian17.TFile)
       return dest;
   } catch (e) {
   }
   const direct = app.vault.getAbstractFileByPath(target);
-  return direct instanceof import_obsidian15.TFile ? direct : null;
+  return direct instanceof import_obsidian17.TFile ? direct : null;
 }
 async function getPhotoMetadata(app, file) {
   const cached = getCachedPhotoMetadata(file.path, file.stat.mtime);
@@ -30678,9 +32341,9 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
     commitLocationName,
     applyLocation
   } = useJournalDraft(app, file, mapConfig);
-  const editorRef = (0, import_react16.useRef)(null);
-  const [photoMeta, setPhotoMeta] = (0, import_react16.useState)([]);
-  (0, import_react16.useEffect)(() => {
+  const editorRef = (0, import_react17.useRef)(null);
+  const [photoMeta, setPhotoMeta] = (0, import_react17.useState)([]);
+  (0, import_react17.useEffect)(() => {
     let cancelled = false;
     const images = draft.images;
     if (images.length === 0) {
@@ -30698,15 +32361,15 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
       cancelled = true;
     };
   }, [app, file, draft.images]);
-  const photoTimes = (0, import_react16.useMemo)(
+  const photoTimes = (0, import_react17.useMemo)(
     () => photoMeta.filter((item) => !!item.date).map((item) => ({ name: item.name, date: item.date, time: item.time, url: item.url })),
     [photoMeta]
   );
-  const photoLocations = (0, import_react16.useMemo)(
+  const photoLocations = (0, import_react17.useMemo)(
     () => photoMeta.filter((item) => item.lat !== void 0 && item.lon !== void 0).map((item) => ({ name: item.name, lat: item.lat, lon: item.lon, url: item.url })),
     [photoMeta]
   );
-  return /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-editor" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-entry-topbar" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: `aj-save-state is-${status}`, role: "status", "aria-live": "polite" }, status === "saving" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.saving), status === "saved" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "check", size: 14 }), strings.entryEditor.saved), status === "error" && /* @__PURE__ */ import_react16.default.createElement(import_react16.default.Fragment, null, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "clock", size: 14 }), strings.entryEditor.saveFailed)), /* @__PURE__ */ import_react16.default.createElement(
+  return /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-entry-editor" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-entry-topbar" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: `aj-save-state is-${status}`, role: "status", "aria-live": "polite" }, status === "saving" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.saving), status === "saved" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement(Icon, { name: "check", size: 14 }), strings.entryEditor.saved), status === "error" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement(Icon, { name: "clock", size: 14 }), strings.entryEditor.saveFailed)), /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       type: "button",
@@ -30714,9 +32377,9 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
       onClick: onOpenMarkdown,
       title: strings.entryEditor.openMarkdown
     },
-    /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "external", size: 14 }),
+    /* @__PURE__ */ import_react17.default.createElement(Icon, { name: "external", size: 14 }),
     strings.entryEditor.openMarkdown
-  )), /* @__PURE__ */ import_react16.default.createElement(
+  )), /* @__PURE__ */ import_react17.default.createElement(
     EntryMetaFields,
     {
       app,
@@ -30736,16 +32399,18 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
       onLocationBlur: () => void commitLocationName(draft.locationName),
       onLocationPick: applyLocation
     }
-  ), /* @__PURE__ */ import_react16.default.createElement(
+  ), /* @__PURE__ */ import_react17.default.createElement(
     EntryGallery,
     {
       app,
       sourcePath: file.path,
       imageFolder: ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.imageFolderPath) || "",
       images: draft.images,
-      onChange: (images) => patch({ images })
+      onChange: (images) => patch({ images }),
+      audio: draft.audio,
+      onAudioChange: (audio) => patch({ audio })
     }
-  ), /* @__PURE__ */ import_react16.default.createElement("section", { className: "aj-writing-section" }, /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-writing-toolbar" }, /* @__PURE__ */ import_react16.default.createElement("span", { className: "aj-writing-label" }, /* @__PURE__ */ import_react16.default.createElement(Icon, { name: "pen", size: 14 }), strings.entryEditor.write), /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-format-buttons" }, FORMAT_BUTTONS.map((button) => /* @__PURE__ */ import_react16.default.createElement(
+  ), /* @__PURE__ */ import_react17.default.createElement("section", { className: "aj-writing-section" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-writing-toolbar" }, /* @__PURE__ */ import_react17.default.createElement("span", { className: "aj-writing-label" }, /* @__PURE__ */ import_react17.default.createElement(Icon, { name: "pen", size: 14 }), strings.entryEditor.write), /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-format-buttons" }, FORMAT_BUTTONS.map((button) => /* @__PURE__ */ import_react17.default.createElement(
     "button",
     {
       type: "button",
@@ -30757,8 +32422,8 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
         return (_a3 = editorRef.current) == null ? void 0 : _a3.insert(button.before, button.after, button.placeholder);
       }
     },
-    /* @__PURE__ */ import_react16.default.createElement(Icon, { name: button.icon, size: 16 })
-  )))), /* @__PURE__ */ import_react16.default.createElement("div", { className: "aj-writing-body" }, /* @__PURE__ */ import_react16.default.createElement(
+    /* @__PURE__ */ import_react17.default.createElement(Icon, { name: button.icon, size: 16 })
+  )))), /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-writing-body" }, /* @__PURE__ */ import_react17.default.createElement(
     MarkdownLiveEditor,
     {
       ref: editorRef,
@@ -30771,7 +32436,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
 
 // src/view/JournalEntryView.tsx
 var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
-var JournalEntryView = class extends import_obsidian16.ItemView {
+var JournalEntryView = class extends import_obsidian18.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -30822,18 +32487,18 @@ var JournalEntryView = class extends import_obsidian16.ItemView {
     if (!this.filePath)
       return null;
     const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
-    return file instanceof import_obsidian16.TFile ? file : null;
+    return file instanceof import_obsidian18.TFile ? file : null;
   }
   renderReact() {
     if (!this.root)
       return;
     const file = this.getFile();
     if (!file) {
-      this.root.render(/* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-entry-missing" }, strings.common.error));
+      this.root.render(/* @__PURE__ */ import_react18.default.createElement("div", { className: "aj-entry-missing" }, strings.common.error));
       return;
     }
     this.root.render(
-      /* @__PURE__ */ import_react17.default.createElement(import_react17.default.StrictMode, null, /* @__PURE__ */ import_react17.default.createElement(
+      /* @__PURE__ */ import_react18.default.createElement(import_react18.default.StrictMode, null, /* @__PURE__ */ import_react18.default.createElement(
         JournalEntryEditor,
         {
           app: this.appRef,
@@ -30918,7 +32583,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     let targetFolder = null;
     if (targetFolderPath) {
       const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-      if (folder instanceof import_obsidian17.TFolder)
+      if (folder instanceof import_obsidian19.TFolder)
         targetFolder = folder;
     }
     if (!targetFolder) {
@@ -30945,7 +32610,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
     if (templatePath) {
       const templateFile = app.vault.getAbstractFileByPath(templatePath);
-      if (templateFile instanceof import_obsidian17.TFile) {
+      if (templateFile instanceof import_obsidian19.TFile) {
         const raw = await app.vault.read(templateFile);
         content = fillTemplate(raw, tokens);
       } else {
@@ -30973,33 +32638,102 @@ async function createNewEntry(app, plugin, targetFolderPath) {
 
 // src/components/JournalHeader.tsx
 var MODES = [
-  { mode: "list", icon: "list", label: strings.view.listMode },
-  { mode: "calendar", icon: "calendar", label: strings.view.calendarMode },
-  { mode: "map", icon: "map", label: strings.view.mapMode }
+  { mode: "list", icon: "timeline", classicIcon: "list", label: strings.view.listMode },
+  { mode: "calendar", icon: "calendar", classicIcon: "calendar", label: strings.view.calendarMode },
+  { mode: "map", icon: "map", classicIcon: "map", label: strings.view.mapMode }
 ];
 var JournalHeader = () => {
   const { app, plugin, targetFolderPath } = useJournalView();
   const { refresh } = useJournalData();
   const { viewMode, setViewMode } = useJournalViewMode();
+  const lucian = resolveUiStyle(plugin == null ? void 0 : plugin.settings) === "lucian";
+  const segRef = (0, import_react19.useRef)(null);
+  const itemRefs = (0, import_react19.useRef)([]);
+  const [knob, setKnob] = (0, import_react19.useState)({ left: 3, right: 3 });
+  const [direction, setDirection] = (0, import_react19.useState)("");
+  const activeIndex = Math.max(0, MODES.findIndex((item) => item.mode === viewMode));
+  const measure = (0, import_react19.useCallback)(() => {
+    const seg = segRef.current;
+    const item = itemRefs.current[activeIndex];
+    if (!seg || !item)
+      return;
+    const left = item.offsetLeft;
+    const right = seg.clientWidth - item.offsetLeft - item.offsetWidth;
+    setKnob({ left, right: Math.max(0, right) });
+  }, [activeIndex]);
+  (0, import_react19.useLayoutEffect)(() => {
+    measure();
+  }, [measure]);
+  (0, import_react19.useEffect)(() => {
+    const seg = segRef.current;
+    if (!seg)
+      return;
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(seg);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [measure]);
+  const selectMode = (index, focus = false) => {
+    var _a2;
+    const next = MODES[index];
+    if (!next)
+      return;
+    setDirection(index > activeIndex ? "go-r" : index < activeIndex ? "go-l" : "");
+    setViewMode(next.mode);
+    if (focus)
+      (_a2 = itemRefs.current[index]) == null ? void 0 : _a2.focus();
+  };
+  const handleTabKeyDown = (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight" && event.key !== "ArrowUp" && event.key !== "ArrowDown")
+      return;
+    event.preventDefault();
+    const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+    selectMode((activeIndex + step + MODES.length) % MODES.length, true);
+  };
   const handleCreateEntry = async () => {
     const file = await createNewEntry(app, plugin, targetFolderPath);
     if (file)
       setTimeout(() => void refresh(), 500);
   };
-  return /* @__PURE__ */ import_react18.default.createElement("header", { className: "journal-header" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-header-main" }, /* @__PURE__ */ import_react18.default.createElement("h1", { className: "journal-title-header" }, strings.view.title), /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-header-date" }, strings.formatDate(new Date()))), /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-header-actions" }, /* @__PURE__ */ import_react18.default.createElement("div", { className: "journal-segmented", role: "tablist", "aria-label": strings.view.title }, MODES.map(({ mode, icon, label }) => /* @__PURE__ */ import_react18.default.createElement(
-    "button",
+  return /* @__PURE__ */ import_react19.default.createElement("header", { className: "journal-header" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-header-main" }, /* @__PURE__ */ import_react19.default.createElement("h1", { className: "journal-title-header" }, strings.view.title), /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-header-date" }, strings.formatDate(new Date()))), /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-header-actions" }, /* @__PURE__ */ import_react19.default.createElement(
+    "div",
     {
-      key: mode,
-      type: "button",
-      role: "tab",
-      "aria-selected": viewMode === mode,
-      className: `journal-segmented-item ${viewMode === mode ? "is-active" : ""}`,
-      onClick: () => setViewMode(mode),
-      title: label
+      ref: segRef,
+      className: `journal-segmented ${direction}`,
+      role: "tablist",
+      "aria-label": strings.view.title,
+      onKeyDown: handleTabKeyDown
     },
-    /* @__PURE__ */ import_react18.default.createElement(Icon, { name: icon, size: 16 }),
-    /* @__PURE__ */ import_react18.default.createElement("span", null, label)
-  ))), /* @__PURE__ */ import_react18.default.createElement(
+    /* @__PURE__ */ import_react19.default.createElement(
+      "span",
+      {
+        className: "journal-seg-knob",
+        "aria-hidden": "true",
+        style: { ["--l"]: `${knob.left}px`, ["--r"]: `${knob.right}px` }
+      }
+    ),
+    MODES.map(({ mode, icon, classicIcon, label }, index) => /* @__PURE__ */ import_react19.default.createElement(
+      "button",
+      {
+        key: mode,
+        ref: (element) => {
+          itemRefs.current[index] = element;
+        },
+        type: "button",
+        role: "tab",
+        "aria-selected": viewMode === mode,
+        tabIndex: viewMode === mode ? 0 : -1,
+        className: `journal-segmented-item ${viewMode === mode ? "is-active" : ""}`,
+        onClick: () => selectMode(index),
+        title: label,
+        "aria-label": label
+      },
+      /* @__PURE__ */ import_react19.default.createElement(Icon, { name: lucian ? icon : classicIcon, size: 16 })
+    ))
+  ), /* @__PURE__ */ import_react19.default.createElement(
     "button",
     {
       type: "button",
@@ -31008,13 +32742,12 @@ var JournalHeader = () => {
       "aria-label": strings.view.newNote,
       title: strings.view.newNote
     },
-    /* @__PURE__ */ import_react18.default.createElement(Icon, { name: "plus", size: 17, strokeWidth: 2.2 }),
-    /* @__PURE__ */ import_react18.default.createElement("span", null, strings.view.newNote)
+    lucian ? /* @__PURE__ */ import_react19.default.createElement(Icon, { name: "book-plus", size: 18, strokeWidth: 2 }) : /* @__PURE__ */ import_react19.default.createElement(Icon, { name: "plus", size: 17, strokeWidth: 2.2 })
   )));
 };
 
 // src/components/JournalStats.tsx
-var import_react19 = __toESM(require_react());
+var import_react20 = __toESM(require_react());
 
 // src/utils/StatisticsCalculator.ts
 var StatisticsCalculator = class {
@@ -31093,9 +32826,50 @@ var formatNumber = (num) => {
   }
   return num.toString();
 };
-var JournalStats = (0, import_react19.memo)(() => {
+function useCountUp(target, duration = 900) {
+  const [value, setValue] = (0, import_react20.useState)(0);
+  const previousRef = (0, import_react20.useRef)(0);
+  (0, import_react20.useEffect)(() => {
+    const from = previousRef.current;
+    previousRef.current = target;
+    const reduceMotion = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || from === target || typeof requestAnimationFrame !== "function") {
+      setValue(target);
+      return;
+    }
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 4);
+      setValue(from + (target - from) * eased);
+      if (progress < 1)
+        frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [target, duration]);
+  return value;
+}
+var StatCell = ({ stat, animate }) => {
+  const counted = useCountUp(animate ? stat.value : 0);
+  const value = animate ? counted : stat.value;
+  return /* @__PURE__ */ import_react20.default.createElement(
+    "div",
+    {
+      className: "journal-stat-item",
+      role: "group",
+      "aria-label": `${stat.label}: ${formatNumber(stat.value)}`
+    },
+    /* @__PURE__ */ import_react20.default.createElement("div", { className: `journal-stat-icon journal-stat-icon-${stat.tone}` }, /* @__PURE__ */ import_react20.default.createElement(Icon, { name: stat.icon, size: 13 })),
+    /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stat-text", "aria-hidden": "true" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stat-value" }, formatNumber(Math.round(value))), /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stat-label" }, stat.label))
+  );
+};
+var JournalStats = (0, import_react20.memo)(() => {
   const { entries } = useJournalData();
-  const stats = (0, import_react19.useMemo)(() => [
+  const { plugin } = useJournalView();
+  const animate = resolveUiStyle(plugin == null ? void 0 : plugin.settings) === "lucian";
+  const stats = (0, import_react20.useMemo)(() => [
     {
       icon: "flame",
       tone: "flame",
@@ -31115,15 +32889,15 @@ var JournalStats = (0, import_react19.memo)(() => {
       value: StatisticsCalculator.calculateTotalDays(entries)
     }
   ], [entries]);
-  return /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stats" }, stats.map((stat) => /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-item", key: stat.tone }, /* @__PURE__ */ import_react19.default.createElement("div", { className: `journal-stat-icon journal-stat-icon-${stat.tone}` }, /* @__PURE__ */ import_react19.default.createElement(Icon, { name: stat.icon, size: 18 })), /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-text" }, /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-value" }, formatNumber(stat.value)), /* @__PURE__ */ import_react19.default.createElement("div", { className: "journal-stat-label" }, stat.label)))));
+  return /* @__PURE__ */ import_react20.default.createElement("div", { className: "journal-stats" }, stats.map((stat) => /* @__PURE__ */ import_react20.default.createElement(StatCell, { key: stat.tone, stat, animate })));
 });
 JournalStats.displayName = "JournalStats";
 
 // src/components/OnThisDaySection.tsx
-var import_react21 = __toESM(require_react());
+var import_react22 = __toESM(require_react());
 
 // src/components/OnThisDayTile.tsx
-var import_react20 = __toESM(require_react());
+var import_react21 = __toESM(require_react());
 
 // src/utils/onThisDay.ts
 function isOnThisDay(entry) {
@@ -31150,7 +32924,7 @@ function truncateTitle(title, maxLen) {
     return stripped;
   return stripped.slice(0, maxLen) + "\u2026";
 }
-var OnThisDayTile = (0, import_react20.memo)(
+var OnThisDayTile = (0, import_react21.memo)(
   ({ entry, yearsAgo }) => {
     const { app, plugin } = useJournalView();
     const excerpt = generatePlainPreview(entry.content || entry.preview || "", EXCERPT_PREVIEW_LIMIT);
@@ -31162,21 +32936,21 @@ var OnThisDayTile = (0, import_react20.memo)(
       void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
     };
     const label = yearsAgo != null ? yearsAgo : formatYearsAgo(entry);
-    return /* @__PURE__ */ import_react20.default.createElement(
+    return /* @__PURE__ */ import_react21.default.createElement(
       "button",
       {
         type: "button",
         className: `on-this-day-tile ${hasImage ? "" : "on-this-day-tile-no-image"}`,
         onClick: handleClick
       },
-      /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-inner" }, hasImage && firstImage ? /* @__PURE__ */ import_react20.default.createElement(import_react20.default.Fragment, null, /* @__PURE__ */ import_react20.default.createElement(
+      /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-inner" }, hasImage && firstImage ? /* @__PURE__ */ import_react21.default.createElement(import_react21.default.Fragment, null, /* @__PURE__ */ import_react21.default.createElement(
         "div",
         {
           className: "on-this-day-tile-bg",
           style: { backgroundImage: `url(${firstImage.url})` },
           "aria-hidden": true
         }
-      ), /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-overlay", "aria-hidden": true })) : null, /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-content" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-title" }, title), /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-excerpt" }, /* @__PURE__ */ import_react20.default.createElement("div", { className: "on-this-day-tile-excerpt-inner" }, excerpt)), /* @__PURE__ */ import_react20.default.createElement("span", { className: "on-this-day-tile-label" }, label)))
+      ), /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-overlay", "aria-hidden": true })) : null, /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-content" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-title" }, title), /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-excerpt" }, /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tile-excerpt-inner" }, excerpt)), /* @__PURE__ */ import_react21.default.createElement("span", { className: "on-this-day-tile-label" }, label)))
     );
   },
   (prev, next) => prev.entry.file.path === next.entry.file.path
@@ -31188,17 +32962,17 @@ var OnThisDaySection = () => {
   const onThisDayEntries = getOnThisDayEntries(entries);
   if (onThisDayEntries.length === 0)
     return null;
-  return /* @__PURE__ */ import_react21.default.createElement("section", { className: "on-this-day-section on-this-day-section-v2" }, /* @__PURE__ */ import_react21.default.createElement("h2", { className: "aj-strip-title" }, /* @__PURE__ */ import_react21.default.createElement(Icon, { name: "sparkles", size: 15 }), strings.view.onThisDay), /* @__PURE__ */ import_react21.default.createElement("div", { className: "on-this-day-tiles" }, onThisDayEntries.map((entry) => /* @__PURE__ */ import_react21.default.createElement(OnThisDayTile, { key: entry.file.path, entry, yearsAgo: formatYearsAgo(entry) }))));
+  return /* @__PURE__ */ import_react22.default.createElement("section", { className: "on-this-day-section on-this-day-section-v2" }, /* @__PURE__ */ import_react22.default.createElement("h2", { className: "aj-strip-title" }, /* @__PURE__ */ import_react22.default.createElement(Icon, { name: "sparkles", size: 15 }), strings.view.onThisDay), /* @__PURE__ */ import_react22.default.createElement("div", { className: "on-this-day-tiles" }, onThisDayEntries.map((entry) => /* @__PURE__ */ import_react22.default.createElement(OnThisDayTile, { key: entry.file.path, entry, yearsAgo: formatYearsAgo(entry) }))));
 };
 
 // src/components/JournalList.tsx
-var import_react29 = __toESM(require_react());
+var import_react30 = __toESM(require_react());
 
 // src/hooks/useJournalScroll.ts
-var import_react22 = __toESM(require_react());
+var import_react23 = __toESM(require_react());
 
 // node_modules/.pnpm/@tanstack+react-virtual@3.1_8fbf72344da7391dd7103253e406c4ab/node_modules/@tanstack/react-virtual/dist/esm/index.js
-var React16 = __toESM(require_react(), 1);
+var React17 = __toESM(require_react(), 1);
 var import_react_dom = __toESM(require_react_dom(), 1);
 
 // node_modules/.pnpm/@tanstack+virtual-core@3.22.2/node_modules/@tanstack/virtual-core/dist/esm/lazy-measurements.js
@@ -33742,16 +35516,16 @@ function calculateRangeImpl(measurements, outerSize, scrollOffset, lanes, flat, 
 }
 
 // node_modules/.pnpm/@tanstack+react-virtual@3.1_8fbf72344da7391dd7103253e406c4ab/node_modules/@tanstack/react-virtual/dist/esm/index.js
-var useIsomorphicLayoutEffect = typeof document !== "undefined" ? React16.useLayoutEffect : React16.useEffect;
+var useIsomorphicLayoutEffect = typeof document !== "undefined" ? React17.useLayoutEffect : React17.useEffect;
 function useVirtualizerBase({
   useFlushSync = true,
   directDomUpdates = false,
   directDomUpdatesMode = "transform",
   ...options
 }) {
-  const [, dispatch] = React16.useReducer((x) => x + 1, 0);
-  const rerender = React16.useRef(dispatch).current;
-  const directRef = React16.useRef({
+  const [, dispatch] = React17.useReducer((x) => x + 1, 0);
+  const rerender = React17.useRef(dispatch).current;
+  const directRef = React17.useRef({
     enabled: directDomUpdates,
     mode: directDomUpdatesMode,
     container: null,
@@ -33765,7 +35539,7 @@ function useVirtualizerBase({
   });
   directRef.current.enabled = directDomUpdates;
   directRef.current.mode = directDomUpdatesMode;
-  const measuringFromRef = React16.useRef(false);
+  const measuringFromRef = React17.useRef(false);
   const applyContainerSize = (instance2) => {
     const state = directRef.current;
     if (!state.enabled || !state.container)
@@ -33823,7 +35597,7 @@ function useVirtualizerBase({
       (_a2 = options.onChange) == null ? void 0 : _a2.call(options, instance2, sync);
     }
   };
-  const [instance] = React16.useState(() => {
+  const [instance] = React17.useState(() => {
     const v = new Virtualizer(
       resolvedOptions
     );
@@ -33886,9 +35660,9 @@ function useVirtualizer(options) {
 // src/hooks/useJournalScroll.ts
 var sizeCache = /* @__PURE__ */ new Map();
 var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
-  const parentRef = (0, import_react22.useRef)(null);
-  const [isContainerVisible, setIsContainerVisible] = (0, import_react22.useState)(true);
-  const listItems = (0, import_react22.useMemo)(() => {
+  const parentRef = (0, import_react23.useRef)(null);
+  const [isContainerVisible, setIsContainerVisible] = (0, import_react23.useState)(true);
+  const listItems = (0, import_react23.useMemo)(() => {
     const items = [];
     const grouped = groupByMonth(entries);
     const sortedGroups = Object.keys(grouped).sort((a, b) => {
@@ -33935,7 +35709,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     }
     return items;
   }, [entries]);
-  const filePathToIndex = (0, import_react22.useMemo)(() => {
+  const filePathToIndex = (0, import_react23.useMemo)(() => {
     const map = /* @__PURE__ */ new Map();
     for (const item of listItems) {
       if (item.type === "card" && item.entry)
@@ -33943,7 +35717,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     }
     return map;
   }, [listItems]);
-  const estimateSize = (0, import_react22.useCallback)((index) => {
+  const estimateSize = (0, import_react23.useCallback)((index) => {
     if (sizeCache.has(index)) {
       return sizeCache.get(index);
     }
@@ -33984,18 +35758,18 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
       return element.getBoundingClientRect().height;
     }
   });
-  const restoreScroll = (0, import_react22.useCallback)((saved) => {
+  const restoreScroll = (0, import_react23.useCallback)((saved) => {
     if (saved <= 0)
       return;
     virtualizer.scrollToOffset(saved, { behavior: "auto" });
   }, [virtualizer]);
-  const scrollToFile = (0, import_react22.useCallback)((filePath) => {
+  const scrollToFile = (0, import_react23.useCallback)((filePath) => {
     const index = filePathToIndex.get(filePath);
     if (index !== void 0) {
       virtualizer.scrollToIndex(index, { align: "auto", behavior: "auto" });
     }
   }, [virtualizer, filePathToIndex]);
-  (0, import_react22.useEffect)(() => {
+  (0, import_react23.useEffect)(() => {
     var _a2;
     const scrollEl = (_a2 = parentRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
     if (!scrollEl)
@@ -34028,7 +35802,7 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
     ro.observe(scrollEl);
     return () => ro.disconnect();
   }, [virtualizer, scrollToFile, filePathToIndex]);
-  (0, import_react22.useEffect)(() => {
+  (0, import_react23.useEffect)(() => {
     var _a2;
     const scrollEl = (_a2 = parentRef.current) == null ? void 0 : _a2.closest(".journal-view-container");
     if (!scrollEl || !scrollPositionRef)
@@ -34059,15 +35833,15 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 };
 
 // src/components/JournalCard.tsx
-var import_react28 = __toESM(require_react());
-var import_obsidian21 = require("obsidian");
+var import_react29 = __toESM(require_react());
+var import_obsidian23 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
-var import_react24 = __toESM(require_react());
+var import_react25 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
-var import_react23 = __toESM(require_react());
-var import_obsidian18 = require("obsidian");
+var import_react24 = __toESM(require_react());
+var import_obsidian20 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -34077,17 +35851,17 @@ function shouldThrottleRegen(key) {
   return Date.now() - last < REGEN_THROTTLE_MS;
 }
 function useThumbnailUrl(image, app) {
-  const [thumbUrl, setThumbUrl] = (0, import_react23.useState)(null);
-  const objectUrlRef = (0, import_react23.useRef)(null);
+  const [thumbUrl, setThumbUrl] = (0, import_react24.useState)(null);
+  const objectUrlRef = (0, import_react24.useRef)(null);
   const isExternal = image.path.startsWith("http://") || image.path.startsWith("https://");
-  (0, import_react23.useEffect)(() => {
+  (0, import_react24.useEffect)(() => {
     var _a2;
     if (!app || !image.path || isExternal)
       return;
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian18.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian20.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -34128,7 +35902,7 @@ function useThumbnailUrl(image, app) {
     });
     return cleanup;
   }, [image.path, image.mtime, app, isExternal]);
-  (0, import_react23.useEffect)(() => {
+  (0, import_react24.useEffect)(() => {
     var _a2;
     if (!app || !image.path || isExternal)
       return;
@@ -34137,7 +35911,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian18.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian20.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -34169,11 +35943,11 @@ function useThumbnailUrl(image, app) {
 var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
   const { app } = useJournalView();
   const displayUrl = useThumbnailUrl(image, app);
-  const [isLoaded, setIsLoaded] = (0, import_react24.useState)(skipLazyLoad);
-  const [hasError, setHasError] = (0, import_react24.useState)(false);
-  const containerRef = (0, import_react24.useRef)(null);
-  const imgRef = (0, import_react24.useRef)(null);
-  (0, import_react24.useEffect)(() => {
+  const [isLoaded, setIsLoaded] = (0, import_react25.useState)(skipLazyLoad);
+  const [hasError, setHasError] = (0, import_react25.useState)(false);
+  const containerRef = (0, import_react25.useRef)(null);
+  const imgRef = (0, import_react25.useRef)(null);
+  (0, import_react25.useEffect)(() => {
     if (skipLazyLoad)
       return;
     if (!containerRef.current)
@@ -34199,7 +35973,24 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
     return () => observer.disconnect();
   }, [isLoaded, skipLazyLoad]);
   const handleClick = (e) => {
+    var _a2;
+    e.preventDefault();
     e.stopPropagation();
+    const url = image.url || displayUrl;
+    const origin = (_a2 = imgRef.current) != null ? _a2 : e.currentTarget;
+    if (url)
+      openImageLightbox(url, image.altText || image.name, origin);
+  };
+  const handleKeyDown = (e) => {
+    var _a2;
+    if (e.key !== "Enter" && e.key !== " ")
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    const url = image.url || displayUrl;
+    const origin = (_a2 = imgRef.current) != null ? _a2 : e.currentTarget;
+    if (url)
+      openImageLightbox(url, image.altText || image.name, origin);
   };
   const handleImageError = () => {
     setHasError(true);
@@ -34207,16 +35998,20 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
   };
   const shouldShowImg = skipLazyLoad || isLoaded;
   if (hasError) {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: `journal-image-container journal-image-container--error ${className || ""}` }, /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-image-placeholder" }));
+    return /* @__PURE__ */ import_react25.default.createElement("div", { className: `journal-image-container journal-image-container--error ${className || ""}` }, /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-image-placeholder" }));
   }
-  return /* @__PURE__ */ import_react24.default.createElement(
+  return /* @__PURE__ */ import_react25.default.createElement(
     "div",
     {
       ref: containerRef,
       className: `journal-image-container ${className || ""}`,
-      onClick: handleClick
+      onClick: handleClick,
+      onKeyDown: handleKeyDown,
+      role: "button",
+      tabIndex: 0,
+      "aria-label": `${strings.entryEditor.viewImage}: ${image.altText || image.name}`
     },
-    shouldShowImg ? /* @__PURE__ */ import_react24.default.createElement(
+    shouldShowImg ? /* @__PURE__ */ import_react25.default.createElement(
       "img",
       {
         ref: imgRef,
@@ -34230,11 +36025,11 @@ var ImageItem = ({ image, index, className, showMoreCount, skipLazyLoad }) => {
         draggable: false,
         onDragStart: (e) => e.preventDefault()
       }
-    ) : /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-image-placeholder" }),
-    showMoreCount !== void 0 && showMoreCount > 0 && /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-image-more" }, "+", showMoreCount)
+    ) : /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-image-placeholder" }),
+    showMoreCount !== void 0 && showMoreCount > 0 && /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-image-more" }, "+", showMoreCount)
   );
 };
-var JournalImageContainer = (0, import_react24.memo)(({
+var JournalImageContainer = (0, import_react25.memo)(({
   images,
   totalImages,
   allImages,
@@ -34244,18 +36039,18 @@ var JournalImageContainer = (0, import_react24.memo)(({
   const containerClass = `journal-images journal-images-${imageCount === 1 ? "single" : imageCount === 2 ? "double" : imageCount === 3 ? "triple" : imageCount === 4 ? "quad" : "multiple"}`;
   const moreCount = totalImages > images.length ? totalImages - images.length : void 0;
   if (imageCount === 1) {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 2) {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[1], index: 1, showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[1], index: 1, showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 3) {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-small", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-small", showMoreCount: moreCount, skipLazyLoad }));
+    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-small", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-small", showMoreCount: moreCount, skipLazyLoad }));
   }
   if (imageCount === 4) {
-    return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-quad-left", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-quad-right-top", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-images-quad-right-bottom" }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-quad-right-bottom-left", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[3], index: 3, className: "journal-image-container-quad-right-bottom-right", showMoreCount: moreCount, skipLazyLoad })));
+    return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-quad-left", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[1], index: 1, className: "journal-image-container-quad-right-top", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-images-quad-right-bottom" }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[2], index: 2, className: "journal-image-container-quad-right-bottom-left", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[3], index: 3, className: "journal-image-container-quad-right-bottom-right", showMoreCount: moreCount, skipLazyLoad })));
   }
-  return /* @__PURE__ */ import_react24.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react24.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react24.default.createElement("div", { className: "journal-images-multiple-right-grid" }, images.slice(1, 5).map((image, index) => /* @__PURE__ */ import_react24.default.createElement(
+  return /* @__PURE__ */ import_react25.default.createElement("div", { className: containerClass }, /* @__PURE__ */ import_react25.default.createElement(ImageItem, { image: images[0], index: 0, className: "journal-image-container-large", skipLazyLoad }), /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-images-multiple-right-grid" }, images.slice(1, 5).map((image, index) => /* @__PURE__ */ import_react25.default.createElement(
     ImageItem,
     {
       key: index + 1,
@@ -34274,17 +36069,18 @@ var JournalImageContainer = (0, import_react24.memo)(({
 });
 
 // src/components/JournalCardMenu.tsx
-var import_react25 = __toESM(require_react());
+var import_react26 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian19 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian19.Modal {
+var import_obsidian21 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian21.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
   }
   onOpen() {
     var _a2, _b;
+    this.modalEl.addClass("aj-confirm-modal");
     this.setTitle("");
     this.contentEl.createEl("p", { text: this.options.message });
     const btnContainer = this.contentEl.createDiv({ cls: "modal-button-container" });
@@ -34305,13 +36101,13 @@ var DeleteConfirmModal = class extends import_obsidian19.Modal {
 };
 
 // src/components/JournalCardMenu.tsx
-var MenuContext = (0, import_react25.createContext)(null);
+var MenuContext = (0, import_react26.createContext)(null);
 var MenuProvider = ({ children }) => {
-  const [openMenuId, setOpenMenuId] = (0, import_react25.useState)(null);
-  return /* @__PURE__ */ import_react25.default.createElement(MenuContext.Provider, { value: { openMenuId, setOpenMenuId } }, children);
+  const [openMenuId, setOpenMenuId] = (0, import_react26.useState)(null);
+  return /* @__PURE__ */ import_react26.default.createElement(MenuContext.Provider, { value: { openMenuId, setOpenMenuId } }, children);
 };
 var useMenuContext = () => {
-  const context = (0, import_react25.useContext)(MenuContext);
+  const context = (0, import_react26.useContext)(MenuContext);
   if (!context)
     throw new Error("useMenuContext must be used within MenuProvider");
   return context;
@@ -34320,10 +36116,10 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
   const { openMenuId, setOpenMenuId } = useMenuContext();
   const menuId = entry.file.path;
   const isOpen = openMenuId === menuId;
-  const rootRef = (0, import_react25.useRef)(null);
-  const close = (0, import_react25.useCallback)(() => setOpenMenuId(null), [setOpenMenuId]);
+  const rootRef = (0, import_react26.useRef)(null);
+  const close = (0, import_react26.useCallback)(() => setOpenMenuId(null), [setOpenMenuId]);
   useClickOutside(rootRef, isOpen, close);
-  return /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-card-menu-wrap", ref: rootRef, onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ import_react25.default.createElement(
+  return /* @__PURE__ */ import_react26.default.createElement("div", { className: "journal-card-menu-wrap", ref: rootRef, onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ import_react26.default.createElement(
     "button",
     {
       type: "button",
@@ -34334,8 +36130,8 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
       title: strings.common.more,
       onClick: () => setOpenMenuId(isOpen ? null : menuId)
     },
-    /* @__PURE__ */ import_react25.default.createElement(Icon, { name: "menu", size: 18 })
-  ), isOpen && /* @__PURE__ */ import_react25.default.createElement("div", { className: "journal-card-menu", role: "menu" }, /* @__PURE__ */ import_react25.default.createElement(
+    /* @__PURE__ */ import_react26.default.createElement(Icon, { name: "menu", size: 18 })
+  ), isOpen && /* @__PURE__ */ import_react26.default.createElement("div", { className: "journal-card-menu", role: "menu" }, /* @__PURE__ */ import_react26.default.createElement(
     "button",
     {
       type: "button",
@@ -34351,47 +36147,68 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
         }).open();
       }
     },
-    /* @__PURE__ */ import_react25.default.createElement(Icon, { name: "trash", size: 15 }),
-    /* @__PURE__ */ import_react25.default.createElement("span", null, strings.common.delete)
+    /* @__PURE__ */ import_react26.default.createElement(Icon, { name: "trash", size: 15 }),
+    /* @__PURE__ */ import_react26.default.createElement("span", null, strings.common.delete)
   )));
 };
 
 // src/components/MarkdownContent.tsx
-var import_react26 = __toESM(require_react());
-var import_obsidian20 = require("obsidian");
+var import_react27 = __toESM(require_react());
+var import_obsidian22 = require("obsidian");
 var MarkdownContent = ({
   app,
   markdown,
   sourcePath,
   className
 }) => {
-  const containerRef = (0, import_react26.useRef)(null);
-  (0, import_react26.useEffect)(() => {
+  const containerRef = (0, import_react27.useRef)(null);
+  (0, import_react27.useEffect)(() => {
     const el = containerRef.current;
     if (!el)
       return;
     el.empty();
-    const component = new import_obsidian20.Component();
+    const component = new import_obsidian22.Component();
     component.load();
-    void import_obsidian20.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    void import_obsidian22.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
     return () => {
       component.unload();
     };
   }, [app, markdown, sourcePath]);
-  return /* @__PURE__ */ import_react26.default.createElement("div", { ref: containerRef, className });
+  (0, import_react27.useEffect)(() => {
+    const el = containerRef.current;
+    if (!el)
+      return;
+    const handleImageClick = (event) => {
+      var _a2;
+      const target = event.target;
+      let image = target == null ? void 0 : target.closest("img");
+      if (!image) {
+        const embed = target == null ? void 0 : target.closest(".internal-embed.image-embed, .image-embed");
+        image = (_a2 = embed == null ? void 0 : embed.querySelector("img")) != null ? _a2 : null;
+      }
+      if (!image || !el.contains(image))
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      openImageLightbox(image.currentSrc || image.src, image.alt || "", image);
+    };
+    el.addEventListener("click", handleImageClick, true);
+    return () => el.removeEventListener("click", handleImageClick, true);
+  }, []);
+  return /* @__PURE__ */ import_react27.default.createElement("div", { ref: containerRef, className });
 };
 
 // src/hooks/usePlaceNameDisplay.ts
-var import_react27 = __toESM(require_react());
+var import_react28 = __toESM(require_react());
 function usePlaceNameDisplay(location, config) {
-  const [display, setDisplay] = (0, import_react27.useState)(() => {
+  const [display, setDisplay] = (0, import_react28.useState)(() => {
     const coords = parseCoordinateLocation(location);
     if (!coords)
       return location;
     return getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || "";
   });
-  const [failed, setFailed] = (0, import_react27.useState)(false);
-  (0, import_react27.useEffect)(() => {
+  const [failed, setFailed] = (0, import_react28.useState)(false);
+  (0, import_react28.useEffect)(() => {
     let cancelled = false;
     setFailed(false);
     const coords = parseCoordinateLocation(location);
@@ -34422,9 +36239,9 @@ function usePlaceNameDisplay(location, config) {
 }
 
 // src/components/JournalCard.tsx
-var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => {
+var JournalCard = (0, import_react29.memo)(({ entry, skipLazyLoad = false }) => {
   const { app, plugin } = useJournalView();
-  const cardRef = (0, import_react28.useRef)(null);
+  const cardRef = (0, import_react29.useRef)(null);
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
   const locationDisplay = usePlaceNameDisplay(entry.location || "", mapConfig);
   const handleCardClick = async (e) => {
@@ -34437,7 +36254,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
     } catch (e2) {
     }
   };
-  return /* @__PURE__ */ import_react28.default.createElement("div", { ref: cardRef, className: "journal-card", onClick: (e) => void handleCardClick(e) }, entry.images.length > 0 && /* @__PURE__ */ import_react28.default.createElement(
+  return /* @__PURE__ */ import_react29.default.createElement("div", { ref: cardRef, className: "journal-card", onClick: (e) => void handleCardClick(e) }, entry.images.length > 0 && /* @__PURE__ */ import_react29.default.createElement(
     JournalImageContainer,
     {
       images: entry.images.slice(0, CONTENT.MAX_IMAGES_PER_CARD),
@@ -34445,7 +36262,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
       allImages: entry.images,
       skipLazyLoad
     }
-  ), entry.title && /* @__PURE__ */ import_react28.default.createElement("h3", { className: "journal-title" }, entry.title), (entry.weather || entry.location) && /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-entry-meta" }, entry.weather && /* @__PURE__ */ import_react28.default.createElement("span", { className: "journal-meta-item", title: strings.entry.weather }, /* @__PURE__ */ import_react28.default.createElement(Icon, { name: "sun", size: 13 }), entry.weather), locationDisplay && /* @__PURE__ */ import_react28.default.createElement("span", { className: "journal-meta-item", title: strings.entry.location }, /* @__PURE__ */ import_react28.default.createElement(Icon, { name: "pin", size: 13 }), locationDisplay)), /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-content" }, /* @__PURE__ */ import_react28.default.createElement(
+  ), entry.title && /* @__PURE__ */ import_react29.default.createElement("h3", { className: "journal-title" }, entry.title), (entry.weather || entry.location) && /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-entry-meta" }, entry.weather && /* @__PURE__ */ import_react29.default.createElement("span", { className: "journal-meta-item", title: strings.entry.weather }, /* @__PURE__ */ import_react29.default.createElement(Icon, { name: "sun", size: 13 }), entry.weather), locationDisplay && /* @__PURE__ */ import_react29.default.createElement("span", { className: "journal-meta-item", title: strings.entry.location }, /* @__PURE__ */ import_react29.default.createElement(Icon, { name: "pin", size: 13 }), locationDisplay)), /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-content" }, /* @__PURE__ */ import_react29.default.createElement(
     MarkdownContent,
     {
       app,
@@ -34453,7 +36270,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
       sourcePath: entry.file.path,
       className: "journal-preview"
     }
-  )), /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-date-container" }, /* @__PURE__ */ import_react28.default.createElement("div", { className: "journal-date" }, formatDate(entry.date)), /* @__PURE__ */ import_react28.default.createElement(
+  )), /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-date-container" }, /* @__PURE__ */ import_react29.default.createElement("div", { className: "journal-date" }, formatDate(entry.date)), /* @__PURE__ */ import_react29.default.createElement(
     JournalCardMenu,
     {
       app,
@@ -34463,7 +36280,7 @@ var JournalCard = (0, import_react28.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian21.Notice(strings.card.deleteFailed);
+            new import_obsidian23.Notice(strings.card.deleteFailed);
           }
         })();
       }
@@ -34482,10 +36299,10 @@ function getScrollContainer(parent) {
 }
 var JournalList = () => {
   const { entries } = useJournalData();
-  const scrollPositionRef = (0, import_react29.useRef)(0);
+  const scrollPositionRef = (0, import_react30.useRef)(0);
   const { parentRef, virtualizer, listItems, restoreScroll, scrollToFile, filePathToIndex } = useJournalScroll(entries, scrollPositionRef, lastOpenedFilePathRef);
-  const itemRefs = (0, import_react29.useRef)(/* @__PURE__ */ new Map());
-  (0, import_react29.useEffect)(() => {
+  const itemRefs = (0, import_react30.useRef)(/* @__PURE__ */ new Map());
+  (0, import_react30.useEffect)(() => {
     const path = lastOpenedFilePathRef.current;
     const saved = scrollPositionRef.current;
     if (!path && saved <= 0)
@@ -34498,7 +36315,7 @@ var JournalList = () => {
       }
     });
   }, [entries.length, restoreScroll, scrollToFile, filePathToIndex]);
-  (0, import_react29.useEffect)(() => {
+  (0, import_react30.useEffect)(() => {
     const scrollEl = getScrollContainer(parentRef.current);
     if (scrollEl) {
       const rect = scrollEl.getBoundingClientRect();
@@ -34507,7 +36324,7 @@ var JournalList = () => {
       }
     }
   }, [entries.length, virtualizer]);
-  (0, import_react29.useEffect)(() => {
+  (0, import_react30.useEffect)(() => {
     const handler = () => {
       const path = lastOpenedFilePathRef.current;
       const saved = scrollPositionRef.current;
@@ -34529,13 +36346,13 @@ var JournalList = () => {
     document.addEventListener(JOURNAL_VIEW_ACTIVE_EVENT, handler);
     return () => document.removeEventListener(JOURNAL_VIEW_ACTIVE_EVENT, handler);
   }, [virtualizer, restoreScroll, scrollToFile, filePathToIndex]);
-  return /* @__PURE__ */ import_react29.default.createElement(
+  return /* @__PURE__ */ import_react30.default.createElement(
     "div",
     {
       ref: parentRef,
       className: "journal-list-container"
     },
-    /* @__PURE__ */ import_react29.default.createElement(
+    /* @__PURE__ */ import_react30.default.createElement(
       "div",
       {
         style: {
@@ -34558,7 +36375,7 @@ var JournalList = () => {
           }
         };
         if (item.type === "month-header") {
-          return /* @__PURE__ */ import_react29.default.createElement(
+          return /* @__PURE__ */ import_react30.default.createElement(
             "div",
             {
               key: `month-${item.monthKey}`,
@@ -34573,11 +36390,11 @@ var JournalList = () => {
                 transform: `translateY(${virtualItem.start}px)`
               }
             },
-            /* @__PURE__ */ import_react29.default.createElement("h2", { className: "journal-month-title" }, item.monthKey)
+            /* @__PURE__ */ import_react30.default.createElement("h2", { className: "journal-month-title" }, item.monthKey)
           );
         }
         if (item.type === "card" && item.entry) {
-          return /* @__PURE__ */ import_react29.default.createElement(
+          return /* @__PURE__ */ import_react30.default.createElement(
             "div",
             {
               key: item.entry.file.path,
@@ -34592,7 +36409,7 @@ var JournalList = () => {
                 transform: `translateY(${virtualItem.start}px)`
               }
             },
-            /* @__PURE__ */ import_react29.default.createElement(JournalCard, { entry: item.entry, skipLazyLoad: true })
+            /* @__PURE__ */ import_react30.default.createElement(JournalCard, { entry: item.entry, skipLazyLoad: true })
           );
         }
         return null;
@@ -34602,35 +36419,35 @@ var JournalList = () => {
 };
 
 // src/components/JournalCalendar.tsx
-var import_react34 = __toESM(require_react());
+var import_react35 = __toESM(require_react());
 
 // src/hooks/useCalendarMonth.ts
-var import_react30 = __toESM(require_react());
+var import_react31 = __toESM(require_react());
 function useCalendarMonth(entries) {
-  const [cursorMonth, setCursorMonth] = (0, import_react30.useState)(() => {
+  const [cursorMonth, setCursorMonth] = (0, import_react31.useState)(() => {
     const d = new Date();
     d.setDate(1);
     return d;
   });
-  const [selectedIso, setSelectedIso] = (0, import_react30.useState)(null);
-  const prevMonth = (0, import_react30.useCallback)(() => {
+  const [selectedIso, setSelectedIso] = (0, import_react31.useState)(null);
+  const prevMonth = (0, import_react31.useCallback)(() => {
     setCursorMonth((prev) => {
       const d = new Date(prev.getFullYear(), prev.getMonth() - 1, 1);
       return d;
     });
   }, []);
-  const nextMonth = (0, import_react30.useCallback)(() => {
+  const nextMonth = (0, import_react31.useCallback)(() => {
     setCursorMonth((prev) => {
       const d = new Date(prev.getFullYear(), prev.getMonth() + 1, 1);
       return d;
     });
   }, []);
-  const goToToday = (0, import_react30.useCallback)(() => {
+  const goToToday = (0, import_react31.useCallback)(() => {
     const d = new Date();
     d.setDate(1);
     setCursorMonth(d);
   }, []);
-  const { days, entriesByIso, firstImageUrlByIso } = (0, import_react30.useMemo)(() => {
+  const { days, entriesByIso, firstImageUrlByIso } = (0, import_react31.useMemo)(() => {
     const days2 = getMonthGrid(cursorMonth);
     const entriesByIso2 = /* @__PURE__ */ new Map();
     const firstImageUrlByIso2 = /* @__PURE__ */ new Map();
@@ -34660,9 +36477,9 @@ function useCalendarMonth(entries) {
 }
 
 // src/components/CalendarHeader.tsx
-var import_react31 = __toESM(require_react());
-var ChevronLeftIcon = () => /* @__PURE__ */ import_react31.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react31.default.createElement("polyline", { points: "15 18 9 12 15 6" }));
-var ChevronRightIcon = () => /* @__PURE__ */ import_react31.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react31.default.createElement("polyline", { points: "9 18 15 12 9 6" }));
+var import_react32 = __toESM(require_react());
+var ChevronLeftIcon = () => /* @__PURE__ */ import_react32.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react32.default.createElement("polyline", { points: "15 18 9 12 15 6" }));
+var ChevronRightIcon = () => /* @__PURE__ */ import_react32.default.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round" }, /* @__PURE__ */ import_react32.default.createElement("polyline", { points: "9 18 15 12 9 6" }));
 var CalendarHeader = ({
   cursorMonth,
   onPrevMonth,
@@ -34672,7 +36489,7 @@ var CalendarHeader = ({
   const year = cursorMonth.getFullYear();
   const month = cursorMonth.getMonth() + 1;
   const monthLabel = `${year}.${String(month).padStart(2, "0")}`;
-  return /* @__PURE__ */ import_react31.default.createElement("div", { className: "journal-calendar-header" }, /* @__PURE__ */ import_react31.default.createElement(
+  return /* @__PURE__ */ import_react32.default.createElement("div", { className: "journal-calendar-header" }, /* @__PURE__ */ import_react32.default.createElement(
     "button",
     {
       type: "button",
@@ -34681,8 +36498,8 @@ var CalendarHeader = ({
       title: strings.calendar.prevMonth,
       "aria-label": strings.calendar.prevMonth
     },
-    /* @__PURE__ */ import_react31.default.createElement(ChevronLeftIcon, null)
-  ), /* @__PURE__ */ import_react31.default.createElement(
+    /* @__PURE__ */ import_react32.default.createElement(ChevronLeftIcon, null)
+  ), /* @__PURE__ */ import_react32.default.createElement(
     "button",
     {
       type: "button",
@@ -34691,7 +36508,7 @@ var CalendarHeader = ({
       title: strings.calendar.goToToday
     },
     monthLabel
-  ), /* @__PURE__ */ import_react31.default.createElement(
+  ), /* @__PURE__ */ import_react32.default.createElement(
     "button",
     {
       type: "button",
@@ -34700,16 +36517,16 @@ var CalendarHeader = ({
       title: strings.calendar.nextMonth,
       "aria-label": strings.calendar.nextMonth
     },
-    /* @__PURE__ */ import_react31.default.createElement(ChevronRightIcon, null)
+    /* @__PURE__ */ import_react32.default.createElement(ChevronRightIcon, null)
   ));
 };
 
 // src/components/CalendarGrid.tsx
-var import_react33 = __toESM(require_react());
+var import_react34 = __toESM(require_react());
 
 // src/components/CalendarDayCell.tsx
-var import_react32 = __toESM(require_react());
-var CalendarDayCell = (0, import_react32.memo)(function CalendarDayCell2({
+var import_react33 = __toESM(require_react());
+var CalendarDayCell = (0, import_react33.memo)(function CalendarDayCell2({
   day,
   entry,
   imageUrl,
@@ -34723,7 +36540,7 @@ var CalendarDayCell = (0, import_react32.memo)(function CalendarDayCell2({
     onClick(entry, day.iso);
   };
   const dayNum = day.date.getDate();
-  return /* @__PURE__ */ import_react32.default.createElement(
+  return /* @__PURE__ */ import_react33.default.createElement(
     "button",
     {
       type: "button",
@@ -34731,7 +36548,7 @@ var CalendarDayCell = (0, import_react32.memo)(function CalendarDayCell2({
       onClick: handleClick,
       title: hasEntry ? (_a2 = entry == null ? void 0 : entry.title) != null ? _a2 : day.iso : day.iso
     },
-    /* @__PURE__ */ import_react32.default.createElement("span", { className: "journal-calendar-day-cell-inner" }, imageUrl ? /* @__PURE__ */ import_react32.default.createElement(
+    /* @__PURE__ */ import_react33.default.createElement("span", { className: "journal-calendar-day-cell-inner" }, imageUrl ? /* @__PURE__ */ import_react33.default.createElement(
       "img",
       {
         src: imageUrl,
@@ -34739,7 +36556,7 @@ var CalendarDayCell = (0, import_react32.memo)(function CalendarDayCell2({
         className: "journal-calendar-day-image",
         loading: "lazy"
       }
-    ) : /* @__PURE__ */ import_react32.default.createElement("span", { className: "journal-calendar-day-placeholder" }), /* @__PURE__ */ import_react32.default.createElement("span", { className: "journal-calendar-day-number" }, dayNum))
+    ) : /* @__PURE__ */ import_react33.default.createElement("span", { className: "journal-calendar-day-placeholder" }), /* @__PURE__ */ import_react33.default.createElement("span", { className: "journal-calendar-day-number" }, dayNum))
   );
 });
 
@@ -34759,7 +36576,7 @@ var CalendarGrid = ({
       void openEntry(app, entry.file, plugin == null ? void 0 : plugin.settings);
     }
   };
-  return /* @__PURE__ */ import_react33.default.createElement("div", { className: "journal-calendar-grid" }, /* @__PURE__ */ import_react33.default.createElement("div", { className: "journal-calendar-weekdays" }, WEEKDAY_LABELS.map((label, index) => /* @__PURE__ */ import_react33.default.createElement("span", { key: `weekday-${index}`, className: "journal-calendar-weekday" }, label))), /* @__PURE__ */ import_react33.default.createElement("div", { className: "journal-calendar-days" }, days.map((day) => /* @__PURE__ */ import_react33.default.createElement(
+  return /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-grid" }, /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-weekdays" }, WEEKDAY_LABELS.map((label, index) => /* @__PURE__ */ import_react34.default.createElement("span", { key: `weekday-${index}`, className: "journal-calendar-weekday" }, label))), /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-days" }, days.map((day) => /* @__PURE__ */ import_react34.default.createElement(
     CalendarDayCell,
     {
       key: day.iso + day.type,
@@ -34786,7 +36603,7 @@ var JournalCalendar = () => {
     entriesByIso,
     firstImageUrlByIso
   } = useCalendarMonth(entries);
-  return /* @__PURE__ */ import_react34.default.createElement("div", { className: "journal-calendar-section" }, /* @__PURE__ */ import_react34.default.createElement(
+  return /* @__PURE__ */ import_react35.default.createElement("div", { className: "journal-calendar-section" }, /* @__PURE__ */ import_react35.default.createElement(
     CalendarHeader,
     {
       cursorMonth,
@@ -34794,7 +36611,7 @@ var JournalCalendar = () => {
       onNextMonth: nextMonth,
       onGoToToday: goToToday
     }
-  ), /* @__PURE__ */ import_react34.default.createElement(
+  ), /* @__PURE__ */ import_react35.default.createElement(
     CalendarGrid,
     {
       days,
@@ -34807,7 +36624,7 @@ var JournalCalendar = () => {
 };
 
 // src/components/JournalMap.tsx
-var import_react35 = __toESM(require_react());
+var import_react36 = __toESM(require_react());
 function buildClusters(entries) {
   const clusters = /* @__PURE__ */ new Map();
   for (const entry of entries) {
@@ -34832,24 +36649,38 @@ var MapPopupItem = ({ entry, onOpen }) => {
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
   const placeName = usePlaceNameDisplay(entry.location || "", mapConfig);
   const thumb = (_a2 = entry.images[0]) == null ? void 0 : _a2.url;
-  return /* @__PURE__ */ import_react35.default.createElement("button", { type: "button", className: "aj-map-popup-item", onClick: onOpen }, thumb ? /* @__PURE__ */ import_react35.default.createElement("img", { className: "aj-map-popup-thumb", src: thumb, alt: "", loading: "lazy" }) : /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-thumb aj-map-popup-thumb-empty" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "book", size: 17 })), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-text" }, /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-title" }, entry.title || entry.file.basename), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-meta" }, strings.formatDate(entry.date), placeName ? ` \xB7 ${placeName}` : "")), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-popup-open" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "chevron-right", size: 16 })));
+  return /* @__PURE__ */ import_react36.default.createElement("button", { type: "button", className: "aj-map-popup-item", onClick: onOpen }, thumb ? /* @__PURE__ */ import_react36.default.createElement(
+    "img",
+    {
+      className: "aj-map-popup-thumb",
+      src: thumb,
+      alt: "",
+      loading: "lazy",
+      onClick: (event) => {
+        var _a3, _b;
+        event.preventDefault();
+        event.stopPropagation();
+        openImageLightbox(thumb, ((_a3 = entry.images[0]) == null ? void 0 : _a3.altText) || ((_b = entry.images[0]) == null ? void 0 : _b.name) || entry.title, event.currentTarget);
+      }
+    }
+  ) : /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-thumb aj-map-popup-thumb-empty" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "book", size: 17 })), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-text" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-title" }, entry.title || entry.file.basename), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-meta" }, strings.formatDate(entry.date), placeName ? ` \xB7 ${placeName}` : "")), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-popup-open" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "chevron-right", size: 16 })));
 };
 var JournalMap = () => {
   var _a2;
   const { app, plugin } = useJournalView();
   const { entries } = useJournalData();
-  const [selectedKey, setSelectedKey] = (0, import_react35.useState)(null);
-  const hostRef = (0, import_react35.useRef)(null);
-  const surfaceRef = (0, import_react35.useRef)(null);
-  const fittedRef = (0, import_react35.useRef)(false);
+  const [selectedKey, setSelectedKey] = (0, import_react36.useState)(null);
+  const hostRef = (0, import_react36.useRef)(null);
+  const surfaceRef = (0, import_react36.useRef)(null);
+  const fittedRef = (0, import_react36.useRef)(false);
   const mapConfig = mapConfigFromSettings(plugin == null ? void 0 : plugin.settings);
-  const clusters = (0, import_react35.useMemo)(() => buildClusters(entries), [entries]);
-  const locatedEntries = (0, import_react35.useMemo)(
+  const clusters = (0, import_react36.useMemo)(() => buildClusters(entries), [entries]);
+  const locatedEntries = (0, import_react36.useMemo)(
     () => clusters.reduce((sum, cluster) => sum + cluster.entries.length, 0),
     [clusters]
   );
   const missingCount = entries.length - locatedEntries;
-  (0, import_react35.useEffect)(() => {
+  (0, import_react36.useEffect)(() => {
     const host = hostRef.current;
     if (!host)
       return;
@@ -34866,7 +36697,7 @@ var JournalMap = () => {
       surfaceRef.current = null;
     };
   }, [mapConfig.provider, mapConfig.apiKey]);
-  (0, import_react35.useEffect)(() => {
+  (0, import_react36.useEffect)(() => {
     const surface = surfaceRef.current;
     if (!surface)
       return;
@@ -34920,7 +36751,7 @@ var JournalMap = () => {
     var _a3;
     (_a3 = surfaceRef.current) == null ? void 0 : _a3.fitBounds(clusters.map((cluster) => ({ lat: cluster.lat, lon: cluster.lon })));
   };
-  return /* @__PURE__ */ import_react35.default.createElement("section", { className: "aj-journal-map" }, /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-shell" }, /* @__PURE__ */ import_react35.default.createElement("div", { ref: hostRef, className: "aj-map-surface", "aria-label": strings.view.mapMode, role: "application" }), clusters.length > 0 && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-topline" }, /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-badge" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "pin", size: 13 }), strings.mapView.locatedCount(clusters.length)), missingCount > 0 && /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-badge is-muted" }, strings.mapView.missingCount(missingCount))), clusters.length > 0 && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-controls" }, /* @__PURE__ */ import_react35.default.createElement(
+  return /* @__PURE__ */ import_react36.default.createElement("section", { className: "aj-journal-map" }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-shell" }, /* @__PURE__ */ import_react36.default.createElement("div", { ref: hostRef, className: "aj-map-surface", "aria-label": strings.view.mapMode, role: "application" }), clusters.length > 0 && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-topline" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-badge" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "pin", size: 13 }), strings.mapView.locatedCount(clusters.length)), missingCount > 0 && /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-badge is-muted" }, strings.mapView.missingCount(missingCount))), clusters.length > 0 && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-controls" }, /* @__PURE__ */ import_react36.default.createElement(
     "button",
     {
       type: "button",
@@ -34931,8 +36762,8 @@ var JournalMap = () => {
         return (_a3 = surfaceRef.current) == null ? void 0 : _a3.zoomBy(1);
       }
     },
-    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "plus", size: 17 })
-  ), /* @__PURE__ */ import_react35.default.createElement(
+    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "plus", size: 17 })
+  ), /* @__PURE__ */ import_react36.default.createElement(
     "button",
     {
       type: "button",
@@ -34943,8 +36774,8 @@ var JournalMap = () => {
         return (_a3 = surfaceRef.current) == null ? void 0 : _a3.zoomBy(-1);
       }
     },
-    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "minus", size: 17 })
-  ), /* @__PURE__ */ import_react35.default.createElement(
+    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "minus", size: 17 })
+  ), /* @__PURE__ */ import_react36.default.createElement(
     "button",
     {
       type: "button",
@@ -34952,8 +36783,8 @@ var JournalMap = () => {
       "aria-label": strings.mapView.recenter,
       onClick: fitAll
     },
-    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "crosshair", size: 17 })
-  )), clusters.length === 0 && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-empty" }, /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-empty-icon" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "map", size: 26 })), /* @__PURE__ */ import_react35.default.createElement("h2", null, strings.mapView.emptyTitle), /* @__PURE__ */ import_react35.default.createElement("p", null, strings.mapView.emptyHint)), selectedCluster && /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-popup", role: "dialog", "aria-label": strings.mapView.entriesHere(selectedCluster.entries.length) }, /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-popup-head" }, /* @__PURE__ */ import_react35.default.createElement("span", null, strings.mapView.entriesHere(selectedCluster.entries.length)), /* @__PURE__ */ import_react35.default.createElement(
+    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "crosshair", size: 17 })
+  )), clusters.length === 0 && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-empty" }, /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-empty-icon" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "map", size: 26 })), /* @__PURE__ */ import_react36.default.createElement("h2", null, strings.mapView.emptyTitle), /* @__PURE__ */ import_react36.default.createElement("p", null, strings.mapView.emptyHint)), selectedCluster && /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-popup", role: "dialog", "aria-label": strings.mapView.entriesHere(selectedCluster.entries.length) }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-popup-head" }, /* @__PURE__ */ import_react36.default.createElement("span", null, strings.mapView.entriesHere(selectedCluster.entries.length)), /* @__PURE__ */ import_react36.default.createElement(
     "button",
     {
       type: "button",
@@ -34962,19 +36793,19 @@ var JournalMap = () => {
       title: strings.common.close,
       onClick: () => setSelectedKey(null)
     },
-    /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "x", size: 15 })
-  )), /* @__PURE__ */ import_react35.default.createElement("div", { className: "aj-map-popup-list" }, selectedCluster.entries.map((entry) => /* @__PURE__ */ import_react35.default.createElement(
+    /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "x", size: 15 })
+  )), /* @__PURE__ */ import_react36.default.createElement("div", { className: "aj-map-popup-list" }, selectedCluster.entries.map((entry) => /* @__PURE__ */ import_react36.default.createElement(
     MapPopupItem,
     {
       key: entry.file.path,
       entry,
       onOpen: () => handleOpen(entry)
     }
-  )))), /* @__PURE__ */ import_react35.default.createElement("span", { className: "aj-map-credit" }, mapAttribution(mapConfig))), clusters.length > 0 && /* @__PURE__ */ import_react35.default.createElement("p", { className: "aj-map-help" }, /* @__PURE__ */ import_react35.default.createElement(Icon, { name: "map", size: 14 }), strings.mapView.hint));
+  )))), /* @__PURE__ */ import_react36.default.createElement("span", { className: "aj-map-credit" }, mapAttribution(mapConfig))), clusters.length > 0 && /* @__PURE__ */ import_react36.default.createElement("p", { className: "aj-map-help" }, /* @__PURE__ */ import_react36.default.createElement(Icon, { name: "map", size: 14 }), strings.mapView.hint));
 };
 
 // src/components/JournalEmptyState.tsx
-var import_react36 = __toESM(require_react());
+var import_react37 = __toESM(require_react());
 var JournalEmptyState = ({ refresh }) => {
   const { app, plugin, targetFolderPath } = useJournalView();
   const handleStart = async () => {
@@ -34983,7 +36814,7 @@ var JournalEmptyState = ({ refresh }) => {
       setTimeout(() => void (refresh == null ? void 0 : refresh()), 500);
     }
   };
-  return /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-welcome" }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-welcome-card" }, /* @__PURE__ */ import_react36.default.createElement("div", { className: "journal-welcome-mark", "aria-hidden": "true" }, "J"), /* @__PURE__ */ import_react36.default.createElement("h2", null, strings.emptyState.welcomeTitle), /* @__PURE__ */ import_react36.default.createElement("p", null, strings.emptyState.noEntries), /* @__PURE__ */ import_react36.default.createElement("button", { className: "journal-welcome-button", onClick: () => void handleStart() }, strings.emptyState.startScan)));
+  return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-welcome" }, /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-welcome-card" }, /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-welcome-mark", "aria-hidden": "true" }, "J"), /* @__PURE__ */ import_react37.default.createElement("h2", null, strings.emptyState.welcomeTitle), /* @__PURE__ */ import_react37.default.createElement("p", null, strings.emptyState.noEntries), /* @__PURE__ */ import_react37.default.createElement("button", { className: "journal-welcome-button", onClick: () => void handleStart() }, strings.emptyState.startScan)));
 };
 
 // src/components/JournalViewContainer.tsx
@@ -34992,24 +36823,24 @@ var JournalViewWithWatchers = () => {
   useFileSystemWatchers();
   const { plugin } = useJournalView();
   const showStats = ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.showJournalStats) === true;
-  return /* @__PURE__ */ import_react37.default.createElement(JournalViewModeProvider, null, /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-content-wrapper" }, /* @__PURE__ */ import_react37.default.createElement(JournalHeader, null), showStats && /* @__PURE__ */ import_react37.default.createElement(JournalStats, null), /* @__PURE__ */ import_react37.default.createElement(JournalViewContentArea, null)));
+  return /* @__PURE__ */ import_react38.default.createElement(JournalViewModeProvider, null, /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-content-wrapper" }, /* @__PURE__ */ import_react38.default.createElement(JournalHeader, null), showStats && /* @__PURE__ */ import_react38.default.createElement(JournalStats, null), /* @__PURE__ */ import_react38.default.createElement(JournalViewContentArea, null)));
 };
 var JournalViewContentArea = () => {
   const { viewMode } = useJournalViewMode();
   if (viewMode === "map") {
-    return /* @__PURE__ */ import_react37.default.createElement(JournalMap, null);
+    return /* @__PURE__ */ import_react38.default.createElement(JournalMap, null);
   }
   if (viewMode === "calendar") {
-    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-calendar-with-list" }, /* @__PURE__ */ import_react37.default.createElement(JournalCalendar, null), /* @__PURE__ */ import_react37.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react37.default.createElement(JournalList, null));
+    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-calendar-with-list" }, /* @__PURE__ */ import_react38.default.createElement(JournalCalendar, null), /* @__PURE__ */ import_react38.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react38.default.createElement(JournalList, null));
   }
-  return /* @__PURE__ */ import_react37.default.createElement(import_react37.default.Fragment, null, /* @__PURE__ */ import_react37.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react37.default.createElement(JournalList, null));
+  return /* @__PURE__ */ import_react38.default.createElement(import_react38.default.Fragment, null, /* @__PURE__ */ import_react38.default.createElement(OnThisDaySection, null), /* @__PURE__ */ import_react38.default.createElement(JournalList, null));
 };
 var LOADING_DELAY_MS = 200;
 var JournalViewContent = ({ refreshKey }) => {
   const { entries, isLoading, error, refresh, updateSingleEntry, updateEntryAfterRename } = useJournalEntries(refreshKey);
-  const [showLoadingUI, setShowLoadingUI] = import_react37.default.useState(false);
+  const [showLoadingUI, setShowLoadingUI] = import_react38.default.useState(false);
   useThumbnailPrewarm(entries);
-  import_react37.default.useEffect(() => {
+  import_react38.default.useEffect(() => {
     if (!isLoading) {
       setShowLoadingUI(false);
       return;
@@ -35018,7 +36849,7 @@ var JournalViewContent = ({ refreshKey }) => {
     return () => clearTimeout(t);
   }, [isLoading]);
   if (isLoading && entries.length > 0) {
-    return /* @__PURE__ */ import_react37.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react37.default.createElement(
+    return /* @__PURE__ */ import_react38.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react38.default.createElement(
       JournalDataProvider,
       {
         entries,
@@ -35028,23 +36859,23 @@ var JournalViewContent = ({ refreshKey }) => {
         updateSingleEntry,
         updateEntryAfterRename
       },
-      /* @__PURE__ */ import_react37.default.createElement(JournalViewWithWatchers, null)
+      /* @__PURE__ */ import_react38.default.createElement(JournalViewWithWatchers, null)
     ));
   }
   if (isLoading) {
     if (showLoadingUI) {
-      return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-loading" }, strings.common.loading);
+      return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-loading" }, strings.common.loading);
     }
-    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-loading journal-empty", style: { minHeight: 120 } });
+    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-loading journal-empty", style: { minHeight: 120 } });
   }
   if (error !== null && error !== void 0) {
     const errorMessage = error.message || String(error);
-    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react37.default.createElement("div", null, strings.common.error, ": ", errorMessage));
+    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react38.default.createElement("div", null, strings.common.error, ": ", errorMessage));
   }
   if (entries.length === 0) {
-    return /* @__PURE__ */ import_react37.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react37.default.createElement(JournalEmptyState, { refresh }));
+    return /* @__PURE__ */ import_react38.default.createElement("div", { className: "journal-view-container" }, /* @__PURE__ */ import_react38.default.createElement(JournalEmptyState, { refresh }));
   }
-  return /* @__PURE__ */ import_react37.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react37.default.createElement(
+  return /* @__PURE__ */ import_react38.default.createElement(MenuProvider, null, /* @__PURE__ */ import_react38.default.createElement(
     JournalDataProvider,
     {
       entries,
@@ -35054,14 +36885,14 @@ var JournalViewContent = ({ refreshKey }) => {
       updateSingleEntry,
       updateEntryAfterRename
     },
-    /* @__PURE__ */ import_react37.default.createElement(JournalViewWithWatchers, null)
+    /* @__PURE__ */ import_react38.default.createElement(JournalViewWithWatchers, null)
   ));
 };
 var JournalViewContainer = ({ refreshKey = 0 }) => {
-  const containerRef = (0, import_react37.useRef)(null);
+  const containerRef = (0, import_react38.useRef)(null);
   const scrollbarWidth = useScrollbarWidth();
-  const [hasOverflow, setHasOverflow] = import_react37.default.useState(false);
-  (0, import_react37.useEffect)(() => {
+  const [hasOverflow, setHasOverflow] = import_react38.default.useState(false);
+  (0, import_react38.useEffect)(() => {
     const el = containerRef.current;
     if (!el)
       return;
@@ -35081,19 +36912,19 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
       mutationObserver.disconnect();
     };
   }, []);
-  (0, import_react37.useEffect)(() => {
+  (0, import_react38.useEffect)(() => {
     if (!containerRef.current)
       return;
     const compensation = hasOverflow ? scrollbarWidth : 0;
     containerRef.current.style.setProperty("--scrollbar-width", `${compensation}px`);
   }, [scrollbarWidth, hasOverflow]);
-  return /* @__PURE__ */ import_react37.default.createElement("div", { ref: containerRef, className: "journal-view-container" }, /* @__PURE__ */ import_react37.default.createElement(JournalViewContent, { refreshKey }));
+  return /* @__PURE__ */ import_react38.default.createElement("div", { ref: containerRef, className: "journal-view-container" }, /* @__PURE__ */ import_react38.default.createElement(JournalViewContent, { refreshKey }));
 };
 
 // src/view/JournalView.tsx
 var JOURNAL_VIEW_TYPE = "apple-journal-view";
 var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
-var JournalView = class extends import_obsidian22.ItemView {
+var JournalView = class extends import_obsidian24.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -35189,7 +37020,7 @@ var JournalView = class extends import_obsidian22.ItemView {
       document.documentElement.style.setProperty("--journal-image-gap", `${this.plugin.settings.imageGap}px`);
     }
     this.root.render(
-      /* @__PURE__ */ import_react38.default.createElement(import_react38.default.StrictMode, null, /* @__PURE__ */ import_react38.default.createElement(
+      /* @__PURE__ */ import_react39.default.createElement(import_react39.default.StrictMode, null, /* @__PURE__ */ import_react39.default.createElement(
         JournalViewProvider,
         {
           app: this.app,
@@ -35200,7 +37031,7 @@ var JournalView = class extends import_obsidian22.ItemView {
             this.renderReact();
           }
         },
-        /* @__PURE__ */ import_react38.default.createElement(JournalViewContainer, { refreshKey: this.refreshRevision })
+        /* @__PURE__ */ import_react39.default.createElement(JournalViewContainer, { refreshKey: this.refreshRevision })
       ))
     );
   }
@@ -35223,23 +37054,24 @@ var DEFAULT_SETTINGS = {
   mapProvider: "osm",
   mapboxApiKey: "",
   amapApiKey: "",
-  imageFolderPath: ""
+  imageFolderPath: "",
+  uiStyle: "lucian"
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian24 = require("obsidian");
+var import_obsidian26 = require("obsidian");
 
 // src/settings/vaultHelpers.ts
-var import_obsidian23 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 function getAllFolders(app) {
   return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
 }
 function getMarkdownFilesRecursive(folder) {
   const files = [];
   for (const child of folder.children) {
-    if (child instanceof import_obsidian23.TFile && child.extension === "md")
+    if (child instanceof import_obsidian25.TFile && child.extension === "md")
       files.push(child);
-    else if (child instanceof import_obsidian23.TFolder)
+    else if (child instanceof import_obsidian25.TFolder)
       files.push(...getMarkdownFilesRecursive(child));
   }
   return files;
@@ -35249,9 +37081,9 @@ function getMarkdownFilesInFolder(app, folderPath) {
   if (!folderPath)
     return [];
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian23.TFolder))
+  if (!(folder instanceof import_obsidian25.TFolder))
     return [];
-  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian23.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian25.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
 }
 function getFrontmatterFields(app, folderPath) {
   var _a2;
@@ -35259,7 +37091,7 @@ function getFrontmatterFields(app, folderPath) {
   if (!folderPath)
     return fields;
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian23.TFolder))
+  if (!(folder instanceof import_obsidian25.TFolder))
     return fields;
   for (const file of getMarkdownFilesRecursive(folder)) {
     const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
@@ -35292,7 +37124,7 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
-var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
+var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -35302,8 +37134,9 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("aj-settings");
     const container = containerEl.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian24.Setting(container).setName(strings.settings.title).setHeading();
+    new import_obsidian26.Setting(container).setName(strings.settings.title).setHeading();
     this.renderBasics(container);
+    this.renderAppearance(container);
     this.renderTemplate(container);
     this.renderEditor(container);
     this.renderPhotos(container);
@@ -35313,7 +37146,7 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
   }
   createSection(parent, title) {
     const section = parent.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian24.Setting(section).setName(title).setHeading();
+    new import_obsidian26.Setting(section).setName(title).setHeading();
     return section;
   }
   get currentFolder() {
@@ -35325,7 +37158,7 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
   }
   renderBasics(container) {
     const section = this.createSection(container, strings.settings.sectionBasics);
-    new import_obsidian24.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian26.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
       dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
       for (const folder of getAllFolders(this.app))
@@ -35388,7 +37221,7 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
       });
       input.focus();
     };
-    const dateFieldSetting = new import_obsidian24.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
+    const dateFieldSetting = new import_obsidian26.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         if (value === SEPARATOR) {
           renderDateField();
@@ -35451,9 +37284,25 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
     };
     renderDateField();
   }
+  renderAppearance(container) {
+    const section = this.createSection(container, strings.settings.sectionAppearance);
+    new import_obsidian26.Setting(section).setName(strings.settings.uiStyle).setDesc(strings.settings.uiStyleDesc).addDropdown((dropdown) => {
+      dropdown.addOption("lucian", strings.settings.uiStyleLucian);
+      dropdown.addOption("classic", strings.settings.uiStyleClassic);
+      dropdown.setValue(resolveUiStyle(this.plugin.settings));
+      dropdown.onChange((value) => {
+        void (async () => {
+          this.plugin.settings.uiStyle = value === "classic" ? "classic" : "lucian";
+          await this.plugin.saveSettings();
+          applyUiStyle(this.plugin.settings.uiStyle);
+          await this.refreshView();
+        })();
+      });
+    });
+  }
   renderTemplate(container) {
     const section = this.createSection(container, strings.settings.sectionTemplate);
-    const templateFileSetting = new import_obsidian24.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
+    const templateFileSetting = new import_obsidian26.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -35473,7 +37322,7 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
       const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
       select.value = valid ? this.plugin.settings.templatePath : "";
     };
-    new import_obsidian24.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian26.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.templateNone);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
@@ -35491,7 +37340,7 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
     refreshTemplateFiles();
   }
   addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
-    new import_obsidian24.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+    new import_obsidian26.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
       toggle.setValue(getValue()).onChange((value) => {
         void (async () => {
           await setValue(value);
@@ -35538,7 +37387,7 @@ var JournalSettingTab = class extends import_obsidian24.PluginSettingTab {
 ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageSaveLocationRoot}`
       );
     };
-    locationSetting = new import_obsidian24.Setting(section).setName(strings.settings.imageSaveLocation).setDesc(strings.settings.imageSaveLocationDesc).addDropdown((dropdown) => {
+    locationSetting = new import_obsidian26.Setting(section).setName(strings.settings.imageSaveLocation).setDesc(strings.settings.imageSaveLocationDesc).addDropdown((dropdown) => {
       const folders = getAllFolders(this.app).filter(
         (folder) => !folder.path.split("/").some((segment) => segment.startsWith("."))
       );
@@ -35563,7 +37412,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
     });
     updateDescription();
     let newFolderInput = null;
-    new import_obsidian24.Setting(section).setName(strings.settings.imageSaveLocationNew).setDesc(strings.settings.imageSaveLocationNewDesc).addText((text) => {
+    new import_obsidian26.Setting(section).setName(strings.settings.imageSaveLocationNew).setDesc(strings.settings.imageSaveLocationNewDesc).addText((text) => {
       newFolderInput = text;
       text.setPlaceholder(strings.settings.imageSaveLocationNewPlaceholder);
     }).addButton((button) => {
@@ -35573,22 +37422,22 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
           const raw = (_a2 = newFolderInput == null ? void 0 : newFolderInput.getValue()) != null ? _a2 : "";
           const folder = normalizeVaultFolderPath(raw);
           if (!raw.trim() || !folder || !isValidVaultFolderPath(folder)) {
-            new import_obsidian24.Notice(strings.settings.imageSaveLocationInvalid);
+            new import_obsidian26.Notice(strings.settings.imageSaveLocationInvalid);
             return;
           }
           const existing = this.app.vault.getAbstractFileByPath(folder);
-          if (existing && !(existing instanceof import_obsidian24.TFolder)) {
-            new import_obsidian24.Notice(strings.settings.imageSaveLocationExistsAsFile);
+          if (existing && !(existing instanceof import_obsidian26.TFolder)) {
+            new import_obsidian26.Notice(strings.settings.imageSaveLocationExistsAsFile);
             return;
           }
           const ready = await ensureVaultFolder(this.app, folder);
           if (!ready) {
-            new import_obsidian24.Notice(strings.settings.imageSaveLocationInvalid);
+            new import_obsidian26.Notice(strings.settings.imageSaveLocationInvalid);
             return;
           }
           this.plugin.settings.imageFolderPath = folder;
           await this.plugin.saveSettings();
-          new import_obsidian24.Notice(strings.settings.imageSaveLocationCreated);
+          new import_obsidian26.Notice(strings.settings.imageSaveLocationCreated);
           this.display();
         })();
       });
@@ -35602,7 +37451,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
       mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
       amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    new import_obsidian24.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+    new import_obsidian26.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
       dropdown.addOption("osm", strings.settings.mapProviderOsm);
       dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
       dropdown.addOption("amap", strings.settings.mapProviderAmap);
@@ -35616,7 +37465,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
         })();
       });
     });
-    mapboxSetting = new import_obsidian24.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+    mapboxSetting = new import_obsidian26.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
       text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.mapboxApiKey = value.trim();
@@ -35624,7 +37473,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
         })();
       });
     });
-    amapSetting = new import_obsidian24.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+    amapSetting = new import_obsidian26.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
       text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.amapApiKey = value.trim();
@@ -35633,12 +37482,12 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
       });
     });
     syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
-    new import_obsidian24.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+    new import_obsidian26.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
   }
   renderInteraction(container) {
     const section = this.createSection(container, strings.settings.sectionInteraction);
     let toggleRef = null;
-    new import_obsidian24.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    new import_obsidian26.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
       toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
@@ -35655,7 +37504,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
   renderMaintenance(container) {
     const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian24.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian26.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
     const renderStorageSize = () => {
@@ -35679,18 +37528,18 @@ ${quotaNote}`
 ${quotaNote}`));
     };
     renderStorageSize();
-    new import_obsidian24.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+    new import_obsidian26.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
           if (!storage) {
-            new import_obsidian24.Notice(strings.settings.cacheNotInitialized);
+            new import_obsidian26.Notice(strings.settings.cacheNotInitialized);
             return;
           }
           await storage.clear();
           thumbnailBlobCache.clear();
           await this.refreshView();
-          new import_obsidian24.Notice(strings.settings.cacheCleared);
+          new import_obsidian26.Notice(strings.settings.cacheCleared);
           renderStorageSize();
         })().catch(() => {
         });
@@ -35700,7 +37549,7 @@ ${quotaNote}`));
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian25 = require("obsidian");
+var import_obsidian27 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -35790,7 +37639,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -35804,7 +37653,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -35843,7 +37692,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian25.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian27.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -35885,7 +37734,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -36156,7 +38005,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian25.TFile))
+      if (!(imageFile instanceof import_obsidian27.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -36169,6 +38018,7 @@ var EditorImageLayout = class {
         img.loading = "lazy";
         img.decoding = "async";
         img.addClass("journal-preview-image");
+        this.bindImagePreview(img);
         span.appendChild(img);
         span.addClass("journal-preview-image-fixed");
       } catch (e) {
@@ -36207,6 +38057,19 @@ var EditorImageLayout = class {
       this.organizeImagesInContainer(chunk, container);
     }
   }
+  /** Open the full-screen preview when an editor/reading-mode image is clicked. */
+  bindImagePreview(img) {
+    if (img.classList.contains("journal-image-lightbox-bound"))
+      return;
+    img.classList.add("journal-image-lightbox-bound");
+    img.addEventListener("click", (event) => {
+      if (event.defaultPrevented)
+        return;
+      event.preventDefault();
+      event.stopPropagation();
+      openImageLightbox(img.currentSrc || img.src, img.alt || "", img);
+    });
+  }
   /** Split image array into chunks of maxPer each */
   chunkImages(images, maxPer) {
     const chunks = [];
@@ -36240,6 +38103,7 @@ var EditorImageLayout = class {
         wrap.addClass(className);
       img.classList.add("journal-editor-processed");
       img.addClass("journal-image");
+      this.bindImagePreview(img);
       wrap.appendChild(img);
       const deleteBtn = document.createElement("button");
       deleteBtn.addClass("journal-editor-image-delete");
@@ -36297,7 +38161,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian25.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -36511,7 +38375,7 @@ async function decryptSecret(stored, salt) {
 }
 
 // src/main.ts
-var _AppleJournalPlugin = class extends import_obsidian26.Plugin {
+var _AppleJournalPlugin = class extends import_obsidian28.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
@@ -36520,6 +38384,7 @@ var _AppleJournalPlugin = class extends import_obsidian26.Plugin {
   }
   async onload() {
     await this.loadSettings();
+    applyUiStyle(resolveUiStyle(this.settings));
     document.documentElement.style.setProperty("--journal-image-gap", `${this.settings.imageGap}px`);
     await initializeStorage(this.app).catch(() => {
     });
@@ -36586,12 +38451,13 @@ var _AppleJournalPlugin = class extends import_obsidian26.Plugin {
     var _a2;
     (_a2 = this.editorImageLayout) == null ? void 0 : _a2.destroy();
     shutdownStorage();
+    document.body.classList.remove(LUCIAN_STYLE_CLASS);
   }
   async activateView() {
     var _a2, _b;
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian26.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian28.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -36616,12 +38482,12 @@ var _AppleJournalPlugin = class extends import_obsidian26.Plugin {
         targetPath = null;
       } else if (this.settings.defaultFolderPath) {
         const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian26.TFolder) {
+        if (defaultFolder instanceof import_obsidian28.TFolder) {
           targetPath = defaultFolder.path;
         }
       } else if (this.settings.folderPath) {
         const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian26.TFolder) {
+        if (folder instanceof import_obsidian28.TFolder) {
           targetPath = folder.path;
         }
       }

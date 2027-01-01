@@ -1,6 +1,7 @@
 import { App, MarkdownPostProcessorContext, MarkdownView, TFile } from 'obsidian';
 import { strings } from '../i18n';
 import type { EditorImageLayoutPlugin } from '../types';
+import { openImageLightbox } from '../utils/imageLightbox';
 
 /**
  * Editor image layout in Live Preview (edit mode).
@@ -524,6 +525,7 @@ export class EditorImageLayout {
 				img.loading = 'lazy';
 				img.decoding = 'async';
 				img.addClass('journal-preview-image');
+				this.bindImagePreview(img);
 				span.appendChild(img);
 				span.addClass('journal-preview-image-fixed');
 			} catch {
@@ -571,6 +573,18 @@ export class EditorImageLayout {
 		}
 	}
 
+	/** Open the full-screen preview when an editor/reading-mode image is clicked. */
+	private bindImagePreview(img: HTMLImageElement): void {
+		if (img.classList.contains('journal-image-lightbox-bound')) return;
+		img.classList.add('journal-image-lightbox-bound');
+		img.addEventListener('click', (event) => {
+			if (event.defaultPrevented) return;
+			event.preventDefault();
+			event.stopPropagation();
+			openImageLightbox(img.currentSrc || img.src, img.alt || '', img);
+		});
+	}
+
 	/** Split image array into chunks of maxPer each */
 	private chunkImages(images: HTMLImageElement[], maxPer: number): HTMLImageElement[][] {
 		const chunks: HTMLImageElement[][] = [];
@@ -602,6 +616,7 @@ export class EditorImageLayout {
 			if (className) wrap.addClass(className);
 			img.classList.add('journal-editor-processed');
 			img.addClass('journal-image');
+			this.bindImagePreview(img);
 			wrap.appendChild(img);
 
 			// Delete button (top-right)

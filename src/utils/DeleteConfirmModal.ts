@@ -20,6 +20,8 @@ export class DeleteConfirmModal extends Modal {
 	}
 
 	onOpen(): void {
+		// Lets the optional Lucian layer style the dialog (Lucian 436).
+		this.modalEl.addClass('aj-confirm-modal');
 		this.setTitle('');
 		this.contentEl.createEl('p', { text: this.options.message });
 		const btnContainer = this.contentEl.createDiv({ cls: 'modal-button-container' });

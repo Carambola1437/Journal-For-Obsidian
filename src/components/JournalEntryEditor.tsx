@@ -134,6 +134,8 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 				imageFolder={plugin?.settings?.imageFolderPath || ''}
 				images={draft.images}
 				onChange={(images) => patch({ images })}
+				audio={draft.audio}
+				onAudioChange={(audio) => patch({ audio })}
 			/>
 
 			<section className="aj-writing-section">

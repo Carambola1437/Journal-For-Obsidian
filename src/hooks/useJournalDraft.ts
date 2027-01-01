@@ -24,6 +24,8 @@ export interface JournalDraft {
 	/** Human-readable place name shown in the location field. */
 	locationName: string;
 	images: string[];
+	/** Audio attachment embeds (recordings), shown after the photos. */
+	audio: string[];
 	text: string;
 }
 
@@ -35,6 +37,7 @@ const EMPTY_DRAFT: JournalDraft = {
 	location: '',
 	locationName: '',
 	images: [],
+	audio: [],
 	text: '',
 };
 
@@ -51,6 +54,7 @@ function buildContent(draft: JournalDraft): string {
 			title: draft.title,
 		},
 		images: draft.images,
+		audio: draft.audio,
 		text: draft.text,
 	});
 }
@@ -69,6 +73,7 @@ function buildDraft(content: string): JournalDraft {
 			? (getCachedPlaceName(coordinateKey(coords.lat, coords.lon)) || '')
 			: storedLocation,
 		images: note.images,
+		audio: note.audio,
 		text: note.text,
 	};
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { App, Component, MarkdownRenderer } from 'obsidian';
+import { openImageLightbox } from '../utils/imageLightbox';
 
 interface MarkdownContentProps {
 	app: App;
@@ -33,6 +34,25 @@ export const MarkdownContent: React.FC<MarkdownContentProps> = ({
 			component.unload();
 		};
 	}, [app, markdown, sourcePath]);
+
+	useEffect(() => {
+		const el = containerRef.current;
+		if (!el) return;
+		const handleImageClick = (event: MouseEvent) => {
+			const target = event.target as HTMLElement | null;
+			let image = target?.closest('img') as HTMLImageElement | null;
+			if (!image) {
+				const embed = target?.closest('.internal-embed.image-embed, .image-embed');
+				image = (embed?.querySelector('img') as HTMLImageElement | null) ?? null;
+			}
+			if (!image || !el.contains(image)) return;
+			event.preventDefault();
+			event.stopPropagation();
+			openImageLightbox(image.currentSrc || image.src, image.alt || '', image);
+		};
+		el.addEventListener('click', handleImageClick, true);
+		return () => el.removeEventListener('click', handleImageClick, true);
+	}, []);
 
 	return <div ref={containerRef} className={className} />;
 };

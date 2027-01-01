@@ -1171,32 +1171,10 @@ body.on-this-day-modal-open {
 	line-height: 1;
 }
 
-/* 图片容器变量定义 - 响应式高度 */
+/* 图片容器变量定义 */
 :root {
-	--journal-image-height: 200px;
-	/* 默认高度 */
 	--journal-image-gap: 10px;
 	/* 间距 */
-	/* 精确宽高比：(2 * Height + Gap) / Height = 2 + Gap/Height */
-	/* 默认：Height = 200px, Gap = 10px, 比例 = (2 * 200 + 10) / 200 = 410 / 200 = 2.05 */
-	--journal-image-aspect-ratio: 2.05;
-}
-
-/* Responsive height and aspect ratio */
-@media (max-width: 768px) {
-	:root {
-		--journal-image-height: 150px;
-		/* Height = 150px, Gap = 10px, ratio = (2 * 150 + 10) / 150 = 310 / 150 = 2.0667 */
-		--journal-image-aspect-ratio: 2.0667;
-	}
-}
-
-@media (max-width: 480px) {
-	:root {
-		--journal-image-height: 120px;
-		/* Height = 120px, Gap = 10px, ratio = (2 * 120 + 10) / 120 = 250 / 120 = 2.0833 */
-		--journal-image-aspect-ratio: 2.0833;
-	}
 }
 
 .journal-images {
@@ -1204,12 +1182,8 @@ body.on-this-day-modal-open {
 	gap: var(--journal-image-gap);
 	margin-bottom: 12px;
 	box-sizing: border-box;
-	/* 核心逻辑：固定宽高比，宽度100%，高度根据宽度自动计算 */
-	/* 容器总宽度：Width = 2 * Height + Gap */
-	/* 精确宽高比：Width / Height = (2 * Height + Gap) / Height = 2 + Gap/Height */
+	/* 占满卡片宽度；不固定高度，由图片自身的宽高比决定卡片高度。 */
 	width: 100%;
-	aspect-ratio: var(--journal-image-aspect-ratio);
-	/* 使用精确计算的宽高比，严格按照 (2 + Gap/Height) : 1 */
 	max-width: 100%;
 	/* 确保容器不会超出父容器，并居中显示 */
 	margin-left: auto;

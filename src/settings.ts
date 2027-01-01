@@ -24,6 +24,8 @@ export interface JournalPluginSettings {
 	amapApiKey?: string;
 	/** Vault-relative folder for photos imported from the album; empty = vault root */
 	imageFolderPath: string;
+	/** Interface style: 'lucian' (refactored look) or 'classic' (original Apple Journal design) */
+	uiStyle?: 'classic' | 'lucian';
 }
 
 export const DEFAULT_SETTINGS: JournalPluginSettings = {
@@ -43,4 +45,5 @@ export const DEFAULT_SETTINGS: JournalPluginSettings = {
 	mapboxApiKey: '',
 	amapApiKey: '',
 	imageFolderPath: '',
+	uiStyle: 'lucian',
 };

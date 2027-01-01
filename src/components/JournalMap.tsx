@@ -9,6 +9,7 @@ import { mapAttribution } from '../utils/geocoding';
 import { MapSurface, type MapMarker } from '../utils/MapSurface';
 import { usePlaceNameDisplay } from '../hooks/usePlaceNameDisplay';
 import { Icon } from './ui/Icon';
+import { openImageLightbox } from '../utils/imageLightbox';
 
 interface MapCluster {
 	key: string;
@@ -49,7 +50,19 @@ const MapPopupItem: React.FC<MapPopupItemProps> = ({ entry, onOpen }) => {
 	return (
 		<button type="button" className="aj-map-popup-item" onClick={onOpen}>
 			{thumb
-				? <img className="aj-map-popup-thumb" src={thumb} alt="" loading="lazy" />
+				? (
+					<img
+						className="aj-map-popup-thumb"
+						src={thumb}
+						alt=""
+						loading="lazy"
+						onClick={(event) => {
+							event.preventDefault();
+							event.stopPropagation();
+							openImageLightbox(thumb, entry.images[0]?.altText || entry.images[0]?.name || entry.title, event.currentTarget);
+						}}
+					/>
+				)
 				: <span className="aj-map-popup-thumb aj-map-popup-thumb-empty"><Icon name="book" size={17} /></span>}
 			<span className="aj-map-popup-text">
 				<span className="aj-map-popup-title">{entry.title || entry.file.basename}</span>
