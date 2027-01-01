@@ -97,7 +97,7 @@ Download `main.js`, `manifest.json` and `styles.css` from the [0.1.0 release](ht
 | Template folder / file | Optional `.md` template for new entries. |
 | Use the journal entry editor | Open entries with photos above and writing below (on by default). |
 | Editor image layout | Apply the journal photo grid in Live Preview notes in the journal folder. |
-| Map provider / API key | OpenStreetMap (free, no key), Mapbox (`pk....` token) or Amap / 高德地图 (Web服务 API key). All localized to Obsidian's language. |
+| Map provider / API key | OpenStreetMap (free, no key; automatic tile mirrors + Photon search/reverse geocoding), Mapbox (`pk....` token) or Amap / 高德地图 (Web服务 API key). All localized to Obsidian's language. |
 | How to open notes | New tab or current tab. |
 | Statistics bar | Show consecutive days, word count and days with entries. |
 | Maintenance | IndexedDB usage and cache clearing. |

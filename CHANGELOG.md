@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7 — OSM mirrors & China-friendly geocoding
+
+- OpenStreetMap tiles now automatically fall back across keyless mirrors: OSM Japan → OSM Germany → OSM France HOT → official OSM. The official server can be unreachable in some regions (e.g. mainland China).
+- OSM place search and reverse geocoding now use **Photon** (`photon.komoot.io`, OpenStreetMap data, no key), which is reachable from mainland China; Nominatim is no longer required.
+- Attribution remains “© OpenStreetMap contributors”; Mapbox and Amap are unchanged.
+
 ## 0.1.6 — Keyless OpenStreetMap tiles
 
 - Fixed the OpenStreetMap provider showing “API KEY REQUIRED” tiles: CARTO’s basemap service now requires an API key, so OSM mode now uses standard `tile.openstreetmap.org` tiles, which need no key.

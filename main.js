@@ -27889,8 +27889,16 @@ function conciseAmapAddress(address, comp) {
   }
   return raw;
 }
+function photonLanguage() {
+  const base = getCurrentLanguage().toLowerCase().split(/[-_]/)[0];
+  return base === "de" || base === "en" || base === "fr" ? base : void 0;
+}
+function photonPlaceName(props) {
+  const parts = [props == null ? void 0 : props.name, props == null ? void 0 : props.district, props == null ? void 0 : props.city, props == null ? void 0 : props.state, props == null ? void 0 : props.country].map(textValue).filter((part, index, arr) => part !== "" && arr.indexOf(part) === index);
+  return shortPlaceName(parts.join(", "), 3);
+}
 async function reverseGeocode(config, lat, lon, signal) {
-  var _a2, _b;
+  var _a2, _b, _c, _d;
   const lang = currentGeoLanguage();
   const key = config.apiKey.trim();
   if (config.provider === "amap" && key) {
@@ -27946,19 +27954,17 @@ async function reverseGeocode(config, lat, lon, signal) {
     return shortPlaceName(((_b = (_a2 = data2.features) == null ? void 0 : _a2[0]) == null ? void 0 : _b.place_name) || "");
   }
   const params = new URLSearchParams({
-    format: "jsonv2",
     lat: String(lat),
-    lon: String(lon),
-    zoom: "16",
-    "accept-language": lang.nominatim
+    lon: String(lon)
   });
-  const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`, { signal });
+  const photonLang = photonLanguage();
+  if (photonLang)
+    params.set("lang", photonLang);
+  const response = await fetch(`https://photon.komoot.io/reverse?${params.toString()}`, { signal });
   if (!response.ok)
-    throw new Error(`Nominatim reverse geocoding failed: ${response.status}`);
+    throw new Error(`Photon reverse geocoding failed: ${response.status}`);
   const data = await response.json();
-  if (data.name)
-    return shortPlaceName(data.name);
-  return shortPlaceName(data.display_name || "");
+  return photonPlaceName((_d = (_c = data.features) == null ? void 0 : _c[0]) == null ? void 0 : _d.properties);
 }
 var GEO_LANGUAGES = {
   en: { mapbox: "en", nominatim: "en" },
@@ -27987,16 +27993,24 @@ function currentGeoLanguage() {
   const raw = getCurrentLanguage().toLowerCase().replace("_", "-");
   return (_a2 = GEO_LANGUAGES[raw]) != null ? _a2 : { mapbox: "en", nominatim: "en" };
 }
-function mapTileUrl(config, z, x, y) {
+var OSM_TILE_MIRRORS = [
+  // Mirrors reachable from mainland China (tested without a proxy).
+  "https://tile.openstreetmap.jp",
+  "https://tile.openstreetmap.de",
+  "https://a.tile.openstreetmap.fr/hot",
+  // Official server last: it can be slow or blocked in some regions.
+  "https://tile.openstreetmap.org"
+];
+function mapTileUrls(config, z, x, y) {
   if (config.provider === "mapbox" && config.apiKey.trim()) {
     const key = encodeURIComponent(config.apiKey.trim());
-    return `https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/${z}/${x}/${y}@2x?access_token=${key}`;
+    return [`https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/${z}/${x}/${y}@2x?access_token=${key}`];
   }
   if (config.provider === "amap" && config.apiKey.trim()) {
     const server = ((x + y) % 4 + 4) % 4 + 1;
-    return `https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`;
+    return [`https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`];
   }
-  return `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+  return OSM_TILE_MIRRORS.map((base) => `${base}/${z}/${x}/${y}.png`);
 }
 function mapAttribution(config) {
   if (config.provider === "mapbox" && config.apiKey.trim())
@@ -28006,7 +28020,7 @@ function mapAttribution(config) {
   return "\xA9 OpenStreetMap contributors";
 }
 async function searchPlaces(config, query, signal) {
-  var _a2, _b;
+  var _a2, _b, _c, _d;
   const q = query.trim();
   if (!q)
     return [];
@@ -28064,26 +28078,32 @@ async function searchPlaces(config, query, signal) {
     }));
   }
   const params = new URLSearchParams({
-    format: "jsonv2",
-    limit: "6",
-    addressdetails: "1",
-    "accept-language": lang.nominatim,
-    q
+    q,
+    limit: "6"
   });
-  const url = `https://nominatim.openstreetmap.org/search?${params.toString()}`;
+  const photonLang = photonLanguage();
+  if (photonLang)
+    params.set("lang", photonLang);
+  const url = `https://photon.komoot.io/api/?${params.toString()}`;
   const response = await fetch(url, { signal });
   if (!response.ok)
-    throw new Error(`Nominatim geocoding failed: ${response.status}`);
+    throw new Error(`Photon geocoding failed: ${response.status}`);
   const data = await response.json();
-  return data.map((item) => {
-    const parts = item.display_name.split(",").map((p) => p.trim());
-    return {
-      name: item.name || parts[0] || item.display_name,
-      detail: item.display_name,
-      lat: Number(item.lat),
-      lon: Number(item.lon)
-    };
-  });
+  const results = [];
+  for (const feature of (_c = data.features) != null ? _c : []) {
+    const coords = (_d = feature.geometry) == null ? void 0 : _d.coordinates;
+    if (!Array.isArray(coords) || coords.length < 2)
+      continue;
+    const lon = Number(coords[0]);
+    const lat = Number(coords[1]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon))
+      continue;
+    const props = feature.properties;
+    const name = textValue(props == null ? void 0 : props.name) || textValue(props == null ? void 0 : props.street) || textValue(props == null ? void 0 : props.district) || textValue(props == null ? void 0 : props.city) || textValue(props == null ? void 0 : props.state) || q;
+    const detail = [props == null ? void 0 : props.street, props == null ? void 0 : props.district, props == null ? void 0 : props.city, props == null ? void 0 : props.state, props == null ? void 0 : props.country].map(textValue).filter((part, index, arr) => part !== "" && part !== name && arr.indexOf(part) === index).join(", ");
+    results.push({ name, detail, lat, lon });
+  }
+  return results;
 }
 
 // src/utils/placeNames.ts
@@ -29017,14 +29037,22 @@ var MapSurface = class {
           element.className = "aj-map-tile";
           element.alt = "";
           element.draggable = false;
-          element.src = mapTileUrl(this.config, this.zoom, wrappedX, ty);
-          element.addEventListener("error", () => {
+          const urls = mapTileUrls(this.config, this.zoom, wrappedX, ty);
+          let attempt = 0;
+          const failTile = () => {
+            attempt++;
+            if (attempt < urls.length) {
+              element.src = urls[attempt];
+              return;
+            }
             this.failedTiles.add(key);
             this.tilesFailed = true;
             this.container.classList.add("is-offline");
             element.remove();
             this.tileEls.delete(key);
-          });
+          };
+          element.addEventListener("error", failTile);
+          element.src = urls[0];
           this.container.appendChild(element);
           this.tileEls.set(key, element);
           img = element;

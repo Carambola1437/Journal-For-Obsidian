@@ -1,4 +1,4 @@
-import { mapTileUrl, type MapConfig } from './geocoding';
+import { mapTileUrls, type MapConfig } from './geocoding';
 import { gcj02ToWgs84, wgs84ToGcj02 } from './coordinates';
 
 /**
@@ -260,14 +260,23 @@ export class MapSurface {
 					element.className = 'aj-map-tile';
 					element.alt = '';
 					element.draggable = false;
-					element.src = mapTileUrl(this.config, this.zoom, wrappedX, ty);
-					element.addEventListener('error', () => {
+					const urls = mapTileUrls(this.config, this.zoom, wrappedX, ty);
+					let attempt = 0;
+					const failTile = () => {
+						attempt++;
+						if (attempt < urls.length) {
+							// Mirror failed: try the next keyless tile source.
+							element.src = urls[attempt];
+							return;
+						}
 						this.failedTiles.add(key);
 						this.tilesFailed = true;
 						this.container.classList.add('is-offline');
 						element.remove();
 						this.tileEls.delete(key);
-					});
+					};
+					element.addEventListener('error', failTile);
+					element.src = urls[0];
 					this.container.appendChild(element);
 					this.tileEls.set(key, element);
 					img = element;

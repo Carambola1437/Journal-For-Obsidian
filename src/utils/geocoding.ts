@@ -58,6 +58,37 @@ function conciseAmapAddress(address: string, comp?: Record<string, unknown>): st
 	return raw;
 }
 
+interface PhotonProperties {
+	name?: unknown;
+	street?: unknown;
+	district?: unknown;
+	city?: unknown;
+	state?: unknown;
+	country?: unknown;
+}
+
+interface PhotonFeature {
+	properties?: PhotonProperties;
+	geometry?: { coordinates?: unknown };
+}
+
+interface PhotonResponse {
+	features?: PhotonFeature[];
+}
+
+/** Photon supports a small set of UI languages; other locales use local names. */
+function photonLanguage(): string | undefined {
+	const base = getCurrentLanguage().toLowerCase().split(/[-_]/)[0];
+	return base === 'de' || base === 'en' || base === 'fr' ? base : undefined;
+}
+
+function photonPlaceName(props: PhotonProperties | undefined): string {
+	const parts = [props?.name, props?.district, props?.city, props?.state, props?.country]
+		.map(textValue)
+		.filter((part, index, arr) => part !== '' && arr.indexOf(part) === index);
+	return shortPlaceName(parts.join(', '), 3);
+}
+
 /** Look up a human-readable place name for a WGS-84 coordinate. */
 export async function reverseGeocode(
 	config: MapConfig,
@@ -129,19 +160,17 @@ export async function reverseGeocode(
 		return shortPlaceName(data.features?.[0]?.place_name || '');
 	}
 
-	// Nominatim reverse geocoding
+	// Photon (OpenStreetMap data) — keyless and reachable from mainland China.
 	const params = new URLSearchParams({
-		format: 'jsonv2',
 		lat: String(lat),
 		lon: String(lon),
-		zoom: '16',
-		'accept-language': lang.nominatim,
 	});
-	const response = await fetch(`https://nominatim.openstreetmap.org/reverse?${params.toString()}`, { signal });
-	if (!response.ok) throw new Error(`Nominatim reverse geocoding failed: ${response.status}`);
-	const data = await response.json() as { name?: string; display_name?: string };
-	if (data.name) return shortPlaceName(data.name);
-	return shortPlaceName(data.display_name || '');
+	const photonLang = photonLanguage();
+	if (photonLang) params.set('lang', photonLang);
+	const response = await fetch(`https://photon.komoot.io/reverse?${params.toString()}`, { signal });
+	if (!response.ok) throw new Error(`Photon reverse geocoding failed: ${response.status}`);
+	const data = await response.json() as PhotonResponse;
+	return photonPlaceName(data.features?.[0]?.properties);
 }
 
 interface GeoLanguage {
@@ -178,18 +207,30 @@ function currentGeoLanguage(): GeoLanguage {
 	return GEO_LANGUAGES[raw] ?? { mapbox: 'en', nominatim: 'en' };
 }
 
-export function mapTileUrl(config: MapConfig, z: number, x: number, y: number): string {
+const OSM_TILE_MIRRORS = [
+	// Mirrors reachable from mainland China (tested without a proxy).
+	'https://tile.openstreetmap.jp',
+	'https://tile.openstreetmap.de',
+	'https://a.tile.openstreetmap.fr/hot',
+	// Official server last: it can be slow or blocked in some regions.
+	'https://tile.openstreetmap.org',
+];
+
+/** Candidate tile URLs in priority order; the map tries the next one on error. */
+export function mapTileUrls(config: MapConfig, z: number, x: number, y: number): string[] {
 	if (config.provider === 'mapbox' && config.apiKey.trim()) {
 		const key = encodeURIComponent(config.apiKey.trim());
-		return `https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/${z}/${x}/${y}@2x?access_token=${key}`;
+		return [`https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/${z}/${x}/${y}@2x?access_token=${key}`];
 	}
 	if (config.provider === 'amap' && config.apiKey.trim()) {
 		const server = (((x + y) % 4) + 4) % 4 + 1;
-		return `https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`;
+		return [`https://webrd0${server}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x=${x}&y=${y}&z=${z}`];
 	}
-	// Standard OpenStreetMap tiles: free and keyless (CARTO's basemaps now
-	// require an API key, so they cannot be used without one).
-	return `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+	return OSM_TILE_MIRRORS.map((base) => `${base}/${z}/${x}/${y}.png`);
+}
+
+export function mapTileUrl(config: MapConfig, z: number, x: number, y: number): string {
+	return mapTileUrls(config, z, x, y)[0];
 }
 
 export function mapAttribution(config: MapConfig): string {
@@ -280,30 +321,36 @@ export async function searchPlaces(
 			}));
 	}
 
-	// Nominatim (OpenStreetMap) — free, worldwide, no API key.
+	// Photon (OpenStreetMap data) — free, worldwide, no API key.
 	const params = new URLSearchParams({
-		format: 'jsonv2',
-		limit: '6',
-		addressdetails: '1',
-		'accept-language': lang.nominatim,
 		q,
+		limit: '6',
 	});
-	const url = `https://nominatim.openstreetmap.org/search?${params.toString()}`;
+	const photonLang = photonLanguage();
+	if (photonLang) params.set('lang', photonLang);
+	const url = `https://photon.komoot.io/api/?${params.toString()}`;
 	const response = await fetch(url, { signal });
-	if (!response.ok) throw new Error(`Nominatim geocoding failed: ${response.status}`);
-	const data = await response.json() as Array<{
-		display_name: string;
-		name?: string;
-		lat: string;
-		lon: string;
-	}>;
-	return data.map((item) => {
-		const parts = item.display_name.split(',').map((p) => p.trim());
-		return {
-			name: item.name || parts[0] || item.display_name,
-			detail: item.display_name,
-			lat: Number(item.lat),
-			lon: Number(item.lon),
-		};
-	});
+	if (!response.ok) throw new Error(`Photon geocoding failed: ${response.status}`);
+	const data = await response.json() as PhotonResponse;
+	const results: GeoResult[] = [];
+	for (const feature of data.features ?? []) {
+		const coords = feature.geometry?.coordinates;
+		if (!Array.isArray(coords) || coords.length < 2) continue;
+		const lon = Number(coords[0]);
+		const lat = Number(coords[1]);
+		if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+		const props = feature.properties;
+		const name = textValue(props?.name)
+			|| textValue(props?.street)
+			|| textValue(props?.district)
+			|| textValue(props?.city)
+			|| textValue(props?.state)
+			|| q;
+		const detail = [props?.street, props?.district, props?.city, props?.state, props?.country]
+			.map(textValue)
+			.filter((part, index, arr) => part !== '' && part !== name && arr.indexOf(part) === index)
+			.join(', ');
+		results.push({ name, detail, lat, lon });
+	}
+	return results;
 }

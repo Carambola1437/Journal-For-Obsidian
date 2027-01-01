@@ -35,7 +35,7 @@ Obsidian 中的 **Apple Journal 风格日记**。把 Markdown 笔记变成温暖
 
 | 服务 | 说明 |
 |---|---|
-| OpenStreetMap（默认） | 免费、无需密钥；Nominatim 全球地点搜索，按界面语言传 `accept-language`。 |
+| OpenStreetMap（默认） | 免费、无需密钥；地图瓦片自动在 OSM 日本 / 德国 / 法国 HOT / 官方镜像间回退，地点搜索与反查使用 Photon（OSM 数据），国内可直连。 |
 | Mapbox | 填写公开 Access Token（`pk....`），使用 Mapbox 底图与 Geocoding 全球搜索，自动传 `language` 与 `worldview=cn`。 |
 | 高德地图（Amap） | 在高德开放平台创建「**Web服务**」类型 Key 并启用 Web 服务 API；使用高德中文底图与 `v3/place/text` 地点搜索，中国境内地点最全。自动进行 GCJ-02 ↔ WGS-84 坐标转换，保证图钉准确、笔记坐标在不同地图服务间一致。 |
 
