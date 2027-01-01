@@ -10,7 +10,7 @@
         "lint": "eslint ."
     },
     "keywords": [],
-    "author": "",
+    "author": "Carambola1437",
     "license": "MIT",
     "devDependencies": {
         "@codemirror/commands": "^6.8.1",

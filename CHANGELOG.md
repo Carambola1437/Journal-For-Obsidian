@@ -6,6 +6,7 @@
 - A **New folder** field creates a folder inside the vault (e.g. `attachments/Photos`) and sets it as the default in one step.
 - Album imports now save into the configured folder (created automatically if missing); duplicate filenames still get numeric suffixes, and existing images are not moved.
 - This setting applies to album imports and overrides Obsidian’s global attachment location for those imports. Paths are validated: relative paths only, no `..`, and no hidden folders.
+- Plugin metadata now lists **Carambola1437** as the author.
 - 13 new localized strings for all 11 locales (184 keys).
 
 ## 0.1.4 — Photo places always resolve to a place name
