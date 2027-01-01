@@ -29691,13 +29691,14 @@ var LocationMapModal = class extends import_obsidian10.Modal {
       photoOptions.createDiv({ cls: "aj-map-photo-options-title", text: strings.entryEditor.photoLocationsTitle });
       const row = photoOptions.createDiv({ cls: "aj-map-photo-row" });
       for (const option of this.photoLocations) {
+        const label = option.place || option.name;
         const button = row.createEl("button", {
           type: "button",
           cls: "aj-map-photo-option"
         });
         this.photoButtons.push(button);
-        button.title = strings.entryEditor.usePhotoLocation(option.name);
-        button.setAttribute("aria-label", `${strings.entryEditor.usePhotoLocation(option.name)} \xB7 ${option.name}`);
+        button.title = strings.entryEditor.usePhotoLocation(label);
+        button.setAttribute("aria-label", button.title);
         const thumbWrap = button.createSpan({ cls: "aj-map-photo-thumb-wrap" });
         if (option.url) {
           const img = thumbWrap.createEl("img", {
@@ -29710,7 +29711,7 @@ var LocationMapModal = class extends import_obsidian10.Modal {
           thumbWrap.createSpan({ cls: "aj-map-photo-placeholder", text: "\u{1F4CD}" });
         }
         thumbWrap.createSpan({ cls: "aj-map-photo-pin", text: "\u{1F4CD}" });
-        button.createSpan({ cls: "aj-map-photo-caption", text: option.name });
+        button.createSpan({ cls: "aj-map-photo-caption", text: label });
         button.addEventListener("click", () => {
           void this.pickPhotoLocation(option);
         });
@@ -29805,42 +29806,77 @@ var LocationMapModal = class extends import_obsidian10.Modal {
     if (this.photoBusy)
       this.setPhotoBusy(false);
   }
-  /** Resolve a photo's GPS to the map's place name, then apply it. */
+  /**
+   * Apply the location stored in a photo's own metadata.
+   * - Photo with GPS: pin the coordinates, resolve the place name, then apply.
+   * - Photo with only a place name (ImageDescription): geocode the name to
+   *   coordinates when possible, otherwise keep the name as the place.
+   */
   async pickPhotoLocation(option) {
-    var _a2, _b;
+    var _a2, _b, _c, _d;
     if (this.closed || this.photoBusy)
       return;
     (_a2 = this.reverseController) == null ? void 0 : _a2.abort();
-    const pin = { lat: option.lat, lon: option.lon };
-    this.pin = pin;
-    (_b = this.surface) == null ? void 0 : _b.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 14));
-    this.updatePin();
+    const controller = new AbortController();
+    this.reverseController = controller;
+    const token = ++this.photoToken;
+    this.setPhotoBusy(true);
+    if (option.lat !== void 0 && option.lon !== void 0) {
+      const pin = { lat: option.lat, lon: option.lon };
+      this.pin = pin;
+      (_b = this.surface) == null ? void 0 : _b.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 14));
+      this.updatePin();
+      if (this.nameInput) {
+        this.nameInput.value = "";
+        this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+      }
+      let name = "";
+      try {
+        name = await resolvePlaceName(this.config, pin.lat, pin.lon);
+      } catch (e) {
+        name = "";
+      }
+      if (this.closed || token !== this.photoToken)
+        return;
+      this.setPhotoBusy(false);
+      if (!name) {
+        if (this.nameInput) {
+          this.nameInput.placeholder = strings.entryEditor.locationName;
+          this.nameInput.focus();
+        }
+        new import_obsidian10.Notice(strings.entryEditor.resolveLocationFailed);
+        return;
+      }
+      if (this.nameInput)
+        this.nameInput.value = name;
+      this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, name);
+      this.close();
+      return;
+    }
+    const place = ((_c = option.place) != null ? _c : "").trim();
+    if (!place) {
+      this.setPhotoBusy(false);
+      return;
+    }
     if (this.nameInput) {
-      this.nameInput.value = "";
+      this.nameInput.value = place;
       this.nameInput.placeholder = strings.entryEditor.resolveLocation;
     }
-    this.setPhotoBusy(true);
-    const token = ++this.photoToken;
-    let name = "";
-    try {
-      name = await resolvePlaceName(this.config, pin.lat, pin.lon);
-    } catch (e) {
-      name = "";
-    }
+    const coords = await geocodePlaceName(this.config, place, controller.signal);
     if (this.closed || token !== this.photoToken)
       return;
     this.setPhotoBusy(false);
-    if (!name) {
-      if (this.nameInput) {
-        this.nameInput.placeholder = strings.entryEditor.locationName;
-        this.nameInput.focus();
-      }
-      new import_obsidian10.Notice(strings.entryEditor.resolveLocationFailed);
-      return;
-    }
     if (this.nameInput)
-      this.nameInput.value = name;
-    this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, name);
+      this.nameInput.placeholder = strings.entryEditor.locationName;
+    if (coords) {
+      const pin = { lat: coords.lat, lon: coords.lon };
+      this.pin = pin;
+      (_d = this.surface) == null ? void 0 : _d.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 12));
+      this.updatePin();
+      this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, place);
+    } else {
+      this.onPick(place);
+    }
     this.close();
   }
   /** Apply a pin chosen on the map, resolving its place name first. */
@@ -30201,6 +30237,7 @@ var TYPE_SIZES = {
   11: 4,
   12: 8
 };
+var TAG_IMAGE_DESCRIPTION = 270;
 var TAG_DATETIME = 306;
 var TAG_EXIF_IFD = 34665;
 var TAG_GPS_IFD = 34853;
@@ -30263,11 +30300,21 @@ var TiffReader = class {
       start = entry.valueOffset;
     else
       start = this.tiffStart + view.getUint32(entry.valueOffset, this.little);
-    let text = "";
+    const bytes = [];
     for (let i = 0; i < entry.count && start + i < view.byteLength; i++) {
       const code = view.getUint8(start + i);
       if (code === 0)
         break;
+      bytes.push(code);
+    }
+    if (typeof TextDecoder !== "undefined") {
+      try {
+        return new TextDecoder("utf-8").decode(new Uint8Array(bytes)).trim();
+      } catch (e) {
+      }
+    }
+    let text = "";
+    for (const code of bytes) {
       text += String.fromCharCode(code);
     }
     return text.trim();
@@ -30330,6 +30377,15 @@ function parseTiff(view, tiffStart) {
     ifd0 = reader.readIfd(view.getUint32(tiffStart + 4, reader.little));
   } catch (e) {
     return result;
+  }
+  const descriptionEntry = ifd0.get(TAG_IMAGE_DESCRIPTION);
+  if (descriptionEntry) {
+    try {
+      const place = reader.ascii(descriptionEntry);
+      if (place)
+        result.place = place;
+    } catch (e) {
+    }
   }
   let dateEntry;
   let exifIfd = null;
@@ -31056,6 +31112,90 @@ function isLucianUi() {
   return typeof document !== "undefined" && !!document.body && document.body.classList.contains(LUCIAN_STYLE_CLASS);
 }
 
+// src/utils/imageZoom.ts
+var MIN_ZOOM = 1;
+var MAX_ZOOM = 8;
+var FIT_EPSILON = 1e-3;
+var FIT_STATE = { scale: 1, tx: 0, ty: 0 };
+function clampScale(scale) {
+  if (!Number.isFinite(scale))
+    return MIN_ZOOM;
+  return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, scale));
+}
+function isZoomed(state) {
+  return state.scale > MIN_ZOOM + FIT_EPSILON;
+}
+function clampPan(state, baseWidth, baseHeight, viewportWidth, viewportHeight) {
+  const scale = clampScale(state.scale);
+  if (scale <= MIN_ZOOM + FIT_EPSILON || baseWidth <= 0 || baseHeight <= 0) {
+    return { scale: MIN_ZOOM, tx: 0, ty: 0 };
+  }
+  const maxX = Math.max(0, (baseWidth * scale - viewportWidth) / 2);
+  const maxY = Math.max(0, (baseHeight * scale - viewportHeight) / 2);
+  return {
+    scale,
+    tx: Math.min(maxX, Math.max(-maxX, state.tx)),
+    ty: Math.min(maxY, Math.max(-maxY, state.ty))
+  };
+}
+function zoomAt(state, nextScale, px, py, viewportWidth, viewportHeight, baseWidth, baseHeight) {
+  const scale = clampScale(nextScale);
+  const cx = viewportWidth / 2;
+  const cy = viewportHeight / 2;
+  const u = (px - cx - state.tx) / state.scale;
+  const v = (py - cy - state.ty) / state.scale;
+  return clampPan(
+    {
+      scale,
+      tx: px - cx - scale * u,
+      ty: py - cy - scale * v
+    },
+    baseWidth,
+    baseHeight,
+    viewportWidth,
+    viewportHeight
+  );
+}
+function pinchZoom(start, startDistance, distance, startMidX, startMidY, midX, midY, viewportWidth, viewportHeight, baseWidth, baseHeight) {
+  if (startDistance <= 0 || distance <= 0)
+    return start;
+  const scale = clampScale(start.scale * (distance / startDistance));
+  const cx = viewportWidth / 2;
+  const cy = viewportHeight / 2;
+  const u = (startMidX - cx - start.tx) / start.scale;
+  const v = (startMidY - cy - start.ty) / start.scale;
+  return clampPan(
+    {
+      scale,
+      tx: midX - cx - scale * u,
+      ty: midY - cy - scale * v
+    },
+    baseWidth,
+    baseHeight,
+    viewportWidth,
+    viewportHeight
+  );
+}
+function panBy(start, dx, dy, baseWidth, baseHeight, viewportWidth, viewportHeight) {
+  return clampPan(
+    { scale: start.scale, tx: start.tx + dx, ty: start.ty + dy },
+    baseWidth,
+    baseHeight,
+    viewportWidth,
+    viewportHeight
+  );
+}
+function wheelZoomFactor(deltaY, deltaMode = 0, pinch = false) {
+  let dy = deltaY;
+  if (deltaMode === 1)
+    dy *= 16;
+  else if (deltaMode === 2)
+    dy *= 400;
+  if (!Number.isFinite(dy) || dy === 0)
+    return 1;
+  return Math.exp(-dy * (pinch ? 0.01 : 2e-3));
+}
+
 // src/utils/imageLightbox.ts
 var activeLightbox = null;
 function closeImageLightbox() {
@@ -31114,9 +31254,152 @@ function openImageLightbox(url, alt = "", origin) {
     event.stopPropagation();
     closeImageLightbox();
   };
+  let zoom = FIT_STATE;
+  const pointers = /* @__PURE__ */ new Map();
+  let pinchStart = null;
+  let panStart = null;
+  let dragMoved = false;
+  let pinching = false;
+  let suppressClickUntil = 0;
+  const baseWidth = () => image.offsetWidth || image.naturalWidth || 0;
+  const baseHeight = () => image.offsetHeight || image.naturalHeight || 0;
+  const applyZoom = () => {
+    zoom = clampPan(zoom, baseWidth(), baseHeight(), window.innerWidth, window.innerHeight);
+    const zoomed = isZoomed(zoom);
+    overlay.classList.toggle("is-zoomed", zoomed);
+    if (!zoomed) {
+      image.style.transition = "";
+      image.style.transform = "";
+      return;
+    }
+    image.style.transition = "none";
+    image.style.transform = `translate(${zoom.tx.toFixed(2)}px, ${zoom.ty.toFixed(2)}px) scale(${zoom.scale.toFixed(4)})`;
+  };
+  const onWheel = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!image.complete || image.naturalWidth === 0)
+      return;
+    const factor = wheelZoomFactor(event.deltaY, event.deltaMode, event.ctrlKey);
+    if (!Number.isFinite(factor) || factor === 1)
+      return;
+    zoom = zoomAt(
+      zoom,
+      zoom.scale * factor,
+      event.clientX,
+      event.clientY,
+      window.innerWidth,
+      window.innerHeight,
+      baseWidth(),
+      baseHeight()
+    );
+    applyZoom();
+  };
+  const onPointerDown = (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0)
+      return;
+    try {
+      overlay.setPointerCapture(event.pointerId);
+    } catch (e) {
+    }
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    dragMoved = false;
+    if (pointers.size === 2) {
+      const [a, b] = Array.from(pointers.values());
+      pinchStart = {
+        distance: Math.hypot(a.x - b.x, a.y - b.y),
+        midX: (a.x + b.x) / 2,
+        midY: (a.y + b.y) / 2,
+        state: zoom
+      };
+      panStart = null;
+      pinching = true;
+    } else if (pointers.size === 1 && isZoomed(zoom)) {
+      panStart = { x: event.clientX, y: event.clientY, state: zoom };
+    } else {
+      panStart = null;
+    }
+  };
+  const onPointerMove = (event) => {
+    if (!pointers.has(event.pointerId))
+      return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size >= 2 && pinchStart) {
+      const [a, b] = Array.from(pointers.values());
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      const midX = (a.x + b.x) / 2;
+      const midY = (a.y + b.y) / 2;
+      zoom = pinchZoom(
+        pinchStart.state,
+        pinchStart.distance,
+        distance,
+        pinchStart.midX,
+        pinchStart.midY,
+        midX,
+        midY,
+        window.innerWidth,
+        window.innerHeight,
+        baseWidth(),
+        baseHeight()
+      );
+      applyZoom();
+      return;
+    }
+    if (pointers.size === 1 && panStart) {
+      const dx = event.clientX - panStart.x;
+      const dy = event.clientY - panStart.y;
+      if (!dragMoved && Math.hypot(dx, dy) > 4) {
+        dragMoved = true;
+        overlay.classList.add("is-panning");
+      }
+      if (!dragMoved)
+        return;
+      zoom = panBy(
+        panStart.state,
+        dx,
+        dy,
+        baseWidth(),
+        baseHeight(),
+        window.innerWidth,
+        window.innerHeight
+      );
+      applyZoom();
+    }
+  };
+  const endPointer = (event) => {
+    if (!pointers.has(event.pointerId))
+      return;
+    pointers.delete(event.pointerId);
+    try {
+      overlay.releasePointerCapture(event.pointerId);
+    } catch (e) {
+    }
+    overlay.classList.remove("is-panning");
+    if (pointers.size < 2)
+      pinchStart = null;
+    if (pointers.size === 1) {
+      const [remaining] = Array.from(pointers.values());
+      panStart = isZoomed(zoom) ? { x: remaining.x, y: remaining.y, state: zoom } : null;
+    } else {
+      panStart = null;
+    }
+    if (pointers.size === 0) {
+      if (dragMoved || pinching)
+        suppressClickUntil = Date.now() + 350;
+      dragMoved = false;
+      pinching = false;
+    }
+  };
+  overlay.addEventListener("wheel", onWheel, { passive: false });
+  overlay.addEventListener("pointerdown", onPointerDown);
+  overlay.addEventListener("pointermove", onPointerMove);
+  overlay.addEventListener("pointerup", endPointer);
+  overlay.addEventListener("pointercancel", endPointer);
   overlay.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
+    if (Date.now() < suppressClickUntil)
+      return;
     closeImageLightbox();
   });
   image.addEventListener("error", () => closeImageLightbox());
@@ -32397,6 +32680,18 @@ MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
 
 // src/utils/photoMetadata.ts
 var import_obsidian17 = require("obsidian");
+function isMapCardMetadata(metadata) {
+  return metadata.lat !== void 0 && metadata.lon !== void 0 && !metadata.date;
+}
+function photoLocationOptions(candidates) {
+  return candidates.filter((item) => !!item.place || item.lat !== void 0 && item.lon !== void 0).map((item) => ({
+    name: item.name,
+    place: item.place,
+    lat: item.lat,
+    lon: item.lon,
+    url: item.url
+  }));
+}
 function resolveImageFile(app, link, sourcePath) {
   const target = imageLinkTarget(link);
   if (!target || /^https?:\/\//i.test(target))
@@ -32432,7 +32727,9 @@ async function loadPhotoMetadataCandidates(app, images, sourcePath) {
     const metadata = await getPhotoMetadata(app, file);
     if (!metadata)
       continue;
-    if (metadata.date || metadata.lat !== void 0 && metadata.lon !== void 0) {
+    if (isMapCardMetadata(metadata))
+      continue;
+    if (metadata.date || metadata.place || metadata.lat !== void 0 && metadata.lon !== void 0) {
       let url = "";
       try {
         url = app.vault.getResourcePath(file);
@@ -32444,6 +32741,7 @@ async function loadPhotoMetadataCandidates(app, images, sourcePath) {
         url,
         date: metadata.date,
         time: metadata.time,
+        place: metadata.place,
         lat: metadata.lat,
         lon: metadata.lon
       });
@@ -32498,7 +32796,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
     [photoMeta]
   );
   const photoLocations = (0, import_react17.useMemo)(
-    () => photoMeta.filter((item) => item.lat !== void 0 && item.lon !== void 0).map((item) => ({ name: item.name, lat: item.lat, lon: item.lon, url: item.url })),
+    () => photoLocationOptions(photoMeta),
     [photoMeta]
   );
   return /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-entry-editor" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: "aj-entry-topbar" }, /* @__PURE__ */ import_react17.default.createElement("div", { className: `aj-save-state is-${status}`, role: "status", "aria-live": "polite" }, status === "saving" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement("span", { className: "aj-spinner" }), strings.entryEditor.saving), status === "saved" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement(Icon, { name: "check", size: 14 }), strings.entryEditor.saved), status === "error" && /* @__PURE__ */ import_react17.default.createElement(import_react17.default.Fragment, null, /* @__PURE__ */ import_react17.default.createElement(Icon, { name: "clock", size: 14 }), strings.entryEditor.saveFailed)), /* @__PURE__ */ import_react17.default.createElement(

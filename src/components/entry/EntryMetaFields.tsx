@@ -6,6 +6,7 @@ import { WeatherPicker } from '../WeatherPicker';
 import { Icon } from '../ui/Icon';
 import { LocationMapModal } from '../../utils/LocationMapModal';
 import type { MapConfig } from '../../utils/geocoding';
+import type { PhotoLocationOption } from '../../utils/photoMetadata';
 
 interface EntryMetaFieldsProps {
 	app: App;
@@ -19,8 +20,11 @@ interface EntryMetaFieldsProps {
 	resolvingLocation: boolean;
 	/** Capture dates read from photos in this entry (EXIF). */
 	photoTimes?: Array<{ name: string; date: string; time?: string; url?: string }>;
-	/** GPS locations read from photos in this entry (EXIF). */
-	photoLocations?: Array<{ name: string; lat: number; lon: number; url?: string }>;
+	/**
+	 * Locations read from photos in this entry (EXIF): GPS coordinates when the
+	 * photo has them, otherwise the place name from ImageDescription.
+	 */
+	photoLocations?: PhotoLocationOption[];
 	onTitleChange: (value: string) => void;
 	onDateChange: (value: string) => void;
 	onWeatherChange: (value: string) => void;

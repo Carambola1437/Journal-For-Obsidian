@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2 — Photo locations from photo metadata & zoomable image preview
+
+- The location picker's **Use a photo's location** shortcuts now list the entry's real photos (their thumbnails) and read each photo's own location metadata: EXIF GPS when the photo has it, otherwise the place name stored in the photo's EXIF `ImageDescription` (UTF-8, e.g. “京南一品”, “Cangzhou, Hebei”). A place-name-only photo is geocoded to coordinates when picked; if geocoding is unavailable the place name is kept as the location text. The option caption shows the place name (falling back to the file name for GPS-only photos).
+- Apple Journal **map-card images** (`multiPinMap` thumbnails, which carry GPS but no capture date) are no longer offered as photo locations — `loadPhotoMetadataCandidates` skips them. The imported notes no longer embed the map cards, and the vault's import script skips `multiPinMap` assets.
+- Photo metadata parsing (`exif.ts`) now reads IFD0 `ImageDescription` as the photo's place name and decodes UTF-8 text correctly.
+- The full-screen image lightbox now supports **zoom**: the mouse wheel / trackpad scroll zooms around the pointer, a trackpad pinch (`ctrlKey` wheel) or two-finger touch pinch zooms around the fingers (1×–8×), and the zoomed image can be dragged to pan (clamped to the viewport edges). There are still no visible buttons — a clean click / tap or Escape closes the preview; a drag or pinch does not count as a click.
+- `src/utils/imageZoom.ts` holds the pure zoom / pan math (zoom around a point, pinch, pan clamp, wheel factor); the lightbox uses `translate(tx, ty) scale(scale)` on the image and restores the CSS transform at 1×. The preview prototype (`design/preview`) mirrors the same behaviour.
+
 ## 0.2.1 — Analysis card: detailed stats & calendar
 
 - Home stats are now a single **Analysis** card styled like a burgundy gradient banner: the title “分析” sits top-left, the exact total word count is the large number on the left with the “个字 - 总数” label, and two compact rows on the right show **entries this year** (book icon) and **total days** (calendar icon). Numbers are exact integers (no k / w abbreviation); the big total keeps the Lucian rolling count-up.

@@ -10,8 +10,50 @@ export interface PhotoMetadataCandidate {
 	url: string;
 	date?: string;
 	time?: string;
+	/** Place name from the photo's EXIF ImageDescription (UTF-8). */
+	place?: string;
 	lat?: number;
 	lon?: number;
+}
+
+/**
+ * Apple Journal's map cards (`multiPinMap` images) are rendered map thumbnails,
+ * not photos: they carry GPS coordinates (and a place name) but no capture
+ * date. They must never be offered as photo locations.
+ */
+export function isMapCardMetadata(metadata: PhotoMetadata): boolean {
+	return metadata.lat !== undefined
+		&& metadata.lon !== undefined
+		&& !metadata.date;
+}
+
+/** Location metadata read from one of the entry's photos (location picker shortcuts). */
+export interface PhotoLocationOption {
+	name: string;
+	/** Place name from the photo's EXIF ImageDescription (UTF-8). */
+	place?: string;
+	/** GPS coordinates from the photo's EXIF, when the photo has them. */
+	lat?: number;
+	lon?: number;
+	/** Thumbnail URL of the photo itself (never a map image). */
+	url?: string;
+}
+
+/**
+ * Location shortcuts for the location picker: every photo in the entry that
+ * carries a place name or GPS coordinates in its own metadata. Map cards were
+ * already dropped by `loadPhotoMetadataCandidates`.
+ */
+export function photoLocationOptions(candidates: PhotoMetadataCandidate[]): PhotoLocationOption[] {
+	return candidates
+		.filter((item) => !!item.place || (item.lat !== undefined && item.lon !== undefined))
+		.map((item) => ({
+			name: item.name,
+			place: item.place,
+			lat: item.lat,
+			lon: item.lon,
+			url: item.url,
+		}));
 }
 
 /** Resolve an image embed link in the note to its vault file. */
@@ -60,7 +102,8 @@ export async function loadPhotoMetadataCandidates(
 		if (!file) continue;
 		const metadata = await getPhotoMetadata(app, file);
 		if (!metadata) continue;
-		if (metadata.date || (metadata.lat !== undefined && metadata.lon !== undefined)) {
+		if (isMapCardMetadata(metadata)) continue;
+		if (metadata.date || metadata.place || (metadata.lat !== undefined && metadata.lon !== undefined)) {
 			let url = '';
 			try {
 				url = app.vault.getResourcePath(file);
@@ -73,6 +116,7 @@ export async function loadPhotoMetadataCandidates(
 				url,
 				date: metadata.date,
 				time: metadata.time,
+				place: metadata.place,
 				lat: metadata.lat,
 				lon: metadata.lon,
 			});

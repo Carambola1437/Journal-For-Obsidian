@@ -3,6 +3,7 @@ import { strings } from '../i18n';
 import { mapAttribution, searchPlaces, type GeoResult, type MapConfig } from './geocoding';
 import { geocodePlaceName, resolvePlaceName as lookupPlaceName } from './placeNames';
 import { MapSurface } from './MapSurface';
+import type { PhotoLocationOption } from './photoMetadata';
 
 function parseCoordinates(text: string): { lat: number; lon: number } | null {
 	const match = text.match(/(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)/);
@@ -22,7 +23,7 @@ export class LocationMapModal extends Modal {
 	private config: MapConfig;
 	private initialText: string;
 	private onPick: (value: string, name?: string) => void;
-	private photoLocations: Array<{ name: string; lat: number; lon: number; url?: string }>;
+	private photoLocations: PhotoLocationOption[];
 
 	private pin: { lat: number; lon: number } | null = null;
 	private surface: MapSurface | null = null;
@@ -44,7 +45,7 @@ export class LocationMapModal extends Modal {
 		config: MapConfig,
 		initialText: string,
 		onPick: (value: string, name?: string) => void,
-		photoLocations: Array<{ name: string; lat: number; lon: number; url?: string }> = []
+		photoLocations: PhotoLocationOption[] = []
 	) {
 		super(app);
 		this.config = config;
@@ -83,21 +84,23 @@ export class LocationMapModal extends Modal {
 		});
 		this.searchResults = this.contentEl.createDiv({ cls: 'aj-map-search-results' });
 
-		// Shortcuts from EXIF GPS of photos already in this entry. Nothing is
-		// applied until the user explicitly picks one of these options.
+		// Shortcuts from the location metadata of photos already in this entry
+		// (EXIF GPS, or the ImageDescription place name). Each option shows the
+		// photo's own thumbnail. Nothing is applied until the user picks one.
 		if (this.photoLocations.length > 0) {
 			const photoOptions = this.contentEl.createDiv({ cls: 'aj-map-photo-options' });
 			this.photoOptionsEl = photoOptions;
 			photoOptions.createDiv({ cls: 'aj-map-photo-options-title', text: strings.entryEditor.photoLocationsTitle });
 			const row = photoOptions.createDiv({ cls: 'aj-map-photo-row' });
 			for (const option of this.photoLocations) {
+				const label = option.place || option.name;
 				const button = row.createEl('button', {
 					type: 'button',
 					cls: 'aj-map-photo-option',
 				});
 				this.photoButtons.push(button);
-				button.title = strings.entryEditor.usePhotoLocation(option.name);
-				button.setAttribute('aria-label', `${strings.entryEditor.usePhotoLocation(option.name)} · ${option.name}`);
+				button.title = strings.entryEditor.usePhotoLocation(label);
+				button.setAttribute('aria-label', button.title);
 				const thumbWrap = button.createSpan({ cls: 'aj-map-photo-thumb-wrap' });
 				if (option.url) {
 					const img = thumbWrap.createEl('img', {
@@ -110,7 +113,7 @@ export class LocationMapModal extends Modal {
 					thumbWrap.createSpan({ cls: 'aj-map-photo-placeholder', text: '📍' });
 				}
 				thumbWrap.createSpan({ cls: 'aj-map-photo-pin', text: '📍' });
-				button.createSpan({ cls: 'aj-map-photo-caption', text: option.name });
+				button.createSpan({ cls: 'aj-map-photo-caption', text: label });
 				button.addEventListener('click', () => {
 					void this.pickPhotoLocation(option);
 				});
@@ -205,38 +208,74 @@ export class LocationMapModal extends Modal {
 		if (this.photoBusy) this.setPhotoBusy(false);
 	}
 
-	/** Resolve a photo's GPS to the map's place name, then apply it. */
-	private async pickPhotoLocation(option: { name: string; lat: number; lon: number }): Promise<void> {
+	/**
+	 * Apply the location stored in a photo's own metadata.
+	 * - Photo with GPS: pin the coordinates, resolve the place name, then apply.
+	 * - Photo with only a place name (ImageDescription): geocode the name to
+	 *   coordinates when possible, otherwise keep the name as the place.
+	 */
+	private async pickPhotoLocation(option: PhotoLocationOption): Promise<void> {
 		if (this.closed || this.photoBusy) return;
 		this.reverseController?.abort();
-		const pin = { lat: option.lat, lon: option.lon };
-		this.pin = pin;
-		this.surface?.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 14));
-		this.updatePin();
-		if (this.nameInput) {
-			this.nameInput.value = '';
-			this.nameInput.placeholder = strings.entryEditor.resolveLocation;
-		}
-		this.setPhotoBusy(true);
+		const controller = new AbortController();
+		this.reverseController = controller;
 		const token = ++this.photoToken;
-		let name = '';
-		try {
-			name = await lookupPlaceName(this.config, pin.lat, pin.lon);
-		} catch {
-			name = '';
-		}
-		if (this.closed || token !== this.photoToken) return;
-		this.setPhotoBusy(false);
-		if (!name) {
+		this.setPhotoBusy(true);
+
+		if (option.lat !== undefined && option.lon !== undefined) {
+			const pin = { lat: option.lat, lon: option.lon };
+			this.pin = pin;
+			this.surface?.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 14));
+			this.updatePin();
 			if (this.nameInput) {
-				this.nameInput.placeholder = strings.entryEditor.locationName;
-				this.nameInput.focus();
+				this.nameInput.value = '';
+				this.nameInput.placeholder = strings.entryEditor.resolveLocation;
 			}
-			new Notice(strings.entryEditor.resolveLocationFailed);
+			let name = '';
+			try {
+				name = await lookupPlaceName(this.config, pin.lat, pin.lon);
+			} catch {
+				name = '';
+			}
+			if (this.closed || token !== this.photoToken) return;
+			this.setPhotoBusy(false);
+			if (!name) {
+				if (this.nameInput) {
+					this.nameInput.placeholder = strings.entryEditor.locationName;
+					this.nameInput.focus();
+				}
+				new Notice(strings.entryEditor.resolveLocationFailed);
+				return;
+			}
+			if (this.nameInput) this.nameInput.value = name;
+			this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, name);
+			this.close();
 			return;
 		}
-		if (this.nameInput) this.nameInput.value = name;
-		this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, name);
+
+		const place = (option.place ?? '').trim();
+		if (!place) {
+			this.setPhotoBusy(false);
+			return;
+		}
+		if (this.nameInput) {
+			this.nameInput.value = place;
+			this.nameInput.placeholder = strings.entryEditor.resolveLocation;
+		}
+		const coords = await geocodePlaceName(this.config, place, controller.signal);
+		if (this.closed || token !== this.photoToken) return;
+		this.setPhotoBusy(false);
+		if (this.nameInput) this.nameInput.placeholder = strings.entryEditor.locationName;
+		if (coords) {
+			const pin = { lat: coords.lat, lon: coords.lon };
+			this.pin = pin;
+			this.surface?.setCenter(pin.lat, pin.lon, Math.max(this.surface.getZoom(), 12));
+			this.updatePin();
+			this.onPick(`${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)}`, place);
+		} else {
+			// Geocoding unavailable: keep the photo's place name as a text location.
+			this.onPick(place);
+		}
 		this.close();
 	}
 

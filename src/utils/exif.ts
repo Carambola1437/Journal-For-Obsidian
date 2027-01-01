@@ -14,6 +14,11 @@ export interface PhotoMetadata {
 	date?: string;
 	/** Local capture time as HH:mm. */
 	time?: string;
+	/**
+	 * Place name read from the photo's EXIF ImageDescription (UTF-8).
+	 * Apple Journal exports store the photo's place here (e.g. “Cangzhou, Hebei”).
+	 */
+	place?: string;
 	/** WGS-84 latitude in decimal degrees. */
 	lat?: number;
 	/** WGS-84 longitude in decimal degrees. */
@@ -32,6 +37,7 @@ const TYPE_SIZES: Record<number, number> = {
 };
 
 const TAG_MODEL = 0x0110;
+const TAG_IMAGE_DESCRIPTION = 0x010e;
 const TAG_DATETIME = 0x0132;
 const TAG_EXIF_IFD = 0x8769;
 const TAG_GPS_IFD = 0x8825;
@@ -92,10 +98,23 @@ class TiffReader {
 		let start: number;
 		if (size * entry.count <= 4) start = entry.valueOffset;
 		else start = this.tiffStart + view.getUint32(entry.valueOffset, this.little);
-		let text = '';
+		const bytes: number[] = [];
 		for (let i = 0; i < entry.count && start + i < view.byteLength; i++) {
 			const code = view.getUint8(start + i);
 			if (code === 0) break;
+			bytes.push(code);
+		}
+		// EXIF ASCII values are plain 7-bit text, but ImageDescription written by
+		// Apple Journal exports is UTF-8 (Chinese place names), so decode as UTF-8.
+		if (typeof TextDecoder !== 'undefined') {
+			try {
+				return new TextDecoder('utf-8').decode(new Uint8Array(bytes)).trim();
+			} catch {
+				// Fall through to the byte-per-character fallback.
+			}
+		}
+		let text = '';
+		for (const code of bytes) {
 			text += String.fromCharCode(code);
 		}
 		return text.trim();
@@ -152,6 +171,17 @@ function parseTiff(view: DataView, tiffStart: number): PhotoMetadata {
 		ifd0 = reader.readIfd(view.getUint32(tiffStart + 4, reader.little));
 	} catch {
 		return result;
+	}
+
+	// Place name (ImageDescription in IFD0), e.g. “京南一品” / “Cangzhou, Hebei”.
+	const descriptionEntry = ifd0.get(TAG_IMAGE_DESCRIPTION);
+	if (descriptionEntry) {
+		try {
+			const place = reader.ascii(descriptionEntry);
+			if (place) result.place = place;
+		} catch {
+			// Ignore a malformed description; the other fields are still usable.
+		}
 	}
 
 	// Capture date/time: DateTimeOriginal → DateTimeDigitized → DateTime.

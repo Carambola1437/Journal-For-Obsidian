@@ -8,7 +8,11 @@ import { EntryMetaFields } from './entry/EntryMetaFields';
 import { EntryGallery } from './entry/EntryGallery';
 import { MarkdownLiveEditor, type MarkdownLiveEditorHandle } from './MarkdownLiveEditor';
 import { Icon, type IconName } from './ui/Icon';
-import { loadPhotoMetadataCandidates, type PhotoMetadataCandidate } from '../utils/photoMetadata';
+import {
+	loadPhotoMetadataCandidates,
+	photoLocationOptions,
+	type PhotoMetadataCandidate,
+} from '../utils/photoMetadata';
 
 interface JournalEntryEditorProps {
 	app: App;
@@ -55,9 +59,9 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 	const editorRef = useRef<MarkdownLiveEditorHandle>(null);
 	const [photoMeta, setPhotoMeta] = useState<PhotoMetadataCandidate[]>([]);
 
-	// Detect capture time / GPS from the entry's photos. These are only offered
-	// as optional shortcuts inside the date and location pickers — never applied
-	// automatically to the journal fields.
+	// Detect capture time / place name / GPS from the entry's photos. These are
+	// only offered as optional shortcuts inside the date and location pickers —
+	// never applied automatically to the journal fields.
 	useEffect(() => {
 		let cancelled = false;
 		const images = draft.images;
@@ -84,9 +88,7 @@ export const JournalEntryEditor: React.FC<JournalEntryEditorProps> = ({ app, fil
 		[photoMeta]
 	);
 	const photoLocations = useMemo(
-		() => photoMeta
-			.filter((item) => item.lat !== undefined && item.lon !== undefined)
-			.map((item) => ({ name: item.name, lat: item.lat as number, lon: item.lon as number, url: item.url })),
+		() => photoLocationOptions(photoMeta),
 		[photoMeta]
 	);
 
