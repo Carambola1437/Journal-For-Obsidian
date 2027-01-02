@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — Journal groups
+
+- New **Journal groups**: notes now live in `<default folder>/<group>/<notes>` — every group is a custom-named folder directly inside the default folder (at the vault root when the default folder is “scan entire vault”).
+- The first time the plugin is used it creates a group named **手记** (folder `<default folder>/手记`) and makes it the current group.
+- Settings → **Journal groups**: switch the **current group** (dropdown), rename a group (its folder is renamed too and per-folder settings follow), remove a group from the list (its folder and notes are kept) and add a new group (its folder is created). The open journal view switches to the current group's folder immediately.
+- Clicking the Apple Journal ribbon icon (or opening the view) always opens the **current group**; the new-entry button, the empty-state button and the view itself use the current group's folder. Changing the default folder moves the group folders along when the destination does not exist yet.
+- A group folder's date-field setting falls back to the default folder's (then the vault-wide) setting; file-system watchers match folder paths segment-safely; the Live Preview journal image layout now also applies to notes inside group folders.
+
 ## 0.2.2 — Photo locations from photo metadata & zoomable image preview
 
 - The location picker's **Use a photo's location** shortcuts now list the entry's real photos (their thumbnails) and read each photo's own location metadata: EXIF GPS when the photo has it, otherwise the place name stored in the photo's EXIF `ImageDescription` (UTF-8, e.g. “京南一品”, “Cangzhou, Hebei”). A place-name-only photo is geocoded to coordinates when picked; if geocoding is unavailable the place name is kept as the location text. The option caption shows the place name (falling back to the file name for GPS-only photos).

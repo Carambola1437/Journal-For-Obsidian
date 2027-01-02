@@ -25,6 +25,11 @@ An **Apple Journal–style diary** for Obsidian. It turns a folder of Markdown n
 - Each entry card shows its title, a text preview, a date, optional **weather** and **location**, and an Apple-style photo grid.
 - Click a card to open the note; use the card menu to move it to trash.
 
+### Journal groups
+- Notes are organised as **default folder → group → notes**: every group is a custom-named folder inside the default folder (at the vault root when the default folder is “scan entire vault”). The first time the plugin is used a group named **手记** is created automatically.
+- Settings → **Journal groups** lets you switch the **current group**, rename a group (its folder is renamed too), remove a group from the list (folder and notes are kept) and add a new group (its folder is created).
+- The Apple Journal ribbon icon always opens the **current group**; new entries are saved in the current group's folder.
+
 ### Analysis & calendar
 - The feed opens with an **Analysis** card: the exact total word count on the left, entries written this year and total days with entries on the right. Click the card to open the **Analysis** view.
 - The Analysis view shows eight detailed statistics — total words, words this year, entries this year, total days, current streak, longest streak, photos and average words per entry — followed by the **month calendar** with entry dots and cover thumbnails (moved out of the header tabs) and the entry list below it.

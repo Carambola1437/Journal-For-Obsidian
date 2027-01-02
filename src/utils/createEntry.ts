@@ -38,10 +38,19 @@ export async function createNewEntry(
 	targetFolderPath: string | null
 ): Promise<TFile | null> {
 	try {
-		// Resolve the folder that should hold the new entry.
+		// Resolve the folder that should hold the new entry (the current group's
+		// folder). Create it when it does not exist yet.
 		let targetFolder: TFolder | null = null;
 		if (targetFolderPath) {
-			const folder = app.vault.getAbstractFileByPath(targetFolderPath);
+			let folder = app.vault.getAbstractFileByPath(targetFolderPath);
+			if (!(folder instanceof TFolder)) {
+				try {
+					await app.vault.createFolder(targetFolderPath);
+				} catch {
+					// The folder may have been created concurrently.
+				}
+				folder = app.vault.getAbstractFileByPath(targetFolderPath);
+			}
 			if (folder instanceof TFolder) targetFolder = folder;
 		}
 		if (!targetFolder) {

@@ -23568,10 +23568,10 @@ __export(main_exports, {
   default: () => main_default
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian28 = require("obsidian");
+var import_obsidian29 = require("obsidian");
 
 // src/view/JournalView.tsx
-var import_obsidian24 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 
 // src/i18n/index.ts
 var import_obsidian = require("obsidian");
@@ -23809,9 +23809,29 @@ This action cannot be undone.`,
     useJournalEditor: "Use the journal entry editor",
     useJournalEditorDesc: "Open entries in a dedicated editor with photos grouped above and writing below. Turn off to use Obsidian\u2019s Markdown editor instead.",
     defaultFolder: "Default folder",
-    defaultFolderDesc: "The default journal folder. A folder must be selected before opening journal view via Ctrl+P. Editor image layout only applies to notes in this folder.",
+    defaultFolderDesc: "Choose the default folder. Journal groups are subfolders of it (at the vault root when \u201CScan entire vault\u201D is selected). A folder must be selected before Apple Journal can be opened with Ctrl+P. The editor image layout only applies to notes inside this folder.",
     selectFolderPlaceholder: "Please select a folder",
     scanEntireVault: "Scan entire vault",
+    sectionGroups: "Journal groups",
+    groupCurrent: "Current group",
+    groupCurrentDesc: "The journal view shows the notes in the current group; clicking the Apple Journal ribbon icon also opens the current group.",
+    groupFolder: (path) => `Folder: ${path}`,
+    groupRename: "Rename",
+    groupRemove: "Remove",
+    groupAdd: "New group",
+    groupAddDesc: "Enter a group name to add it; a folder with the same name is created under the default folder (at the vault root when the default folder is \u201CScan entire vault\u201D).",
+    groupAddPlaceholder: "Group name",
+    groupAddButton: "Add",
+    groupInvalid: 'Invalid group name: it cannot be empty, contain / \\ : * ? " < > |, or start or end with a dot.',
+    groupExists: "A group with that name already exists",
+    groupNotFound: "Group not found",
+    groupLastOne: "Keep at least one group",
+    groupRenameFailed: "Could not rename the group",
+    groupCreateFailed: "Could not create the group folder",
+    groupAdded: (name) => `Created group \u201C${name}\u201D`,
+    groupRenamed: (name) => `Renamed to \u201C${name}\u201D`,
+    groupRemoved: (name) => `Removed group \u201C${name}\u201D (folder and notes kept)`,
+    groupActiveBadge: "Current",
     imageDisplayLimit: "Max images per card",
     imageDisplayLimitDesc: "Maximum number of images to show per journal card",
     imageGap: "Image gap",
@@ -24079,9 +24099,29 @@ Cette action est irr\xE9versible.`,
     useJournalEditor: "Utiliser l'\xE9diteur de journal",
     useJournalEditorDesc: "Ouvre les entr\xE9es dans un \xE9diteur d\xE9di\xE9 : photos regroup\xE9es en haut, texte en bas. D\xE9sactivez pour utiliser l'\xE9diteur Markdown d'Obsidian.",
     defaultFolder: "Dossier par d\xE9faut",
-    defaultFolderDesc: "Le dossier journal par d\xE9faut. Un dossier doit \xEAtre s\xE9lectionn\xE9 avant d'ouvrir la vue journal via Ctrl+P. La disposition des images ne s'applique qu'aux notes de ce dossier.",
+    defaultFolderDesc: "Le dossier journal par d\xE9faut. Les groupes de journal sont des sous-dossiers de celui-ci (\xE0 la racine du coffre lorsque \xAB Rechercher dans tout le coffre \xBB est s\xE9lectionn\xE9). Un dossier doit \xEAtre s\xE9lectionn\xE9 avant d'ouvrir la vue journal via Ctrl+P. La disposition des images ne s'applique qu'aux notes de ce dossier.",
     selectFolderPlaceholder: "Veuillez s\xE9lectionner un dossier",
     scanEntireVault: "Rechercher dans tout le coffre",
+    sectionGroups: "Groupes de journal",
+    groupCurrent: "Groupe actuel",
+    groupCurrentDesc: "La vue journal affiche les notes du groupe actuel ; cliquer sur l'ic\xF4ne Apple Journal du ruban ouvre \xE9galement le groupe actuel.",
+    groupFolder: (path) => `Dossier : ${path}`,
+    groupRename: "Renommer",
+    groupRemove: "Retirer",
+    groupAdd: "Nouveau groupe",
+    groupAddDesc: "Saisissez le nom d'un groupe pour l'ajouter ; un dossier du m\xEAme nom est cr\xE9\xE9 dans le dossier par d\xE9faut (\xE0 la racine du coffre lorsque le dossier par d\xE9faut est \xAB Rechercher dans tout le coffre \xBB).",
+    groupAddPlaceholder: "Nom du groupe",
+    groupAddButton: "Ajouter",
+    groupInvalid: 'Nom de groupe invalide : il ne peut pas \xEAtre vide, contenir / \\ : * ? " < > |, ni commencer ou se terminer par un point.',
+    groupExists: "Un groupe portant ce nom existe d\xE9j\xE0",
+    groupNotFound: "Groupe introuvable",
+    groupLastOne: "Conserver au moins un groupe",
+    groupRenameFailed: "Impossible de renommer le groupe",
+    groupCreateFailed: "Impossible de cr\xE9er le dossier du groupe",
+    groupAdded: (name) => `Groupe \xAB ${name} \xBB cr\xE9\xE9`,
+    groupRenamed: (name) => `Renomm\xE9 en \xAB ${name} \xBB`,
+    groupRemoved: (name) => `Groupe \xAB ${name} \xBB retir\xE9 (dossier et notes conserv\xE9s)`,
+    groupActiveBadge: "Actuel",
     imageDisplayLimit: "Images max par carte",
     imageDisplayLimitDesc: "Nombre maximum d'images \xE0 afficher par carte de journal",
     imageGap: "Espacement des images",
@@ -24349,9 +24389,29 @@ var STRINGS_ZH_CN = {
     useJournalEditor: "\u4F7F\u7528\u65E5\u8BB0\u7F16\u8F91\u5668",
     useJournalEditorDesc: "\u5728\u4E13\u7528\u7F16\u8F91\u5668\u4E2D\u6253\u5F00\u65E5\u8BB0\uFF1A\u7167\u7247\u96C6\u4E2D\u663E\u793A\u5728\u4E0A\u65B9\uFF0C\u6587\u5B57\u5728\u4E0B\u65B9\u4E66\u5199\u3002\u5173\u95ED\u5219\u4F7F\u7528 Obsidian \u539F\u751F Markdown \u7F16\u8F91\u5668\u3002",
     defaultFolder: "\u9ED8\u8BA4\u6587\u4EF6\u5939",
-    defaultFolderDesc: "\u9009\u62E9\u9ED8\u8BA4\u7684\u65E5\u8BB0\u6587\u4EF6\u5939\u3002\u4F7F\u7528 Ctrl+P \u6253\u5F00 Apple Journal \u65F6\u5FC5\u987B\u5DF2\u9009\u62E9\u6587\u4EF6\u5939\u3002\u7F16\u8F91\u9875\u56FE\u7247\u5E03\u5C40\u4E5F\u4EC5\u5728\u6B64\u6587\u4EF6\u5939\u5185\u7684\u7B14\u8BB0\u4E2D\u751F\u6548\u3002",
+    defaultFolderDesc: "\u9009\u62E9\u9ED8\u8BA4\u6587\u4EF6\u5939\u3002\u624B\u8BB0\u5206\u7EC4\u662F\u5B83\u4E0B\u9762\u7684\u5B50\u6587\u4EF6\u5939\uFF08\u9009\u62E9\u300C\u626B\u63CF\u6574\u4E2A Vault\u300D\u65F6\u5206\u7EC4\u4F4D\u4E8E Vault \u6839\u76EE\u5F55\uFF09\u3002\u4F7F\u7528 Ctrl+P \u6253\u5F00 Apple Journal \u65F6\u5FC5\u987B\u5DF2\u9009\u62E9\u6587\u4EF6\u5939\u3002\u7F16\u8F91\u9875\u56FE\u7247\u5E03\u5C40\u4E5F\u4EC5\u5728\u6B64\u6587\u4EF6\u5939\u5185\u7684\u7B14\u8BB0\u4E2D\u751F\u6548\u3002",
     selectFolderPlaceholder: "\u8BF7\u9009\u62E9\u9ED8\u8BA4\u6587\u4EF6\u5939",
     scanEntireVault: "\u626B\u63CF\u6574\u4E2A Vault",
+    sectionGroups: "\u624B\u8BB0\u5206\u7EC4",
+    groupCurrent: "\u5F53\u524D\u5206\u7EC4",
+    groupCurrentDesc: "\u65E5\u8BB0\u89C6\u56FE\u663E\u793A\u5F53\u524D\u5206\u7EC4\u7684\u7B14\u8BB0\uFF1B\u70B9\u51FB\u529F\u80FD\u533A Apple Journal \u56FE\u6807\u65F6\u4E5F\u4F1A\u6253\u5F00\u5F53\u524D\u5206\u7EC4\u3002",
+    groupFolder: (path) => `\u6587\u4EF6\u5939\uFF1A${path}`,
+    groupRename: "\u91CD\u547D\u540D",
+    groupRemove: "\u79FB\u9664",
+    groupAdd: "\u65B0\u5EFA\u5206\u7EC4",
+    groupAddDesc: "\u8F93\u5165\u5206\u7EC4\u540D\u79F0\u5E76\u6DFB\u52A0\uFF1B\u4F1A\u5728\u9ED8\u8BA4\u6587\u4EF6\u5939\u4E0B\u521B\u5EFA\u540C\u540D\u6587\u4EF6\u5939\uFF08\u9ED8\u8BA4\u6587\u4EF6\u5939\u4E3A\u300C\u626B\u63CF\u6574\u4E2A Vault\u300D\u65F6\u4F4D\u4E8E Vault \u6839\u76EE\u5F55\uFF09\u3002",
+    groupAddPlaceholder: "\u5206\u7EC4\u540D\u79F0",
+    groupAddButton: "\u6DFB\u52A0",
+    groupInvalid: '\u5206\u7EC4\u540D\u79F0\u65E0\u6548\uFF1A\u4E0D\u80FD\u4E3A\u7A7A\uFF0C\u4E0D\u80FD\u5305\u542B / \\ : * ? " < > |\uFF0C\u4E5F\u4E0D\u80FD\u4EE5 . \u5F00\u5934\u6216\u7ED3\u5C3E\u3002',
+    groupExists: "\u5DF2\u5B58\u5728\u540C\u540D\u5206\u7EC4",
+    groupNotFound: "\u5206\u7EC4\u4E0D\u5B58\u5728",
+    groupLastOne: "\u81F3\u5C11\u4FDD\u7559\u4E00\u4E2A\u5206\u7EC4",
+    groupRenameFailed: "\u91CD\u547D\u540D\u5206\u7EC4\u5931\u8D25",
+    groupCreateFailed: "\u65E0\u6CD5\u521B\u5EFA\u5206\u7EC4\u6587\u4EF6\u5939",
+    groupAdded: (name) => `\u5DF2\u521B\u5EFA\u5206\u7EC4\u300C${name}\u300D`,
+    groupRenamed: (name) => `\u5DF2\u91CD\u547D\u540D\u4E3A\u300C${name}\u300D`,
+    groupRemoved: (name) => `\u5DF2\u79FB\u9664\u5206\u7EC4\u300C${name}\u300D\uFF08\u6587\u4EF6\u5939\u548C\u7B14\u8BB0\u4FDD\u7559\uFF09`,
+    groupActiveBadge: "\u5F53\u524D",
     imageDisplayLimit: "\u56FE\u7247\u663E\u793A\u9650\u5236",
     imageDisplayLimitDesc: "\u6BCF\u4E2A\u65E5\u8BB0\u5361\u7247\u6700\u591A\u663E\u793A\u7684\u56FE\u7247\u6570\u91CF",
     imageGap: "\u56FE\u7247\u95F4\u8DDD",
@@ -24619,9 +24679,29 @@ var STRINGS_ZH_TW = {
     useJournalEditor: "\u4F7F\u7528\u65E5\u8A18\u7DE8\u8F2F\u5668",
     useJournalEditorDesc: "\u5728\u5C08\u7528\u7DE8\u8F2F\u5668\u4E2D\u958B\u555F\u65E5\u8A18\uFF1A\u7167\u7247\u96C6\u4E2D\u5728\u4E0A\u65B9\uFF0C\u6587\u5B57\u5728\u4E0B\u65B9\u66F8\u5BEB\u3002\u95DC\u9589\u5247\u4F7F\u7528 Obsidian \u539F\u751F Markdown \u7DE8\u8F2F\u5668\u3002",
     defaultFolder: "\u9810\u8A2D\u8CC7\u6599\u593E",
-    defaultFolderDesc: "\u9078\u64C7\u9810\u8A2D\u7684\u65E5\u8A18\u8CC7\u6599\u593E\u3002\u4F7F\u7528 Ctrl+P \u958B\u555F\u65E5\u8A18\u8996\u5716\u6642\u5FC5\u9808\u5DF2\u9078\u64C7\u8CC7\u6599\u593E\u3002\u7DE8\u8F2F\u9801\u5716\u7247\u7248\u9762\u4E5F\u50C5\u5728\u6B64\u8CC7\u6599\u593E\u5167\u7684\u7B46\u8A18\u4E2D\u751F\u6548\u3002",
+    defaultFolderDesc: "\u9078\u64C7\u9810\u8A2D\u8CC7\u6599\u593E\u3002\u624B\u8A18\u5206\u7D44\u662F\u5B83\u4E0B\u9762\u7684\u5B50\u8CC7\u6599\u593E\uFF08\u9078\u64C7\u300C\u6383\u63CF\u6574\u500B Vault\u300D\u6642\u5206\u7D44\u4F4D\u65BC Vault \u6839\u76EE\u9304\uFF09\u3002\u4F7F\u7528 Ctrl+P \u958B\u555F Apple Journal \u6642\u5FC5\u9808\u5DF2\u9078\u64C7\u8CC7\u6599\u593E\u3002\u7DE8\u8F2F\u9801\u5716\u7247\u7248\u9762\u4E5F\u50C5\u5728\u6B64\u8CC7\u6599\u593E\u5167\u7684\u7B46\u8A18\u4E2D\u751F\u6548\u3002",
     selectFolderPlaceholder: "\u8ACB\u9078\u64C7\u9810\u8A2D\u8CC7\u6599\u593E",
     scanEntireVault: "\u6383\u63CF\u6574\u500B Vault",
+    sectionGroups: "\u624B\u8A18\u5206\u7D44",
+    groupCurrent: "\u76EE\u524D\u5206\u7D44",
+    groupCurrentDesc: "\u65E5\u8A18\u8996\u5716\u986F\u793A\u76EE\u524D\u5206\u7D44\u7684\u7B46\u8A18\uFF1B\u9EDE\u64CA\u529F\u80FD\u5340 Apple Journal \u5716\u793A\u6642\u4E5F\u6703\u958B\u555F\u76EE\u524D\u5206\u7D44\u3002",
+    groupFolder: (path) => `\u8CC7\u6599\u593E\uFF1A${path}`,
+    groupRename: "\u91CD\u65B0\u547D\u540D",
+    groupRemove: "\u79FB\u9664",
+    groupAdd: "\u65B0\u589E\u5206\u7D44",
+    groupAddDesc: "\u8F38\u5165\u5206\u7D44\u540D\u7A31\u4E26\u65B0\u589E\uFF1B\u6703\u5728\u9810\u8A2D\u8CC7\u6599\u593E\u4E0B\u5EFA\u7ACB\u540C\u540D\u8CC7\u6599\u593E\uFF08\u9810\u8A2D\u8CC7\u6599\u593E\u70BA\u300C\u6383\u63CF\u6574\u500B Vault\u300D\u6642\u4F4D\u65BC Vault \u6839\u76EE\u9304\uFF09\u3002",
+    groupAddPlaceholder: "\u5206\u7D44\u540D\u7A31",
+    groupAddButton: "\u65B0\u589E",
+    groupInvalid: '\u5206\u7D44\u540D\u7A31\u7121\u6548\uFF1A\u4E0D\u80FD\u70BA\u7A7A\uFF0C\u4E0D\u80FD\u5305\u542B / \\ : * ? " < > |\uFF0C\u4E5F\u4E0D\u80FD\u4EE5 . \u958B\u982D\u6216\u7D50\u5C3E\u3002',
+    groupExists: "\u5DF2\u5B58\u5728\u540C\u540D\u5206\u7D44",
+    groupNotFound: "\u5206\u7D44\u4E0D\u5B58\u5728",
+    groupLastOne: "\u81F3\u5C11\u4FDD\u7559\u4E00\u500B\u5206\u7D44",
+    groupRenameFailed: "\u91CD\u65B0\u547D\u540D\u5206\u7D44\u5931\u6557",
+    groupCreateFailed: "\u7121\u6CD5\u5EFA\u7ACB\u5206\u7D44\u8CC7\u6599\u593E",
+    groupAdded: (name) => `\u5DF2\u5EFA\u7ACB\u5206\u7D44\u300C${name}\u300D`,
+    groupRenamed: (name) => `\u5DF2\u91CD\u65B0\u547D\u540D\u70BA\u300C${name}\u300D`,
+    groupRemoved: (name) => `\u5DF2\u79FB\u9664\u5206\u7D44\u300C${name}\u300D\uFF08\u8CC7\u6599\u593E\u548C\u7B46\u8A18\u4FDD\u7559\uFF09`,
+    groupActiveBadge: "\u76EE\u524D",
     imageDisplayLimit: "\u5716\u7247\u986F\u793A\u9650\u5236",
     imageDisplayLimitDesc: "\u6BCF\u500B\u65E5\u8A18\u5361\u7247\u6700\u591A\u986F\u793A\u7684\u5716\u7247\u6578\u91CF",
     imageGap: "\u5716\u7247\u9593\u8DDD",
@@ -24889,9 +24969,29 @@ var STRINGS_JA = {
     useJournalEditor: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30A8\u30C7\u30A3\u30BF\u3092\u4F7F\u7528\u3059\u308B",
     useJournalEditorDesc: "\u5199\u771F\u3092\u4E0A\u306B\u3001\u672C\u6587\u3092\u4E0B\u306B\u914D\u7F6E\u3059\u308B\u5C02\u7528\u30A8\u30C7\u30A3\u30BF\u3067\u30A8\u30F3\u30C8\u30EA\u30FC\u3092\u958B\u304D\u307E\u3059\u3002\u30AA\u30D5\u306B\u3059\u308B\u3068 Obsidian \u306E Markdown \u30A8\u30C7\u30A3\u30BF\u3092\u4F7F\u7528\u3057\u307E\u3059\u3002",
     defaultFolder: "\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0",
-    defaultFolderDesc: "\u30B8\u30E3\u30FC\u30CA\u30EB\u306E\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u3002Ctrl+P \u3067\u958B\u304F\u524D\u306B\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3059\u308B\u5FC5\u8981\u304C\u3042\u308A\u307E\u3059\u3002\u30A8\u30C7\u30A3\u30BF\u753B\u50CF\u30EC\u30A4\u30A2\u30A6\u30C8\u306F\u3053\u306E\u30D5\u30A9\u30EB\u30C0\u5185\u306E\u30CE\u30FC\u30C8\u306B\u306E\u307F\u9069\u7528\u3002",
+    defaultFolderDesc: "\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3057\u307E\u3059\u3002\u30B8\u30E3\u30FC\u30CA\u30EB\u30B0\u30EB\u30FC\u30D7\u306F\u305D\u306E\u4E0B\u306E\u30B5\u30D6\u30D5\u30A9\u30EB\u30C0\u3067\u3059\uFF08\u300CVault \u5168\u4F53\u3092\u30B9\u30AD\u30E3\u30F3\u300D\u3092\u9078\u629E\u3057\u305F\u5834\u5408\u306F Vault \u306E\u30EB\u30FC\u30C8\uFF09\u3002Ctrl+P \u3067 Apple Journal \u3092\u958B\u304F\u524D\u306B\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3059\u308B\u5FC5\u8981\u304C\u3042\u308A\u307E\u3059\u3002\u30A8\u30C7\u30A3\u30BF\u306E\u753B\u50CF\u30EC\u30A4\u30A2\u30A6\u30C8\u306F\u3053\u306E\u30D5\u30A9\u30EB\u30C0\u5185\u306E\u30CE\u30FC\u30C8\u306B\u306E\u307F\u9069\u7528\u3055\u308C\u307E\u3059\u3002",
     selectFolderPlaceholder: "\u30D5\u30A9\u30EB\u30C0\u3092\u9078\u629E\u3057\u3066\u304F\u3060\u3055\u3044",
     scanEntireVault: "Vault \u5168\u4F53\u3092\u30B9\u30AD\u30E3\u30F3",
+    sectionGroups: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30B0\u30EB\u30FC\u30D7",
+    groupCurrent: "\u73FE\u5728\u306E\u30B0\u30EB\u30FC\u30D7",
+    groupCurrentDesc: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30D3\u30E5\u30FC\u306B\u306F\u73FE\u5728\u306E\u30B0\u30EB\u30FC\u30D7\u306E\u30CE\u30FC\u30C8\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002\u30EA\u30DC\u30F3\u306E Apple Journal \u30A2\u30A4\u30B3\u30F3\u3092\u30AF\u30EA\u30C3\u30AF\u3057\u305F\u3068\u304D\u3082\u3001\u73FE\u5728\u306E\u30B0\u30EB\u30FC\u30D7\u304C\u958B\u304D\u307E\u3059\u3002",
+    groupFolder: (path) => `\u30D5\u30A9\u30EB\u30C0\uFF1A${path}`,
+    groupRename: "\u540D\u524D\u3092\u5909\u66F4",
+    groupRemove: "\u524A\u9664",
+    groupAdd: "\u65B0\u3057\u3044\u30B0\u30EB\u30FC\u30D7",
+    groupAddDesc: "\u30B0\u30EB\u30FC\u30D7\u540D\u3092\u5165\u529B\u3057\u3066\u8FFD\u52A0\u3057\u307E\u3059\u3002\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u306E\u4E0B\u306B\u540C\u3058\u540D\u524D\u306E\u30D5\u30A9\u30EB\u30C0\u304C\u4F5C\u6210\u3055\u308C\u307E\u3059\uFF08\u30C7\u30D5\u30A9\u30EB\u30C8\u30D5\u30A9\u30EB\u30C0\u304C\u300CVault \u5168\u4F53\u3092\u30B9\u30AD\u30E3\u30F3\u300D\u306E\u5834\u5408\u306F Vault \u306E\u30EB\u30FC\u30C8\uFF09\u3002",
+    groupAddPlaceholder: "\u30B0\u30EB\u30FC\u30D7\u540D",
+    groupAddButton: "\u8FFD\u52A0",
+    groupInvalid: '\u30B0\u30EB\u30FC\u30D7\u540D\u304C\u7121\u52B9\u3067\u3059\u3002\u7A7A\u306B\u3067\u304D\u305A\u3001/ \\ : * ? " < > | \u306F\u4F7F\u7528\u3067\u304D\u307E\u305B\u3093\u3002\u307E\u305F\u3001. \u3067\u59CB\u307E\u308B\u540D\u524D\u3084 . \u3067\u7D42\u308F\u308B\u540D\u524D\u3082\u4F7F\u7528\u3067\u304D\u307E\u305B\u3093\u3002',
+    groupExists: "\u540C\u3058\u540D\u524D\u306E\u30B0\u30EB\u30FC\u30D7\u304C\u65E2\u306B\u5B58\u5728\u3057\u307E\u3059",
+    groupNotFound: "\u30B0\u30EB\u30FC\u30D7\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093",
+    groupLastOne: "\u30B0\u30EB\u30FC\u30D7\u306F\u5C11\u306A\u304F\u3068\u3082 1 \u3064\u5FC5\u8981\u3067\u3059",
+    groupRenameFailed: "\u30B0\u30EB\u30FC\u30D7\u306E\u540D\u524D\u3092\u5909\u66F4\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F",
+    groupCreateFailed: "\u30B0\u30EB\u30FC\u30D7\u30D5\u30A9\u30EB\u30C0\u3092\u4F5C\u6210\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F",
+    groupAdded: (name) => `\u30B0\u30EB\u30FC\u30D7\u300C${name}\u300D\u3092\u4F5C\u6210\u3057\u307E\u3057\u305F`,
+    groupRenamed: (name) => `\u300C${name}\u300D\u306B\u540D\u524D\u3092\u5909\u66F4\u3057\u307E\u3057\u305F`,
+    groupRemoved: (name) => `\u30B0\u30EB\u30FC\u30D7\u300C${name}\u300D\u3092\u524A\u9664\u3057\u307E\u3057\u305F\uFF08\u30D5\u30A9\u30EB\u30C0\u3068\u30CE\u30FC\u30C8\u306F\u4FDD\u6301\u3055\u308C\u307E\u3059\uFF09`,
+    groupActiveBadge: "\u73FE\u5728",
     imageDisplayLimit: "\u30AB\u30FC\u30C9\u3042\u305F\u308A\u306E\u6700\u5927\u753B\u50CF\u6570",
     imageDisplayLimitDesc: "\u30B8\u30E3\u30FC\u30CA\u30EB\u30AB\u30FC\u30C9\u306B\u8868\u793A\u3059\u308B\u753B\u50CF\u306E\u6700\u5927\u6570",
     imageGap: "\u753B\u50CF\u306E\u9593\u9694",
@@ -25159,9 +25259,29 @@ Diese Aktion kann nicht r\xFCckg\xE4ngig gemacht werden.`,
     useJournalEditor: "Journal-Eintrags-Editor verwenden",
     useJournalEditorDesc: "\xD6ffnet Eintr\xE4ge in einem dedizierten Editor mit Fotos oben und Text darunter. Deaktivieren, um stattdessen Obsidians Markdown-Editor zu verwenden.",
     defaultFolder: "Standardordner",
-    defaultFolderDesc: "Der Standard-Journal-Ordner. Vor dem \xD6ffnen der Journal-Ansicht \xFCber Ctrl+P muss ein Ordner ausgew\xE4hlt werden. Das Bildlayout gilt nur f\xFCr Notizen in diesem Ordner.",
+    defaultFolderDesc: "W\xE4hle den Standardordner. Journal-Gruppen sind Unterordner davon (im Vault-Stamm, wenn \u201EGesamten Vault durchsuchen\u201C ausgew\xE4hlt ist). Vor dem \xD6ffnen von Apple Journal \xFCber Ctrl+P muss ein Ordner ausgew\xE4hlt sein. Das Bildlayout im Editor gilt nur f\xFCr Notizen in diesem Ordner.",
     selectFolderPlaceholder: "Bitte einen Ordner ausw\xE4hlen",
     scanEntireVault: "Gesamten Vault durchsuchen",
+    sectionGroups: "Journal-Gruppen",
+    groupCurrent: "Aktuelle Gruppe",
+    groupCurrentDesc: "Die Journal-Ansicht zeigt die Notizen der aktuellen Gruppe an; ein Klick auf das Apple-Journal-Symbol in der Ribbon \xF6ffnet ebenfalls die aktuelle Gruppe.",
+    groupFolder: (path) => `Ordner: ${path}`,
+    groupRename: "Umbenennen",
+    groupRemove: "Entfernen",
+    groupAdd: "Neue Gruppe",
+    groupAddDesc: "Gib einen Gruppennamen ein, um sie hinzuzuf\xFCgen; unter dem Standardordner wird ein gleichnamiger Ordner erstellt (im Vault-Stamm, wenn als Standardordner \u201EGesamten Vault durchsuchen\u201C gew\xE4hlt ist).",
+    groupAddPlaceholder: "Gruppenname",
+    groupAddButton: "Hinzuf\xFCgen",
+    groupInvalid: 'Ung\xFCltiger Gruppenname: Er darf nicht leer sein, keine der Zeichen / \\ : * ? " < > | enthalten und nicht mit einem Punkt beginnen oder enden.',
+    groupExists: "Eine Gruppe mit diesem Namen existiert bereits",
+    groupNotFound: "Gruppe nicht gefunden",
+    groupLastOne: "Mindestens eine Gruppe behalten",
+    groupRenameFailed: "Gruppe konnte nicht umbenannt werden",
+    groupCreateFailed: "Der Gruppenordner konnte nicht erstellt werden",
+    groupAdded: (name) => `Gruppe \u201E${name}\u201C erstellt`,
+    groupRenamed: (name) => `In \u201E${name}\u201C umbenannt`,
+    groupRemoved: (name) => `Gruppe \u201E${name}\u201C entfernt (Ordner und Notizen bleiben erhalten)`,
+    groupActiveBadge: "Aktuell",
     imageDisplayLimit: "Max. Bilder pro Karte",
     imageDisplayLimitDesc: "Maximale Anzahl an Bildern pro Journal-Karte",
     imageGap: "Bildabstand",
@@ -25429,9 +25549,29 @@ Esta acci\xF3n no se puede deshacer.`,
     useJournalEditor: "Usar el editor de entradas del diario",
     useJournalEditorDesc: "Abre las entradas en un editor dedicado con las fotos agrupadas arriba y la escritura abajo. Desact\xEDvalo para usar el editor Markdown de Obsidian.",
     defaultFolder: "Carpeta predeterminada",
-    defaultFolderDesc: "La carpeta predeterminada del diario. Debes seleccionar una carpeta antes de abrir la vista del diario con Ctrl+P. La disposici\xF3n de im\xE1genes solo se aplica a las notas de esta carpeta.",
+    defaultFolderDesc: "Elige la carpeta predeterminada. Los grupos del diario son subcarpetas de ella (en la ra\xEDz del Vault si se selecciona \xABEscanear todo el Vault\xBB). Debes seleccionar una carpeta antes de abrir Apple Journal con Ctrl+P. La disposici\xF3n de im\xE1genes del editor solo se aplica a las notas de esta carpeta.",
     selectFolderPlaceholder: "Selecciona una carpeta",
     scanEntireVault: "Escanear todo el Vault",
+    sectionGroups: "Grupos del diario",
+    groupCurrent: "Grupo actual",
+    groupCurrentDesc: "La vista del diario muestra las notas del grupo actual; al hacer clic en el icono de Apple Journal de la cinta tambi\xE9n se abre el grupo actual.",
+    groupFolder: (path) => `Carpeta: ${path}`,
+    groupRename: "Renombrar",
+    groupRemove: "Quitar",
+    groupAdd: "Nuevo grupo",
+    groupAddDesc: "Introduce un nombre de grupo para a\xF1adirlo; se crea una carpeta con el mismo nombre dentro de la carpeta predeterminada (en la ra\xEDz del Vault si la carpeta predeterminada es \xABEscanear todo el Vault\xBB).",
+    groupAddPlaceholder: "Nombre del grupo",
+    groupAddButton: "A\xF1adir",
+    groupInvalid: 'Nombre de grupo no v\xE1lido: no puede estar vac\xEDo, ni contener / \\ : * ? " < > |, ni empezar o terminar con un punto.',
+    groupExists: "Ya existe un grupo con ese nombre",
+    groupNotFound: "Grupo no encontrado",
+    groupLastOne: "Debe quedar al menos un grupo",
+    groupRenameFailed: "No se pudo renombrar el grupo",
+    groupCreateFailed: "No se pudo crear la carpeta del grupo",
+    groupAdded: (name) => `Grupo \xAB${name}\xBB creado`,
+    groupRenamed: (name) => `Renombrado a \xAB${name}\xBB`,
+    groupRemoved: (name) => `Grupo \xAB${name}\xBB eliminado (se conservan la carpeta y las notas)`,
+    groupActiveBadge: "Actual",
     imageDisplayLimit: "M\xE1ximo de im\xE1genes por tarjeta",
     imageDisplayLimitDesc: "N\xFAmero m\xE1ximo de im\xE1genes que se muestran por tarjeta del diario",
     imageGap: "Espacio entre im\xE1genes",
@@ -25699,9 +25839,29 @@ var STRINGS_KO = {
     useJournalEditor: "\uC800\uB110 \uD56D\uBAA9 \uD3B8\uC9D1\uAE30 \uC0AC\uC6A9",
     useJournalEditorDesc: "\uC0AC\uC9C4\uC744 \uC704\uC5D0, \uBCF8\uBB38\uC744 \uC544\uB798\uC5D0 \uBC30\uCE58\uD558\uB294 \uC804\uC6A9 \uD3B8\uC9D1\uAE30\uB85C \uD56D\uBAA9\uC744 \uC5FD\uB2C8\uB2E4. \uB044\uBA74 Obsidian\uC758 Markdown \uD3B8\uC9D1\uAE30\uB97C \uC0AC\uC6A9\uD569\uB2C8\uB2E4.",
     defaultFolder: "\uAE30\uBCF8 \uD3F4\uB354",
-    defaultFolderDesc: "\uAE30\uBCF8 \uC800\uB110 \uD3F4\uB354\uC785\uB2C8\uB2E4. Ctrl+P\uB85C \uC800\uB110 \uBCF4\uAE30\uB97C \uC5F4\uAE30 \uC804\uC5D0 \uD3F4\uB354\uB97C \uC120\uD0DD\uD574\uC57C \uD569\uB2C8\uB2E4. \uD3B8\uC9D1\uAE30 \uC774\uBBF8\uC9C0 \uB808\uC774\uC544\uC6C3\uC740 \uC774 \uD3F4\uB354\uC758 \uB178\uD2B8\uC5D0\uB9CC \uC801\uC6A9\uB429\uB2C8\uB2E4.",
+    defaultFolderDesc: '\uAE30\uBCF8 \uD3F4\uB354\uB97C \uC120\uD0DD\uD569\uB2C8\uB2E4. \uC800\uB110 \uADF8\uB8F9\uC740 \uADF8 \uC544\uB798\uC758 \uD558\uC704 \uD3F4\uB354\uC785\uB2C8\uB2E4("\uC804\uCCB4 Vault \uAC80\uC0C9"\uC744 \uC120\uD0DD\uD558\uBA74 \uADF8\uB8F9\uC740 Vault \uB8E8\uD2B8\uC5D0 \uC704\uCE58). Ctrl+P\uB85C Apple Journal\uC744 \uC5F4\uAE30 \uC804\uC5D0 \uD3F4\uB354\uB97C \uC120\uD0DD\uD574\uC57C \uD569\uB2C8\uB2E4. \uD3B8\uC9D1\uAE30 \uC774\uBBF8\uC9C0 \uB808\uC774\uC544\uC6C3\uC740 \uC774 \uD3F4\uB354\uC758 \uB178\uD2B8\uC5D0\uB9CC \uC801\uC6A9\uB429\uB2C8\uB2E4.',
     selectFolderPlaceholder: "\uD3F4\uB354\uB97C \uC120\uD0DD\uD574 \uC8FC\uC138\uC694",
     scanEntireVault: "\uC804\uCCB4 Vault \uAC80\uC0C9",
+    sectionGroups: "\uC800\uB110 \uADF8\uB8F9",
+    groupCurrent: "\uD604\uC7AC \uADF8\uB8F9",
+    groupCurrentDesc: "\uC800\uB110 \uBCF4\uAE30\uC5D0\uB294 \uD604\uC7AC \uADF8\uB8F9\uC758 \uB178\uD2B8\uAC00 \uD45C\uC2DC\uB429\uB2C8\uB2E4. \uB9AC\uBCF8\uC758 Apple Journal \uC544\uC774\uCF58\uC744 \uD074\uB9AD\uD560 \uB54C\uB3C4 \uD604\uC7AC \uADF8\uB8F9\uC774 \uC5F4\uB9BD\uB2C8\uB2E4.",
+    groupFolder: (path) => `\uD3F4\uB354: ${path}`,
+    groupRename: "\uC774\uB984 \uBC14\uAFB8\uAE30",
+    groupRemove: "\uC81C\uAC70",
+    groupAdd: "\uC0C8 \uADF8\uB8F9",
+    groupAddDesc: '\uADF8\uB8F9 \uC774\uB984\uC744 \uC785\uB825\uD574 \uCD94\uAC00\uD558\uC138\uC694. \uAE30\uBCF8 \uD3F4\uB354 \uC544\uB798\uC5D0 \uAC19\uC740 \uC774\uB984\uC758 \uD3F4\uB354\uAC00 \uC0DD\uC131\uB429\uB2C8\uB2E4(\uAE30\uBCF8 \uD3F4\uB354\uAC00 "\uC804\uCCB4 Vault \uAC80\uC0C9"\uC774\uBA74 Vault \uB8E8\uD2B8\uC5D0 \uC0DD\uC131).',
+    groupAddPlaceholder: "\uADF8\uB8F9 \uC774\uB984",
+    groupAddButton: "\uCD94\uAC00",
+    groupInvalid: '\uADF8\uB8F9 \uC774\uB984\uC774 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uBE44\uC6CC \uB458 \uC218 \uC5C6\uACE0, / \\ : * ? " < > | \uBB38\uC790\uB97C \uD3EC\uD568\uD558\uAC70\uB098 .\uC73C\uB85C \uC2DC\uC791\uD558\uAC70\uB098 \uB05D\uB0A0 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.',
+    groupExists: "\uAC19\uC740 \uC774\uB984\uC758 \uADF8\uB8F9\uC774 \uC774\uBBF8 \uC788\uC2B5\uB2C8\uB2E4",
+    groupNotFound: "\uADF8\uB8F9\uC744 \uCC3E\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4",
+    groupLastOne: "\uADF8\uB8F9\uC744 \uD558\uB098 \uC774\uC0C1 \uC720\uC9C0\uD574\uC57C \uD569\uB2C8\uB2E4",
+    groupRenameFailed: "\uADF8\uB8F9 \uC774\uB984\uC744 \uBC14\uAFB8\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
+    groupCreateFailed: "\uADF8\uB8F9 \uD3F4\uB354\uB97C \uB9CC\uB4E4\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4",
+    groupAdded: (name) => `"${name}" \uADF8\uB8F9\uC744 \uB9CC\uB4E4\uC5C8\uC2B5\uB2C8\uB2E4`,
+    groupRenamed: (name) => `"${name}" \uADF8\uB8F9\uC73C\uB85C \uC774\uB984\uC744 \uBC14\uAFE8\uC2B5\uB2C8\uB2E4`,
+    groupRemoved: (name) => `"${name}" \uADF8\uB8F9\uC744 \uC81C\uAC70\uD588\uC2B5\uB2C8\uB2E4(\uD3F4\uB354\uC640 \uB178\uD2B8\uB294 \uC720\uC9C0\uB428)`,
+    groupActiveBadge: "\uD604\uC7AC",
     imageDisplayLimit: "\uCE74\uB4DC\uB2F9 \uCD5C\uB300 \uC774\uBBF8\uC9C0 \uC218",
     imageDisplayLimitDesc: "\uC800\uB110 \uCE74\uB4DC\uC5D0 \uD45C\uC2DC\uD560 \uC774\uBBF8\uC9C0\uC758 \uCD5C\uB300 \uAC1C\uC218",
     imageGap: "\uC774\uBBF8\uC9C0 \uAC04\uACA9",
@@ -25969,9 +26129,29 @@ Esta a\xE7\xE3o n\xE3o pode ser desfeita.`,
     useJournalEditor: "Usar o editor de entradas do di\xE1rio",
     useJournalEditorDesc: "Abre as entradas em um editor dedicado com fotos agrupadas acima e o texto abaixo. Desative para usar o editor Markdown do Obsidian.",
     defaultFolder: "Pasta padr\xE3o",
-    defaultFolderDesc: "A pasta padr\xE3o do di\xE1rio. \xC9 necess\xE1rio selecionar uma pasta antes de abrir a visualiza\xE7\xE3o do di\xE1rio via Ctrl+P. O layout de imagens do editor se aplica apenas a notas nesta pasta.",
+    defaultFolderDesc: 'Escolha a pasta padr\xE3o. Os grupos do di\xE1rio s\xE3o subpastas dela (na raiz do Vault quando "Verificar todo o Vault" est\xE1 selecionado). \xC9 necess\xE1rio selecionar uma pasta antes de abrir Apple Journal via Ctrl+P. O layout de imagens do editor se aplica apenas a notas nesta pasta.',
     selectFolderPlaceholder: "Selecione uma pasta",
     scanEntireVault: "Verificar todo o Vault",
+    sectionGroups: "Grupos do di\xE1rio",
+    groupCurrent: "Grupo atual",
+    groupCurrentDesc: "A visualiza\xE7\xE3o do di\xE1rio mostra as notas do grupo atual; clicar no \xEDcone Apple Journal do menu tamb\xE9m abre o grupo atual.",
+    groupFolder: (path) => `Pasta: ${path}`,
+    groupRename: "Renomear",
+    groupRemove: "Remover",
+    groupAdd: "Novo grupo",
+    groupAddDesc: 'Digite um nome de grupo para adicion\xE1-lo; uma pasta com o mesmo nome \xE9 criada dentro da pasta padr\xE3o (na raiz do Vault quando a pasta padr\xE3o \xE9 "Verificar todo o Vault").',
+    groupAddPlaceholder: "Nome do grupo",
+    groupAddButton: "Adicionar",
+    groupInvalid: 'Nome de grupo inv\xE1lido: n\xE3o pode estar vazio, conter / \\ : * ? " < > |, nem come\xE7ar ou terminar com um ponto.',
+    groupExists: "J\xE1 existe um grupo com esse nome",
+    groupNotFound: "Grupo n\xE3o encontrado",
+    groupLastOne: "Mantenha pelo menos um grupo",
+    groupRenameFailed: "N\xE3o foi poss\xEDvel renomear o grupo",
+    groupCreateFailed: "N\xE3o foi poss\xEDvel criar a pasta do grupo",
+    groupAdded: (name) => `Grupo "${name}" criado`,
+    groupRenamed: (name) => `Renomeado para "${name}"`,
+    groupRemoved: (name) => `Grupo "${name}" removido (pasta e notas mantidas)`,
+    groupActiveBadge: "Atual",
     imageDisplayLimit: "M\xE1ximo de imagens por cart\xE3o",
     imageDisplayLimitDesc: "N\xFAmero m\xE1ximo de imagens exibidas por cart\xE3o do di\xE1rio",
     imageGap: "Espa\xE7amento entre imagens",
@@ -26242,9 +26422,29 @@ var STRINGS_RU = {
     useJournalEditor: "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u0437\u0430\u043F\u0438\u0441\u0435\u0439 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
     useJournalEditorDesc: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0442\u044C \u0437\u0430\u043F\u0438\u0441\u0438 \u0432 \u043E\u0442\u0434\u0435\u043B\u044C\u043D\u043E\u043C \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440\u0435: \u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0438 \u0441\u0432\u0435\u0440\u0445\u0443, \u0442\u0435\u043A\u0441\u0442 \u043D\u0438\u0436\u0435. \u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u0435, \u0447\u0442\u043E\u0431\u044B \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C Markdown-\u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440 Obsidian.",
     defaultFolder: "\u041F\u0430\u043F\u043A\u0430 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
-    defaultFolderDesc: "\u041F\u0430\u043F\u043A\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E. \u041D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u043E \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u0430\u043F\u043A\u0443 \u043F\u0435\u0440\u0435\u0434 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0435\u043C \u0432\u0438\u0434\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u0447\u0435\u0440\u0435\u0437 Ctrl+P. \u0420\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043A \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u043C \u0432 \u044D\u0442\u043E\u0439 \u043F\u0430\u043F\u043A\u0435.",
+    defaultFolderDesc: "\u041F\u0430\u043F\u043A\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E. \u0413\u0440\u0443\u043F\u043F\u044B \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u2014 \u044D\u0442\u043E \u0432\u043B\u043E\u0436\u0435\u043D\u043D\u044B\u0435 \u043F\u0430\u043F\u043A\u0438 \u0432\u043D\u0443\u0442\u0440\u0438 \u043D\u0435\u0451 (\u0432 \u043A\u043E\u0440\u043D\u0435 Vault, \u0435\u0441\u043B\u0438 \u0432\u044B\u0431\u0440\u0430\u043D\u043E \xAB\u0421\u043A\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u0435\u0441\u044C Vault\xBB). \u041D\u0435\u043E\u0431\u0445\u043E\u0434\u0438\u043C\u043E \u0432\u044B\u0431\u0440\u0430\u0442\u044C \u043F\u0430\u043F\u043A\u0443 \u043F\u0435\u0440\u0435\u0434 \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u0435\u043C \u0432\u0438\u0434\u0430 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u0447\u0435\u0440\u0435\u0437 Ctrl+P. \u0420\u0430\u0441\u043F\u043E\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u0432 \u0440\u0435\u0434\u0430\u043A\u0442\u043E\u0440\u0435 \u043F\u0440\u0438\u043C\u0435\u043D\u044F\u0435\u0442\u0441\u044F \u0442\u043E\u043B\u044C\u043A\u043E \u043A \u0437\u0430\u043C\u0435\u0442\u043A\u0430\u043C \u0432 \u044D\u0442\u043E\u0439 \u043F\u0430\u043F\u043A\u0435.",
     selectFolderPlaceholder: "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043F\u0430\u043F\u043A\u0443",
     scanEntireVault: "\u0421\u043A\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u0435\u0441\u044C Vault",
+    sectionGroups: "\u0413\u0440\u0443\u043F\u043F\u044B \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
+    groupCurrent: "\u0422\u0435\u043A\u0443\u0449\u0430\u044F \u0433\u0440\u0443\u043F\u043F\u0430",
+    groupCurrentDesc: "\u0412\u0438\u0434 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430 \u043F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u0433\u0440\u0443\u043F\u043F\u044B; \u043D\u0430\u0436\u0430\u0442\u0438\u0435 \u043D\u0430 \u0437\u043D\u0430\u0447\u043E\u043A Apple Journal \u043D\u0430 \u043B\u0435\u043D\u0442\u0435 \u0442\u0430\u043A\u0436\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0442\u0435\u043A\u0443\u0449\u0443\u044E \u0433\u0440\u0443\u043F\u043F\u0443.",
+    groupFolder: (path) => `\u041F\u0430\u043F\u043A\u0430: ${path}`,
+    groupRename: "\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C",
+    groupRemove: "\u0423\u0431\u0440\u0430\u0442\u044C",
+    groupAdd: "\u041D\u043E\u0432\u0430\u044F \u0433\u0440\u0443\u043F\u043F\u0430",
+    groupAddDesc: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0433\u0440\u0443\u043F\u043F\u044B, \u0447\u0442\u043E\u0431\u044B \u0434\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0435\u0451; \u0432 \u043F\u0430\u043F\u043A\u0435 \u043F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E \u0431\u0443\u0434\u0435\u0442 \u0441\u043E\u0437\u0434\u0430\u043D\u0430 \u043E\u0434\u043D\u043E\u0438\u043C\u0451\u043D\u043D\u0430\u044F \u043F\u0430\u043F\u043A\u0430 (\u0432 \u043A\u043E\u0440\u043D\u0435 Vault, \u0435\u0441\u043B\u0438 \u0432\u044B\u0431\u0440\u0430\u043D\u043E \xAB\u0421\u043A\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u0435\u0441\u044C Vault\xBB).",
+    groupAddPlaceholder: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0433\u0440\u0443\u043F\u043F\u044B",
+    groupAddButton: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C",
+    groupInvalid: '\u041D\u0435\u0434\u043E\u043F\u0443\u0441\u0442\u0438\u043C\u043E\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0433\u0440\u0443\u043F\u043F\u044B: \u043E\u043D\u043E \u043D\u0435 \u043C\u043E\u0436\u0435\u0442 \u0431\u044B\u0442\u044C \u043F\u0443\u0441\u0442\u044B\u043C, \u0441\u043E\u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0441\u0438\u043C\u0432\u043E\u043B\u044B / \\ : * ? " < > | \u0438\u043B\u0438 \u043D\u0430\u0447\u0438\u043D\u0430\u0442\u044C\u0441\u044F \u043B\u0438\u0431\u043E \u0437\u0430\u043A\u0430\u043D\u0447\u0438\u0432\u0430\u0442\u044C\u0441\u044F \u0442\u043E\u0447\u043A\u043E\u0439.',
+    groupExists: "\u0413\u0440\u0443\u043F\u043F\u0430 \u0441 \u0442\u0430\u043A\u0438\u043C \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435\u043C \u0443\u0436\u0435 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u0443\u0435\u0442",
+    groupNotFound: "\u0413\u0440\u0443\u043F\u043F\u0430 \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D\u0430",
+    groupLastOne: "\u0414\u043E\u043B\u0436\u043D\u0430 \u043E\u0441\u0442\u0430\u0442\u044C\u0441\u044F \u0445\u043E\u0442\u044F \u0431\u044B \u043E\u0434\u043D\u0430 \u0433\u0440\u0443\u043F\u043F\u0430",
+    groupRenameFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u0442\u044C \u0433\u0440\u0443\u043F\u043F\u0443",
+    groupCreateFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0441\u043E\u0437\u0434\u0430\u0442\u044C \u043F\u0430\u043F\u043A\u0443 \u0433\u0440\u0443\u043F\u043F\u044B",
+    groupAdded: (name) => `\u0413\u0440\u0443\u043F\u043F\u0430 \xAB${name}\xBB \u0441\u043E\u0437\u0434\u0430\u043D\u0430`,
+    groupRenamed: (name) => `\u041F\u0435\u0440\u0435\u0438\u043C\u0435\u043D\u043E\u0432\u0430\u043D\u043E \u0432 \xAB${name}\xBB`,
+    groupRemoved: (name) => `\u0413\u0440\u0443\u043F\u043F\u0430 \xAB${name}\xBB \u0443\u0431\u0440\u0430\u043D\u0430 (\u043F\u0430\u043F\u043A\u0430 \u0438 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B)`,
+    groupActiveBadge: "\u0422\u0435\u043A\u0443\u0449\u0430\u044F",
     imageDisplayLimit: "\u041C\u0430\u043A\u0441\u0438\u043C\u0443\u043C \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043D\u0430 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435",
     imageDisplayLimitDesc: "\u041C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0439 \u043D\u0430 \u043E\u0434\u043D\u043E\u0439 \u043A\u0430\u0440\u0442\u043E\u0447\u043A\u0435 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u0430",
     imageGap: "\u041E\u0442\u0441\u0442\u0443\u043F \u043C\u0435\u0436\u0434\u0443 \u0438\u0437\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\u043C\u0438",
@@ -26515,9 +26715,29 @@ Questa azione non pu\xF2 essere annullata.`,
     useJournalEditor: "Usa l\u2019editor delle voci del diario",
     useJournalEditorDesc: "Apri le voci in un editor dedicato con le foto raggruppate in alto e il testo sotto. Disattiva per usare l\u2019editor Markdown di Obsidian.",
     defaultFolder: "Cartella predefinita",
-    defaultFolderDesc: "La cartella predefinita del diario. \xC8 necessario selezionare una cartella prima di aprire la vista journal tramite Ctrl+P. Il layout delle immagini si applica solo alle note in questa cartella.",
+    defaultFolderDesc: 'Scegli la cartella predefinita. I gruppi del diario sono sottocartelle al suo interno (nella radice del Vault se \xE8 selezionato "Scansiona l\u2019intero Vault"). \xC8 necessario selezionare una cartella prima di aprire Apple Journal tramite Ctrl+P. Il layout delle immagini nell\u2019editor si applica solo alle note in questa cartella.',
     selectFolderPlaceholder: "Seleziona una cartella",
     scanEntireVault: "Scansiona l\u2019intero Vault",
+    sectionGroups: "Gruppi del diario",
+    groupCurrent: "Gruppo corrente",
+    groupCurrentDesc: "La vista journal mostra le note del gruppo corrente; facendo clic sull\u2019icona Apple Journal della barra multifunzione si apre anche il gruppo corrente.",
+    groupFolder: (path) => `Cartella: ${path}`,
+    groupRename: "Rinomina",
+    groupRemove: "Rimuovi",
+    groupAdd: "Nuovo gruppo",
+    groupAddDesc: 'Inserisci il nome di un gruppo per aggiungerlo; nella cartella predefinita viene creata una cartella con lo stesso nome (nella radice del Vault se la cartella predefinita \xE8 "Scansiona l\u2019intero Vault").',
+    groupAddPlaceholder: "Nome del gruppo",
+    groupAddButton: "Aggiungi",
+    groupInvalid: 'Nome del gruppo non valido: non pu\xF2 essere vuoto, contenere / \\ : * ? " < > | oppure iniziare o finire con un punto.',
+    groupExists: "Esiste gi\xE0 un gruppo con questo nome",
+    groupNotFound: "Gruppo non trovato",
+    groupLastOne: "Mantieni almeno un gruppo",
+    groupRenameFailed: "Impossibile rinominare il gruppo",
+    groupCreateFailed: "Impossibile creare la cartella del gruppo",
+    groupAdded: (name) => `Gruppo "${name}" creato`,
+    groupRenamed: (name) => `Rinominato in "${name}"`,
+    groupRemoved: (name) => `Gruppo "${name}" rimosso (cartella e note conservate)`,
+    groupActiveBadge: "Corrente",
     imageDisplayLimit: "Immagini massime per scheda",
     imageDisplayLimitDesc: "Numero massimo di immagini da mostrare per scheda del diario",
     imageGap: "Spazio tra le immagini",
@@ -26669,7 +26889,7 @@ var JournalDataProvider = ({
 
 // src/hooks/useJournalEntries.ts
 var import_react3 = __toESM(require_react());
-var import_obsidian5 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // src/utils/utils.ts
 var import_obsidian2 = require("obsidian");
@@ -27609,6 +27829,265 @@ var Logger = class {
 };
 var logger = new Logger();
 
+// src/utils/journalGroups.ts
+var import_obsidian6 = require("obsidian");
+
+// src/utils/imageStorage.ts
+var import_obsidian5 = require("obsidian");
+function normalizeVaultFolderPath(raw) {
+  const replaced = raw.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  return replaced.split("/").map((segment) => segment.trim()).filter((segment) => segment.length > 0).join("/");
+}
+function isValidVaultFolderPath(path) {
+  if (!path)
+    return true;
+  return path.split("/").every(
+    (segment) => segment !== "" && segment !== "." && segment !== ".." && !segment.startsWith(".") && !/[<>:"|?*\u0000-\u001f]/.test(segment)
+  );
+}
+async function ensureVaultFolder(app, folderPath) {
+  const path = normalizeVaultFolderPath(folderPath);
+  if (!path)
+    return true;
+  if (!isValidVaultFolderPath(path))
+    return false;
+  let current = "";
+  for (const segment of path.split("/")) {
+    current = current ? `${current}/${segment}` : segment;
+    const existing = app.vault.getAbstractFileByPath(current);
+    if (existing) {
+      if (!(existing instanceof import_obsidian5.TFolder))
+        return false;
+      continue;
+    }
+    try {
+      await app.vault.createFolder(current);
+    } catch (e) {
+    }
+    if (!(app.vault.getAbstractFileByPath(current) instanceof import_obsidian5.TFolder))
+      return false;
+  }
+  return true;
+}
+function availableImagePath(app, folder, filename) {
+  const normalized = normalizeVaultFolderPath(folder);
+  const safeFolder = isValidVaultFolderPath(normalized) ? normalized : "";
+  const dot = filename.lastIndexOf(".");
+  const base = dot > 0 ? filename.slice(0, dot) : filename;
+  const ext = dot > 0 ? filename.slice(dot) : "";
+  const join = (name) => safeFolder ? `${safeFolder}/${name}` : name;
+  let candidate = join(filename);
+  let counter = 1;
+  while (app.vault.getAbstractFileByPath(candidate)) {
+    candidate = join(`${base} ${counter}${ext}`);
+    counter++;
+  }
+  return candidate;
+}
+
+// src/utils/journalGroups.ts
+var ENTIRE_VAULT = "__entire_vault__";
+var DEFAULT_GROUP_NAME = "\u624B\u8BB0";
+var MAX_NAME_LENGTH = 80;
+var WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+function normalizeGroupName(raw) {
+  const name = (raw != null ? raw : "").trim();
+  if (!name || name.length > MAX_NAME_LENGTH)
+    return "";
+  if (name === "." || name === "..")
+    return "";
+  if (name.startsWith(".") || name.endsWith("."))
+    return "";
+  if (/[\\/:*?"<>|\u0000-\u001f]/.test(name))
+    return "";
+  if (WINDOWS_RESERVED.test(name))
+    return "";
+  return name;
+}
+function getGroups(settings) {
+  const list = Array.isArray(settings.journalGroups) ? settings.journalGroups : [];
+  const seen = /* @__PURE__ */ new Set();
+  const groups = [];
+  for (const raw of list) {
+    if (typeof raw !== "string")
+      continue;
+    const name = normalizeGroupName(raw);
+    if (!name || seen.has(name))
+      continue;
+    seen.add(name);
+    groups.push(name);
+  }
+  return groups;
+}
+function groupRootFolder(settings) {
+  const raw = settings.defaultFolderPath || settings.folderPath || "";
+  if (!raw || raw === ENTIRE_VAULT)
+    return "";
+  return raw.replace(/^\/+|\/+$/g, "");
+}
+function groupFolderPath(settings, group) {
+  const root = groupRootFolder(settings);
+  return root ? `${root}/${group}` : group;
+}
+function getActiveGroup(settings) {
+  const groups = getGroups(settings);
+  if (groups.length === 0)
+    return DEFAULT_GROUP_NAME;
+  return settings.activeGroup && groups.includes(settings.activeGroup) ? settings.activeGroup : groups[0];
+}
+function activeGroupFolderPath(settings) {
+  return groupFolderPath(settings, getActiveGroup(settings));
+}
+function ensureDefaultGroup(settings) {
+  let changed = false;
+  if (!Array.isArray(settings.journalGroups)) {
+    settings.journalGroups = [];
+    changed = true;
+  }
+  const groups = getGroups(settings);
+  if (groups.length === 0) {
+    settings.journalGroups = [DEFAULT_GROUP_NAME];
+    settings.activeGroup = DEFAULT_GROUP_NAME;
+    changed = true;
+  } else if (settings.journalGroups.length !== groups.length) {
+    settings.journalGroups = groups;
+    changed = true;
+  }
+  if (!settings.activeGroup || !groups.includes(settings.activeGroup)) {
+    settings.activeGroup = getGroups(settings)[0];
+    changed = true;
+  }
+  if (!settings.defaultFolderPath && !settings.folderPath) {
+    settings.defaultFolderPath = ENTIRE_VAULT;
+    settings.folderPath = ENTIRE_VAULT;
+    changed = true;
+  }
+  return changed;
+}
+async function ensureGroupFolder(app, settings, group) {
+  return ensureVaultFolder(app, groupFolderPath(settings, group));
+}
+async function createGroup(app, settings, rawName) {
+  const name = normalizeGroupName(rawName);
+  if (!name)
+    return { ok: false, error: "invalid" };
+  const groups = getGroups(settings);
+  if (groups.includes(name))
+    return { ok: false, error: "exists" };
+  const path = groupFolderPath(settings, name);
+  const existing = app.vault.getAbstractFileByPath(path);
+  if (existing && !(existing instanceof import_obsidian6.TFolder))
+    return { ok: false, error: "exists" };
+  const ready = await ensureVaultFolder(app, path);
+  if (!ready)
+    return { ok: false, error: "createFailed" };
+  settings.journalGroups = [...groups, name];
+  return { ok: true, name };
+}
+async function renameGroup(app, settings, oldName, rawNewName) {
+  const groups = getGroups(settings);
+  if (!groups.includes(oldName))
+    return { ok: false, error: "notFound" };
+  const name = normalizeGroupName(rawNewName);
+  if (!name)
+    return { ok: false, error: "invalid" };
+  if (name === oldName)
+    return { ok: true, name };
+  if (groups.includes(name))
+    return { ok: false, error: "exists" };
+  const oldPath = groupFolderPath(settings, oldName);
+  const newPath = groupFolderPath(settings, name);
+  const oldFolder = app.vault.getAbstractFileByPath(oldPath);
+  if (oldFolder instanceof import_obsidian6.TFolder) {
+    if (app.vault.getAbstractFileByPath(newPath))
+      return { ok: false, error: "exists" };
+    try {
+      await app.vault.rename(oldFolder, newPath);
+    } catch (e) {
+      return { ok: false, error: "renameFailed" };
+    }
+  } else {
+    const ready = await ensureVaultFolder(app, newPath);
+    if (!ready)
+      return { ok: false, error: "createFailed" };
+  }
+  settings.journalGroups = groups.map((group) => group === oldName ? name : group);
+  if (settings.activeGroup === oldName)
+    settings.activeGroup = name;
+  if (oldPath !== newPath) {
+    const dateFields = settings.folderDateFields;
+    if (dateFields && Object.prototype.hasOwnProperty.call(dateFields, oldPath)) {
+      if (!Object.prototype.hasOwnProperty.call(dateFields, newPath)) {
+        dateFields[newPath] = dateFields[oldPath];
+      }
+      delete dateFields[oldPath];
+    }
+    const views = settings.folderJournalViews;
+    if (views && Object.prototype.hasOwnProperty.call(views, oldPath)) {
+      if (!Object.prototype.hasOwnProperty.call(views, newPath)) {
+        views[newPath] = views[oldPath];
+      }
+      delete views[oldPath];
+    }
+  }
+  return { ok: true, name };
+}
+function removeGroup(settings, name) {
+  const groups = getGroups(settings);
+  if (!groups.includes(name))
+    return { ok: false, error: "notFound" };
+  if (groups.length <= 1)
+    return { ok: false, error: "lastGroup" };
+  settings.journalGroups = groups.filter((group) => group !== name);
+  if (settings.activeGroup === name)
+    settings.activeGroup = settings.journalGroups[0];
+  return { ok: true, name };
+}
+function setActiveGroup(settings, name) {
+  const groups = getGroups(settings);
+  if (!groups.includes(name))
+    return { ok: false, error: "notFound" };
+  settings.activeGroup = name;
+  return { ok: true, name };
+}
+async function relocateGroupFolders(app, before, after) {
+  const newRoot = groupRootFolder(after);
+  for (const group of getGroups(after)) {
+    const from = groupFolderPath(before, group);
+    const to = groupFolderPath(after, group);
+    if (from === to)
+      continue;
+    const dateFields = after.folderDateFields;
+    if (dateFields && Object.prototype.hasOwnProperty.call(dateFields, from)) {
+      if (!Object.prototype.hasOwnProperty.call(dateFields, to))
+        dateFields[to] = dateFields[from];
+      delete dateFields[from];
+    }
+    const source = app.vault.getAbstractFileByPath(from);
+    if (!(source instanceof import_obsidian6.TFolder))
+      continue;
+    if (app.vault.getAbstractFileByPath(to))
+      continue;
+    try {
+      if (newRoot)
+        await ensureVaultFolder(app, newRoot);
+      await app.vault.rename(source, to);
+    } catch (e) {
+    }
+  }
+}
+function resolveDateFieldForFolder(settings, folderPath) {
+  const fields = (settings == null ? void 0 : settings.folderDateFields) || {};
+  if (folderPath && Object.prototype.hasOwnProperty.call(fields, folderPath))
+    return fields[folderPath];
+  const root = settings ? groupRootFolder(settings) : "";
+  if (root && Object.prototype.hasOwnProperty.call(fields, root))
+    return fields[root];
+  if (Object.prototype.hasOwnProperty.call(fields, ENTIRE_VAULT))
+    return fields[ENTIRE_VAULT];
+  return void 0;
+}
+
 // src/hooks/useJournalEntries.ts
 function sortEntries(entries) {
   return [...entries].sort((a, b) => {
@@ -27629,13 +28108,9 @@ var useJournalEntries = (refreshToken = 0) => {
   const entriesMapRef = (0, import_react3.useRef)(/* @__PURE__ */ new Map());
   const loadGenerationRef = (0, import_react3.useRef)(0);
   const loadEntryMetadata = async (file) => {
-    var _a2;
     try {
       const content = await app.vault.read(file);
-      let customDateField = void 0;
-      if (((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.folderDateFields) && targetFolderPath) {
-        customDateField = plugin.settings.folderDateFields[targetFolderPath];
-      }
+      const customDateField = resolveDateFieldForFolder(plugin == null ? void 0 : plugin.settings, targetFolderPath);
       const date = extractDate(file, content, app, customDateField);
       if (!date) {
         return null;
@@ -27665,9 +28140,9 @@ var useJournalEntries = (refreshToken = 0) => {
     const files = [];
     const processFolder = (f) => {
       for (const child of f.children) {
-        if (child instanceof import_obsidian5.TFile && child.extension === "md") {
+        if (child instanceof import_obsidian7.TFile && child.extension === "md") {
           files.push(child);
-        } else if (child instanceof import_obsidian5.TFolder) {
+        } else if (child instanceof import_obsidian7.TFolder) {
           processFolder(child);
         }
       }
@@ -27676,7 +28151,7 @@ var useJournalEntries = (refreshToken = 0) => {
     return files;
   };
   const loadEntries = (0, import_react3.useCallback)(async () => {
-    var _a2, _b, _c;
+    var _a2, _b;
     const generation = ++loadGenerationRef.current;
     const isCurrent = () => generation === loadGenerationRef.current;
     setIsLoading(true);
@@ -27685,7 +28160,7 @@ var useJournalEntries = (refreshToken = 0) => {
       let files = [];
       if (targetFolderPath) {
         const targetFolder = app.vault.getAbstractFileByPath(targetFolderPath);
-        if (targetFolder instanceof import_obsidian5.TFolder) {
+        if (targetFolder instanceof import_obsidian7.TFolder) {
           files = getMarkdownFilesInFolder2(targetFolder);
         } else {
           files = app.vault.getMarkdownFiles();
@@ -27712,12 +28187,12 @@ var useJournalEntries = (refreshToken = 0) => {
           logger.warn("IndexedDB read failed", e);
         }
       }
-      const currentDateField = targetFolderPath && ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.folderDateFields) ? normalizeDateField(plugin.settings.folderDateFields[targetFolderPath]) : "";
+      const currentDateField = normalizeDateField(resolveDateFieldForFolder(plugin == null ? void 0 : plugin.settings, targetFolderPath));
       const toProcess = [];
       for (const file of files) {
         const cached = cachedMap.get(file.path);
-        const cacheDateFieldOk = ((_b = cached == null ? void 0 : cached.dateFieldUsed) != null ? _b : "") === currentDateField;
-        const cacheVersionOk = ((_c = cached == null ? void 0 : cached.imageExtractionVersion) != null ? _c : 0) === IMAGE_EXTRACTION_VERSION;
+        const cacheDateFieldOk = ((_a2 = cached == null ? void 0 : cached.dateFieldUsed) != null ? _a2 : "") === currentDateField;
+        const cacheVersionOk = ((_b = cached == null ? void 0 : cached.imageExtractionVersion) != null ? _b : 0) === IMAGE_EXTRACTION_VERSION;
         if (cached && cached.mtime === file.stat.mtime && cacheDateFieldOk && cacheVersionOk) {
           const entry = cachedToJournalEntry(cached, app);
           if (entry)
@@ -27794,27 +28269,27 @@ var useJournalEntries = (refreshToken = 0) => {
     }
   }, [app, targetFolderPath, plugin, refreshToken]);
   const updateSingleEntry = (0, import_react3.useCallback)(async (file) => {
-    var _a2, _b, _c;
+    var _a2, _b;
     const entry = await loadEntryMetadata(file);
-    const dateField = targetFolderPath && ((_a2 = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _a2.folderDateFields) ? normalizeDateField(plugin.settings.folderDateFields[targetFolderPath]) : "";
+    const dateField = normalizeDateField(resolveDateFieldForFolder(plugin == null ? void 0 : plugin.settings, targetFolderPath));
     if (!entry) {
       entriesMapRef.current.delete(file.path);
-      (_b = getStorage()) == null ? void 0 : _b.delete(file.path).catch((e) => logger.warn("IndexedDB delete failed", e));
+      (_a2 = getStorage()) == null ? void 0 : _a2.delete(file.path).catch((e) => logger.warn("IndexedDB delete failed", e));
     } else {
       entriesMapRef.current.set(file.path, entry);
-      (_c = getStorage()) == null ? void 0 : _c.put(journalEntryToCached(entry, dateField || void 0)).catch((e) => logger.warn("IndexedDB write failed", e));
+      (_b = getStorage()) == null ? void 0 : _b.put(journalEntryToCached(entry, dateField || void 0)).catch((e) => logger.warn("IndexedDB write failed", e));
     }
     setEntries(sortEntries(Array.from(entriesMapRef.current.values())));
   }, [targetFolderPath, plugin]);
   const updateEntryAfterRename = (0, import_react3.useCallback)(async (file, oldPath) => {
-    var _a2, _b, _c;
+    var _a2, _b;
     entriesMapRef.current.delete(oldPath);
     (_a2 = getStorage()) == null ? void 0 : _a2.delete(oldPath).catch((e) => logger.warn("IndexedDB delete failed", e));
     const entry = await loadEntryMetadata(file);
-    const dateField = targetFolderPath && ((_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.folderDateFields) ? normalizeDateField(plugin.settings.folderDateFields[targetFolderPath]) : "";
+    const dateField = normalizeDateField(resolveDateFieldForFolder(plugin == null ? void 0 : plugin.settings, targetFolderPath));
     if (entry) {
       entriesMapRef.current.set(file.path, entry);
-      (_c = getStorage()) == null ? void 0 : _c.put(journalEntryToCached(entry, dateField || void 0)).catch((e) => logger.warn("IndexedDB write failed", e));
+      (_b = getStorage()) == null ? void 0 : _b.put(journalEntryToCached(entry, dateField || void 0)).catch((e) => logger.warn("IndexedDB write failed", e));
     }
     setEntries(sortEntries(Array.from(entriesMapRef.current.values())));
   }, [app, targetFolderPath, plugin]);
@@ -27835,7 +28310,7 @@ var useJournalEntries = (refreshToken = 0) => {
 var import_react4 = __toESM(require_react());
 
 // src/utils/thumbnailGenerator.ts
-var import_obsidian7 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 
 // src/utils/thumbnailConcurrency.ts
 var available = THUMBNAIL.parallelLimit;
@@ -27890,8 +28365,8 @@ var ThumbnailBlobCache = class {
 var thumbnailBlobCache = new ThumbnailBlobCache();
 
 // src/utils/decodeBudgetLimiter.ts
-var import_obsidian6 = require("obsidian");
-var MAX_BUDGET = import_obsidian6.Platform.isMobile ? THUMBNAIL.imageDecodeBudgetPixels.mobile : THUMBNAIL.imageDecodeBudgetPixels.desktop;
+var import_obsidian8 = require("obsidian");
+var MAX_BUDGET = import_obsidian8.Platform.isMobile ? THUMBNAIL.imageDecodeBudgetPixels.mobile : THUMBNAIL.imageDecodeBudgetPixels.desktop;
 var activeWeight = 0;
 var waiters = [];
 function tryFulfillWaiters() {
@@ -28013,7 +28488,7 @@ async function resizeToThumbnail(sourceBlob) {
     if ("src" in drawable.drawable && drawable.drawable instanceof HTMLImageElement) {
       URL.revokeObjectURL(drawable.drawable.src);
     }
-    const outputMime = import_obsidian7.Platform.isIosApp ? IOS_MIME : MIME;
+    const outputMime = import_obsidian9.Platform.isIosApp ? IOS_MIME : MIME;
     return new Promise((resolve) => {
       canvas.toBlob((b) => resolve(b != null ? b : null), outputMime, QUALITY);
     });
@@ -28089,20 +28564,23 @@ function useThumbnailPrewarm(entries) {
 
 // src/hooks/useFileSystemWatchers.ts
 var import_react5 = __toESM(require_react());
-var import_obsidian8 = require("obsidian");
+var import_obsidian10 = require("obsidian");
+function isPathInFolder(path, folder) {
+  return path === folder || path.startsWith(folder + "/");
+}
 var useFileSystemWatchers = () => {
   const { app, targetFolderPath } = useJournalView();
   const { refresh, updateSingleEntry, updateEntryAfterRename } = useJournalData();
   const refreshTimerRef = (0, import_react5.useRef)(null);
   const eventRefsRef = (0, import_react5.useRef)([]);
   const shouldRefreshForFile = (0, import_react5.useCallback)((file) => {
-    if (!(file instanceof import_obsidian8.TFile)) {
+    if (!(file instanceof import_obsidian10.TFile)) {
       return false;
     }
     if (file.extension !== "md") {
       return false;
     }
-    if (targetFolderPath && !file.path.startsWith(targetFolderPath)) {
+    if (targetFolderPath && !isPathInFolder(file.path, targetFolderPath)) {
       return false;
     }
     return true;
@@ -28133,22 +28611,22 @@ var useFileSystemWatchers = () => {
       }
     };
     const handleFileModify = (file) => {
-      if (shouldRefreshForFile(file) && file instanceof import_obsidian8.TFile) {
+      if (shouldRefreshForFile(file) && file instanceof import_obsidian10.TFile) {
         void updateSingleEntry(file);
       }
     };
     const handleFileRename = (file, oldPath) => {
       var _a2;
-      const oldPathInTarget = targetFolderPath ? oldPath.startsWith(targetFolderPath) : true;
+      const oldPathInTarget = targetFolderPath ? isPathInFolder(oldPath, targetFolderPath) : true;
       const newPathInTarget = shouldRefreshForFile(file);
       if (oldPathInTarget || newPathInTarget) {
-        if (newPathInTarget && file instanceof import_obsidian8.TFile) {
+        if (newPathInTarget && file instanceof import_obsidian10.TFile) {
           void updateEntryAfterRename(file, oldPath);
         } else {
           debouncedRefresh();
         }
       }
-      if (file instanceof import_obsidian8.TFile && canGenerateThumbnail(file.path)) {
+      if (file instanceof import_obsidian10.TFile && canGenerateThumbnail(file.path)) {
         const mtime = file.stat.mtime;
         const oldKey = getThumbnailKey(oldPath, mtime);
         const newKey = getThumbnailKey(file.path, mtime);
@@ -28161,7 +28639,7 @@ var useFileSystemWatchers = () => {
       if (!file) {
         return;
       }
-      if (shouldRefreshForFile(file) && file instanceof import_obsidian8.TFile) {
+      if (shouldRefreshForFile(file) && file instanceof import_obsidian10.TFile) {
         void updateSingleEntry(file);
       }
     };
@@ -28234,10 +28712,10 @@ var JournalViewModeProvider = ({ children }) => {
 var import_react19 = __toESM(require_react());
 
 // src/utils/createEntry.ts
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 
 // src/view/JournalEntryView.tsx
-var import_obsidian18 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 var import_react18 = __toESM(require_react());
 var import_client = __toESM(require_client());
 
@@ -28700,7 +29178,7 @@ async function geocodePlaceName(config, name, signal) {
 
 // src/hooks/useJournalDraft.ts
 var import_react8 = __toESM(require_react());
-var import_obsidian9 = require("obsidian");
+var import_obsidian11 = require("obsidian");
 
 // src/utils/noteFormat.ts
 var IMAGE_LINK_REGEX = /!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\)/g;
@@ -28978,7 +29456,7 @@ function useJournalDraft(app, file, mapConfig) {
       if (resolved && draftRef.current.location === stored && draftRef.current.locationName === "") {
         patch({ locationName: resolved });
       } else if (!resolved && requestId2 === locationRequestRef.current && draftRef.current.location === stored && draftRef.current.locationName === "") {
-        new import_obsidian9.Notice(strings.entryEditor.resolveLocationFailed);
+        new import_obsidian11.Notice(strings.entryEditor.resolveLocationFailed);
       }
       return;
     }
@@ -29028,7 +29506,7 @@ function useJournalDraft(app, file, mapConfig) {
       if (resolved && stillCurrent)
         patch({ locationName: resolved });
       if (!resolved && stillCurrent)
-        new import_obsidian9.Notice(strings.entryEditor.resolveLocationFailed);
+        new import_obsidian11.Notice(strings.entryEditor.resolveLocationFailed);
     }).finally(() => {
       if (requestId === locationRequestRef.current)
         setResolvingLocation(false);
@@ -29319,7 +29797,7 @@ var WeatherPicker = ({ value, onChange }) => {
 };
 
 // src/utils/LocationMapModal.ts
-var import_obsidian10 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 
 // src/utils/MapSurface.ts
 var TILE = 256;
@@ -29635,7 +30113,7 @@ function parseCoordinates(text) {
     return null;
   return { lat, lon };
 }
-var LocationMapModal = class extends import_obsidian10.Modal {
+var LocationMapModal = class extends import_obsidian12.Modal {
   constructor(app, config, initialText, onPick, photoLocations = []) {
     super(app);
     this.pin = null;
@@ -29844,7 +30322,7 @@ var LocationMapModal = class extends import_obsidian10.Modal {
           this.nameInput.placeholder = strings.entryEditor.locationName;
           this.nameInput.focus();
         }
-        new import_obsidian10.Notice(strings.entryEditor.resolveLocationFailed);
+        new import_obsidian12.Notice(strings.entryEditor.resolveLocationFailed);
         return;
       }
       if (this.nameInput)
@@ -29900,7 +30378,7 @@ var LocationMapModal = class extends import_obsidian10.Modal {
     if (this.nameInput)
       this.nameInput.placeholder = strings.entryEditor.locationName;
     if (!name) {
-      new import_obsidian10.Notice(strings.entryEditor.resolveLocationFailed);
+      new import_obsidian12.Notice(strings.entryEditor.resolveLocationFailed);
       (_a2 = this.nameInput) == null ? void 0 : _a2.focus();
       return;
     }
@@ -29973,7 +30451,7 @@ var LocationMapModal = class extends import_obsidian10.Modal {
         return;
       resultsEl.empty();
       resultsEl.createDiv({ cls: "aj-map-search-status", text: strings.entryEditor.searchFailed });
-      new import_obsidian10.Notice(`${strings.entryEditor.searchFailed}: ${error instanceof Error ? error.message : ""}`);
+      new import_obsidian12.Notice(`${strings.entryEditor.searchFailed}: ${error instanceof Error ? error.message : ""}`);
     }
   }
   selectResult(result) {
@@ -30121,15 +30599,15 @@ var EntryMetaFields = ({
 
 // src/components/entry/EntryGallery.tsx
 var import_react15 = __toESM(require_react());
-var import_obsidian16 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 
 // src/utils/imageLinks.ts
-var import_obsidian12 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 
 // src/utils/ImagePickerModal.ts
-var import_obsidian11 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 var IMAGE_EXTENSIONS = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
-var ImagePickerModal = class extends import_obsidian11.Modal {
+var ImagePickerModal = class extends import_obsidian13.Modal {
   constructor(app, onPick) {
     super(app);
     this.selected = /* @__PURE__ */ new Set();
@@ -30206,10 +30684,10 @@ function resolveImageUrl(app, link, sourcePath) {
     return target;
   try {
     const imageFile = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-    if (imageFile instanceof import_obsidian12.TFile)
+    if (imageFile instanceof import_obsidian14.TFile)
       return app.vault.getResourcePath(imageFile);
     const byPath = app.vault.getAbstractFileByPath(target);
-    if (byPath instanceof import_obsidian12.TFile)
+    if (byPath instanceof import_obsidian14.TFile)
       return app.vault.getResourcePath(byPath);
   } catch (e) {
   }
@@ -30791,59 +31269,6 @@ function savePhotoMetadata(path, mtime, metadata) {
   map.delete(key);
   map.set(key, metadata);
   persist(map);
-}
-
-// src/utils/imageStorage.ts
-var import_obsidian13 = require("obsidian");
-function normalizeVaultFolderPath(raw) {
-  const replaced = raw.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
-  return replaced.split("/").map((segment) => segment.trim()).filter((segment) => segment.length > 0).join("/");
-}
-function isValidVaultFolderPath(path) {
-  if (!path)
-    return true;
-  return path.split("/").every(
-    (segment) => segment !== "" && segment !== "." && segment !== ".." && !segment.startsWith(".") && !/[<>:"|?*\u0000-\u001f]/.test(segment)
-  );
-}
-async function ensureVaultFolder(app, folderPath) {
-  const path = normalizeVaultFolderPath(folderPath);
-  if (!path)
-    return true;
-  if (!isValidVaultFolderPath(path))
-    return false;
-  let current = "";
-  for (const segment of path.split("/")) {
-    current = current ? `${current}/${segment}` : segment;
-    const existing = app.vault.getAbstractFileByPath(current);
-    if (existing) {
-      if (!(existing instanceof import_obsidian13.TFolder))
-        return false;
-      continue;
-    }
-    try {
-      await app.vault.createFolder(current);
-    } catch (e) {
-    }
-    if (!(app.vault.getAbstractFileByPath(current) instanceof import_obsidian13.TFolder))
-      return false;
-  }
-  return true;
-}
-function availableImagePath(app, folder, filename) {
-  const normalized = normalizeVaultFolderPath(folder);
-  const safeFolder = isValidVaultFolderPath(normalized) ? normalized : "";
-  const dot = filename.lastIndexOf(".");
-  const base = dot > 0 ? filename.slice(0, dot) : filename;
-  const ext = dot > 0 ? filename.slice(dot) : "";
-  const join = (name) => safeFolder ? `${safeFolder}/${name}` : name;
-  let candidate = join(filename);
-  let counter = 1;
-  while (app.vault.getAbstractFileByPath(candidate)) {
-    candidate = join(`${base} ${counter}${ext}`);
-    counter++;
-  }
-  return candidate;
 }
 
 // src/utils/deviceImageImport.ts
@@ -31448,14 +31873,14 @@ function openImageLightbox(url, alt = "", origin) {
 }
 
 // src/utils/AudioRecorderModal.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 function formatClock(ms) {
   const totalSeconds = Math.max(0, Math.floor(ms / 1e3));
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   return `${minutes < 10 ? "0" : ""}${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
 }
-var AudioRecorderModal = class extends import_obsidian14.Modal {
+var AudioRecorderModal = class extends import_obsidian15.Modal {
   constructor(app, options) {
     super(app);
     this.state = "idle";
@@ -31877,7 +32302,7 @@ var AudioRecorderModal = class extends import_obsidian14.Modal {
       if (!this.closed)
         this.render();
       this.options.onSaved(result.link);
-      new import_obsidian14.Notice(strings.entryEditor.recordingAdded);
+      new import_obsidian15.Notice(strings.entryEditor.recordingAdded);
       if (!this.closed)
         this.close();
     } catch (e) {
@@ -31885,14 +32310,14 @@ var AudioRecorderModal = class extends import_obsidian14.Modal {
       if (this.closed)
         return;
       this.render();
-      new import_obsidian14.Notice(strings.entryEditor.recordingSaveFailed);
+      new import_obsidian15.Notice(strings.entryEditor.recordingSaveFailed);
     }
   }
 };
 
 // src/utils/AudioPickerModal.ts
-var import_obsidian15 = require("obsidian");
-var AudioPickerModal = class extends import_obsidian15.Modal {
+var import_obsidian16 = require("obsidian");
+var AudioPickerModal = class extends import_obsidian16.Modal {
   constructor(app, onPick) {
     super(app);
     this.selected = /* @__PURE__ */ new Set();
@@ -32269,10 +32694,10 @@ var EntryGallery = ({
         onChange([...imagesRef.current, ...result.links]);
       }
       if (result.failed > 0) {
-        new import_obsidian16.Notice(strings.entryEditor.importFailed);
+        new import_obsidian17.Notice(strings.entryEditor.importFailed);
       }
     } catch (e) {
-      new import_obsidian16.Notice(strings.entryEditor.importFailed);
+      new import_obsidian17.Notice(strings.entryEditor.importFailed);
     } finally {
       setImporting(null);
     }
@@ -32293,10 +32718,10 @@ var EntryGallery = ({
         onAudioChangeRef.current([...audioRef.current, ...result.links]);
       }
       if (result.failed > 0) {
-        new import_obsidian16.Notice(strings.entryEditor.importAudioFailed);
+        new import_obsidian17.Notice(strings.entryEditor.importAudioFailed);
       }
     } catch (e) {
-      new import_obsidian16.Notice(strings.entryEditor.importAudioFailed);
+      new import_obsidian17.Notice(strings.entryEditor.importAudioFailed);
     } finally {
       setAudioImporting(null);
     }
@@ -32679,7 +33104,7 @@ var MarkdownLiveEditor = (0, import_react16.forwardRef)(
 MarkdownLiveEditor.displayName = "MarkdownLiveEditor";
 
 // src/utils/photoMetadata.ts
-var import_obsidian17 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 function isMapCardMetadata(metadata) {
   return metadata.lat !== void 0 && metadata.lon !== void 0 && !metadata.date;
 }
@@ -32698,12 +33123,12 @@ function resolveImageFile(app, link, sourcePath) {
     return null;
   try {
     const dest = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-    if (dest instanceof import_obsidian17.TFile)
+    if (dest instanceof import_obsidian18.TFile)
       return dest;
   } catch (e) {
   }
   const direct = app.vault.getAbstractFileByPath(target);
-  return direct instanceof import_obsidian17.TFile ? direct : null;
+  return direct instanceof import_obsidian18.TFile ? direct : null;
 }
 async function getPhotoMetadata(app, file) {
   const cached = getCachedPhotoMetadata(file.path, file.stat.mtime);
@@ -32866,7 +33291,7 @@ var JournalEntryEditor = ({ app, file, plugin, onOpenMarkdown }) => {
 
 // src/view/JournalEntryView.tsx
 var JOURNAL_ENTRY_VIEW_TYPE = "journal-entry-view";
-var JournalEntryView = class extends import_obsidian18.ItemView {
+var JournalEntryView = class extends import_obsidian19.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -32917,7 +33342,7 @@ var JournalEntryView = class extends import_obsidian18.ItemView {
     if (!this.filePath)
       return null;
     const file = this.appRef.vault.getAbstractFileByPath(this.filePath);
-    return file instanceof import_obsidian18.TFile ? file : null;
+    return file instanceof import_obsidian19.TFile ? file : null;
   }
   renderReact() {
     if (!this.root)
@@ -33012,8 +33437,15 @@ async function createNewEntry(app, plugin, targetFolderPath) {
   try {
     let targetFolder = null;
     if (targetFolderPath) {
-      const folder = app.vault.getAbstractFileByPath(targetFolderPath);
-      if (folder instanceof import_obsidian19.TFolder)
+      let folder = app.vault.getAbstractFileByPath(targetFolderPath);
+      if (!(folder instanceof import_obsidian20.TFolder)) {
+        try {
+          await app.vault.createFolder(targetFolderPath);
+        } catch (e) {
+        }
+        folder = app.vault.getAbstractFileByPath(targetFolderPath);
+      }
+      if (folder instanceof import_obsidian20.TFolder)
         targetFolder = folder;
     }
     if (!targetFolder) {
@@ -33040,7 +33472,7 @@ async function createNewEntry(app, plugin, targetFolderPath) {
     const templatePath = (_b = plugin == null ? void 0 : plugin.settings) == null ? void 0 : _b.templatePath;
     if (templatePath) {
       const templateFile = app.vault.getAbstractFileByPath(templatePath);
-      if (templateFile instanceof import_obsidian19.TFile) {
+      if (templateFile instanceof import_obsidian20.TFile) {
         const raw = await app.vault.read(templateFile);
         content = fillTemplate(raw, tokens);
       } else {
@@ -36504,14 +36936,14 @@ var useJournalScroll = (entries, scrollPositionRef, lastOpenedFilePathRef2) => {
 
 // src/components/JournalCard.tsx
 var import_react34 = __toESM(require_react());
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 
 // src/components/JournalImageContainer.tsx
 var import_react30 = __toESM(require_react());
 
 // src/hooks/useThumbnailUrl.ts
 var import_react29 = __toESM(require_react());
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 var REGEN_THROTTLE_MS = THUMBNAIL.regenThrottleMs;
 var lastRegenByKey = /* @__PURE__ */ new Map();
 function shouldThrottleRegen(key) {
@@ -36531,7 +36963,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian20.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian21.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -36581,7 +37013,7 @@ function useThumbnailUrl(image, app) {
     let mtime = (_a2 = image.mtime) != null ? _a2 : 0;
     if (mtime <= 0) {
       const imgFile = app.vault.getAbstractFileByPath(image.path);
-      if (imgFile && imgFile instanceof import_obsidian20.TFile) {
+      if (imgFile && imgFile instanceof import_obsidian21.TFile) {
         mtime = imgFile.stat.mtime;
       }
     }
@@ -36742,8 +37174,8 @@ var JournalImageContainer = (0, import_react30.memo)(({
 var import_react31 = __toESM(require_react());
 
 // src/utils/DeleteConfirmModal.ts
-var import_obsidian21 = require("obsidian");
-var DeleteConfirmModal = class extends import_obsidian21.Modal {
+var import_obsidian22 = require("obsidian");
+var DeleteConfirmModal = class extends import_obsidian22.Modal {
   constructor(app, options) {
     super(app);
     this.options = options;
@@ -36824,7 +37256,7 @@ var JournalCardMenu = ({ app, entry, onDelete }) => {
 
 // src/components/MarkdownContent.tsx
 var import_react32 = __toESM(require_react());
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 var MarkdownContent = ({
   app,
   markdown,
@@ -36837,9 +37269,9 @@ var MarkdownContent = ({
     if (!el)
       return;
     el.empty();
-    const component = new import_obsidian22.Component();
+    const component = new import_obsidian23.Component();
     component.load();
-    void import_obsidian22.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
+    void import_obsidian23.MarkdownRenderer.render(app, markdown, el, sourcePath, component);
     return () => {
       component.unload();
     };
@@ -36950,7 +37382,7 @@ var JournalCard = (0, import_react34.memo)(({ entry, skipLazyLoad = false }) => 
           try {
             await app.fileManager.trashFile(entry.file);
           } catch (e) {
-            new import_obsidian23.Notice(strings.card.deleteFailed);
+            new import_obsidian24.Notice(strings.card.deleteFailed);
           }
         })();
       }
@@ -37474,7 +37906,7 @@ var JournalViewContainer = ({ refreshKey = 0 }) => {
 // src/view/JournalView.tsx
 var JOURNAL_VIEW_TYPE = "apple-journal-view";
 var JOURNAL_VIEW_ACTIVE_EVENT = "apple-journal-view:active";
-var JournalView = class extends import_obsidian24.ItemView {
+var JournalView = class extends import_obsidian25.ItemView {
   constructor(leaf, app, plugin) {
     super(leaf);
     this.root = null;
@@ -37509,12 +37941,7 @@ var JournalView = class extends import_obsidian24.ItemView {
     if ((s == null ? void 0 : s.targetFolderPath) !== void 0) {
       this.targetFolderPath = s.targetFolderPath;
     } else if (this.targetFolderPath === null && ((_a2 = this.plugin) == null ? void 0 : _a2.settings)) {
-      const settings = this.plugin.settings;
-      if (settings.defaultFolderPath) {
-        this.targetFolderPath = settings.defaultFolderPath;
-      } else if (settings.folderPath) {
-        this.targetFolderPath = settings.folderPath;
-      }
+      this.targetFolderPath = activeGroupFolderPath(this.plugin.settings);
     }
     if (this.root) {
       this.renderReact();
@@ -37536,12 +37963,7 @@ var JournalView = class extends import_obsidian24.ItemView {
       this.plugin.registerEvent(this.activeLeafEventRef);
     }
     if (this.targetFolderPath === null && ((_b = this.plugin) == null ? void 0 : _b.settings)) {
-      const s = this.plugin.settings;
-      if (s.defaultFolderPath) {
-        this.targetFolderPath = s.defaultFolderPath;
-      } else if (s.folderPath) {
-        this.targetFolderPath = s.folderPath;
-      }
+      this.targetFolderPath = activeGroupFolderPath(this.plugin.settings);
     }
     if (((_d = (_c = this.plugin) == null ? void 0 : _c.settings) == null ? void 0 : _d.imageGap) !== void 0) {
       document.documentElement.style.setProperty("--journal-image-gap", `${this.plugin.settings.imageGap}px`);
@@ -37605,23 +38027,25 @@ var DEFAULT_SETTINGS = {
   mapboxApiKey: "",
   amapApiKey: "",
   imageFolderPath: "",
-  uiStyle: "lucian"
+  uiStyle: "lucian",
+  journalGroups: [],
+  activeGroup: null
 };
 
 // src/settings/JournalSettingTab.ts
-var import_obsidian26 = require("obsidian");
+var import_obsidian27 = require("obsidian");
 
 // src/settings/vaultHelpers.ts
-var import_obsidian25 = require("obsidian");
+var import_obsidian26 = require("obsidian");
 function getAllFolders(app) {
   return [...app.vault.getAllFolders()].sort((a, b) => a.path.localeCompare(b.path));
 }
 function getMarkdownFilesRecursive(folder) {
   const files = [];
   for (const child of folder.children) {
-    if (child instanceof import_obsidian25.TFile && child.extension === "md")
+    if (child instanceof import_obsidian26.TFile && child.extension === "md")
       files.push(child);
-    else if (child instanceof import_obsidian25.TFolder)
+    else if (child instanceof import_obsidian26.TFolder)
       files.push(...getMarkdownFilesRecursive(child));
   }
   return files;
@@ -37631,9 +38055,9 @@ function getMarkdownFilesInFolder(app, folderPath) {
   if (!folderPath)
     return [];
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian25.TFolder))
+  if (!(folder instanceof import_obsidian26.TFolder))
     return [];
-  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian25.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
+  return ((_a2 = folder.children) != null ? _a2 : []).filter((child) => child instanceof import_obsidian26.TFile && child.extension === "md").sort((a, b) => a.path.localeCompare(b.path));
 }
 function getFrontmatterFields(app, folderPath) {
   var _a2;
@@ -37641,7 +38065,7 @@ function getFrontmatterFields(app, folderPath) {
   if (!folderPath)
     return fields;
   const folder = app.vault.getAbstractFileByPath(folderPath);
-  if (!(folder instanceof import_obsidian25.TFolder))
+  if (!(folder instanceof import_obsidian26.TFolder))
     return fields;
   for (const file of getMarkdownFilesRecursive(folder)) {
     const frontmatter = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
@@ -37654,7 +38078,7 @@ function getFrontmatterFields(app, folderPath) {
 }
 
 // src/settings/JournalSettingTab.ts
-var ENTIRE_VAULT = "__entire_vault__";
+var ENTIRE_VAULT2 = "__entire_vault__";
 var SEPARATOR = "---separator---";
 var DATE_FIELD_BASE_KEYS = [
   CREATION_ONLY_DATE_FIELD,
@@ -37674,7 +38098,7 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(2)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
-var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
+var JournalSettingTab = class extends import_obsidian27.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -37684,8 +38108,9 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
     containerEl.empty();
     containerEl.addClass("aj-settings");
     const container = containerEl.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian26.Setting(container).setName(strings.settings.title).setHeading();
+    new import_obsidian27.Setting(container).setName(strings.settings.title).setHeading();
     this.renderBasics(container);
+    this.renderGroups(container);
     this.renderAppearance(container);
     this.renderTemplate(container);
     this.renderEditor(container);
@@ -37696,7 +38121,7 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
   }
   createSection(parent, title) {
     const section = parent.createDiv({ cls: "journal-settings-section" });
-    new import_obsidian26.Setting(section).setName(title).setHeading();
+    new import_obsidian27.Setting(section).setName(title).setHeading();
     return section;
   }
   get currentFolder() {
@@ -37708,28 +38133,27 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
   }
   renderBasics(container) {
     const section = this.createSection(container, strings.settings.sectionBasics);
-    new import_obsidian26.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.defaultFolder).setDesc(strings.settings.defaultFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.selectFolderPlaceholder);
-      dropdown.addOption(ENTIRE_VAULT, strings.settings.scanEntireVault);
+      dropdown.addOption(ENTIRE_VAULT2, strings.settings.scanEntireVault);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
       dropdown.setValue(this.currentFolder);
       dropdown.onChange((value) => {
         void (async () => {
+          const before = { ...this.plugin.settings };
           this.plugin.settings.defaultFolderPath = value || null;
           this.plugin.settings.folderPath = value;
+          await relocateGroupFolders(this.app, before, this.plugin.settings);
           await this.plugin.saveSettings();
-          renderDateField();
-          if (this.plugin.view) {
-            this.plugin.view.targetFolderPath = value && value !== ENTIRE_VAULT ? value : null;
-            await this.refreshView();
-          }
+          await this.syncViewToActiveGroup();
+          this.display();
         })();
       });
     });
     const folderForDate = () => {
       const path = this.currentFolder;
-      return path && path !== ENTIRE_VAULT ? path : "";
+      return path && path !== ENTIRE_VAULT2 ? path : "";
     };
     const currentDateField = () => {
       const raw = this.plugin.settings.folderDateFields[folderForDate()];
@@ -37771,7 +38195,7 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
       });
       input.focus();
     };
-    const dateFieldSetting = new import_obsidian26.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
+    const dateFieldSetting = new import_obsidian27.Setting(section).setName(strings.settings.dateField).setDesc(strings.settings.dateFieldDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         if (value === SEPARATOR) {
           renderDateField();
@@ -37834,9 +38258,134 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
     };
     renderDateField();
   }
+  /**
+   * Journal groups: the current group (what the view shows), the list of
+   * groups with rename / remove, and a field to add a new group.
+   * Groups are folders inside the default folder: <default folder>/<group>.
+   */
+  renderGroups(container) {
+    const section = this.createSection(container, strings.settings.sectionGroups);
+    const settings = this.plugin.settings;
+    new import_obsidian27.Setting(section).setName(strings.settings.groupCurrent).setDesc(strings.settings.groupCurrentDesc).addDropdown((dropdown) => {
+      for (const group of getGroups(settings))
+        dropdown.addOption(group, group);
+      dropdown.setValue(getActiveGroup(settings));
+      dropdown.onChange((value) => {
+        void (async () => {
+          if (!setActiveGroup(settings, value).ok)
+            return;
+          await this.plugin.saveSettings();
+          await ensureGroupFolder(this.app, settings, value);
+          await this.syncViewToActiveGroup();
+          this.display();
+        })();
+      });
+    });
+    for (const group of getGroups(settings)) {
+      const active = group === getActiveGroup(settings);
+      const folder = groupFolderPath(settings, group);
+      const desc = `${strings.settings.groupFolder(folder)}${active ? ` \xB7 ${strings.settings.groupActiveBadge}` : ""}`;
+      let nameInput = null;
+      new import_obsidian27.Setting(section).setName(group).setDesc(desc).addText((text) => {
+        nameInput = text;
+        text.setValue(group).setPlaceholder(strings.settings.groupAddPlaceholder);
+        text.inputEl.addEventListener("keydown", (event) => {
+          var _a2;
+          if (event.key !== "Enter")
+            return;
+          event.preventDefault();
+          void this.handleRenameGroup(group, (_a2 = nameInput == null ? void 0 : nameInput.getValue()) != null ? _a2 : "");
+        });
+      }).addButton((button) => {
+        button.setButtonText(strings.settings.groupRename).setTooltip(strings.settings.groupRename).onClick(() => {
+          var _a2;
+          return void this.handleRenameGroup(group, (_a2 = nameInput == null ? void 0 : nameInput.getValue()) != null ? _a2 : "");
+        });
+      }).addButton((button) => {
+        button.setButtonText(strings.settings.groupRemove).setTooltip(strings.settings.groupRemove).onClick(() => void this.handleRemoveGroup(group));
+      });
+    }
+    let newNameInput = null;
+    new import_obsidian27.Setting(section).setName(strings.settings.groupAdd).setDesc(strings.settings.groupAddDesc).addText((text) => {
+      newNameInput = text;
+      text.setPlaceholder(strings.settings.groupAddPlaceholder);
+      text.inputEl.addEventListener("keydown", (event) => {
+        var _a2;
+        if (event.key !== "Enter")
+          return;
+        event.preventDefault();
+        void this.handleAddGroup((_a2 = newNameInput == null ? void 0 : newNameInput.getValue()) != null ? _a2 : "");
+      });
+    }).addButton((button) => {
+      button.setButtonText(strings.settings.groupAddButton).setCta().onClick(() => {
+        var _a2;
+        return void this.handleAddGroup((_a2 = newNameInput == null ? void 0 : newNameInput.getValue()) != null ? _a2 : "");
+      });
+    });
+  }
+  groupErrorText(error) {
+    switch (error) {
+      case "exists":
+        return strings.settings.groupExists;
+      case "notFound":
+        return strings.settings.groupNotFound;
+      case "lastGroup":
+        return strings.settings.groupLastOne;
+      case "renameFailed":
+        return strings.settings.groupRenameFailed;
+      case "createFailed":
+        return strings.settings.groupCreateFailed;
+      case "invalid":
+      default:
+        return strings.settings.groupInvalid;
+    }
+  }
+  /** Point the open journal view at the current group's folder. */
+  async syncViewToActiveGroup() {
+    const path = activeGroupFolderPath(this.plugin.settings);
+    if (this.plugin.view) {
+      this.plugin.view.targetFolderPath = path;
+      await this.refreshView();
+    }
+  }
+  async handleAddGroup(rawName) {
+    var _a2;
+    const result = await createGroup(this.app, this.plugin.settings, rawName);
+    if (!result.ok) {
+      new import_obsidian27.Notice(this.groupErrorText(result.error));
+      return;
+    }
+    await this.plugin.saveSettings();
+    new import_obsidian27.Notice(strings.settings.groupAdded((_a2 = result.name) != null ? _a2 : ""));
+    this.display();
+  }
+  async handleRenameGroup(oldName, rawName) {
+    const result = await renameGroup(this.app, this.plugin.settings, oldName, rawName);
+    if (!result.ok) {
+      new import_obsidian27.Notice(this.groupErrorText(result.error));
+      return;
+    }
+    await this.plugin.saveSettings();
+    if (result.name && result.name !== oldName) {
+      new import_obsidian27.Notice(strings.settings.groupRenamed(result.name));
+      await this.syncViewToActiveGroup();
+    }
+    this.display();
+  }
+  async handleRemoveGroup(name) {
+    const result = removeGroup(this.plugin.settings, name);
+    if (!result.ok) {
+      new import_obsidian27.Notice(this.groupErrorText(result.error));
+      return;
+    }
+    await this.plugin.saveSettings();
+    new import_obsidian27.Notice(strings.settings.groupRemoved(name));
+    await this.syncViewToActiveGroup();
+    this.display();
+  }
   renderAppearance(container) {
     const section = this.createSection(container, strings.settings.sectionAppearance);
-    new import_obsidian26.Setting(section).setName(strings.settings.uiStyle).setDesc(strings.settings.uiStyleDesc).addDropdown((dropdown) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.uiStyle).setDesc(strings.settings.uiStyleDesc).addDropdown((dropdown) => {
       dropdown.addOption("lucian", strings.settings.uiStyleLucian);
       dropdown.addOption("classic", strings.settings.uiStyleClassic);
       dropdown.setValue(resolveUiStyle(this.plugin.settings));
@@ -37852,7 +38401,7 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
   }
   renderTemplate(container) {
     const section = this.createSection(container, strings.settings.sectionTemplate);
-    const templateFileSetting = new import_obsidian26.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
+    const templateFileSetting = new import_obsidian27.Setting(section).setName(strings.settings.templateFile).setDesc(strings.settings.templateFileDesc).addDropdown((dropdown) => {
       dropdown.onChange((value) => {
         void (async () => {
           this.plugin.settings.templatePath = value || null;
@@ -37872,7 +38421,7 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
       const valid = !!this.plugin.settings.templatePath && files.some((file) => file.path === this.plugin.settings.templatePath);
       select.value = valid ? this.plugin.settings.templatePath : "";
     };
-    new import_obsidian26.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.templateFolder).setDesc(strings.settings.templateFolderDesc).addDropdown((dropdown) => {
       dropdown.addOption("", strings.settings.templateNone);
       for (const folder of getAllFolders(this.app))
         dropdown.addOption(folder.path, folder.path);
@@ -37890,7 +38439,7 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
     refreshTemplateFiles();
   }
   addToggleSetting(section, name, desc, getValue, setValue, onChanged) {
-    new import_obsidian26.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
+    new import_obsidian27.Setting(section).setName(name).setDesc(desc).addToggle((toggle) => {
       toggle.setValue(getValue()).onChange((value) => {
         void (async () => {
           await setValue(value);
@@ -37937,7 +38486,7 @@ var JournalSettingTab = class extends import_obsidian26.PluginSettingTab {
 ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageSaveLocationRoot}`
       );
     };
-    locationSetting = new import_obsidian26.Setting(section).setName(strings.settings.imageSaveLocation).setDesc(strings.settings.imageSaveLocationDesc).addDropdown((dropdown) => {
+    locationSetting = new import_obsidian27.Setting(section).setName(strings.settings.imageSaveLocation).setDesc(strings.settings.imageSaveLocationDesc).addDropdown((dropdown) => {
       const folders = getAllFolders(this.app).filter(
         (folder) => !folder.path.split("/").some((segment) => segment.startsWith("."))
       );
@@ -37962,7 +38511,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
     });
     updateDescription();
     let newFolderInput = null;
-    new import_obsidian26.Setting(section).setName(strings.settings.imageSaveLocationNew).setDesc(strings.settings.imageSaveLocationNewDesc).addText((text) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.imageSaveLocationNew).setDesc(strings.settings.imageSaveLocationNewDesc).addText((text) => {
       newFolderInput = text;
       text.setPlaceholder(strings.settings.imageSaveLocationNewPlaceholder);
     }).addButton((button) => {
@@ -37972,22 +38521,22 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
           const raw = (_a2 = newFolderInput == null ? void 0 : newFolderInput.getValue()) != null ? _a2 : "";
           const folder = normalizeVaultFolderPath(raw);
           if (!raw.trim() || !folder || !isValidVaultFolderPath(folder)) {
-            new import_obsidian26.Notice(strings.settings.imageSaveLocationInvalid);
+            new import_obsidian27.Notice(strings.settings.imageSaveLocationInvalid);
             return;
           }
           const existing = this.app.vault.getAbstractFileByPath(folder);
-          if (existing && !(existing instanceof import_obsidian26.TFolder)) {
-            new import_obsidian26.Notice(strings.settings.imageSaveLocationExistsAsFile);
+          if (existing && !(existing instanceof import_obsidian27.TFolder)) {
+            new import_obsidian27.Notice(strings.settings.imageSaveLocationExistsAsFile);
             return;
           }
           const ready = await ensureVaultFolder(this.app, folder);
           if (!ready) {
-            new import_obsidian26.Notice(strings.settings.imageSaveLocationInvalid);
+            new import_obsidian27.Notice(strings.settings.imageSaveLocationInvalid);
             return;
           }
           this.plugin.settings.imageFolderPath = folder;
           await this.plugin.saveSettings();
-          new import_obsidian26.Notice(strings.settings.imageSaveLocationCreated);
+          new import_obsidian27.Notice(strings.settings.imageSaveLocationCreated);
           this.display();
         })();
       });
@@ -38001,7 +38550,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
       mapboxSetting == null ? void 0 : mapboxSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "mapbox");
       amapSetting == null ? void 0 : amapSetting.settingEl.classList.toggle("journal-settings-hidden", provider !== "amap");
     };
-    new import_obsidian26.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.mapProvider).setDesc(strings.settings.mapProviderDesc).addDropdown((dropdown) => {
       dropdown.addOption("osm", strings.settings.mapProviderOsm);
       dropdown.addOption("mapbox", strings.settings.mapProviderMapbox);
       dropdown.addOption("amap", strings.settings.mapProviderAmap);
@@ -38015,7 +38564,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
         })();
       });
     });
-    mapboxSetting = new import_obsidian26.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
+    mapboxSetting = new import_obsidian27.Setting(section).setName(strings.settings.mapApiKey).setDesc(strings.settings.mapApiKeyDesc).addText((text) => {
       text.setPlaceholder("pk....").setValue(this.plugin.settings.mapboxApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.mapboxApiKey = value.trim();
@@ -38023,7 +38572,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
         })();
       });
     });
-    amapSetting = new import_obsidian26.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
+    amapSetting = new import_obsidian27.Setting(section).setName(strings.settings.mapApiKeyAmap).setDesc(strings.settings.mapApiKeyAmapDesc).addText((text) => {
       text.setPlaceholder("\u9AD8\u5FB7 Web\u670D\u52A1 Key").setValue(this.plugin.settings.amapApiKey || "").onChange((value) => {
         void (async () => {
           this.plugin.settings.amapApiKey = value.trim();
@@ -38032,12 +38581,12 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
       });
     });
     syncKeyVisibility(this.plugin.settings.mapProvider || "osm");
-    new import_obsidian26.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
+    new import_obsidian27.Setting(section).setDesc(strings.settings.apiKeysEncryptedNote);
   }
   renderInteraction(container) {
     const section = this.createSection(container, strings.settings.sectionInteraction);
     let toggleRef = null;
-    new import_obsidian26.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.openNoteMode).setDesc(strings.settings.openNoteModeDesc).addToggle((toggle) => {
       toggleRef = toggle;
       toggle.setValue(this.plugin.settings.openInNewTab).setTooltip(this.plugin.settings.openInNewTab ? strings.settings.tooltipNewTab : strings.settings.tooltipCurrentTab).onChange((value) => {
         void (async () => {
@@ -38054,7 +38603,7 @@ ${strings.settings.imageSaveLocationCurrent}${current || strings.settings.imageS
   renderMaintenance(container) {
     const section = this.createSection(container, strings.settings.sectionMaintenance);
     const quotaNote = strings.settings.storageQuotaNote;
-    const storageSetting = new import_obsidian26.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
+    const storageSetting = new import_obsidian27.Setting(section).setName(strings.settings.storageUsage).setDesc(`${strings.settings.storageUsageCalculating}
 
 ${quotaNote}`);
     const renderStorageSize = () => {
@@ -38078,18 +38627,18 @@ ${quotaNote}`
 ${quotaNote}`));
     };
     renderStorageSize();
-    new import_obsidian26.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
+    new import_obsidian27.Setting(section).setName(strings.settings.clearCache).setDesc(strings.settings.clearCacheDesc).addButton((button) => {
       button.setButtonText(strings.settings.clearCacheButton).onClick(() => {
         void (async () => {
           const storage = getStorage();
           if (!storage) {
-            new import_obsidian26.Notice(strings.settings.cacheNotInitialized);
+            new import_obsidian27.Notice(strings.settings.cacheNotInitialized);
             return;
           }
           await storage.clear();
           thumbnailBlobCache.clear();
           await this.refreshView();
-          new import_obsidian26.Notice(strings.settings.cacheCleared);
+          new import_obsidian27.Notice(strings.settings.cacheCleared);
           renderStorageSize();
         })().catch(() => {
         });
@@ -38099,7 +38648,7 @@ ${quotaNote}`));
 };
 
 // src/editor/EditorImageLayout.ts
-var import_obsidian27 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 var MAX_IMAGES_PER_GALLERY = 5;
 var EditorImageLayout = class {
   constructor(app, plugin) {
@@ -38151,15 +38700,21 @@ var EditorImageLayout = class {
   }
   shouldProcessFile(filePath) {
     const settings = this.plugin.settings;
-    const defaultFolderPath = settings == null ? void 0 : settings.defaultFolderPath;
-    if (!defaultFolderPath)
+    if (!settings)
       return false;
     if (!filePath)
       return false;
     const enableLayout = settings.enableEditorImageLayout === true;
     if (!enableLayout)
       return false;
-    return filePath === defaultFolderPath || filePath.startsWith(defaultFolderPath + "/");
+    const defaultFolderPath = settings.defaultFolderPath;
+    if (defaultFolderPath && defaultFolderPath !== ENTIRE_VAULT && (filePath === defaultFolderPath || filePath.startsWith(defaultFolderPath + "/"))) {
+      return true;
+    }
+    return getGroups(settings).some((group) => {
+      const folder = groupFolderPath(settings, group);
+      return filePath === folder || filePath.startsWith(folder + "/");
+    });
   }
   isValidImage(img) {
     if (!img.src)
@@ -38189,7 +38744,7 @@ var EditorImageLayout = class {
       });
       if (fromJournalView)
         return;
-      const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
+      const view = this.app.workspace.getActiveViewOfType(import_obsidian28.MarkdownView);
       if (!(view == null ? void 0 : view.file) || view.getMode() !== "source" || !this.shouldProcessFile(view.file.path))
         return;
       if (debounceId)
@@ -38203,7 +38758,7 @@ var EditorImageLayout = class {
   }
   /** Observe current editor contentEl, process immediately on DOM change (edit mode only) */
   attachEditorObserver() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian28.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       this.stopObservingEditor();
       return;
@@ -38242,7 +38797,7 @@ var EditorImageLayout = class {
       return;
     this.app.workspace.iterateAllLeaves((leaf) => {
       const view = leaf.view;
-      if (!(view instanceof import_obsidian27.MarkdownView) || !view.file)
+      if (!(view instanceof import_obsidian28.MarkdownView) || !view.file)
         return;
       if (view.getMode() !== "source")
         return;
@@ -38284,7 +38839,7 @@ var EditorImageLayout = class {
     }
   }
   processActiveEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian28.MarkdownView);
     if (!(view == null ? void 0 : view.file) || !this.shouldProcessFile(view.file.path))
       return;
     if (view.getMode() !== "source")
@@ -38555,7 +39110,7 @@ var EditorImageLayout = class {
         src,
         context.sourcePath
       );
-      if (!(imageFile instanceof import_obsidian27.TFile))
+      if (!(imageFile instanceof import_obsidian28.TFile))
         continue;
       const imageExtensions = ["png", "jpg", "jpeg", "gif", "webp", "svg", "bmp", "ico"];
       if (!imageExtensions.includes(imageFile.extension.toLowerCase()))
@@ -38711,7 +39266,7 @@ var EditorImageLayout = class {
   /** Remove the image reference from Markdown source and update DOM immediately */
   deleteImageFromSource(img) {
     var _a2;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian27.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian28.MarkdownView);
     if (!(view == null ? void 0 : view.editor) || !((_a2 = view.contentEl) == null ? void 0 : _a2.contains(img)))
       return;
     const editor = view.editor;
@@ -38925,7 +39480,7 @@ async function decryptSecret(stored, salt) {
 }
 
 // src/main.ts
-var _AppleJournalPlugin = class extends import_obsidian28.Plugin {
+var AppleJournalPlugin = class extends import_obsidian29.Plugin {
   constructor() {
     super(...arguments);
     this.view = null;
@@ -38934,6 +39489,11 @@ var _AppleJournalPlugin = class extends import_obsidian28.Plugin {
   }
   async onload() {
     await this.loadSettings();
+    if (ensureDefaultGroup(this.settings)) {
+      await this.saveSettings();
+    }
+    void ensureGroupFolder(this.app, this.settings, getActiveGroup(this.settings)).catch(() => {
+    });
     applyUiStyle(resolveUiStyle(this.settings));
     document.documentElement.style.setProperty("--journal-image-gap", `${this.settings.imageGap}px`);
     await initializeStorage(this.app).catch(() => {
@@ -39005,9 +39565,12 @@ var _AppleJournalPlugin = class extends import_obsidian28.Plugin {
   }
   async activateView() {
     var _a2, _b;
+    if (ensureDefaultGroup(this.settings)) {
+      await this.saveSettings();
+    }
     const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
     if (!folderSetting) {
-      new import_obsidian28.Notice(strings.commands.selectFolderFirst);
+      new import_obsidian29.Notice(strings.commands.selectFolderFirst);
       const appWithSetting = this.app;
       if ((_a2 = appWithSetting.setting) == null ? void 0 : _a2.open) {
         appWithSetting.setting.open();
@@ -39027,20 +39590,9 @@ var _AppleJournalPlugin = class extends import_obsidian28.Plugin {
       }
     }
     if (leaf && leaf.view instanceof JournalView) {
-      let targetPath = null;
-      if (folderSetting === _AppleJournalPlugin.ENTIRE_VAULT) {
-        targetPath = null;
-      } else if (this.settings.defaultFolderPath) {
-        const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-        if (defaultFolder instanceof import_obsidian28.TFolder) {
-          targetPath = defaultFolder.path;
-        }
-      } else if (this.settings.folderPath) {
-        const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-        if (folder instanceof import_obsidian28.TFolder) {
-          targetPath = folder.path;
-        }
-      }
+      const group = getActiveGroup(this.settings);
+      await ensureGroupFolder(this.app, this.settings, group);
+      const targetPath = groupFolderPath(this.settings, group);
       const previousPath = leaf.view.targetFolderPath;
       leaf.view.targetFolderPath = targetPath;
       const viewState = leaf.getViewState();
@@ -39087,8 +39639,6 @@ var _AppleJournalPlugin = class extends import_obsidian28.Plugin {
     await this.saveData({ ...plain, cryptoSalt: salt, secrets });
   }
 };
-var AppleJournalPlugin = _AppleJournalPlugin;
-AppleJournalPlugin.ENTIRE_VAULT = "__entire_vault__";
 var main_default = AppleJournalPlugin;
 /*! Bundled license information:
 

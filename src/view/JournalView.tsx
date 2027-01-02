@@ -5,6 +5,7 @@ import React from 'react';
 import { JournalViewProvider } from '../context/JournalViewContext';
 import { JournalViewContainer } from '../components/JournalViewContainer';
 import type { JournalViewPluginLike } from '../types';
+import { activeGroupFolderPath } from '../utils/journalGroups';
 
 export const JOURNAL_VIEW_TYPE = 'apple-journal-view';
 
@@ -61,13 +62,8 @@ export class JournalView extends ItemView {
 		if (s?.targetFolderPath !== undefined) {
 			this.targetFolderPath = s.targetFolderPath;
 		} else if (this.targetFolderPath === null && this.plugin?.settings) {
-			// If current is null and state has none, try to restore from plugin settings
-			const settings = this.plugin.settings;
-			if (settings.defaultFolderPath) {
-				this.targetFolderPath = settings.defaultFolderPath;
-			} else if (settings.folderPath) {
-				this.targetFolderPath = settings.folderPath;
-			}
+			// If current is null and state has none, restore the current group's folder.
+			this.targetFolderPath = activeGroupFolderPath(this.plugin.settings);
 		}
 		// If React component already rendered, update it
 		if (this.root) {
@@ -96,12 +92,7 @@ export class JournalView extends ItemView {
 		// Ensure targetFolderPath is set correctly
 		// Prefer saved state; if none, restore from plugin settings
 		if (this.targetFolderPath === null && this.plugin?.settings) {
-			const s = this.plugin.settings;
-			if (s.defaultFolderPath) {
-				this.targetFolderPath = s.defaultFolderPath;
-			} else if (s.folderPath) {
-				this.targetFolderPath = s.folderPath;
-			}
+			this.targetFolderPath = activeGroupFolderPath(this.plugin.settings);
 		}
 
 		// Apply image gap setting

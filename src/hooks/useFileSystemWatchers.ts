@@ -6,6 +6,11 @@ import { getStorage } from '../storage/storageLifecycle';
 import { getThumbnailKey, canGenerateThumbnail } from '../utils/thumbnailGenerator';
 import { thumbnailBlobCache } from '../utils/thumbnailCache';
 
+/** Whether a vault path is the folder itself or inside it (segment-safe). */
+function isPathInFolder(path: string, folder: string): boolean {
+	return path === folder || path.startsWith(folder + '/');
+}
+
 export const useFileSystemWatchers = () => {
     const { app, targetFolderPath } = useJournalView();
     const { refresh, updateSingleEntry, updateEntryAfterRename } = useJournalData();
@@ -21,7 +26,7 @@ export const useFileSystemWatchers = () => {
             return false;
         }
 
-        if (targetFolderPath && !file.path.startsWith(targetFolderPath)) {
+        if (targetFolderPath && !isPathInFolder(file.path, targetFolderPath)) {
             return false;
         }
 
@@ -63,7 +68,7 @@ export const useFileSystemWatchers = () => {
         };
 
         const handleFileRename = (file: TAbstractFile, oldPath: string) => {
-            const oldPathInTarget = targetFolderPath ? oldPath.startsWith(targetFolderPath) : true;
+            const oldPathInTarget = targetFolderPath ? isPathInFolder(oldPath, targetFolderPath) : true;
             const newPathInTarget = shouldRefreshForFile(file);
 
             if (oldPathInTarget || newPathInTarget) {

@@ -1,6 +1,7 @@
 import { App, MarkdownPostProcessorContext, MarkdownView, TFile } from 'obsidian';
 import { strings } from '../i18n';
 import type { EditorImageLayoutPlugin } from '../types';
+import { ENTIRE_VAULT, getGroups, groupFolderPath } from '../utils/journalGroups';
 import { openImageLightbox } from '../utils/imageLightbox';
 
 /**
@@ -77,14 +78,25 @@ export class EditorImageLayout {
 
 	private shouldProcessFile(filePath: string | null | undefined): boolean {
 		const settings = this.plugin.settings;
-		const defaultFolderPath = settings?.defaultFolderPath;
-		if (!defaultFolderPath) return false;
+		if (!settings) return false;
 		if (!filePath) return false;
 		const enableLayout = settings.enableEditorImageLayout === true;
 
 		if (!enableLayout) return false;
 
-		return filePath === defaultFolderPath || filePath.startsWith(defaultFolderPath + '/');
+		const defaultFolderPath = settings.defaultFolderPath;
+		if (
+			defaultFolderPath
+			&& defaultFolderPath !== ENTIRE_VAULT
+			&& (filePath === defaultFolderPath || filePath.startsWith(defaultFolderPath + '/'))
+		) {
+			return true;
+		}
+		// Journal groups live inside the default folder (or at the vault root).
+		return getGroups(settings).some((group) => {
+			const folder = groupFolderPath(settings, group);
+			return filePath === folder || filePath.startsWith(folder + '/');
+		});
 	}
 
 	private isValidImage(img: HTMLImageElement): boolean {

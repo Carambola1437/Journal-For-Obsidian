@@ -7,6 +7,7 @@ import { IMAGE_EXTRACTION_VERSION } from '../storage/constants';
 import { getStorage } from '../storage/storageLifecycle';
 import { journalEntryToCached, cachedToJournalEntry, normalizeDateField } from '../storage/cacheAdapter';
 import { logger } from '../utils/logger';
+import { resolveDateFieldForFolder } from '../utils/journalGroups';
 
 function sortEntries(entries: JournalEntry[]): JournalEntry[] {
 	return [...entries].sort((a, b) => {
@@ -30,11 +31,9 @@ export const useJournalEntries = (refreshToken = 0) => {
 		try {
 			const content = await app.vault.read(file);
 			
-			// Get custom date field config for current folder
-			let customDateField: string | undefined = undefined;
-			if (plugin?.settings?.folderDateFields && targetFolderPath) {
-				customDateField = plugin.settings.folderDateFields[targetFolderPath];
-			}
+			// Date field for the current group folder (falls back to the default
+			// folder's config and then the vault-wide one).
+			const customDateField = resolveDateFieldForFolder(plugin?.settings, targetFolderPath);
 			
 			const date = extractDate(file, content, app, customDateField);
 			if (!date) {
@@ -121,9 +120,7 @@ export const useJournalEntries = (refreshToken = 0) => {
 			}
 
 			// Effective date field for current folder (must match cache for validity)
-			const currentDateField = (targetFolderPath && plugin?.settings?.folderDateFields)
-				? normalizeDateField(plugin.settings.folderDateFields[targetFolderPath])
-				: '';
+			const currentDateField = normalizeDateField(resolveDateFieldForFolder(plugin?.settings, targetFolderPath));
 
 			// Distinguish: from cache vs need to load from vault (invalidate if date field changed)
 			const toProcess: TFile[] = [];
@@ -204,9 +201,7 @@ export const useJournalEntries = (refreshToken = 0) => {
 	// Incremental update for single file
 	const updateSingleEntry = useCallback(async (file: TFile) => {
 		const entry = await loadEntryMetadata(file);
-		const dateField = (targetFolderPath && plugin?.settings?.folderDateFields)
-			? normalizeDateField(plugin.settings.folderDateFields[targetFolderPath])
-			: '';
+		const dateField = normalizeDateField(resolveDateFieldForFolder(plugin?.settings, targetFolderPath));
 		if (!entry) {
 			entriesMapRef.current.delete(file.path);
 			getStorage()?.delete(file.path).catch((e) => logger.warn('IndexedDB delete failed', e));
@@ -223,9 +218,7 @@ export const useJournalEntries = (refreshToken = 0) => {
 		getStorage()?.delete(oldPath).catch((e) => logger.warn('IndexedDB delete failed', e));
 
 		const entry = await loadEntryMetadata(file);
-		const dateField = (targetFolderPath && plugin?.settings?.folderDateFields)
-			? normalizeDateField(plugin.settings.folderDateFields[targetFolderPath])
-			: '';
+		const dateField = normalizeDateField(resolveDateFieldForFolder(plugin?.settings, targetFolderPath));
 		if (entry) {
 			entriesMapRef.current.set(file.path, entry);
 			getStorage()?.put(journalEntryToCached(entry, dateField || undefined)).catch((e) => logger.warn('IndexedDB write failed', e));

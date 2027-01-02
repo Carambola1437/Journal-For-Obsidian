@@ -1,4 +1,4 @@
-import { App, Plugin, TFolder, Notice } from 'obsidian';
+import { App, Plugin, Notice } from 'obsidian';
 import { JournalView, JOURNAL_VIEW_TYPE } from './view/JournalView';
 import { JournalEntryView, JOURNAL_ENTRY_VIEW_TYPE } from './view/JournalEntryView';
 import { strings } from './i18n';
@@ -9,6 +9,12 @@ import { initializeStorage, shutdownStorage } from './storage/storageLifecycle';
 import { openJournalEntry } from './utils/openEntry';
 import { decryptSecret, encryptSecret, generateSalt } from './utils/secretStorage';
 import { applyUiStyle, LUCIAN_STYLE_CLASS, resolveUiStyle } from './utils/uiStyle';
+import {
+	ensureDefaultGroup,
+	ensureGroupFolder,
+	getActiveGroup,
+	groupFolderPath,
+} from './utils/journalGroups';
 
 export class AppleJournalPlugin extends Plugin {
 	settings: JournalPluginSettings;
@@ -18,6 +24,11 @@ export class AppleJournalPlugin extends Plugin {
 
 	async onload() {
 		await this.loadSettings();
+		// First use: make sure a journal group exists (the default 「手记」).
+		if (ensureDefaultGroup(this.settings)) {
+			await this.saveSettings();
+		}
+		void ensureGroupFolder(this.app, this.settings, getActiveGroup(this.settings)).catch(() => {});
 		// Apply the chosen interface style (Lucian or classic) before any view opens.
 		applyUiStyle(resolveUiStyle(this.settings));
 
@@ -111,9 +122,11 @@ export class AppleJournalPlugin extends Plugin {
 		document.body.classList.remove(LUCIAN_STYLE_CLASS);
 	}
 
-	private static readonly ENTIRE_VAULT = '__entire_vault__';
-
 	async activateView() {
+		// First use: make sure a journal group exists (the default 「手记」).
+		if (ensureDefaultGroup(this.settings)) {
+			await this.saveSettings();
+		}
 		// Require a choice: folder, scan entire vault, or legacy folderPath
 		const folderSetting = this.settings.defaultFolderPath || this.settings.folderPath;
 		if (!folderSetting) {
@@ -143,21 +156,10 @@ export class AppleJournalPlugin extends Plugin {
 		}
 
 		if (leaf && leaf.view instanceof JournalView) {
-			let targetPath: string | null = null;
-
-			if (folderSetting === AppleJournalPlugin.ENTIRE_VAULT) {
-				targetPath = null; // Scan entire vault
-			} else if (this.settings.defaultFolderPath) {
-				const defaultFolder = this.app.vault.getAbstractFileByPath(this.settings.defaultFolderPath);
-				if (defaultFolder instanceof TFolder) {
-					targetPath = defaultFolder.path;
-				}
-			} else if (this.settings.folderPath) {
-				const folder = this.app.vault.getAbstractFileByPath(this.settings.folderPath);
-				if (folder instanceof TFolder) {
-					targetPath = folder.path;
-				}
-			}
+			// Open the current group: <default folder>/<group> (or <group> at the vault root).
+			const group = getActiveGroup(this.settings);
+			await ensureGroupFolder(this.app, this.settings, group);
+			const targetPath: string = groupFolderPath(this.settings, group);
 
 			// Force set targetFolderPath (even if same, ensures correct state)
 			// Ensures correct restore when view is replaced and reopened

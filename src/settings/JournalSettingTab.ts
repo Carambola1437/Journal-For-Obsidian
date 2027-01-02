@@ -1,4 +1,4 @@
-import { PluginSettingTab, Setting, App, Notice, TFolder } from 'obsidian';
+import { PluginSettingTab, Setting, App, Notice, TFolder, type TextComponent } from 'obsidian';
 import { AppleJournalPlugin } from '../main';
 import { strings } from '../i18n';
 import { getStorage } from '../storage/storageLifecycle';
@@ -15,6 +15,19 @@ import {
 	normalizeVaultFolderPath,
 } from '../utils/imageStorage';
 import { applyUiStyle, resolveUiStyle, type UiStyle } from '../utils/uiStyle';
+import {
+	activeGroupFolderPath,
+	createGroup as createJournalGroup,
+	ensureGroupFolder,
+	getActiveGroup,
+	getGroups,
+	groupFolderPath,
+	relocateGroupFolders,
+	removeGroup as removeJournalGroup,
+	renameGroup as renameJournalGroup,
+	setActiveGroup,
+	type GroupError,
+} from '../utils/journalGroups';
 
 const ENTIRE_VAULT = '__entire_vault__';
 const SEPARATOR = '---separator---';
@@ -46,6 +59,7 @@ export class JournalSettingTab extends PluginSettingTab {
 		new Setting(container).setName(strings.settings.title).setHeading();
 
 		this.renderBasics(container);
+		this.renderGroups(container);
 		this.renderAppearance(container);
 		this.renderTemplate(container);
 		this.renderEditor(container);
@@ -82,15 +96,15 @@ export class JournalSettingTab extends PluginSettingTab {
 				dropdown.setValue(this.currentFolder);
 				dropdown.onChange((value) => {
 					void (async () => {
+						const before = { ...this.plugin.settings };
 						this.plugin.settings.defaultFolderPath = value || null;
 						this.plugin.settings.folderPath = value;
+						// Group folders live under the default folder: move them along
+						// when the default folder changes.
+						await relocateGroupFolders(this.app, before, this.plugin.settings);
 						await this.plugin.saveSettings();
-						renderDateField();
-						if (this.plugin.view) {
-							this.plugin.view.targetFolderPath =
-								value && value !== ENTIRE_VAULT ? value : null;
-							await this.refreshView();
-						}
+						await this.syncViewToActiveGroup();
+						this.display();
 					})();
 				});
 			});
@@ -208,6 +222,143 @@ export class JournalSettingTab extends PluginSettingTab {
 		};
 
 		renderDateField();
+	}
+
+	/**
+	 * Journal groups: the current group (what the view shows), the list of
+	 * groups with rename / remove, and a field to add a new group.
+	 * Groups are folders inside the default folder: <default folder>/<group>.
+	 */
+	private renderGroups(container: HTMLElement): void {
+		const section = this.createSection(container, strings.settings.sectionGroups);
+		const settings = this.plugin.settings;
+
+		new Setting(section)
+			.setName(strings.settings.groupCurrent)
+			.setDesc(strings.settings.groupCurrentDesc)
+			.addDropdown((dropdown) => {
+				for (const group of getGroups(settings)) dropdown.addOption(group, group);
+				dropdown.setValue(getActiveGroup(settings));
+				dropdown.onChange((value) => {
+					void (async () => {
+						if (!setActiveGroup(settings, value).ok) return;
+						await this.plugin.saveSettings();
+						await ensureGroupFolder(this.app, settings, value);
+						await this.syncViewToActiveGroup();
+						this.display();
+					})();
+				});
+			});
+
+		for (const group of getGroups(settings)) {
+			const active = group === getActiveGroup(settings);
+			const folder = groupFolderPath(settings, group);
+			const desc = `${strings.settings.groupFolder(folder)}${active ? ` · ${strings.settings.groupActiveBadge}` : ''}`;
+			let nameInput: TextComponent | null = null;
+			new Setting(section)
+				.setName(group)
+				.setDesc(desc)
+				.addText((text) => {
+					nameInput = text;
+					text.setValue(group).setPlaceholder(strings.settings.groupAddPlaceholder);
+					text.inputEl.addEventListener('keydown', (event) => {
+						if (event.key !== 'Enter') return;
+						event.preventDefault();
+						void this.handleRenameGroup(group, nameInput?.getValue() ?? '');
+					});
+				})
+				.addButton((button) => {
+					button
+						.setButtonText(strings.settings.groupRename)
+						.setTooltip(strings.settings.groupRename)
+						.onClick(() => void this.handleRenameGroup(group, nameInput?.getValue() ?? ''));
+				})
+				.addButton((button) => {
+					button
+						.setButtonText(strings.settings.groupRemove)
+						.setTooltip(strings.settings.groupRemove)
+						.onClick(() => void this.handleRemoveGroup(group));
+				});
+		}
+
+		let newNameInput: TextComponent | null = null;
+		new Setting(section)
+			.setName(strings.settings.groupAdd)
+			.setDesc(strings.settings.groupAddDesc)
+			.addText((text) => {
+				newNameInput = text;
+				text.setPlaceholder(strings.settings.groupAddPlaceholder);
+				text.inputEl.addEventListener('keydown', (event) => {
+					if (event.key !== 'Enter') return;
+					event.preventDefault();
+					void this.handleAddGroup(newNameInput?.getValue() ?? '');
+				});
+			})
+			.addButton((button) => {
+				button
+					.setButtonText(strings.settings.groupAddButton)
+					.setCta()
+					.onClick(() => void this.handleAddGroup(newNameInput?.getValue() ?? ''));
+			});
+	}
+
+	private groupErrorText(error?: GroupError): string {
+		switch (error) {
+			case 'exists': return strings.settings.groupExists;
+			case 'notFound': return strings.settings.groupNotFound;
+			case 'lastGroup': return strings.settings.groupLastOne;
+			case 'renameFailed': return strings.settings.groupRenameFailed;
+			case 'createFailed': return strings.settings.groupCreateFailed;
+			case 'invalid':
+			default:
+				return strings.settings.groupInvalid;
+		}
+	}
+
+	/** Point the open journal view at the current group's folder. */
+	private async syncViewToActiveGroup(): Promise<void> {
+		const path = activeGroupFolderPath(this.plugin.settings);
+		if (this.plugin.view) {
+			this.plugin.view.targetFolderPath = path;
+			await this.refreshView();
+		}
+	}
+
+	private async handleAddGroup(rawName: string): Promise<void> {
+		const result = await createJournalGroup(this.app, this.plugin.settings, rawName);
+		if (!result.ok) {
+			new Notice(this.groupErrorText(result.error));
+			return;
+		}
+		await this.plugin.saveSettings();
+		new Notice(strings.settings.groupAdded(result.name ?? ''));
+		this.display();
+	}
+
+	private async handleRenameGroup(oldName: string, rawName: string): Promise<void> {
+		const result = await renameJournalGroup(this.app, this.plugin.settings, oldName, rawName);
+		if (!result.ok) {
+			new Notice(this.groupErrorText(result.error));
+			return;
+		}
+		await this.plugin.saveSettings();
+		if (result.name && result.name !== oldName) {
+			new Notice(strings.settings.groupRenamed(result.name));
+			await this.syncViewToActiveGroup();
+		}
+		this.display();
+	}
+
+	private async handleRemoveGroup(name: string): Promise<void> {
+		const result = removeJournalGroup(this.plugin.settings, name);
+		if (!result.ok) {
+			new Notice(this.groupErrorText(result.error));
+			return;
+		}
+		await this.plugin.saveSettings();
+		new Notice(strings.settings.groupRemoved(name));
+		await this.syncViewToActiveGroup();
+		this.display();
 	}
 
 	private renderAppearance(container: HTMLElement): void {

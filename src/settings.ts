@@ -26,6 +26,13 @@ export interface JournalPluginSettings {
 	imageFolderPath: string;
 	/** Interface style: 'lucian' (refactored look) or 'classic' (original Apple Journal design) */
 	uiStyle?: 'classic' | 'lucian';
+	/**
+	 * Journal groups: custom-named folders directly inside the default folder
+	 * (`<default folder>/<group>/<notes>`). First use creates 「手记」.
+	 */
+	journalGroups?: string[];
+	/** Name of the group the journal view currently shows. */
+	activeGroup?: string | null;
 }
 
 export const DEFAULT_SETTINGS: JournalPluginSettings = {
@@ -46,4 +53,6 @@ export const DEFAULT_SETTINGS: JournalPluginSettings = {
 	amapApiKey: '',
 	imageFolderPath: '',
 	uiStyle: 'lucian',
+	journalGroups: [],
+	activeGroup: null,
 };

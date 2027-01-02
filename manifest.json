@@ -1,9 +1,9 @@
 {
 	"id": "apple-journal",
 	"name": "Apple Journal",
-	"version": "0.2.2",
+	"version": "0.3.0",
 	"minAppVersion": "1.4.0",
-	"description": "An Apple Journal–style diary for Obsidian: a daily writing feed, calendar, On This Day memories, photo grids, voice recordings, weather and location — all in one place.",
+	"description": "An Apple Journal–style diary for Obsidian: a daily writing feed, journal groups, calendar, On This Day memories, photo grids, voice recordings, weather and location — all in one place.",
 	"author": "Carambola1437",
 	"authorUrl": "https://github.com/Carambola1437",
 	"fundingUrl": "",
